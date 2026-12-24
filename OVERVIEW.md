@@ -1,29 +1,22 @@
-<!--
-OVERVIEW.md is required to list your plugin in the registry. Keep it beside
-paseo-plugin.json in your repository at the pinned commit and in your npm package.
-Replace this comment with useful facts before publishing.
+# Core Bot
 
-This overview is for people choosing a plugin in Paseo, on the plugin page under
-its install command. README assumes a GitHub audience and includes technical
-details, installation instructions, and badges. Long, AI-generated READMEs leave
-people reading past that material to understand what the plugin does.
+Core Bot adds a cross-host orchestrator bot to Paseo. It opens from the left sidebar header and pairs a native Paseo agent chat on the left with a live monitoring panel on the right.
 
-Write these parts in order, including only what helps someone decide to install:
+## How it works
 
-1. Describe what your plugin is and does in plain terms first.
-2. Explain how it works only when it is not obvious.
-3. Explain setup when needed: settings, accounts, tokens, providers, tools, or
-   other plugins. Include applicable daemon version and operating system
-   requirements. Setup guidance is allowed; installation instructions are not.
-4. Explain capabilities and settings worth understanding, what each option does,
-   what the plugin reads or sends and where, permissions, and known limits.
+Core Bot runs a dedicated orchestrator agent session on the current host using the host's configured coding agent CLI and delegates repository tasks to worker sessions across connected hosts. Each delegated task tracks its target host, project, workspace mode, step progress, and status.
 
-Length follows complexity; a theme needs one paragraph. Choose headings only
-when they help. Use sentence case and plain factual language, with no em dashes.
-Omit installation commands, badges, changelog, contributing or license sections,
-marketing, and unsupported claims. Avoid implementation filler such as empty
-cleanup functions, theme-token field lists, or lists of absent features.
+When a worker requests a permission or raises a decision, Core Bot posts a non-blocking interactive decision card into the bot timeline and lists it in the right monitoring panel. Selecting an option forwards the decision directly back to the originating worker session and updates the card in place without interrupting ongoing chat.
 
-To translate the overview, add a whole copy beside this file named for the
-language, such as OVERVIEW.zh-CN.md. Readers in that language see it instead.
--->
+State is stored as append-only per-host JSONL event logs (`events/<serverId>.jsonl`) with host-scoped event IDs so offline hosts can merge logs deterministically when synchronized through a shared directory.
+
+## Setup
+
+Enable plugins on the target Paseo daemon and ensure at least one coding agent provider is available. Configure optional defaults under Settings > Plugins > Core Bot, including the default workspace mode (direct project directory or Git worktree), default worker preset, default provider, and event log directory.
+
+## Capabilities and limits
+
+- Reads connected hosts, projects, workspaces, agents, providers, and daemon profiles through the Paseo SDK.
+- Creates workspaces and worker agents on local or connected remote hosts when instructed.
+- Writes append-only event logs and local projection caches under the configured data directory on the daemon host.
+- Does not transmit data to external third-party services beyond the coding agent providers already configured in Paseo.

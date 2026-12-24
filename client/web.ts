@@ -1,12 +1,29 @@
-import { Linking, Platform } from "react-native";
+import { Platform } from "react-native";
 
-// This plugin typechecks without the DOM library. Declare only what this module uses.
-declare const window: { open(url: string, target: string, features: string): unknown };
-
-export async function openExternal(url: string): Promise<void> {
-  if (Platform.OS === "web") {
-    window.open(url, "_blank", "noopener,noreferrer");
-    return;
+/**
+ * Best-effort DOM scroll to a rendered DecisionCard on Web / Electron.
+ * No-op on iOS and Android.
+ */
+export function scrollToDecisionCardOnWeb(decisionId: string): boolean {
+  if (Platform.OS !== "web") return false;
+  const g = globalThis as unknown as {
+    document?: {
+      querySelector?: (selector: string) => {
+        scrollIntoView?: (options?: { behavior?: string; block?: string }) => void;
+      } | null;
+    };
+  };
+  const doc = g.document;
+  if (!doc?.querySelector) return false;
+  const safeId = decisionId.replace(/[^a-zA-Z0-9_-]/g, "");
+  const el =
+    doc.querySelector(`[data-testid="core-bot-decision-${safeId}"]`) ??
+    doc.querySelector(`[testid="core-bot-decision-${safeId}"]`);
+  if (!el?.scrollIntoView) return false;
+  try {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    return true;
+  } catch {
+    return false;
   }
-  await Linking.openURL(url);
 }
