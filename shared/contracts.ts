@@ -4,7 +4,7 @@ import { z } from "zod";
 export const CORE_BOT_ROLE_KEY = "coreBot.role";
 export const CORE_BOT_TASK_ID_KEY = "coreBot.taskId";
 export const CORE_BOT_SCOPE_KEY = "coreBot.targetScope";
-export const CORE_BOT_DECISION_TIMELINE_KIND = "core-bot.decision";
+export const CORE_BOT_DECISION_TIMELINE_KIND = "core-bot-decision";
 export const CORE_BOT_DECISION_TIMELINE_VERSION = 1;
 
 export const HostInfoSchema = z.object({
