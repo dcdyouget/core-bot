@@ -1,8 +1,7 @@
 import crypto from "node:crypto";
 import path from "node:path";
-import type { PaseoAgent, PaseoApi } from "@getpaseo/client";
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
 import type { PluginNotifications } from "@getpaseo/plugin/server";
+import type { AgentTimelineItem, PaseoAgent, PaseoApi } from "./paseo-types";
 import {
   CORE_BOT_ROLE_KEY,
   CORE_BOT_TASK_ID_KEY,

@@ -1,5 +1,5 @@
-import type { PaseoApi } from "@getpaseo/client";
 import type { PluginServerContext } from "@getpaseo/plugin/server";
+import type { PaseoApi } from "./server/paseo-types";
 import {
   CORE_BOT_TASK_ID_KEY,
   getBootstrapRpc,

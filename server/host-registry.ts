@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { HostDirectory, PaseoApi } from "@getpaseo/client";
+import type { HostDirectory, PaseoApi } from "./paseo-types";
 import type {
   AgentProfileSummary,
   HostInfo,

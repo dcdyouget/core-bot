@@ -1,11 +1,11 @@
 import crypto from "node:crypto";
-import type { PaseoApi } from "@getpaseo/client";
+import type { PluginNotifications } from "@getpaseo/plugin/server";
 import type {
   AgentPermissionRequest,
   AgentPermissionResponse,
   JsonValue,
-} from "@getpaseo/protocol/agent-types";
-import type { PluginNotifications } from "@getpaseo/plugin/server";
+  PaseoApi,
+} from "./paseo-types";
 import {
   CORE_BOT_DECISION_TIMELINE_KIND,
   CORE_BOT_DECISION_TIMELINE_VERSION,
