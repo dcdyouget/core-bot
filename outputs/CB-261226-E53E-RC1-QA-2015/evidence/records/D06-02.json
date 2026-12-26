@@ -1,0 +1,40 @@
+{
+  "rid": "D06-02",
+  "code": "D06",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M→A",
+  "title": "授权撤销与旧版目标",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "用可恢复的测试授权和隔离旧版宿主。",
+  "action": "M 受理后、交付前撤销相关共享权限。检查保留状态并恢复授权核对原请求。另对不支持 V3 的目标尝试接续。",
+  "expected": "撤权后不沿用旧许可泄露结果，回执可追查。旧版不兼容时提示不可接续，无隐式重发、改派或重复执行。",
+  "required": "授权生效时间、旧版版本、保留及核对结果",
+  "basis": "V3-10",
+  "module": "终答交付",
+  "fact": "无获准混版目标，不能改日常授权。未执行「授权撤销与旧版目标」完整步骤。",
+  "paths": [
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/M-verify.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/D06-02.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "用可恢复的测试授权和隔离旧版宿主。 M 受理后、交付前撤销相关共享权限。检查保留状态并恢复授权核对原请求。另对不支持 V3 的目标尝试接续。"
+}

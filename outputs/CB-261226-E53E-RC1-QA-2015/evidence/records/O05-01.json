@@ -1,0 +1,41 @@
+{
+  "rid": "O05-01",
+  "code": "O05",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "依赖图校验先于创建",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "隔离编排桩，统计创建和写入。",
+  "action": "分别用 dependsOnKeys 与 dependsOn 运行合法图。再试双填、重名节点、缺节点、重复边、自环、循环、未知字段和空图。",
+  "expected": "合法图一次落单后启动。非法图在任何派发前拒绝，指出原因，无部分计划、空壳 Worker 或意外写入。",
+  "required": "每张图、错误码、创建次数",
+  "basis": "TC-ORCH-05",
+  "module": "任务编排与回执",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "两种依赖别名均启动一根并等待下游。双填、同名、缺节点、重复边、自环、循环、未知字段、空图均未建任务。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/cases03.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    113,
+    118,
+    125
+  ],
+  "ts": "2026-12-26T12:22:51.094Z",
+  "ref": "evidence/records/O05-01.json",
+  "assigned": "任务编排与回执 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:51 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "隔离编排桩，统计创建和写入。 分别用 dependsOnKeys 与 dependsOn 运行合法图。再试双填、重名节点、缺节点、重复边、自环、循环、未知字段和空图。"
+}

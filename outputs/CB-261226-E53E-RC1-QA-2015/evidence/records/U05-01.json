@@ -1,0 +1,40 @@
+{
+  "rid": "U05-01",
+  "code": "U05",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "快捷键、边界长度与空内容",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "独立输入已开启。使用无敏感内容的合成文字。",
+  "action": "分别尝试空白、换行、中文组合、长按回车、Shift 换行、双击发送及 32000 与 32001 字的斜杠正文。",
+  "expected": "空请求不派发，输入法与换行不误发，双击不发两次。上限内正文准确，超限斜杠请求明确拒绝且可找回草稿。",
+  "required": "输入长度、实际发送数、错误提示",
+  "basis": "V3-12",
+  "module": "输入、消息与查找",
+  "fact": "真实 RPC 拒空白及 32001 字，接收 32000 字。Shift 换行未发送。缺中文组合输入、长按、双击及超长草稿恢复的界面证据。",
+  "paths": [
+    "evidence/links/W-proof-edge.json",
+    "evidence/ui/W23-shift.jpg",
+    "evidence/ui/W23-shift.txt",
+    "evidence/ui/W24-native-draft.jpg",
+    "evidence/ui/W24-native-draft.txt"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-03",
+  "depth": "部分实测",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/U05-01.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:49:45.403Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:49:45 +08",
+  "channel": "共存实测，Web 与 API 分列",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "独立输入已开启。使用无敏感内容的合成文字。 分别尝试空白、换行、中文组合、长按回车、Shift 换行、双击发送及 32000 与 32001 字的斜杠正文。"
+}

@@ -1,0 +1,48 @@
+OBS {"phase":"late","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late #1 (83.132ms)
+OBS {"phase":"late","trial":2,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late #2 (70.995125ms)
+OBS {"phase":"late","trial":3,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late #3 (62.581917ms)
+OBS {"phase":"late","trial":4,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late #4 (62.817625ms)
+OBS {"phase":"late","trial":5,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late #5 (61.931584ms)
+OBS {"phase":"late","trial":6,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late #6 (61.855875ms)
+OBS {"phase":"late","trial":7,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late #7 (60.948667ms)
+OBS {"phase":"late","trial":8,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late #8 (62.003041ms)
+OBS {"phase":"late","trial":9,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late #9 (64.421292ms)
+OBS {"phase":"late","trial":10,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late #10 (62.49ms)
+OBS {"phase":"consume-first","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","create returned","followup cancel","SDK cancel"],"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","strippedMatches":true,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ consume-first #1 (88.16375ms)
+OBS {"phase":"bound-first","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ bound-first #1 (92.774542ms)
+OBS {"phase":"run","trial":1,"changed":["run"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ run #1 (65.897917ms)
+OBS {"phase":"attempt","trial":1,"changed":["attempt"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ attempt #1 (62.999167ms)
+OBS {"phase":"worker","trial":1,"changed":["worker"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ worker #1 (60.093916ms)
+OBS {"phase":"workspace","trial":1,"changed":["workspace"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ workspace #1 (59.985125ms)
+OBS {"phase":"late-run","trial":1,"changed":["run","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late-run #1 (65.692792ms)
+OBS {"phase":"late-attempt","trial":1,"changed":["attempt","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late-attempt #1 (70.120958ms)
+OBS {"phase":"late-worker","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late-worker #1 (63.90075ms)
+OBS {"phase":"late-workspace","trial":1,"changed":["worker","workspace"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ late-workspace #1 (61.998875ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1513.71

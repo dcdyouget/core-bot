@@ -1,0 +1,21 @@
+✔ RC2 lost ACK, process reload and repeated receipt keep one question and one reply (114.656375ms)
+✔ RC2 fourth message quotes the first of three concurrent project workers (161.9185ms)
+✔ RC2 host disabled tools are rejected without mutating memory or creating workers (5.8765ms)
+✖ RC1-03 remote mode unknown never opens a worker or directs the user to a missing session (55.734958ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 444.618083
+
+✖ failing tests:
+
+test at tests/v3-execution.test.mjs:693:1
+✖ RC1-03 remote mode unknown never opens a worker or directs the user to a missing session (55.734958ms)
+  TypeError: Cannot read properties of undefined (reading 'body')
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-execution.test.mjs:700:28)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

@@ -1,0 +1,21 @@
+return connect(async(client,id,hosts,rpc)=>{
+const pjs=(await client.listProjects()).projects
+assert(pjs.every(x=>x.projectRootPath.startsWith(p.join(cwd,'projects')+p.sep)))
+let s=await rpc('bootstrap',{ensureBot:false})
+const agents=(await client.fetchAgents()).entries.map(x=>x.agent||x)
+const status=await measure(client,rpc)
+const records=agents.reduce((r,t)=>{r[t.status]=(r[t.status]||0)+1;return r},{})
+const menu=(await client.listPlugins()).filter(x=>x.id==='core-bot')
+const inspect=await client.getPluginLogs('core-bot')
+const tasks=s.tasks.map(t=>({id:t.id,status:t.status,run:t.runId,worker:t.workerAgentId,turn:t.turnId,origin:t.execution?.originServerId,results:t.results?.map(x=>[x.status,x.deliveredAt,x.runId,x.summary?.slice(0,82)]),last:t.lastError,request:t.sourceMessageId,marker:t.mandate?.slice(0,80)}))
+let history={}
+for(const query of ['Worker 已完成本轮执行','CBXWMX','QA-CB2015-','F05-QA-','T1B','只读检查 QA_HOST.txt']){
+const list=await rpc('search-messages',{agentId:s.botAgentId,query})
+history[query]=list.map(m=>[m.id||m.messageId,m.role,m.text?.slice(0,115),m.replyToMessageId])
+}
+const projects=get('projects.json').map(x=>({id:x.id,path:x.path,marker:f.readFileSync(p.join(x.path,'QA_HOST.txt'),'utf8').trim(),runs:f.readFileSync(p.join(x.path,'qa-runs.ndjson'),'utf8').trim().split('\n').map(line=>JSON.parse(line)),sentinel:hash(p.join(x.path,'sentinel.txt'))}))
+const dataRoot=p.join(userHome,'.paseo','core-bot')
+const proof={d,id,status,at:at(),plugin:menu.map(x=>[x.path,x.status]),runtime:verify(p.join(dst,'runtime.sha256')),zip:hash('candidate.zip'),lock:hash(p.join(dst,'package-lock.json')),statusByAgent:records,bot:s.botWorking,agents:agents.map(a=>[a.id,a.status,!!a.activeTurn,a.pendingPermissions?.length??0]),tasks,projects,history,previousRootEntries:count(dataRoot),newPersonalIdentity:f.existsSync(p.join(dataRoot,'messages',id)),logEntries:inspect.length,login:exec(codex,['login','status']).rc===0,keptCredentials:f.existsSync(p.join(home,'.codex','auth.json')),net:get('net-metrics.json').evidence,logs:inspect.map(x=>[x.timestamp,x.message?.slice(0,211)]).filter(x=>/error|failed|exception|cleanup|subscription|Plugin ready|Stopping plugin/i.test(x[1]))}
+put('preclose.json',proof)
+return {d,id,at:proof.at,pending:status.pending,agents:records,work:proof.bot,taskCounts:tasks.reduce((r,x)=>{r[x.status]=(r[x.status]||0)+1;return r},{}),events:projects.map(x=>x.runs.length),terminals:tasks.filter(x=>x.status==='completed').length,login:proof.login,creds:proof.keptCredentials,active:proof.agents.filter(y=>y[2]||y[3]>0).length,errors:proof.runtime.bad}
+})

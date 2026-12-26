@@ -1,0 +1,50 @@
+{
+  "rid": "O14-01",
+  "code": "O14",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "普通任务回执补偿与用户编辑保护",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "带原生订阅与不带订阅两组。",
+  "action": "模拟嵌套成功、迟到退订、无唤醒、插件报告超时、临时摘要已显示、编辑后重试、撤回后迟到原文。",
+  "expected": "订阅成功不代替终答。缺失补偿一次，正式内容原位更新，不覆盖用户修改或恢复已撤回消息。",
+  "required": "事件顺序、交付次数和可见版本",
+  "basis": "BUG-04",
+  "module": "任务编排与回执",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "同键在断路时多次尝试，恢复后每键只一条可见结果，编辑与撤回不被覆盖。 CB-05 依最终可见份数判定。保留断路期间未恢复的旧口径。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/cadence.log",
+    "evidence/simulation/reporting.log",
+    "evidence/simulation/quota.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "RC1-07",
+  "testIds": [
+    112,
+    124,
+    135,
+    139,
+    188,
+    200,
+    202,
+    203
+  ],
+  "ts": "2026-12-26T12:22:24.935Z",
+  "ref": "evidence/records/O14-01.json",
+  "assigned": "结果交付负责人",
+  "fixPriority": "P2",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:24 +08",
+  "channel": "模拟",
+  "affected": [
+    "RC1-07"
+  ],
+  "ids": [],
+  "steps": "带原生订阅与不带订阅两组。 模拟嵌套成功、迟到退订、无唤醒、插件报告超时、临时摘要已显示、编辑后重试、撤回后迟到原文。"
+}

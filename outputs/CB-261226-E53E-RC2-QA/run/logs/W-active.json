@@ -1,0 +1,71 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:03:42.992Z",
+  "tag": "active",
+  "op": "run",
+  "data": {
+    "at": "2026-12-26T14:03:32.147Z",
+    "root": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz",
+    "device": "W",
+    "mode": "activate",
+    "port": 17871,
+    "platform": "win32",
+    "release": "10.0.26300",
+    "osUser": "root",
+    "osHome": "C:\\Users\\13763",
+    "node": "v24.14.0",
+    "id": "srv_JPlZYKpVnbi2",
+    "zip": "01514de9b16413b2ff8761653c1d7f1dffb4704f33b07dbbb7c2848275012112",
+    "build": "CB-261226-E53E-RC2-f1723382de3e",
+    "path": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\core-bot",
+    "SHA256SUMS.txt": {
+      "n": 110,
+      "sha": "cc3db20aad1190b413ac67c635ac417ad090861efbaa08095c1dc2109d6913d4"
+    },
+    "runtime.sha256": {
+      "n": 64,
+      "sha": "c42313c4f99c97bfe201643c57870bc72b9a30b9a4a57a737bb4314ff4bfcd7b"
+    },
+    "tests.sha256": {
+      "n": 35,
+      "sha": "202ea9100b568f6831de48380a53a5fe1d428a9a31761946f38bf1145858ad74"
+    },
+    "source.sha256": {
+      "n": 105,
+      "sha": "f1723382de3e2d933cde2bbb683423138c0df063859c516e0cb31516b104664d"
+    },
+    "lock.sha256": {
+      "n": 1,
+      "sha": "04e1a4c0f807fef51346019fd8c57a7d6e042fc8584924ed696695bef352b8a9"
+    },
+    "postLock": "640fffb6bf9561fdbca7a27cf9ba4153c143fd6af1fbd71d5ec6058a5732e221",
+    "runtimeAfter": {
+      "n": 64,
+      "sha": "c42313c4f99c97bfe201643c57870bc72b9a30b9a4a57a737bb4314ff4bfcd7b"
+    },
+    "before": {
+      "core": 1,
+      "private": 0,
+      "peers": 0
+    },
+    "catalog": {
+      "rc": 0,
+      "applied": false
+    },
+    "actual": {
+      "path": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\core-bot",
+      "status": "failed",
+      "host": "0.22.4",
+      "startedAt": "2026-12-26T13:41:30.086Z",
+      "serverId": "srv_JPlZYKpVnbi2",
+      "matched": true
+    },
+    "logCount": 1,
+    "logErrors": 0,
+    "ok": false,
+    "error": "ERR_ASSERTION not running\n\u001b[32mactual\u001b[39m \u001b[31mexpected\u001b[39m\n\n\u001b[39m'\u001b[39m\u001b[32mf\u001b[39m\u001b[32ma\u001b[39m\u001b[31mr\u001b[39m\u001b[31mu\u001b[39m\u001b[31mn\u001b[39m\u001b[31mn\u001b[39m\u001b[39mi\u001b[39m\u001b[32ml\u001b[",
+    "line": ".cjs:74"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:03:48.312Z"
+}

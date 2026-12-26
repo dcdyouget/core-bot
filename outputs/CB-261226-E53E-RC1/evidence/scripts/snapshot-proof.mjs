@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {makeHarness} from "./tests/orchestration-harness.mjs";
+test("CB-03 Q08 | compare creation events against the actual new task",async t=>{
+  const h=await makeHarness(t,{mode:"full-access"});
+  const {task}=await h.workerManager.dispatchWorker({title:"original",mandate:"sample",projectId:"proj-econtrol"});
+  await h.completeWorker(task.id,"可信摘要 QA");
+  const source=h.eventStore.getTask(task.id);
+  const snapshot={...source,id:"historical",botAgentId:"previous",ownerGroup:undefined,workerAgentId:"archived-worker",workerArchivedAt:source.updatedAt,runId:undefined,results:undefined};
+  await h.eventStore.createTask(snapshot);
+  const before=h.sessions.length;
+  const result=await h.workerManager.recover({agentId:"bot-main",action:"snapshot",taskId:snapshot.id});
+  const current=h.eventStore.getProjection().tasks.find(x=>x.title.includes("根据历史摘要继续"));
+  const newCalls=h.sessions.slice(before).map(x=>({agent:x.agentId,task:x.metadata["coreBot.taskId"],mode:x.config.modeId}));
+  console.log(JSON.stringify({baseline:{sessions:before,task:task.id,mode:h.sessions[before-1].config.modeId},original:snapshot.id,created:current.id,readOnly:current.readOnly,worker:current.workerAgentId??null,status:current.status,notice:result.notice,newCalls}));
+  assert.equal(current.status,"blocked");
+  assert.equal(current.readOnly,true);
+  assert.notEqual(current.id,snapshot.id);
+  assert.equal(current.workerAgentId,undefined);
+  assert.deepEqual(newCalls,[]);
+  assert.equal(h.eventStore.getTask(snapshot.id).controllerId,undefined);
+});

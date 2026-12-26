@@ -1,0 +1,182 @@
+{
+  "d": "M",
+  "tag": "mutex",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:28:09.176Z",
+    "mode": "check",
+    "ok": true,
+    "check": {
+      "at": "2026-12-26T14:28:09.185Z",
+      "messages": [
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142802.467Z+0000_000235",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RCLOCK1 20 ，返回 HOST 与 MARKER 和 DONE-RCLOCK1，范围限该测试目录。",
+          "key": "dc14e989-9b97-4223-b3a2-687a865b64be",
+          "state": "answered",
+          "task": "task_01dceb58-87c8-480b-aba1-8cf5428ff3b2",
+          "at": "2026-12-26T14:28:02.467Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142802.689Z+0000_000236",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RCLOCK2 12 ，返回 HOST 与 MARKER 和 DONE-RCLOCK2，范围限该测试目录。",
+          "key": "df002c45-d817-4473-b61c-126bd1d6d06a",
+          "state": "answered",
+          "task": "task_1e1c007b-15b9-495d-9abd-21af88b16348",
+          "at": "2026-12-26T14:28:02.689Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142803.221Z+0000_000237",
+          "r": "user",
+          "t": "停止",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142802.689Z+0000_000236",
+          "key": "6f1353f2-5703-4db5-ada7-d26953dd9b4a",
+          "state": "answered",
+          "at": "2026-12-26T14:28:03.221Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142803.234Z+0000_000238",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142802.689Z+0000_000236",
+          "task": "task_1e1c007b-15b9-495d-9abd-21af88b16348",
+          "at": "2026-12-26T14:28:03.234Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142803.253Z+0000_000239",
+          "r": "bot",
+          "t": "已提交停止请求。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142803.221Z+0000_000237",
+          "at": "2026-12-26T14:28:03.253Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142805.244Z+0000_000240",
+          "r": "user",
+          "t": "停止",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142802.467Z+0000_000235",
+          "key": "e7f4d792-c9dc-4e5f-a68f-db660d8051f2",
+          "state": "answered",
+          "at": "2026-12-26T14:28:05.244Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142805.274Z+0000_000241",
+          "r": "bot",
+          "t": "暂时无法停止该会话。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142805.244Z+0000_000240",
+          "at": "2026-12-26T14:28:05.274Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142805.284Z+0000_000242",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142802.467Z+0000_000235",
+          "task": "task_01dceb58-87c8-480b-aba1-8cf5428ff3b2",
+          "at": "2026-12-26T14:28:05.284Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_01dceb58-87c8-480b-aba1-8cf5428ff3b2",
+          "t": "请只运行 node qa-hold.mjs RCLOCK1 20 ，返回 HOST 与 MARKER 和 DONE-RCLOCK1，范围限该测试目录。",
+          "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142802.467Z+0000_000235",
+          "roundSource": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142802.467Z+0000_000235",
+          "job": "01dceb58-87c8-480b-aba1-8cf5428ff3b2",
+          "origin": "srv_MQbnvZmnUxNl",
+          "target": "srv_MQbnvZmnUxNl",
+          "run": "task_01dceb58-87c8-480b-aba1-8cf5428ff3b2",
+          "turn": "codex-turn-00e59ff3-902e-406a-bc08-8237b3f1b5e2-0",
+          "worker": "4103392d-d592-4372-8e16-bd5179ade591",
+          "project": "prj_504a26e83a8bff2f",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_01dceb58-87c8-480b-aba1-8cf5428ff3b2",
+              "canceled",
+              "codex-turn-00e59ff3-902e-406a-bc08-8237b3f1b5e2-0",
+              "2026-12-26T14:28:05.307Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T14:28:02.478Z",
+          "updated": "2026-12-26T14:28:05.307Z",
+          "agent": {
+            "id": "4103392d-d592-4372-8e16-bd5179ade591",
+            "name": "qa-shop · 请只运行 node qa-hold.mjs RCLOCK1 20 ，返回 HOST 与",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "0600913212ab10b50c1d4c08d5b830f438d42d5e30c511f7e314d4b750755554"
+          },
+          "events": [
+            [
+              "2026-12-26T14:28:05.258Z",
+              "codex-turn-00e59ff3-902e-406a-bc08-8237b3f1b5e2-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "task_1e1c007b-15b9-495d-9abd-21af88b16348",
+          "t": "请只运行 node qa-hold.mjs RCLOCK2 12 ，返回 HOST 与 MARKER 和 DONE-RCLOCK2，范围限该测试目录。",
+          "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142802.689Z+0000_000236",
+          "roundSource": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142802.689Z+0000_000236",
+          "job": "1e1c007b-15b9-495d-9abd-21af88b16348",
+          "origin": "srv_MQbnvZmnUxNl",
+          "target": "srv_MQbnvZmnUxNl",
+          "run": "task_1e1c007b-15b9-495d-9abd-21af88b16348",
+          "project": "prj_504a26e83a8bff2f",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "用户取消了任务",
+          "summary": "",
+          "results": [
+            [
+              "task_1e1c007b-15b9-495d-9abd-21af88b16348",
+              "canceled",
+              null,
+              "2026-12-26T14:28:03.248Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T14:28:02.716Z",
+          "updated": "2026-12-26T14:28:03.248Z",
+          "events": []
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "5f80aa82669b4bd3fb809de232e890a42010439b92c97f395f3adfeb5916bfcc",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "edc76cad7284f6c2bd80ae3601a8f6822650189189b26e53f9db1c76bfdadeec",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "b368133aad99cc14fab1a67eb5b02e970127ec9f67b1408420de5e32c0374db4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "235f4bef2eb11f36f08207ce1570a1ae8e8ba38e7cba2abba9e910508a66f3d4",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 24
+    },
+    "end": "2026-12-26T14:28:09.185Z"
+  }
+}

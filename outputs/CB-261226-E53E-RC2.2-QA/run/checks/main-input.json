@@ -1,0 +1,62 @@
+{
+  "index.client.tsx": [],
+  "bot-screen.tsx": [
+    "135 onLayout={(e) => setAvailable(e.nativeEvent.layout.width)}"
+  ],
+  "chat-motion.tsx": [],
+  "controls.tsx": [],
+  "conversation.tsx": [
+    "9 sendMessageRpc,",
+    "67 const field = useRef<TextInput>(null);",
+    "68 const send = useRpc(sendMessageRpc);",
+    "534 <TextInput",
+    "536 accessibilityLabel=\"给 Core Bot 发消息\"",
+    "544 onKeyPress={dictating ? undefined : composerKeyPress(submit)}",
+    "835 onLayout={restore}",
+    "857 onLayout={(e) => {"
+  ],
+  "decision-card.tsx": [
+    "147 <TextInput",
+    "151 onKeyPress={"
+  ],
+  "divider.tsx": [],
+  "memory-actions.tsx": [
+    "91 <TextInput",
+    "115 <TextInput"
+  ],
+  "message-search.tsx": [
+    "154 <TextInput",
+    "164 onKeyPress={(e) => {"
+  ],
+  "message.tsx": [
+    "103 : m.delivery === \"queued\"",
+    "283 <TextInput"
+  ],
+  "monitor-panel.tsx": [],
+  "native-command.ts": [
+    "2 import { getBootstrapRpc, sendMessageRpc } from \"../shared/contracts\";",
+    "38 rpc(sendMessageRpc, { agentId, clientMessageId: outgoing.message.id, text, ...mode }),"
+  ],
+  "recovery.tsx": [
+    "36 const accepted = pause?.resumeDelivery === \"accepted\" || pause?.resumeDelivery === \"queued\";",
+    "52 task && [\"running\", \"waiting_decision\", \"queued\", \"blocked\", \"paused_model\"].includes(task.status);",
+    "89 ? snapshot.tasks.filter((t) => t.status === \"queued\" && t.dependsOn?.includes(task.id)).length"
+  ],
+  "scope-composer-item.tsx": [],
+  "settings-screen.tsx": [],
+  "state.ts": [],
+  "target-picker.tsx": [
+    "105 <TextInput",
+    "119 onKeyPress={(e) => {"
+  ],
+  "target-scope.ts": [],
+  "web.ts": [
+    "24 export function composerKeyPress(submit: () => void): TextInputProps[\"onKeyPress\"] {",
+    "87 querySelector(selector: string): unknown;",
+    "104 doc?.querySelector('[role=\"dialog\"],[role=\"alertdialog\"],[role=\"menu\"],[aria-modal=true]')"
+  ],
+  "worker-chat.tsx": [
+    "309 <AgentChat",
+    "310 composer={readOnly || native ? false : undefined}"
+  ]
+}

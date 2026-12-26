@@ -1,0 +1,22 @@
+✔ CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore (419.114917ms)
+✔ CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore (423.627875ms)
+✔ CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore (424.874667ms)
+✔ CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore (406.645ms)
+✔ CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore (369.452625ms)
+✔ CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore (372.285584ms)
+✔ CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore (360.694333ms)
+✔ CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore (409.360459ms)
+✔ CB-01 | private only, losing committed rows without a replica still stops allocation (241.284708ms)
+✔ CB-01 | blank and legacy-only migration allocate exactly once without replay (187.93125ms)
+✔ CB-01 | a live writer never recreates a missing file and private execution evidence survives restart (225.050875ms)
+✔ CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work (298.717041ms)
+✔ CB-01 | an interrupted replica and missing identity are not an empty first launch (282.821958ms)
+✔ CB-01 | a header alone with pre-checkpoint execution history is not a blank device (232.9295ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4813.876291

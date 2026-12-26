@@ -1,0 +1,86 @@
+TAP version 13
+# D05 {"target":"start","loss":"before","stage":"before-check","ops":[["offer","task_befe981f-3ea3-488d-b392-8825479ea38b",null],["read","task_befe981f-3ea3-488d-b392-8825479ea38b",null],["start","task_befe981f-3ea3-488d-b392-8825479ea38b",null],["read","task_befe981f-3ea3-488d-b392-8825479ea38b",null]],"dropped":1,"sessions":0,"follow":0,"originSessions":0,"visible":[["4ccc8f0c-f742-4095-aae2-db0298e9e94f_20261226T105908.785Z+0000_000001","user","paused","QA-start",null]],"tasks":[]}
+# checks [["read"],"该选项已过期",[]]
+# Subtest: D05 | start before
+not ok 1 - D05 | start before
+  ---
+  duration_ms: 70.070584
+  type: 'test'
+  location: '<isolated>/qa/transit.mjs:94:92'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(rechecks.flat().every(x=>x==='read'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/transit.mjs:123:56)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# D05 {"target":"start","loss":"accepted","stage":"settled","ops":[["offer","task_0500f3a3-28a8-41ed-9779-a80d6e8dea94",null],["read","task_0500f3a3-28a8-41ed-9779-a80d6e8dea94",null],["start","task_0500f3a3-28a8-41ed-9779-a80d6e8dea94",null],["read","task_0500f3a3-28a8-41ed-9779-a80d6e8dea94",null],["read","task_0500f3a3-28a8-41ed-9779-a80d6e8dea94",null],["receipt","task_0500f3a3-28a8-41ed-9779-a80d6e8dea94","corebot-result:pc:task_0500f3a3-28a8-41ed-9779-a80d6e8dea94:task_0500f3a3-28a8-41ed-9779-a80d6e8dea94"]],"dropped":1,"sessions":1,"follow":0,"originSessions":0,"visible":[["7c728445-5e16-4a3a-a24a-19a1ee264d34_20261226T105908.849Z+0000_000001","user","answered","QA-start",null],["7c728445-5e16-4a3a-a24a-19a1ee264d34_20261226T105908.907Z+0000_000002","bot",null,"result-start-accepted","7c728445-5e16-4a3a-a24a-19a1ee264d34_20261226T105908.849Z+0000_000001"]],"tasks":[["task_0500f3a3-28a8-41ed-9779-a80d6e8dea94","task_0500f3a3-28a8-41ed-9779-a80d6e8dea94","worker_1"]]}
+# Subtest: D05 | start accepted
+ok 2 - D05 | start accepted
+  ---
+  duration_ms: 104.51725
+  type: 'test'
+  ...
+# D05 {"target":"start","loss":"published","stage":"settled","ops":[["offer","task_0df33baf-bbae-493e-a5a8-9e035fd662b5",null],["read","task_0df33baf-bbae-493e-a5a8-9e035fd662b5",null],["start","task_0df33baf-bbae-493e-a5a8-9e035fd662b5",null],["read","task_0df33baf-bbae-493e-a5a8-9e035fd662b5",null],["read","task_0df33baf-bbae-493e-a5a8-9e035fd662b5",null],["receipt","task_0df33baf-bbae-493e-a5a8-9e035fd662b5","corebot-result:pc:task_0df33baf-bbae-493e-a5a8-9e035fd662b5:task_0df33baf-bbae-493e-a5a8-9e035fd662b5"],["read","task_0df33baf-bbae-493e-a5a8-9e035fd662b5",null],["receipt","task_0df33baf-bbae-493e-a5a8-9e035fd662b5","corebot-result:pc:task_0df33baf-bbae-493e-a5a8-9e035fd662b5:task_0df33baf-bbae-493e-a5a8-9e035fd662b5"]],"dropped":1,"sessions":1,"follow":0,"originSessions":0,"visible":[["96b20a28-214d-45be-b704-4d01482bd135_20261226T105908.952Z+0000_000001","user","answered","QA-start",null],["96b20a28-214d-45be-b704-4d01482bd135_20261226T105908.996Z+0000_000002","bot",null,"result-start-published","96b20a28-214d-45be-b704-4d01482bd135_20261226T105908.952Z+0000_000001"]],"tasks":[["task_0df33baf-bbae-493e-a5a8-9e035fd662b5","task_0df33baf-bbae-493e-a5a8-9e035fd662b5","worker_1"]]}
+# Subtest: D05 | start published
+ok 3 - D05 | start published
+  ---
+  duration_ms: 83.280542
+  type: 'test'
+  ...
+# D05 {"target":"follow","loss":"before","stage":"before-check","ops":[["read","task_eb0da2dc-e81c-446a-902d-f9da5df80573",null],["follow","task_eb0da2dc-e81c-446a-902d-f9da5df80573",null],["read","task_eb0da2dc-e81c-446a-902d-f9da5df80573",null]],"dropped":1,"sessions":1,"follow":0,"originSessions":0,"visible":[["37a21b75-b31f-48e7-a091-c0605f452b0c_20261226T105909.036Z+0000_000001","user","answered","QA-start",null],["37a21b75-b31f-48e7-a091-c0605f452b0c_20261226T105909.074Z+0000_000002","bot",null,"first","37a21b75-b31f-48e7-a091-c0605f452b0c_20261226T105909.036Z+0000_000001"],["37a21b75-b31f-48e7-a091-c0605f452b0c_20261226T105909.094Z+0000_000003","user","paused","QA-follow","37a21b75-b31f-48e7-a091-c0605f452b0c_20261226T105909.036Z+0000_000001"]],"tasks":[["task_eb0da2dc-e81c-446a-902d-f9da5df80573","task_eb0da2dc-e81c-446a-902d-f9da5df80573","worker_1"]]}
+# checks [["read"],"该选项已过期",[]]
+# Subtest: D05 | follow before
+not ok 4 - D05 | follow before
+  ---
+  duration_ms: 102.734291
+  type: 'test'
+  location: '<isolated>/qa/transit.mjs:94:92'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(rechecks.flat().every(x=>x==='read'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/transit.mjs:123:56)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# D05 {"target":"follow","loss":"accepted","stage":"settled","ops":[["read","task_eca26746-d103-4f43-927c-221ec1d3d31b",null],["follow","task_eca26746-d103-4f43-927c-221ec1d3d31b",null],["read","task_eca26746-d103-4f43-927c-221ec1d3d31b",null],["read","task_eca26746-d103-4f43-927c-221ec1d3d31b",null],["receipt","task_eca26746-d103-4f43-927c-221ec1d3d31b","corebot-result:pc:task_eca26746-d103-4f43-927c-221ec1d3d31b:af2245ad-2852-4864-b3c8-f0450d8bac8b"]],"dropped":1,"sessions":1,"follow":1,"originSessions":0,"visible":[["e0a952f8-6316-470e-bee4-1b31764f5ae6_20261226T105909.136Z+0000_000001","user","answered","QA-start",null],["e0a952f8-6316-470e-bee4-1b31764f5ae6_20261226T105909.173Z+0000_000002","bot",null,"first","e0a952f8-6316-470e-bee4-1b31764f5ae6_20261226T105909.136Z+0000_000001"],["e0a952f8-6316-470e-bee4-1b31764f5ae6_20261226T105909.194Z+0000_000003","user","answered","QA-follow","e0a952f8-6316-470e-bee4-1b31764f5ae6_20261226T105909.136Z+0000_000001"],["e0a952f8-6316-470e-bee4-1b31764f5ae6_20261226T105909.230Z+0000_000004","bot",null,"result-follow-accepted","e0a952f8-6316-470e-bee4-1b31764f5ae6_20261226T105909.194Z+0000_000003"]],"tasks":[["task_eca26746-d103-4f43-927c-221ec1d3d31b","af2245ad-2852-4864-b3c8-f0450d8bac8b","worker_1"]]}
+# Subtest: D05 | follow accepted
+ok 5 - D05 | follow accepted
+  ---
+  duration_ms: 138.842875
+  type: 'test'
+  ...
+# D05 {"target":"follow","loss":"published","stage":"settled","ops":[["read","task_afa528c4-aa78-4747-93b9-101a9991e939",null],["follow","task_afa528c4-aa78-4747-93b9-101a9991e939",null],["read","task_afa528c4-aa78-4747-93b9-101a9991e939",null],["read","task_afa528c4-aa78-4747-93b9-101a9991e939",null],["receipt","task_afa528c4-aa78-4747-93b9-101a9991e939","corebot-result:pc:task_afa528c4-aa78-4747-93b9-101a9991e939:07c6b2f4-0ac6-42b0-83ab-4896f984c6c6"],["read","task_afa528c4-aa78-4747-93b9-101a9991e939",null],["receipt","task_afa528c4-aa78-4747-93b9-101a9991e939","corebot-result:pc:task_afa528c4-aa78-4747-93b9-101a9991e939:07c6b2f4-0ac6-42b0-83ab-4896f984c6c6"]],"dropped":1,"sessions":1,"follow":1,"originSessions":0,"visible":[["c3c78bdc-cc57-40cf-ab66-6496ed6ab571_20261226T105909.276Z+0000_000001","user","answered","QA-start",null],["c3c78bdc-cc57-40cf-ab66-6496ed6ab571_20261226T105909.315Z+0000_000002","bot",null,"first","c3c78bdc-cc57-40cf-ab66-6496ed6ab571_20261226T105909.276Z+0000_000001"],["c3c78bdc-cc57-40cf-ab66-6496ed6ab571_20261226T105909.337Z+0000_000003","user","answered","QA-follow","c3c78bdc-cc57-40cf-ab66-6496ed6ab571_20261226T105909.276Z+0000_000001"],["c3c78bdc-cc57-40cf-ab66-6496ed6ab571_20261226T105909.375Z+0000_000004","bot",null,"result-follow-published","c3c78bdc-cc57-40cf-ab66-6496ed6ab571_20261226T105909.337Z+0000_000003"]],"tasks":[["task_afa528c4-aa78-4747-93b9-101a9991e939","07c6b2f4-0ac6-42b0-83ab-4896f984c6c6","worker_1"]]}
+# Subtest: D05 | follow published
+ok 6 - D05 | follow published
+  ---
+  duration_ms: 139.535209
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 4
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 803.393625

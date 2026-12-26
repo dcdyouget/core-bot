@@ -1,0 +1,233 @@
+{
+  "d": "A",
+  "id": "srv_JTc5OrjKLTwQ",
+  "tag": "normal",
+  "at": "2026-12-26T15:58:16.419Z",
+  "script": "normal",
+  "digest": "feff074ffea6bfb4f5abd74beb306f9995d6558d0d4731a70ea82765b06a8f48",
+  "terminal": "CB-live-normal-A",
+  "data": {
+    "d": "A",
+    "id": "srv_JTc5OrjKLTwQ",
+    "mode": "normal",
+    "at": "2026-12-26T15:58:17.426Z",
+    "ok": true,
+    "mark": "CBL96EBB68CA",
+    "origin": "http://127.0.0.1:6767",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "idMatched": true,
+    "path": "~/PaseoPlugins/CB-live-25c40410e4b8/core-bot",
+    "loaded": true,
+    "runtime": 66,
+    "runtimeManifest": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+    "status": "running",
+    "links": [
+      {
+        "to": "W",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      },
+      {
+        "to": "M",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      }
+    ],
+    "before": {
+      "primary": true,
+      "provider": "codex/gpt-6-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 29,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "providerType": "qualified",
+    "requestModel": "codex/gpt-6-astra",
+    "state": {
+      "primary": true,
+      "provider": "codex/gpt-6-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 29,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "sent": [
+      {
+        "marker": "CBL96EBB68CA-Q1",
+        "at": "2026-12-26T15:58:17.607Z",
+        "clientMessageId": "d6311037-1a54-4296-b14e-afa68fe3e008",
+        "expected": "CBL96EBB68CA-Q1-OK16",
+        "input": "【CB实测】CBL96EBB68CA-Q1 hi，请计算 12+4，仅回复 CBL96EBB68CA-Q1-OK 后紧跟结果，不加空格。",
+        "messageId": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155817.609Z+0000_000007",
+        "accepted": "2026-12-26T15:58:17.619Z",
+        "initial": "queued"
+      },
+      {
+        "marker": "CBL96EBB68CA-Q2",
+        "at": "2026-12-26T15:58:17.706Z",
+        "clientMessageId": "d69c13b7-3509-4e47-86a4-a4f893b49e2a",
+        "expected": "CBL96EBB68CA-Q2-OK18",
+        "input": "【CB实测】CBL96EBB68CA-Q2 你好，请计算 13+5，仅回复 CBL96EBB68CA-Q2-OK 后紧跟结果，不加空格。",
+        "messageId": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155817.708Z+0000_000008",
+        "accepted": "2026-12-26T15:58:17.716Z",
+        "initial": "queued"
+      },
+      {
+        "marker": "CBL96EBB68CA-Q3",
+        "at": "2026-12-26T15:58:17.813Z",
+        "clientMessageId": "ea9eab6d-0476-43a0-b014-648f3ad29925",
+        "expected": "CBL96EBB68CA-Q3-OK20",
+        "input": "【CB实测】CBL96EBB68CA-Q3 糯米好，请计算 14+6，仅回复 CBL96EBB68CA-Q3-OK 后紧跟结果，不加空格。",
+        "messageId": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155817.852Z+0000_000009",
+        "accepted": "2026-12-26T15:58:17.868Z",
+        "initial": "queued"
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-26T15:58:17.958Z",
+        "states": [
+          [
+            "processing",
+            0
+          ],
+          [
+            "processing",
+            0
+          ],
+          [
+            "processing",
+            0
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-26T15:58:19.915Z",
+        "states": [
+          [
+            "processing",
+            0
+          ],
+          [
+            "processing",
+            1
+          ],
+          [
+            "processing",
+            0
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-26T15:58:20.630Z",
+        "states": [
+          [
+            "answered",
+            1
+          ],
+          [
+            "answered",
+            1
+          ],
+          [
+            "processing",
+            0
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-26T15:58:22.058Z",
+        "states": [
+          [
+            "answered",
+            1
+          ],
+          [
+            "answered",
+            1
+          ],
+          [
+            "answered",
+            1
+          ]
+        ]
+      }
+    ],
+    "confirm": {
+      "at": "2026-12-26T15:58:22.845Z",
+      "rows": [
+        {
+          "userCount": 1,
+          "state": "answered",
+          "at": "2026-12-26T15:58:17.609Z",
+          "replyCount": 1,
+          "replies": [
+            {
+              "id": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155820.376Z+0000_000011",
+              "reply": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155817.609Z+0000_000007",
+              "at": "2026-12-26T15:58:20.376Z",
+              "status": "isolation_or_tools",
+              "expected": false,
+              "exact": false,
+              "characters": 46,
+              "math": false
+            }
+          ]
+        },
+        {
+          "userCount": 1,
+          "state": "answered",
+          "at": "2026-12-26T15:58:17.708Z",
+          "replyCount": 1,
+          "replies": [
+            {
+              "id": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155819.904Z+0000_000010",
+              "reply": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155817.708Z+0000_000008",
+              "at": "2026-12-26T15:58:19.904Z",
+              "status": "isolation_or_tools",
+              "expected": false,
+              "exact": false,
+              "characters": 46,
+              "math": false
+            }
+          ]
+        },
+        {
+          "userCount": 1,
+          "state": "answered",
+          "at": "2026-12-26T15:58:17.852Z",
+          "replyCount": 1,
+          "replies": [
+            {
+              "id": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155821.797Z+0000_000012",
+              "reply": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155817.852Z+0000_000009",
+              "at": "2026-12-26T15:58:21.797Z",
+              "status": "isolation_or_tools",
+              "expected": false,
+              "exact": false,
+              "characters": 46,
+              "math": false
+            }
+          ]
+        }
+      ]
+    },
+    "end": "2026-12-26T15:58:22.846Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:58:22.953Z"
+}

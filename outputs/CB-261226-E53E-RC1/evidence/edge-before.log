@@ -1,0 +1,177 @@
+TAP version 13
+# Subtest: CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+ok 1 - CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+  ---
+  duration_ms: 52.744625
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | completed tool transport cannot stand in for a failed card
+ok 2 - CB-04 U08 | completed tool transport cannot stand in for a failed card
+  ---
+  duration_ms: 17.738958
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | finish during append cannot steal next turn or create fallback
+ok 3 - CB-04 U08 | finish during append cannot steal next turn or create fallback
+  ---
+  duration_ms: 33.918125
+  type: 'test'
+  ...
+# Subtest: CB-04 | ordinary completion is single even with concurrent re-entry and reload
+ok 4 - CB-04 | ordinary completion is single even with concurrent re-entry and reload
+  ---
+  duration_ms: 17.649667
+  type: 'test'
+  ...
+# Subtest: CB-04 | a real plugin card alone survives reload even if the private receipt is lost
+ok 5 - CB-04 | a real plugin card alone survives reload even if the private receipt is lost
+  ---
+  duration_ms: 19.154292
+  type: 'test'
+  ...
+# Subtest: CB-04 | a card for another task cannot suppress an ordinary answer after reload
+not ok 6 - CB-04 | a card for another task cannot suppress an ordinary answer after reload
+  ---
+  duration_ms: 28.135833
+  type: 'test'
+  location: '<isolated>/src/tests/v3-card-delivery.test.mjs:112:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '最终 U08'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '最终 U08'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-card-delivery.test.mjs:121:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+ok 7 - CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 56.832458
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+ok 8 - CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 46.564708
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+ok 9 - CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 41.145708
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+ok 10 - CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 49.159083
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+ok 11 - CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 33.074
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+ok 12 - CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 33.095375
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+ok 13 - CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 34.083208
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+ok 14 - CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 31.974125
+  type: 'test'
+  ...
+# Subtest: CB-01 | private only, losing committed rows without a replica still stops allocation
+ok 15 - CB-01 | private only, losing committed rows without a replica still stops allocation
+  ---
+  duration_ms: 19.043875
+  type: 'test'
+  ...
+# Subtest: CB-01 | blank and legacy-only migration allocate exactly once without replay
+ok 16 - CB-01 | blank and legacy-only migration allocate exactly once without replay
+  ---
+  duration_ms: 16.698625
+  type: 'test'
+  ...
+# Subtest: CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+ok 17 - CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+  ---
+  duration_ms: 19.851834
+  type: 'test'
+  ...
+# Subtest: CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+not ok 18 - CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+  ---
+  duration_ms: 32.563792
+  type: 'test'
+  location: '<isolated>/src/tests/v3-identity-loss.test.mjs:129:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-identity-loss.test.mjs:142:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 | an interrupted replica and missing identity are not an empty first launch
+not ok 19 - CB-01 | an interrupted replica and missing identity are not an empty first launch
+  ---
+  duration_ms: 24.916375
+  type: 'test'
+  location: '<isolated>/src/tests/v3-identity-loss.test.mjs:146:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-identity-loss.test.mjs:154:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 16
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 599.582709

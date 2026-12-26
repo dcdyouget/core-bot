@@ -1,0 +1,39 @@
+{
+  "rid": "D02-02",
+  "code": "D02",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M→W",
+  "title": "允许执行端发布，发起端离线",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "延用 D01 授权，使用新编号 D02，有权暂停 W 的测试守护进程。",
+  "action": "确认 M 已受理且 START 后，在 END 前停 W 的测试守护进程。M 完成后先在 M 查终答，再恢复 W 两次。",
+  "expected": "W 离线期间 M 正常交付。W 恢复后合入原终答，ID 与 M 一致。没有新任务或第二条结果。",
+  "required": "停机窗口、W 离线时 M 的发布回执、重连记录",
+  "basis": "V3-10",
+  "module": "终答交付",
+  "fact": "D02MW 已匹配三元键、Worker、轮次。指定执行端发布。未见 START，未到 START，未切发起端。取消后正常终答数无法判定。",
+  "paths": [
+    "evidence/links/M-direction-D02-WM.json",
+    "evidence/links/W-direction-D02-WM.json",
+    "D-24.tsv"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "先取得执行端 START。按指定在线状态查 END、交付键和可见终答 ID，重连后仍为一份。",
+  "ref": "evidence/records/D02-02.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:39:52.439Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:39:52 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "延用 D01 授权，使用新编号 D02，有权暂停 W 的测试守护进程。 确认 M 已受理且 START 后，在 END 前停 W 的测试守护进程。M 完成后先在 M 查终答，再恢复 W 两次。"
+}

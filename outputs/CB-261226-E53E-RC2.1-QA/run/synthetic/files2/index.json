@@ -1,0 +1,232 @@
+{
+  "id": "srv_BRhrIlCdyIQs",
+  "port": 18972,
+  "scope": "offline synthetic loopback",
+  "tag": "files2",
+  "build": "CB-261226-E53E-RC2.1-6df05f15992e",
+  "start": "2026-12-26T15:08:36.355Z",
+  "steps": [
+    {
+      "at": "2026-12-26T15:08:40.458Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T15:08:42.393Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T15:08:45.901Z",
+      "type": "reload"
+    },
+    {
+      "at": "2026-12-26T15:08:45.949Z",
+      "type": "click",
+      "s": "添加本机问答附件"
+    },
+    {
+      "at": "2026-12-26T15:08:47.082Z",
+      "type": "submit",
+      "k": "QAFILE_91",
+      "name": "test.txt"
+    },
+    {
+      "at": "2026-12-26T15:08:55.662Z",
+      "type": "QAFILE_91",
+      "n": 90,
+      "historyHits": 0,
+      "tasks": 13,
+      "answer": [
+        "SYNTH-QASHORT_64-18",
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QAFAST_32-7",
+        "SYNTH-QASLOW_31-8",
+        "SYNTH-QAFOLLOW_33-9",
+        "SYNTH-QAWEAK_42-10",
+        "SYNTH-QAFILE_91-1"
+      ],
+      "draft": "",
+      "receipt": false
+    },
+    {
+      "at": "2026-12-26T15:08:55.669Z",
+      "type": "click",
+      "s": "关闭临时答复"
+    },
+    {
+      "at": "2026-12-26T15:08:55.865Z",
+      "type": "click",
+      "s": "添加本机问答附件"
+    },
+    {
+      "at": "2026-12-26T15:08:56.943Z",
+      "type": "submit",
+      "k": "QAFILE_92",
+      "name": "test.png"
+    },
+    {
+      "at": "2026-12-26T15:09:05.514Z",
+      "type": "QAFILE_92",
+      "n": 90,
+      "historyHits": 0,
+      "tasks": 13,
+      "answer": [
+        "SYNTH-QASHORT_64-18",
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QAFAST_32-7",
+        "SYNTH-QASLOW_31-8",
+        "SYNTH-QAFOLLOW_33-9",
+        "SYNTH-QAWEAK_42-10",
+        "SYNTH-QAFILE_92-2"
+      ],
+      "draft": "",
+      "receipt": false
+    },
+    {
+      "at": "2026-12-26T15:09:05.523Z",
+      "type": "click",
+      "s": "关闭临时答复"
+    },
+    {
+      "at": "2026-12-26T15:09:05.718Z",
+      "type": "click",
+      "s": "添加本机问答附件"
+    },
+    {
+      "at": "2026-12-26T15:09:06.794Z",
+      "type": "submit",
+      "k": "QAFILE_93",
+      "name": "test.jpeg"
+    },
+    {
+      "at": "2026-12-26T15:09:15.365Z",
+      "type": "QAFILE_93",
+      "n": 90,
+      "historyHits": 0,
+      "tasks": 13,
+      "answer": [
+        "SYNTH-QASHORT_64-18",
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QAFAST_32-7",
+        "SYNTH-QASLOW_31-8",
+        "SYNTH-QAFOLLOW_33-9",
+        "SYNTH-QAWEAK_42-10",
+        "SYNTH-QAFILE_93-3"
+      ],
+      "draft": "",
+      "receipt": false
+    },
+    {
+      "at": "2026-12-26T15:09:15.375Z",
+      "type": "click",
+      "s": "关闭临时答复"
+    },
+    {
+      "at": "2026-12-26T15:09:15.571Z",
+      "type": "click",
+      "s": "添加本机问答附件"
+    },
+    {
+      "at": "2026-12-26T15:09:16.642Z",
+      "type": "submit",
+      "k": "QASLOW_94",
+      "name": "test.txt"
+    },
+    {
+      "at": "2026-12-26T15:09:23.646Z",
+      "type": "cutQA",
+      "socks": 0
+    },
+    {
+      "at": "2026-12-26T15:09:23.646Z",
+      "type": "beforeNetworkDrop",
+      "before": 7
+    },
+    {
+      "at": "2026-12-26T15:09:31.098Z",
+      "type": "lost",
+      "n": 90,
+      "historyHits": 0,
+      "tasks": 13,
+      "answer": [
+        "SYNTH-QASHORT_64-18",
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QAFAST_32-7",
+        "SYNTH-QASLOW_31-8",
+        "SYNTH-QAFOLLOW_33-9",
+        "SYNTH-QAWEAK_42-10"
+      ],
+      "draft": "",
+      "receipt": false
+    },
+    {
+      "at": "2026-12-26T15:09:40.350Z",
+      "type": "restored",
+      "n": 90,
+      "historyHits": 0,
+      "tasks": 13,
+      "answer": [
+        "SYNTH-QASHORT_64-18",
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QAFAST_32-7",
+        "SYNTH-QASLOW_31-8",
+        "SYNTH-QAFOLLOW_33-9",
+        "SYNTH-QAWEAK_42-10",
+        "SYNTH-QASLOW_94-4"
+      ],
+      "draft": "",
+      "receipt": false
+    },
+    {
+      "at": "2026-12-26T15:09:43.462Z",
+      "type": "reload"
+    },
+    {
+      "at": "2026-12-26T15:09:43.713Z",
+      "type": "reopened",
+      "n": 90,
+      "historyHits": 0,
+      "tasks": 13,
+      "answer": [
+        "SYNTH-QASHORT_64-18",
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QAFAST_32-7",
+        "SYNTH-QASLOW_31-8",
+        "SYNTH-QAFOLLOW_33-9",
+        "SYNTH-QAWEAK_42-10"
+      ],
+      "draft": "",
+      "receipt": false
+    },
+    {
+      "at": "2026-12-26T15:09:43.715Z",
+      "type": "postflight",
+      "logsAvailable": true,
+      "logHits": [],
+      "historyN": 90,
+      "starts": 4
+    }
+  ],
+  "screens": [
+    "open",
+    "previewQAFILE_91",
+    "QAFILE_91",
+    "previewQAFILE_92",
+    "QAFILE_92",
+    "previewQAFILE_93",
+    "QAFILE_93",
+    "previewQASLOW_94",
+    "lost",
+    "restored",
+    "reopened"
+  ],
+  "first": {
+    "agent": "47209042-409e-444c-ac7f-a37582f1cb33",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 90,
+    "projects": 4
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T15:09:43.715Z"
+}

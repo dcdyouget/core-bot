@@ -1,0 +1,40 @@
+{
+  "rid": "P01-01",
+  "code": "P01",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W→M",
+  "title": "发送后立刻换目标",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "W 可向两机同名项目派发，先制造短网络延迟。",
+  "action": "W 选 M 的 qa-shop，发「运行 node qa-hold.mjs LOCK 0」，未回执即切到 W 的 qa-shop 再发编号 LOCAL。选错目标时引用 LOCK 原请求补充。",
+  "expected": "LOCK 只在 M，LOCAL 只在 W。目标不一致的引用明确要求核对或阻止发送，两边都无额外执行。",
+  "required": "提交先后、目标快照、两端日志",
+  "basis": "V3-07",
+  "module": "并发调度与目录锁",
+  "fact": "独立 CODEX_HOME 未登录，主会话未取得有效模型回复。未执行「发送后立刻换目标」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/W-verify.json",
+    "evidence/gate/M-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "未测",
+  "tid": "ENV-02",
+  "depth": "未执行",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/P01-01.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "W 可向两机同名项目派发，先制造短网络延迟。 W 选 M 的 qa-shop，发「运行 node qa-hold.mjs LOCK 0」，未回执即切到 W 的 qa-shop 再发编号 LOCAL。选错目标时引用 LOCK 原请求补充。"
+}

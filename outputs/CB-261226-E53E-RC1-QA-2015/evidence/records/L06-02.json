@@ -1,0 +1,37 @@
+{
+  "rid": "L06-02",
+  "code": "L06",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "M",
+  "title": "四个内置预设和两种工作区",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "注册可丢弃 Git 项目。",
+  "action": "逐一切换 implement、bugfix、investigate、review，使用原生派发核对任务提示和默认预设。分别切换 directory 和 worktree 并复查实际路径。",
+  "expected": "四种预设逐项生效，审查包含禁改约束。目录复用、工作树隔离符合选择，均关联原项目。",
+  "required": "四种预设记录和两种实际路径",
+  "basis": "设置",
+  "module": "生命周期与设置",
+  "fact": "未取得四预设与两类工作区的可执行模型对照。未执行「四个内置预设和两种工作区」完整步骤。",
+  "paths": [
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/M-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "前置阻塞",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/L06-02.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "注册可丢弃 Git 项目。 逐一切换 implement、bugfix、investigate、review，使用原生派发核对任务提示和默认预设。分别切换 directory 和 worktree 并复查实际路径。"
+}

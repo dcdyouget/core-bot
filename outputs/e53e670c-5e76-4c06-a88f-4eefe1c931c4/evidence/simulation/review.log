@@ -1,0 +1,68 @@
+TAP version 13
+# A09 {"mode":"full-access","workspaceMode":"directory","plan":true,"worker":"worker_1","logical":true,"preset":"review","selected":{"id":"full-access","permissionTier":"dangerous","isUnattended":true},"modeFields":["provider","systemPrompt","modeId"],"sandbox":null,"instructions":true}
+# Subtest: A09 | full-access / directory
+not ok 1 - A09 | full-access / directory
+  ---
+  duration_ms: 13.062417
+  type: 'test'
+  location: '<isolated>/qa/review.mjs:42:94'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" to be strictly unequal to:
+    
+    'dangerous'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'dangerous'
+  actual: 'dangerous'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/review.mjs:50:79)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# A09 {"mode":"full-access","workspaceMode":"worktree","plan":true,"worker":"worker_2","logical":true,"preset":"review","selected":{"id":"full-access","permissionTier":"dangerous","isUnattended":true},"modeFields":["provider","systemPrompt","modeId"],"sandbox":null,"instructions":true}
+# Subtest: A09 | full-access / worktree
+not ok 2 - A09 | full-access / worktree
+  ---
+  duration_ms: 3.993292
+  type: 'test'
+  location: '<isolated>/qa/review.mjs:42:94'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" to be strictly unequal to:
+    
+    'dangerous'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'dangerous'
+  actual: 'dangerous'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/review.mjs:50:79)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# A09 {"mode":"auto","workspaceMode":"directory","plan":true,"worker":"worker_1","logical":true,"preset":"review","selected":{"id":"auto","permissionTier":"moderate"},"modeFields":["provider","systemPrompt","modeId"],"sandbox":null,"instructions":true}
+# Subtest: A09 | auto / directory
+ok 3 - A09 | auto / directory
+  ---
+  duration_ms: 3.034166
+  type: 'test'
+  ...
+# A09 {"mode":"auto","workspaceMode":"worktree","plan":true,"worker":"worker_2","logical":true,"preset":"review","selected":{"id":"auto","permissionTier":"moderate"},"modeFields":["provider","systemPrompt","modeId"],"sandbox":null,"instructions":true}
+# Subtest: A09 | auto / worktree
+ok 4 - A09 | auto / worktree
+  ---
+  duration_ms: 2.49825
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 268.887208

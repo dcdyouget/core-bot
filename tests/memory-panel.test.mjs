@@ -10,7 +10,7 @@ const stubs = {
   "@getpaseo/plugin/client/ui": 'export const Icon="Icon", ScrollView="ScrollView", AgentChat="AgentChat", Loading="Loading"',
   "@getpaseo/plugin/client": `
     export let hosts = [], agent;
-    export const useRpc = () => () => {}, useSubscription = () => ({ status: "open" });
+    export const useRpc = () => () => {}, useSubscription = () => ({ status: "live" });
     export const useHosts = () => hosts;
     export const getPaseoClient = host => ({ agents: { ref: id => ({
       refresh: async () => ({ agent: host === "pc" && id === "child" ? agent : undefined }),
@@ -23,10 +23,9 @@ const stubs = {
     export function useQuery(options) { query = options; return result; }
     export function ready(data) { result = { data }; }
   `,
-  "../shared/contracts": 'export const CORE_BOT_ROLE_KEY="coreBot.role", CORE_BOT_TASK_ID_KEY="coreBot.taskId", getBootstrapRpc={}, recoveryRpc={},monitorSubscription={}',
-  "./state": 'export const cachedSnapshot=()=>{}, rememberSnapshot=()=>{}, groupWorkers = tasks => tasks.length ? [["group", tasks]] : []',
+  "../shared/contracts": 'export const CORE_BOT_ROLE_KEY="coreBot.role", CORE_BOT_TASK_ID_KEY="coreBot.taskId", getBootstrapRpc={}, clarifyMessageRpc={}, recoveryRpc={},monitorSubscription={}',
+  "./state": 'export const cachedSnapshot=()=>{}, rememberSnapshot=()=>{}, activityCounts=s=>({pending:s.activity?.decisions.length||0, running:s.activity?.sessions.length||0})',
   "./decision-card": 'export const DecisionMessage = "DecisionMessage"',
-  "./memory-panel": 'export const MemoryPanel = "MemoryPanel"',
   "./web": "export const onEscape=()=>{}, readPanelWidth=()=>320, panelOpen=()=>true, rememberPanel=()=>{}",
   "./worker-chat": 'export const WorkerChat="WorkerChat"',
   "./monitor-panel": 'export const MonitorPanel="MonitorPanel"',
@@ -50,6 +49,7 @@ const stub = (id) => "data:text/javascript," + encodeURIComponent(stubs[id]);
 const components = /\/(?:memory-panel|monitor-panel|worker-chat|bot-screen)\.tsx$/;
 const hook = registerHooks({
   resolve(id, ctx, next) {
+    if (id === "../shared/project-binding") return next(id + ".ts", ctx);
     if (components.test(ctx.parentURL) && Object.hasOwn(stubs, id))
       return { shortCircuit: true, url: stub(id) };
     return next(id, ctx);
@@ -62,7 +62,6 @@ const hook = registerHooks({
     return { shortCircuit: true, format: "module", source: outputText };
   },
 });
-const { MemoryPanel } = await import("../client/memory-panel.tsx");
 const { begin } = await import(stub("react"));
 const { MonitorPanel } = await import("../client/monitor-panel.tsx");
 const { BotScreen } = await import("../client/bot-screen.tsx");
@@ -77,126 +76,39 @@ function elements(tree) {
   return [tree, ...elements(tree.props.children)];
 }
 
-for (const compact of [true, false]) {
-  test("memory panel disclosure, paging, host scope and sync status, compact=" + compact, () => {
-    const createdAt = "2026-12-31T05:00:00Z";
-    const snapshot = {
-      hosts: [{ serverId: "pc", label: "Office", status: "online" }],
-      memories: Array.from({ length: 6 }, (_, id) => ({
-        id, content: "rule" + id, createdAt, targetServerId: "pc", projectName: "Tools",
-      })),
-      digests: [{ id: "d", summary: "Reviewed", createdAt }],
-      syncInfo: { memoryVersion: 7, memoryPeers: [
-        { serverId: "pc", lastExchange: createdAt }, { serverId: "remote", lastExchange: null },
-      ] },
-    };
-    const state = [];
-    let nodes;
-    const render = (foreground = "light") => {
-      begin(state);
-      const theme = { colors: { foreground, foregroundMuted: "muted", surface2: "surface" } };
-      nodes = elements(MemoryPanel({ theme, snapshot, compact }));
-      return nodes.filter((n) => n.type === "Text").map((n) => n.props.children).flat().join(" ");
-    };
-    const click = (index) => nodes.filter((n) => n.type === "Pressable")[index].props.onPress();
-    assert.doesNotMatch(render(), /rule|Reviewed|Office/);
-    click(0);
-    assert.match(render(), /Office \/ Tools/);
-    assert.equal(nodes.filter((n) => n.props.selectable).length, compact ? 3 : 5);
-    nodes.find((n) => n.type === "ActionButton").props.onPress();
-    assert.match(render("dark"), /rule5/);
-    assert.equal(nodes.find((n) => n.props.selectable).props.style.color, "dark");
-    click(1);
-    assert.match(render(), /Reviewed/);
-    assert.doesNotMatch(render(), /rule/);
-    click(2);
-    assert.match(render(), /记忆版本 v 7.*Office · 在线.*最近交换.*remote.*尚未交换/);
-    click(2);
-    assert.doesNotMatch(render(), /最近交换/);
-    snapshot.syncInfo = {};
-    click(2);
-    assert.match(render(), /暂无配对设备/);
-  });
-}
-
 const task = {
   id: "task",botAgentId:"main",originServerId:"mini", title: "审查", targetHostLabel: "Windows", targetServerId: "pc",
   projectName: "buddy", workerAgentId: "child", workspaceId: "shared",
   steps: [{ id: "step", status: "in_progress", title: "检查" }],
 };
 const theme = { colors: {} };
-for (const status of ["running", "waiting_decision", "completed", "failed"]) {
-  test("expanded worker indents progress and only opens the session, " + status, () => {
-    let opened;
-    const snapshot = {
-      selfServerId: "mini", botAgentId: "main", archiveCandidates: ["task"],
-      tasks: [{ ...task, status, ownerGroup: "core-bot-main", lifetime: "temporary" }], hosts: [], decisions: [],
-    };
-    begin([10]);
-    const panel = MonitorPanel({ snapshot, theme, openWorker: (t) => { opened = t; } });
-    const row = elements(panel).find((e) => e.props.task);
+for (const compact of [true, false]) {
+  test("V3-02/03 only current sessions and pending attention, compact=" + compact, () => {
+    const session = { ...task, projectId: "p", native: false, step: "检查" };
+    const snapshot = { tasks: [task, { ...task, status: "queued" }], decisions: [],
+      activity: { sessions: [session], decisions: [], recoveries: [] },
+      syncInfo: { memoryVersion: 7, memoryPeers: [{ serverId: "pc" }] } };
     const state = [];
+    let opened;
     const render = () => {
       begin(state);
-      return elements(row.type(row.props));
+      return elements(MonitorPanel({ snapshot, theme, compact, openWorker: t => opened = t }));
     };
-    const collapsed = render();
-    assert.equal(collapsed.some((e) => e.props.testID === "core-bot-worker-details"), false);
-    collapsed.find((n) => n.type === "Pressable").props.onPress();
-    const nodes = render();
-    const details = nodes.find((e) => e.props.testID === "core-bot-worker-details");
-    assert.ok(!nodes.some((n) => n.type === "Recovery"));
-    assert.ok(nodes.some((n) => n.props.children === "符合临时会话归档条件"));
-    const style = details.props.style;
-    assert.ok(style.marginLeft + style.paddingLeft >= 24);
-    assert.equal(style.borderLeftWidth, 1);
-    const buttons = nodes.filter((n) => n.type === "ActionButton");
-    assert.deepEqual(buttons.map((e) => e.props.label), ["打开会话"]);
-    buttons[0].props.onPress();
-    assert.equal(opened, snapshot.tasks[0]);
+    const content = () => render().filter(n => n.type === "Text").flatMap(n => n.props.children).join("");
+    assert.match(content(), /正在运行的会话.*Windows.*buddy.*审查.*检查/);
+    assert.doesNotMatch(content(), /需要我关注|同步|记忆|配对|交换|调度|目录|排队|历史/);
+    render().find(e => e.props.accessibilityLabel?.startsWith("打开会话")).props.onPress();
+    assert.equal(opened.workerAgentId, "child");
+    render().find(e => e.props.accessibilityState).props.onPress();
+    assert.doesNotMatch(content(), /检查/);
+    snapshot.activity.decisions.push("d");
+    snapshot.decisions.push({ id: "d" });
+    assert.match(content(), /需要我关注/);
+    assert.equal(render().filter(n => n.type === "DecisionMessage").length, 1);
+    snapshot.activity.sessions = [];
+    assert.match(content(), /暂无正在运行/);
   });
 }
-
-test("monitor panel renders queued dependencies and orchestration metadata without adding extra buttons", () => {
-  const queuedTask = {
-    ...task,
-    id: "task-dep",
-    status: "queued",
-    workerAgentId: undefined,
-    dependsOn: ["task-a", "task-b"],
-    orchestrationKind: "advisor",
-    provider: "antigravity/gemini-4-neon",
-    nativeSubscribed: true,
-  };
-  const snapshot = { tasks: [queuedTask], hosts: [], decisions: [] };
-  begin([10]);
-  const panel = MonitorPanel({ snapshot, theme, openWorker: () => {} });
-  const row = elements(panel).find((e) => e.props.task);
-  const state = [];
-  const render = () => {
-    begin(state);
-    return elements(row.type(row.props));
-  };
-  const collapsed = render();
-  const collapsedText = collapsed
-    .filter((n) => n.type === "Text")
-    .map((n) => n.props.children)
-    .flat()
-    .join(" ");
-  assert.match(collapsedText, /等待 2 个前置任务/);
-  assert.match(collapsedText, /Advisor/);
-  collapsed.find((n) => n.type === "Pressable").props.onPress();
-  const expanded = render();
-  const expandedText = expanded
-    .filter((n) => n.type === "Text")
-    .map((n) => n.props.children)
-    .flat()
-    .join(" ");
-  assert.match(expandedText, /antigravity\/gemini-4-neon/);
-  assert.match(expandedText, /原生订阅/);
-  assert.match(expandedText, /task-a, task-b/);
-  assert.equal(expanded.filter((n) => n.type === "ActionButton").length, 0);
-});
 
 test("opening a worker checks the exact remote child in a shared workspace and shows a back action", async () => {
   let closed = false;
@@ -272,13 +184,3 @@ for (const compact of [false, true]) {
     assert.equal(back.find((n) => n.type === "Conversation").props.hidden, false);
   });
 }
-
-test("QA 13 - canceled details explain fail_fast without implying a worker exists",()=>{
- const snapshot={tasks:[{...task,status:"canceled",lastError:"fail_fast canceled",workerAgentId:undefined}],hosts:[],decisions:[]};
- begin([10]);
- const row=elements(MonitorPanel({snapshot,theme,openWorker:()=>{}})).find(e=>e.props.task);
- begin([true]);
- const nodes=elements(row.type(row.props));
- assert.ok(nodes.some(e=>e.type==="Text" && e.props.children==="fail_fast canceled"));
- assert.ok(!nodes.some(e=>e.props.label==="打开会话"));
-});

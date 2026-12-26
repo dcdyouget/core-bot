@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import assert from "node:assert/strict";
-import { makeHarness } from "./orchestration-harness.mjs";
+import { makeHarness, makeReadOnlySimulation } from "./orchestration-harness.mjs";
 import test from "node:test";
 
 const { selectWorkerModel, inferTaskKind } = await import("../server/model-selector.ts");
@@ -99,6 +99,58 @@ test("multi-model selector handles explicit choice, taskKind auto-selection, pro
   assert.equal(inferTaskKind({ presetId: "review" }), "review");
 });
 
+async function waitForReceipt(receipt) {
+  let timer;
+  try {
+    await Promise.race([
+      receipt,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(Error("subscription receipt did not finish in 2s")), 2000);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+test("native receipt completes only after the subscription change is committed", async (t) => {
+  const h = await makeHarness(t);
+  const start = await h.workerManager.dispatchWorker({
+    title: "receipt", mandate: "inspect", projectId: "proj-econtrol",
+  });
+  assert.equal(start.ok, true);
+  const entered = Promise.withResolvers();
+  const release = Promise.withResolvers();
+  const update = h.eventStore.updateTask.bind(h.eventStore);
+  h.eventStore.updateTask = async (...args) => {
+    if (args[1].nativeSubscribed === true) {
+      entered.resolve();
+      await release.promise;
+    }
+    return update(...args);
+  };
+  h.emitBotTimeline({
+    agentId: "bot-main",
+    event: {
+      type: "timeline",
+      item: {
+        type: "tool_call", name: "paseo.subscribe_agent", status: "completed",
+        input: { agentId: start.task.workerAgentId },
+      },
+    },
+  });
+  const receipt = h.botSession.sync;
+  try {
+    await waitForReceipt(entered.promise);
+    assert.equal(h.eventStore.getTask(start.task.id).nativeSubscribed, false);
+  } finally {
+    release.resolve();
+    await waitForReceipt(receipt);
+  }
+  assert.equal(h.eventStore.getTask(start.task.id).nativeSubscribed, true);
+  assert.equal(h.eventStore.getTask(start.task.id).notificationMode, "native_subscription");
+});
+
 test("native durable subscription suppresses duplicate plugin reports while fallback still notifies once", async (t) => {
   const h = await makeHarness(t);
   assert.equal(h.hostRegistry.isOrchestrationEnabled(), true);
@@ -127,7 +179,8 @@ test("native durable subscription suppresses duplicate plugin reports while fall
       },
     },
   });
-  await new Promise((r) => setTimeout(r, 20));
+  // record() appends this receipt synchronously to the primary session chain.
+  await waitForReceipt(h.botSession.sync);
   assert.equal(h.eventStore.getTask(d1.task.id)?.nativeSubscribed, true);
   assert.equal(h.eventStore.getTask(d1.task.id)?.notificationMode, "native_subscription");
 
@@ -156,7 +209,7 @@ test("native durable subscription suppresses duplicate plugin reports while fall
 });
 
 test("serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue", async (t) => {
-  const h = await makeHarness(t);
+  const h = await makeReadOnlySimulation(t);
 
   // Cycle rejection before creating any worker
   const cyclic = await h.workerManager.orchestratePlan({
@@ -278,7 +331,7 @@ test("serial and parallel DAG launches roots in parallel, injects upstream summa
 });
 
 test("worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator", async (t) => {
-  const h = await makeHarness(t);
+  const h = await makeReadOnlySimulation(t);
   const first = await h.workerManager.dispatchWorker({
     sourceMessageId: "orig-user-msg",
     title: "排查性能瓶颈",
@@ -325,7 +378,7 @@ test("worker handoff transfers full context to a fresh worker sub-session while 
 });
 
 test("committee launches two contrasting read-only workers in parallel and supports cross-review exchange", async (t) => {
-  const h = await makeHarness(t);
+  const h = await makeReadOnlySimulation(t);
   const cmt = await h.workerManager.startCommittee({
     sourceMessageId: "cmt-msg",
     topic: "多机同步架构选型",
@@ -372,7 +425,7 @@ test("committee launches two contrasting read-only workers in parallel and suppo
 });
 
 test("advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context", async (t) => {
-  const h = await makeHarness(t);
+  const h = await makeReadOnlySimulation(t);
   const worker = await h.workerManager.dispatchWorker({
     sourceMessageId: "adv-msg",
     title: "重构队列",
@@ -787,7 +840,7 @@ test("QA 09/16 - deterministic fast and single-family model choice", async (t) =
       "antigravity/gemini-4-carbon",
     );
   }
-  const h = await makeHarness(t, {
+  const h = await makeReadOnlySimulation(t, {
     providers: [
       {
         enabled: true,

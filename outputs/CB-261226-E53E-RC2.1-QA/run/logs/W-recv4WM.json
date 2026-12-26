@@ -1,0 +1,138 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:06:32.592Z",
+  "tag": "recv4WM",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_J_3ogSqrrCTB",
+    "at": "2026-12-26T15:06:21.907Z",
+    "mode": "receipt",
+    "ok": true,
+    "status": {
+      "self": "srv_J_3ogSqrrCTB",
+      "at": "2026-12-26T15:06:21.914Z",
+      "peers": [
+        [
+          "M",
+          "online",
+          true,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "38b6ba24-81d4-4272-a3ea-5f4dd6ccf962",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_03f691160092d973",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_b58432ba3828fc3a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e47f195a078e3489",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_186e4281c79cb549",
+          "qa-shop"
+        ],
+        [
+          "M",
+          "prj_6f39d66fa053d74f",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_e8bdfb270a5b658d",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_6f5960b3fae03170",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_d833fbc6bccd8721",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 33,
+      "approvals": 0,
+      "chat": false
+    },
+    "terminal": [
+      [
+        "task_93d12848-7c40-4342-8b80-106c67d6c90f",
+        "task_93d12848-7c40-4342-8b80-106c67d6c90f",
+        "canceled",
+        "origin",
+        "执行已停止",
+        [
+          [
+            "task_93d12848-7c40-4342-8b80-106c67d6c90f",
+            "canceled",
+            "2026-12-26T15:06:17.591Z"
+          ]
+        ]
+      ]
+    ],
+    "receipt": [
+      {
+        "user": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T150609.959Z+0000_000155",
+        "text": "运行 node qa-hold.mjs QADC04WM 12",
+        "key": "83b30957-018d-495d-b083-2724ef6197e8",
+        "state": "answered",
+        "task": "task_fdcf2b21-434d-4e32-bb43-ff2a76c1bf35",
+        "answers": [
+          [
+            "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T150617.055Z+0000_000158",
+            null,
+            null,
+            "任务已停止。"
+          ]
+        ]
+      }
+    ],
+    "published": [],
+    "logs": [
+      [
+        "qa-blue",
+        []
+      ],
+      [
+        "qa-four",
+        []
+      ],
+      [
+        "qa-green",
+        []
+      ],
+      [
+        "qa-shop",
+        []
+      ]
+    ],
+    "end": "2026-12-26T15:06:21.961Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:06:34.781Z"
+}

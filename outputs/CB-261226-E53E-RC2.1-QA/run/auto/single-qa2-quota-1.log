@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: worker quota completed
+ok 1 - worker quota completed
+  ---
+  duration_ms: 3.724542
+  type: 'test'
+  ...
+# Subtest: worker quota failed
+ok 2 - worker quota failed
+  ---
+  duration_ms: 1.246417
+  type: 'test'
+  ...
+# Subtest: main channel checks the exact turn and local user source
+ok 3 - main channel checks the exact turn and local user source
+  ---
+  duration_ms: 4.256042
+  type: 'test'
+  ...
+# Subtest: quotes, echoes, tool output and diagnostics
+ok 4 - quotes, echoes, tool output and diagnostics
+  ---
+  duration_ms: 1.204459
+  type: 'test'
+  ...
+# Subtest: original request recovery send
+ok 5 - original request recovery send
+  ---
+  duration_ms: 4.949792
+  type: 'test'
+  ...
+# Subtest: original request recovery completed
+ok 6 - original request recovery completed
+  ---
+  duration_ms: 2.638417
+  type: 'test'
+  ...
+# Subtest: original request recovery failed
+ok 7 - original request recovery failed
+  ---
+  duration_ms: 1.551125
+  type: 'test'
+  ...
+# Subtest: original request recovery canceled
+ok 8 - original request recovery canceled
+  ---
+  duration_ms: 1.138958
+  type: 'test'
+  ...
+# Subtest: coded failure alone requires trusted error context
+ok 9 - coded failure alone requires trusted error context
+  ---
+  duration_ms: 0.07625
+  type: 'test'
+  ...
+# Subtest: trusted worker failure without turn
+ok 10 - trusted worker failure without turn
+  ---
+  duration_ms: 9.325375
+  type: 'test'
+  ...
+# Subtest: trusted worker failure offline
+ok 11 - trusted worker failure offline
+  ---
+  duration_ms: 3.726625
+  type: 'test'
+  ...
+# Subtest: trusted worker failure provider_error without turn
+ok 12 - trusted worker failure provider_error without turn
+  ---
+  duration_ms: 11.886708
+  type: 'test'
+  ...
+# Subtest: trusted worker failure provider_error offline
+ok 13 - trusted worker failure provider_error offline
+  ---
+  duration_ms: 13.211042
+  type: 'test'
+  ...
+# Subtest: trusted worker failure 429 without turn
+ok 14 - trusted worker failure 429 without turn
+  ---
+  duration_ms: 3.638208
+  type: 'test'
+  ...
+# Subtest: trusted worker failure 429 offline
+ok 15 - trusted worker failure 429 offline
+  ---
+  duration_ms: 2.952209
+  type: 'test'
+  ...
+# Subtest: trusted worker failure provider_error: 429 without turn
+ok 16 - trusted worker failure provider_error: 429 without turn
+  ---
+  duration_ms: 7.285833
+  type: 'test'
+  ...
+# Subtest: trusted worker failure provider_error: 429 offline
+ok 17 - trusted worker failure provider_error: 429 offline
+  ---
+  duration_ms: 4.530916
+  type: 'test'
+  ...
+# Subtest: execution fallback rejects quoted warnings and unrelated services
+ok 18 - execution fallback rejects quoted warnings and unrelated services
+  ---
+  duration_ms: 0.104709
+  type: 'test'
+  ...
+# Subtest: primary agent.turn.after handles exact host failures with offline timeline
+ok 19 - primary agent.turn.after handles exact host failures with offline timeline
+  ---
+  duration_ms: 32.439625
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 263.108584

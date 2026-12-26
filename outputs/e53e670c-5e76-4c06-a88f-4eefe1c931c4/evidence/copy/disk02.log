@@ -1,0 +1,67 @@
+TAP version 13
+# H06 {"round":1,"saved":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"current":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"count":3,"idMap":[["仅在副本的消息","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0001_000002",null,null],["旧问题","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0002_000003",null,null],["编辑后的唯一答案","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0003_000004","work","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0002_000003"]],"jobs":0,"unread":1}
+# H06 {"round":2,"saved":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"current":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"count":3,"idMap":[["仅在副本的消息","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0001_000002",null,null],["旧问题","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0002_000003",null,null],["编辑后的唯一答案","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0003_000004","work","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0002_000003"]],"jobs":0,"unread":1}
+# H06 {"legacyIDs":["msg_1234567890123_old","result"]}
+# H06 {"round":3,"saved":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"current":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"count":3,"idMap":[["仅在副本的消息","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0001_000002",null,null],["旧问题","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0002_000003",null,null],["编辑后的唯一答案","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0003_000004","work","bb5d3555-84d0-4fb1-b81a-38810588d41f_20261226T000000.000Z+0002_000003"]],"jobs":0,"unread":1}
+# Subtest: H06 | migration stopped after a single record, two reopens and independent downgrade
+ok 1 - H06 | migration stopped after a single record, two reopens and independent downgrade
+  ---
+  duration_ms: 41.419625
+  type: 'test'
+  ...
+# H07 {"loss":"rename","before":"9416176ddd8803fda8c6d1a2c4cb90308e85c288a52629d942bbaa88469751b6","old":["118ff980-861f-4883-81e6-688a56a76ed8_20261226T105628.491Z+0000_000001","118ff980-861f-4883-81e6-688a56a76ed8_20261226T105628.494Z+0000_000002"],"readOnly":true,"prior":["118ff980-861f-4883-81e6-688a56a76ed8_20261226T105628.491Z+0000_000001","118ff980-861f-4883-81e6-688a56a76ed8_20261226T105628.494Z+0000_000002"],"after":["118ff980-861f-4883-81e6-688a56a76ed8_20261226T105628.491Z+0000_000001","118ff980-861f-4883-81e6-688a56a76ed8_20261226T105628.494Z+0000_000002"],"jobs":0,"error":"本机身份或消息记录需要核对，已暂停编号","restored":["118ff980-861f-4883-81e6-688a56a76ed8_20261226T105628.491Z+0000_000001","118ff980-861f-4883-81e6-688a56a76ed8_20261226T105628.494Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | rename
+ok 2 - H07 | rename
+  ---
+  duration_ms: 12.808208
+  type: 'test'
+  ...
+# H07 {"loss":"header-only","before":"182dfc894d6e0afd924ce247477d5a0fa0e34f74df34adf6c60af64d9d604005","old":["6d80e8da-b5e2-49d2-a782-731c6fcca967_20261226T105628.505Z+0000_000001","6d80e8da-b5e2-49d2-a782-731c6fcca967_20261226T105628.508Z+0000_000002"],"readOnly":true,"prior":["6d80e8da-b5e2-49d2-a782-731c6fcca967_20261226T105628.505Z+0000_000001","6d80e8da-b5e2-49d2-a782-731c6fcca967_20261226T105628.508Z+0000_000002"],"after":["6d80e8da-b5e2-49d2-a782-731c6fcca967_20261226T105628.505Z+0000_000001","6d80e8da-b5e2-49d2-a782-731c6fcca967_20261226T105628.508Z+0000_000002"],"jobs":0,"error":"本机身份或消息记录需要核对，已暂停编号","restored":["6d80e8da-b5e2-49d2-a782-731c6fcca967_20261226T105628.505Z+0000_000001","6d80e8da-b5e2-49d2-a782-731c6fcca967_20261226T105628.508Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | header-only
+ok 3 - H07 | header-only
+  ---
+  duration_ms: 15.401083
+  type: 'test'
+  ...
+# H07 {"loss":"missing-file","before":"bb229ace22f35d4b7e46b07ef7db7b627536d7ccc3fea233d4045dc3cbc10472","old":["a7a20b1a-17f4-44b4-9bb3-a14acaa4cf9b_20261226T105628.520Z+0000_000001","a7a20b1a-17f4-44b4-9bb3-a14acaa4cf9b_20261226T105628.524Z+0000_000002"],"readOnly":false,"prior":["2f00d9d1-6548-4e92-b88a-8cc081f213a5_20261226T105628.520Z+0000_000001","2f00d9d1-6548-4e92-b88a-8cc081f213a5_20261226T105628.524Z+0000_000002"],"after":["2f00d9d1-6548-4e92-b88a-8cc081f213a5_20261226T105628.520Z+0000_000001","2f00d9d1-6548-4e92-b88a-8cc081f213a5_20261226T105628.524Z+0000_000002","2f00d9d1-6548-4e92-b88a-8cc081f213a5_20261226T105628.524Z+0001_000003"],"jobs":1,"restored":["a7a20b1a-17f4-44b4-9bb3-a14acaa4cf9b_20261226T105628.520Z+0000_000001","a7a20b1a-17f4-44b4-9bb3-a14acaa4cf9b_20261226T105628.524Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | missing-file
+not ok 4 - H07 | missing-file
+  ---
+  duration_ms: 29.275958
+  type: 'test'
+  location: '<isolated>/qa/disk02.mjs:70:59'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(ch.readOnly)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/disk02.mjs:88:67)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# F03 {"write":"EISDIR"}
+# [core-bot] chat export unavailable
+# F03 {"ids":["ae90d3d2-92ae-48c9-8f33-fc8880c4811e_20261226T105628.550Z+0000_000001","ae90d3d2-92ae-48c9-8f33-fc8880c4811e_20261226T105628.554Z+0000_000002"],"len":[6,3508],"publications":2,"jobs":0}
+# F03 {"ids":["ae90d3d2-92ae-48c9-8f33-fc8880c4811e_20261226T105628.550Z+0000_000001","ae90d3d2-92ae-48c9-8f33-fc8880c4811e_20261226T105628.554Z+0000_000002"],"len":[6,3508],"publications":2,"jobs":0}
+# Subtest: F03 | private write and failed publication, persisted result before restart
+ok 5 - F03 | private write and failed publication, persisted result before restart
+  ---
+  duration_ms: 19.910625
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 362.947042

@@ -1,0 +1,40 @@
+{
+  "rid": "L01-03",
+  "code": "L01",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A",
+  "title": "无项目启动与后台复用",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "在测试空白快照中，宿主有本地 CLI，无已注册项目。",
+  "action": "先仅查看侧栏，再从命令中心、侧栏反复打开 5 次。用原生输入闲聊。重载再开，检查工作区、项目列表和会话 ID。",
+  "expected": "被动查看不会建任务。打开无需先选项目，复用本机主会话，私有后台目录不出现在业务项目列表。",
+  "required": "各入口截图、主会话数、项目数",
+  "basis": "TC-REG-01",
+  "module": "生命周期与设置",
+  "fact": "零项目、默认模型为空时两次初始化均返回 provider/model 格式错误，主会话为空。模型列表就绪后可复用。",
+  "paths": [
+    "evidence/gate/A-bootdefault.json",
+    "evidence/gate/A-bootexplicit.json",
+    "evidence/api/A-extra-reload.json"
+  ],
+  "result": "失败",
+  "tid": "RC1-02",
+  "depth": "已证实偏差",
+  "next": "冷启动只有提供方名称时等待有效模型或提示选择。连续打开和重载后仅一个主会话。",
+  "ref": "evidence/records/L01-03.json",
+  "assigned": "主会话与模型目录负责人",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:28:36.480Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:28:36 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [
+    "RC1-02"
+  ],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "在测试空白快照中，宿主有本地 CLI，无已注册项目。 先仅查看侧栏，再从命令中心、侧栏反复打开 5 次。用原生输入闲聊。重载再开，检查工作区、项目列表和会话 ID。"
+}

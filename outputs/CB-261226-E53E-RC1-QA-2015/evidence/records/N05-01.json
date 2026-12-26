@@ -1,0 +1,39 @@
+{
+  "rid": "N05-01",
+  "code": "N05",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "无项目问答有清晰边界",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "用没有项目和匹配记忆的测试配置，先在连续输入清除项目与引用。",
+  "action": "发送「请写两句春天的短诗」，再发「修改配置文件」。最后改用原生输入问同一个写诗问题。",
+  "expected": "连续输入不会擅自启动通用 CLI，缺少记录时说明可用入口。写请求须先明确目标。原生聊天能正常作答，无项目写入。",
+  "required": "三次响应和新增 Worker 数",
+  "basis": "V3-08",
+  "module": "原生入口与回归",
+  "fact": "无项目发送写诗、修改配置文件及歧义补充。没有新增任务或 Worker，写诗提示使用原生输入。未完成确认后换轮或原生回答。",
+  "paths": [
+    "evidence/links/W-proof-edge.json",
+    "evidence/links/W-proof-edgeend.json",
+    "evidence/ui/W24-native-draft.jpg",
+    "evidence/ui/W24-native-draft.txt"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/N05-01.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:49:45.403Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:49:45 +08",
+  "channel": "共存实测，Web 与 API 分列",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "用没有项目和匹配记忆的测试配置，先在连续输入清除项目与引用。 发送「请写两句春天的短诗」，再发「修改配置文件」。最后改用原生输入问同一个写诗问题。"
+}

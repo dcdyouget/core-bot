@@ -1,0 +1,40 @@
+{
+  "rid": "O10-01",
+  "code": "O10",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W→M",
+  "title": "独立顾问、技能与连续追问",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "已完成原生子任务，备有无副作用的测试技能和受隔离的评审环境。",
+  "action": "用 corebot_consult_advisor 指定该任务并转交测试技能。保留顾问，再用 corebot_send_to_worker 追问。",
+  "expected": "顾问拿到正确目标及来源摘要，使用适合的独立模型，明确只读并执行指定技能。追问复用同一顾问，无文件变化。",
+  "required": "任务链、技能调用、两轮 ID 及差异",
+  "basis": "TC-ORCH-08",
+  "module": "任务编排与回执",
+  "fact": "没有独立获准的顾问工具和连续回执。未执行「独立顾问、技能与连续追问」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/W-verify.json",
+    "evidence/gate/M-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/O10-01.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "已完成原生子任务，备有无副作用的测试技能和受隔离的评审环境。 用 corebot_consult_advisor 指定该任务并转交测试技能。保留顾问，再用 corebot_send_to_worker 追问。"
+}

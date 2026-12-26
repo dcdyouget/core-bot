@@ -1,0 +1,27 @@
+✔ RC2 no host composer, layout observer, hidden fallback, or send switch (0.999334ms)
+✔ RC2 actual RN input web clears synchronously, retains focus and freezes requests (45.655166ms)
+✔ RC2 actual RN input ios clears synchronously, retains focus and freezes requests (13.857667ms)
+✔ RC2 actual RN input android clears synchronously, retains focus and freezes requests (11.351459ms)
+✖ RC2 UI tools are explicit and consumed on exactly one send (13.01225ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 318.798
+
+✖ failing tests:
+
+test at tests/rc2-composer.test.mjs:60:1
+✖ RC2 UI tools are explicit and consumed on exactly one send (13.01225ms)
+  TypeError: Cannot read properties of undefined (reading 'props')
+      at Object.press (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-composer.test.mjs:34:77)
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-composer.test.mjs:68:8)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)

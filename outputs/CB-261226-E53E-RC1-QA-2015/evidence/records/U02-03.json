@@ -1,0 +1,41 @@
+{
+  "rid": "U02-03",
+  "code": "U02",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A",
+  "title": "内容与项目搜索、历史分页",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "用合成数据准备至少三页历史，含同名项目、旧主会话和唯一关键词。",
+  "action": "搜索正文与项目名，清空、快速换词、翻页、跳早期记录。断网触发读取失败再重试，期间撤回分页边界记录。",
+  "expected": "空搜索不枚举全部历史。结果来自正确作用域，旧请求不覆盖新搜索。跳转精确，分页无重漏，旧记录不会被重派。",
+  "required": "查询词、前后 ID、重试和页边界",
+  "basis": "TC-REG-04",
+  "module": "输入、消息与查找",
+  "fact": "三端 API 可查 6 条文件标记。Air 界面另核清空、换词、项目查询与定位。缺分页撤回和网络失败重试。",
+  "paths": [
+    "evidence/links/A-files-transfer.json",
+    "evidence/gate/A-preclose.json",
+    "evidence/ui/A02-six-results.jpg",
+    "evidence/ui/A02-six-results.txt",
+    "evidence/ui/A03-jump.jpg",
+    "evidence/ui/A03-jump.txt"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-03",
+  "depth": "部分实测",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/U02-03.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:37:36.884Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:37:36 +08",
+  "channel": "共存实测，Web 与 API 分列",
+  "affected": [],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "用合成数据准备至少三页历史，含同名项目、旧主会话和唯一关键词。 搜索正文与项目名，清空、快速换词、翻页、跳早期记录。断网触发读取失败再重试，期间撤回分页边界记录。"
+}

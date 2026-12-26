@@ -1,0 +1,94 @@
+✖ RC2 waiting question stopped before slot release never runs or answers twice (867.10475ms)
+✖ RC2 default intent keeps conceptual, historical and ambiguous noun phrases in chat (70.214958ms)
+✖ RC2 cold policy: no hook, disabled, revoked, malformed, unrelated and restored direct actions (49.066ms)
+✖ RC2 plan progress and stop bind only the source plan including pending children (277.23575ms)
+✖ RC2 executor checks cold named policy on start and follow, keeping read and stop (116.113417ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1441.23775
+
+✖ failing tests:
+
+test at tests/rc2-inbox.test.mjs:426:1
+✖ RC2 waiting question stopped before slot release never runs or answers twice (867.10475ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  11 !== 10
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:440:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 11,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:446:1
+✖ RC2 default intent keeps conceptual, historical and ambiguous noun phrases in chat (70.214958ms)
+  AssertionError [ERR_ASSERTION]: 优化 React 渲染性能的常见做法
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:450:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:457:1
+✖ RC2 cold policy: no hook, disabled, revoked, malformed, unrelated and restored direct actions (49.066ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:465:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /停用|禁止/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:481:1
+✖ RC2 plan progress and stop bind only the source plan including pending children (277.23575ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /运行中/. Input:
+  
+  '原消息已变化或不在当前范围，请重新引用。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:487:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '原消息已变化或不在当前范围，请重新引用。',
+    expected: /运行中/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/v3-execution.test.mjs:703:1
+✖ RC2 executor checks cold named policy on start and follow, keeping read and stop (116.113417ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-execution.test.mjs:707:2)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

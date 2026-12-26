@@ -1,0 +1,54 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:30:07.599Z",
+  "tag": "sim4",
+  "op": "run",
+  "data": {
+    "ok": false,
+    "mode": "sim4",
+    "device": "A",
+    "at": "2026-12-26T14:30:07.703Z",
+    "platform": "darwin",
+    "release": "27.3.0",
+    "node": "v22.23.1",
+    "verified": 110,
+    "zip": "01514de9b16413b2ff8761653c1d7f1dffb4704f33b07dbbb7c2848275012112",
+    "tests": [
+      {
+        "file": "v3-inbox",
+        "at": "2026-12-26T14:30:09.821Z",
+        "rc": 1,
+        "sha": "bee1133f35e669a997886001262c8f330210fa3d22ebad52417e6bffca0a9d0d",
+        "err": "ERR_TEST_FAILURE",
+        "tests": 14,
+        "pass": 13,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "not ok 6 - V3-09 real temporary Git worktrees, plan quota and approval release",
+          "  error: |-"
+        ]
+      },
+      {
+        "file": "qa2-pause-write",
+        "at": "2026-12-26T14:30:10.738Z",
+        "rc": 0,
+        "sha": "2d5a1d5c3acf03320fecdbf9700aa8a7a487d1df5cc28143c03d6dcd2ad8d41a",
+        "err": "",
+        "tests": 19,
+        "pass": 19,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": []
+      }
+    ],
+    "verifiedAfter": 110,
+    "end": "2026-12-26T14:30:10.992Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:30:11.025Z"
+}

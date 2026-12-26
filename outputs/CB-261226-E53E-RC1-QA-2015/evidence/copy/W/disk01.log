@@ -1,0 +1,52 @@
+TAP version 13
+# M04 {"reject":"仅能合并同范围的多条不同记忆","ids":["mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b","mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b"]}
+# M04 {"reject":"记忆已变更，请重新查看后再修改","ids":["mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b","mem_609159f57bbc2dfd6c0a0f6bfc1a204f33bcea057a057ce9fdea355ac5793b81"]}
+# M04 {"reject":"仅能合并同范围的多条不同记忆","ids":["mem_0988100ba8866b7e1b68c2533110dba8ba069438f469049f95845c12d6024c51","mem_dd0e3537714633c4eec58b6af13842592d8f285bf4ea6633efbb222f1fd217bf"]}
+# M04 {"before":[["mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b","test:19b7fc80-7e7f-4b3a-b825-259304e8d8f2"],["mem_609159f57bbc2dfd6c0a0f6bfc1a204f33bcea057a057ce9fdea355ac5793b81","test:c265f5c3-e41d-486d-a999-09bc3c4489ff"],["mem_0988100ba8866b7e1b68c2533110dba8ba069438f469049f95845c12d6024c51","test:387695cf-d174-47b8-8c58-94ff0bcc255a"]],"kept":["mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b","test:d5a37325-3409-4b23-b5e4-2ed03e80f6cf"],"removed":[{"id":"mem_0988100ba8866b7e1b68c2533110dba8ba069438f469049f95845c12d6024c51","revision":"test:503ddde2-c05a-4b42-a8f9-1ca6f4199146","originServerId":"test","updatedAt":"2026-12-26T12:26:42.713Z","kind":"memory","removed":true},{"id":"mem_609159f57bbc2dfd6c0a0f6bfc1a204f33bcea057a057ce9fdea355ac5793b81","revision":"test:b03d48b3-e46d-4269-b51e-f497c6097ef6","originServerId":"test","updatedAt":"2026-12-26T12:26:42.713Z","kind":"memory","removed":true},{"id":"mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b","revision":"test:757a11b0-9bc5-4e82-850b-e09994bbde39","originServerId":"test","updatedAt":"2026-12-26T12:26:42.718Z","kind":"memory","removed":true}],"final":["mem_dd0e3537714633c4eec58b6af13842592d8f285bf4ea6633efbb222f1fd217bf"]}
+# Subtest: M04 | disk copy with scope, revision, duplicate and old-page restore
+ok 1 - M04 | disk copy with scope, revision, duplicate and old-page restore
+  ---
+  duration_ms: 75.9345
+  type: 'test'
+  ...
+# M07 {"mode":"count","old":"2e775fce26fef3e9cb57ca5e5014b259ad775f5c349cd1d21eee0f1215add3a3","bytes":185,"series":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2],"version":2,"stable":"mem_18d832f717a11bf08dc0425002a2e9878d83c4288245ad2dd2af8041d0f4cad8"}
+# Subtest: M07 | count, silent atomic replacement and bad checkpoint
+not ok 2 - M07 | count, silent atomic replacement and bad checkpoint
+  ---
+  duration_ms: 254.3568
+  type: 'test'
+  location: 'C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\sandbox\\runner\\disk01.mjs:109:38'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, copyfile 'C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\tmp\\cb-check-mZA00U\\origin\\9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08.memory.jsonl' -> 'C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\tmp\\cb-check-mZA00U\\trial\\C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\tmp\\cb-check-mZA00U\\origin\\9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08.memory.jsonl.tmp'"
+  code: 'ENOENT'
+  stack: |-
+    async Object.copyFile (node:internal/fs/promises:619:10)
+    async TestContext.<anonymous> (file:///<QA>/sandbox/runner/disk01.mjs:120:2)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# M07 {"mode":"bytes","old":"2320a319edf784faa403df74d5dc6a24a4b75cd7aa8d5d6a803c53a2dedd5561","bytes":162012,"series":[1,1,1,1,2,2],"version":2,"stable":"mem_18d832f717a11bf08dc0425002a2e9878d83c4288245ad2dd2af8041d0f4cad8"}
+# Subtest: M07 | bytes, silent atomic replacement and bad checkpoint
+not ok 3 - M07 | bytes, silent atomic replacement and bad checkpoint
+  ---
+  duration_ms: 52.8498
+  type: 'test'
+  location: 'C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\sandbox\\runner\\disk01.mjs:109:38'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, copyfile 'C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\tmp\\cb-check-skUmcG\\origin\\9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08.memory.jsonl' -> 'C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\tmp\\cb-check-skUmcG\\trial\\C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\tmp\\cb-check-skUmcG\\origin\\9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08.memory.jsonl.tmp'"
+  code: 'ENOENT'
+  stack: |-
+    async Object.copyFile (node:internal/fs/promises:619:10)
+    async TestContext.<anonymous> (file:///<QA>/sandbox/runner/disk01.mjs:120:2)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1231.9517

@@ -1,0 +1,46 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:25:00.122Z",
+  "tag": "trace22",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv__FxDDArynWEt",
+    "at": "2026-12-26T15:25:00.346Z",
+    "mode": "trace21",
+    "ok": true,
+    "details": [
+      [
+        "v3-inbox",
+        "63eea5b277e11fea56c9f4b2a2a2d77e247e7d67102b812bd415076c559b35cc",
+        [
+          "not ok 6 - V3-09 real temporary Git worktrees, plan quota and approval release",
+          "  ---",
+          "  duration_ms: 50.72025",
+          "  type: 'test'",
+          "  location: '<QA>/offline-extra/core-bot/tests/v3-inbox.test.mjs:196:1'",
+          "  failureType: 'testCodeFailure'",
+          "  error: |-",
+          "    Command failed: git -c core.hooksPath=/dev/null -C <QA>/offline-extra/temp/core-bot-orch-ziEnfs/Repo worktree add --orphan -q -b check <QA>/offline-extra/temp/c",
+          "    error: unknown option `orphan'",
+          "    usage: git worktree add [-f] [--detach] [--checkout] [--lock [--reason <string>]]",
+          "                            [-b <new-branch>] <path> [<commit-ish>]",
+          "    ",
+          "        -f, --force           checkout <branch> even if already checked out in other worktree",
+          "        -b <branch>           create a new branch",
+          "        -B <branch>           create or reset a branch",
+          "        -d, --detach          detach HEAD at named commit",
+          "        --checkout            populate the new working tree",
+          "        --lock                keep the new working tree locked",
+          "        --reason <string>     reason for locking",
+          "        -q, --quiet           suppress progress reporting",
+          "        --track               set up tracking mode (see git-branch(1))",
+          "        --guess-remote        try to match the new branch name with a remote-tracking branch"
+        ]
+      ]
+    ],
+    "end": "2026-12-26T15:25:00.346Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:25:00.506Z"
+}

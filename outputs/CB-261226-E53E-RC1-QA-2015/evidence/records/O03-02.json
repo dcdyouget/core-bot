@@ -1,0 +1,40 @@
+{
+  "rid": "O03-02",
+  "code": "O03",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M→A",
+  "title": "按任务自动选模和显式选择",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "目标具备经批准的 Codex 和 Antigravity Gemini 测试预设，模拟受限不等价另测。",
+  "action": "分别派发文档、轻量查询、代码排查任务，再明确指定模型或目标主机 Profile。记录目标机实际选择与权限。",
+  "expected": "按可用能力合理选型，显式参数优先。配置无效时明确反馈。不得因选模升级权限或切到未获准供应商。",
+  "required": "目标端预设、实际模型和模式",
+  "basis": "TC-ORCH-03",
+  "module": "任务编排与回执",
+  "fact": "缺可安全触发的真实审批、工具、模型恢复或已交付会话。未执行「按任务自动选模和显式选择」完整步骤。",
+  "paths": [
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/M-verify.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/O03-02.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "目标具备经批准的 Codex 和 Antigravity Gemini 测试预设，模拟受限不等价另测。 分别派发文档、轻量查询、代码排查任务，再明确指定模型或目标主机 Profile。记录目标机实际选择与权限。"
+}

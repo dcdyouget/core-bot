@@ -1,0 +1,103 @@
+{
+  "d": "M",
+  "tag": "secondfiles",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:26:09.840Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv_MQbnvZmnUxNl",
+      "at": "2026-12-26T14:26:12.459Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 21,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 52306,
+      "at": 1798295171471,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [
+        {
+          "code": "EPIPE",
+          "time": 1798295064586
+        },
+        {
+          "code": "EPIPE",
+          "time": 1798295170290
+        }
+      ],
+      "evidence": {
+        "daemon": {
+          "W": 4,
+          "A-in": 6
+        },
+        "files": {
+          "W": {
+            "poll": 55,
+            "added": 258,
+            "identical": 13560,
+            "conflict": 0,
+            "first": 1798295066545,
+            "last": 1798295151256
+          },
+          "A": {
+            "poll": 44,
+            "added": 270,
+            "identical": 10685,
+            "conflict": 0,
+            "first": 1798295100988,
+            "last": 1798295170412
+          }
+        },
+        "at": 1798294847034
+      }
+    },
+    "end": "2026-12-26T14:26:12.459Z"
+  }
+}

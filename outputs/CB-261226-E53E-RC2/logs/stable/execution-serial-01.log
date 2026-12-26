@@ -1,0 +1,33 @@
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=true (554.813667ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=false (552.624458ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=true (526.0145ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=false (397.805292ms)
+✔ V3-11 two callers race one real pending id, stale or elevated bindings fail (347.312167ms)
+✔ V3-10 revoke publish permission while executor finishes (262.878ms)
+✔ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (768.832541ms)
+✔ V3-05/11 shared task edits never authorize a private execution and registrations survive reopen (246.200167ms)
+✔ V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker (1053.431959ms)
+✔ V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker (251.155708ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-execution.test.mjs:473:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ V3-11 only deny and stop remain available on mode drift with the same live bindings (345.650083ms)
+✔ V3-10 lost request before acceptance pauses with a read-only recheck (286.206458ms)
+✔ V3-01/10 unavailable shared event directory preserves local registration and settlement (306.58925ms)
+✔ V3-09/11 an independent caller queues on the same directory and can stop only its pending run (485.182709ms)
+✔ V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full (271.032959ms)
+✔ V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial (204.715958ms)
+✔ RC1-03 remote mode unknown never opens a worker or directs the user to a missing session (178.994458ms)
+✔ RC2 executor checks cold named policy on start and follow, keeping read and stop (260.03275ms)
+✔ RC2 remote authenticated stop can reach creating before a worker is allocated (239.644ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7762.653208

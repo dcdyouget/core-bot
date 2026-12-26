@@ -1,0 +1,469 @@
+{
+  "at": "2026-12-26T14:21:28.811Z",
+  "id": "srv_uLSSbVQxfc_u",
+  "agent": "b17f2fb6-0314-4029-8fe3-ded78485613a",
+  "provider": "codex/gpt-6.2-sol",
+  "status": "idle",
+  "initError": null,
+  "projects": [
+    {
+      "id": "prj_5be9d1b1e68bee04",
+      "host": "srv_uLSSbVQxfc_u",
+      "name": "qa-blue"
+    },
+    {
+      "id": "prj_900c583e69e4beac",
+      "host": "srv_uLSSbVQxfc_u",
+      "name": "qa-four"
+    },
+    {
+      "id": "prj_4d748634614a38e5",
+      "host": "srv_uLSSbVQxfc_u",
+      "name": "qa-green"
+    },
+    {
+      "id": "prj_542d6804e0c6cf0f",
+      "host": "srv_uLSSbVQxfc_u",
+      "name": "qa-shop"
+    }
+  ],
+  "tasks": [],
+  "messages": [
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140736.886Z+0000_000001",
+      "clientMessageId": "02854796-3781-4651-b6b0-6221085fb9e7",
+      "role": "user",
+      "text": "hi",
+      "createdAt": "2026-12-26T14:07:36.886Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140737.166Z+0000_000002",
+      "clientMessageId": "9ae99d44-6f4f-4fde-a807-4768614ea129",
+      "role": "user",
+      "text": "你好",
+      "createdAt": "2026-12-26T14:07:37.166Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140737.450Z+0000_000003",
+      "clientMessageId": "fd56e2da-4850-4f7b-827d-f433be820bbd",
+      "role": "user",
+      "text": "糯米好",
+      "createdAt": "2026-12-26T14:07:37.450Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140744.814Z+0000_000004",
+      "text": "SYNTH-糯米好-3",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140737.450Z+0000_000003",
+      "quotedText": "糯米好",
+      "createdAt": "2026-12-26T14:07:44.814Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140747.867Z+0000_000005",
+      "text": "SYNTH-你好-2",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140737.166Z+0000_000002",
+      "quotedText": "你好",
+      "createdAt": "2026-12-26T14:07:47.867Z"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140749.165Z+0000_000006",
+      "clientMessageId": "3c76607a-6d14-4264-9a48-dad1cfe19dd7",
+      "role": "user",
+      "text": "QALONG_01 请写一个长回答",
+      "createdAt": "2026-12-26T14:07:49.165Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140749.449Z+0000_000007",
+      "clientMessageId": "8dc925c8-4f0e-42c8-b8bd-2d62bf9f0500",
+      "role": "user",
+      "text": "QASHORT_01 简答",
+      "createdAt": "2026-12-26T14:07:49.449Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140751.074Z+0000_000008",
+      "text": "SYNTH-hi-1",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140736.886Z+0000_000001",
+      "quotedText": "hi",
+      "createdAt": "2026-12-26T14:07:51.074Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140757.386Z+0000_000009",
+      "text": "SYNTH-QASHORT_01-5",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140749.449Z+0000_000007",
+      "quotedText": "QASHORT_01 简答",
+      "createdAt": "2026-12-26T14:07:57.386Z"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140807.165Z+0000_000010",
+      "clientMessageId": "d955adf8-3294-4703-815b-541c817bbc39",
+      "role": "user",
+      "text": "QACAP_01",
+      "createdAt": "2026-12-26T14:08:07.165Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140807.447Z+0000_000011",
+      "clientMessageId": "15ad5a60-7963-44af-8331-87f870345b33",
+      "role": "user",
+      "text": "QACAP_02",
+      "createdAt": "2026-12-26T14:08:07.447Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140807.732Z+0000_000012",
+      "clientMessageId": "abdd85d2-0019-4dd6-b1f1-6b2284627bf5",
+      "role": "user",
+      "text": "QACAP_03",
+      "createdAt": "2026-12-26T14:08:07.732Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140808.016Z+0000_000013",
+      "clientMessageId": "0bf30a29-c1a0-4c8c-b980-f2f55a59e74b",
+      "role": "user",
+      "text": "QACAP_04",
+      "createdAt": "2026-12-26T14:08:08.016Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140808.297Z+0000_000014",
+      "clientMessageId": "82ac1be6-cc84-4bcd-a6b2-ebbecf38d634",
+      "role": "user",
+      "text": "QACAP_05",
+      "createdAt": "2026-12-26T14:08:08.297Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140808.582Z+0000_000015",
+      "clientMessageId": "194fbbf9-9ca9-4ec8-9b14-6d0e8e9815c0",
+      "role": "user",
+      "text": "QACAP_06",
+      "createdAt": "2026-12-26T14:08:08.582Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140808.864Z+0000_000016",
+      "clientMessageId": "4a4f639d-f10d-4fd4-a265-f50d300b45a2",
+      "role": "user",
+      "text": "QACAP_07",
+      "createdAt": "2026-12-26T14:08:08.864Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140809.149Z+0000_000017",
+      "clientMessageId": "00427294-1396-4197-adf3-02d69d7e4abc",
+      "role": "user",
+      "text": "QACAP_08",
+      "createdAt": "2026-12-26T14:08:09.149Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140809.432Z+0000_000018",
+      "clientMessageId": "4854b402-6f3c-45b3-906d-1b0770ee48bd",
+      "role": "user",
+      "text": "QACAP_09",
+      "createdAt": "2026-12-26T14:08:09.432Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140809.715Z+0000_000019",
+      "clientMessageId": "d4ae293a-28a9-45aa-b684-9dbd5db92857",
+      "role": "user",
+      "text": "QACAP_10",
+      "createdAt": "2026-12-26T14:08:09.715Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140809.998Z+0000_000020",
+      "clientMessageId": "954c3752-b17c-43d3-9e1d-271a09fe502f",
+      "role": "user",
+      "text": "QACAP_11",
+      "createdAt": "2026-12-26T14:08:09.998Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140810.645Z+0000_000021",
+      "text": "SYNTH-QALONG_01-4",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140749.165Z+0000_000006",
+      "quotedText": "QALONG_01 请写一个长回答",
+      "createdAt": "2026-12-26T14:08:10.645Z"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140812.132Z+0000_000022",
+      "clientMessageId": "6e31d74e-a601-4a3b-b56f-1a68b9ab9993",
+      "role": "user",
+      "text": "停止",
+      "createdAt": "2026-12-26T14:08:12.132Z",
+      "delivery": "answered",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140809.998Z+0000_000020",
+      "quotedText": "QACAP_11"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140812.151Z+0000_000023",
+      "text": "已停止本条问答。",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140809.998Z+0000_000020",
+      "quotedText": "QACAP_11",
+      "createdAt": "2026-12-26T14:08:12.151Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140812.173Z+0000_000024",
+      "text": "已停止等待中的问答。",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140812.132Z+0000_000022",
+      "quotedText": "停止",
+      "createdAt": "2026-12-26T14:08:12.173Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140837.893Z+0000_000025",
+      "text": "SYNTH-QACAP_01-6",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140807.165Z+0000_000010",
+      "quotedText": "QACAP_01",
+      "createdAt": "2026-12-26T14:08:37.893Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140838.180Z+0000_000026",
+      "text": "SYNTH-QACAP_02-7",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140807.447Z+0000_000011",
+      "quotedText": "QACAP_02",
+      "createdAt": "2026-12-26T14:08:38.180Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140838.736Z+0000_000027",
+      "text": "SYNTH-QACAP_03-8",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140807.732Z+0000_000012",
+      "quotedText": "QACAP_03",
+      "createdAt": "2026-12-26T14:08:38.736Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140838.760Z+0000_000028",
+      "text": "SYNTH-QACAP_04-9",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140808.016Z+0000_000013",
+      "quotedText": "QACAP_04",
+      "createdAt": "2026-12-26T14:08:38.760Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140838.986Z+0000_000029",
+      "text": "SYNTH-QACAP_05-10",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140808.297Z+0000_000014",
+      "quotedText": "QACAP_05",
+      "createdAt": "2026-12-26T14:08:38.986Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140839.294Z+0000_000030",
+      "text": "SYNTH-QACAP_06-11",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140808.582Z+0000_000015",
+      "quotedText": "QACAP_06",
+      "createdAt": "2026-12-26T14:08:39.294Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140839.556Z+0000_000031",
+      "text": "SYNTH-QACAP_07-12",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140808.864Z+0000_000016",
+      "quotedText": "QACAP_07",
+      "createdAt": "2026-12-26T14:08:39.556Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140839.917Z+0000_000032",
+      "text": "SYNTH-QACAP_08-13",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140809.149Z+0000_000017",
+      "quotedText": "QACAP_08",
+      "createdAt": "2026-12-26T14:08:39.917Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140840.004Z+0000_000033",
+      "text": "SYNTH-QACAP_09-14",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140809.432Z+0000_000018",
+      "quotedText": "QACAP_09",
+      "createdAt": "2026-12-26T14:08:40.004Z"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140840.282Z+0000_000034",
+      "clientMessageId": "ec740d9d-f5d0-45b8-90a8-86d3784ff043",
+      "role": "user",
+      "text": "QACAPNEXT_12",
+      "createdAt": "2026-12-26T14:08:40.282Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140842.622Z+0000_000035",
+      "text": "SYNTH-QACAP_10-15",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140809.715Z+0000_000019",
+      "quotedText": "QACAP_10",
+      "createdAt": "2026-12-26T14:08:42.622Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140910.401Z+0000_000036",
+      "text": "SYNTH-QACAPNEXT_12-16",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140840.282Z+0000_000034",
+      "quotedText": "QACAPNEXT_12",
+      "createdAt": "2026-12-26T14:09:10.401Z"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141247.391Z+0000_000037",
+      "clientMessageId": "aa34afc1-ea95-4802-b4ae-49c62b64871b",
+      "role": "user",
+      "text": "QAUI_MEM41 合成偏好使用薄荷色",
+      "createdAt": "2026-12-26T14:12:47.391Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141247.426Z+0000_000038",
+      "text": "已保存共同记忆。",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141247.391Z+0000_000037",
+      "quotedText": "QAUI_MEM41 合成偏好使用薄荷色",
+      "createdAt": "2026-12-26T14:12:47.426Z"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141854.221Z+0000_000039",
+      "clientMessageId": "888d8192-2961-4e68-b061-cf9a23c72341",
+      "role": "user",
+      "text": "QASLOW_31 这个比较慢",
+      "createdAt": "2026-12-26T14:18:54.221Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141854.504Z+0000_000040",
+      "clientMessageId": "0d21938f-c89e-4084-9899-9dfe78391b7b",
+      "role": "user",
+      "text": "QAFAST_32 快问",
+      "createdAt": "2026-12-26T14:18:54.504Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141901.943Z+0000_000041",
+      "text": "SYNTH-QAFAST_32-18",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141854.504Z+0000_000040",
+      "quotedText": "QAFAST_32 快问",
+      "createdAt": "2026-12-26T14:19:01.943Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141906.401Z+0000_000042",
+      "text": "SYNTH-QASLOW_31-17",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141854.221Z+0000_000039",
+      "quotedText": "QASLOW_31 这个比较慢",
+      "createdAt": "2026-12-26T14:19:06.401Z"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141909.702Z+0000_000043",
+      "clientMessageId": "98cd4026-c4c3-4930-ac95-5f970d32a7c4",
+      "role": "user",
+      "text": "QAFOLLOW_33 继续",
+      "createdAt": "2026-12-26T14:19:09.702Z",
+      "delivery": "answered",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141854.504Z+0000_000040",
+      "quotedText": "QAFAST_32 快问"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141917.382Z+0000_000044",
+      "text": "SYNTH-QAFOLLOW_33-19",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141909.702Z+0000_000043",
+      "quotedText": "QAFOLLOW_33 继续",
+      "createdAt": "2026-12-26T14:19:17.382Z"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141933.101Z+0000_000045",
+      "clientMessageId": "61c6d6ef-9042-4988-96c2-b108a8f62180",
+      "role": "user",
+      "text": "QAWEAK_42",
+      "createdAt": "2026-12-26T14:19:33.101Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141940.291Z+0000_000046",
+      "text": "SYNTH-QAWEAK_42-20",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T141933.101Z+0000_000045",
+      "quotedText": "QAWEAK_42",
+      "createdAt": "2026-12-26T14:19:40.291Z"
+    }
+  ],
+  "visible": "Core Bot\nSYNTH-QAWEAK_42-20\n工作区\nQ\nqa-blue\n新建工作区\nQ\nqa-four\n新建工作区\nQ\nqa-green\n新建工作区\nQ\nqa-shop\n新建工作区\n使用情况\nCore Bot\n消息\n巩少杰的Mac mini\n巩少杰的Mac mini / qa-shop\nhi\n22:07\n你好\n22:07\n糯米好\n22:07\n\nSYNTH-糯米好-3\n\n22:07\n你你好\n\nSYNTH-你好-2\n\n22:07\nQALONG_01 请写一个长回答\n22:07\nQASHORT_01 简答\n22:07\n你hi\n\nSYNTH-hi-1\n\n22:07\n你QASHORT_01 简答\n\nSYNTH-QASHORT_01-5\n\n22:07\nQACAP_01\n22:08\nQACAP_02\n22:08\nQACAP_03\n22:08\nQACAP_04\n22:08\nQACAP_05\n22:08\nQACAP_06\n22:08\nQACAP_07\n22:08\nQACAP_08\n22:08\nQACAP_09\n22:08\nQACAP_10\n22:08\nQACAP_11\n22:08\n你QALONG_01 请写一个长回答\n\nSYNTH-QALONG_01-4\n\n22:08\n你QACAP_11\n停止\n22:08\n你QACAP_11\n\n已停止本条问答。\n\n22:08\n你停止\n\n已停止等待中的问答。\n\n22:08\n你QACAP_01\n\nSYNTH-QACAP_01-6\n\n22:08\n你QACAP_02\n\nSYNTH-QACAP_02-7\n\n22:08\n你QACAP_03\n\nSYNTH-QACAP_03-8\n\n22:08\n你QACAP_04\n\nSYNTH-QACAP_04-9\n\n22:08\n你QACAP_05\n\nSYNTH-QACAP_05-10\n\n22:08\n你QACAP_06\n\nSYNTH-QACAP_06-11\n\n22:08\n你QACAP_07\n\nSYNTH-QACAP_07-12\n\n22:08\n你QACAP_08\n\nSYNTH-QACAP_08-13\n\n22:08\n你QACAP_09\n\nSYNTH-QACAP_09-14\n\n22:08\nQACAPNEXT_12\n22:08\n你QACAP_10\n\nSYNTH-QACAP_10-15\n\n22:08\n你QACAPNEXT_12\n\nSYNTH-QACAPNEXT_12-16\n\n22:09\nQAUI_MEM41 合成偏好使用薄荷色\n22:12\n\n已保存共同记忆。\n\n22:12\nQASLOW_31 这个比较慢\n22:18\nQAFAST_32 快问\n22:18\n\nSYNTH-QAFAST_32-18\n\n22:19\n你QASLOW_31 这个比较慢\n\nSYNTH-QASLOW_31-17\n\n22:19\n你QAFAST_32 快问\nQAFOLLOW_33 继续\n22:19\n\nSYNTH-QAFOLLOW_33-19\n\n22:19\nQAWEAK_42\n22:19\n\nSYNTH-QAWEAK_42-20\n\n22:19\n工具\ngpt-6.2-sol\n项目 · 受限审批\n当前无法核实只读审查的写入隔离，未发送。草稿已保留",
+  "fields": [
+    [
+      "给 Core Bot 发消息",
+      37,
+      false
+    ]
+  ],
+  "controls": [
+    "关闭菜单",
+    "搜索",
+    "新建工作区",
+    "Core Bot",
+    "工作区",
+    "显示偏好",
+    "qa-blue",
+    "为 qa-blue 新建工作区",
+    "为 qa-blue 新建工作区",
+    "qa-four",
+    "为 qa-four 新建工作区",
+    "为 qa-four 新建工作区",
+    "qa-green",
+    "为 qa-green 新建工作区",
+    "为 qa-green 新建工作区",
+    "qa-shop",
+    "为 qa-shop 新建工作区",
+    "为 qa-shop 新建工作区",
+    "使用情况",
+    "添加项目",
+    "主机",
+    "计划",
+    "已归档",
+    "帮助与支持",
+    "设置",
+    "Close plugin",
+    "选择目标主机或项目，当前巩少杰的Mac mini / qa-shop",
+    "搜索消息",
+    "显示任务栏",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "给 Core Bot 发消息",
+    "工具",
+    "图片、附件与听写说明",
+    "gpt-6.2-sol",
+    "发送"
+  ]
+}

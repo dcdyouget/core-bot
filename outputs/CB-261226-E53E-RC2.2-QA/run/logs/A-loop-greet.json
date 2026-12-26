@@ -1,0 +1,161 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:26:23.376Z",
+  "tag": "loop-greet",
+  "op": "run",
+  "diag": {
+    "len": 0,
+    "ready": false,
+    "err": false
+  },
+  "data": {
+    "device": "A",
+    "port": 19973,
+    "id": "srv_k3TgCDGQ38EO",
+    "root": "/private/tmp/CB-261226-E53E-RC2.2-QA-A.vs5UKO/synthetic-qa22",
+    "at": "2026-12-26T15:26:23.439Z",
+    "mode": "greet",
+    "ok": true,
+    "browser": "Chrome/159.0.8154.113",
+    "actions": [
+      {
+        "at": "2026-12-26T15:26:34.527Z",
+        "phrase": "hi",
+        "sent": true,
+        "clear": true,
+        "focused": true
+      },
+      {
+        "at": "2026-12-26T15:26:34.807Z",
+        "phrase": "你好",
+        "sent": true,
+        "clear": true,
+        "focused": true
+      },
+      {
+        "at": "2026-12-26T15:26:35.075Z",
+        "phrase": "糯米好",
+        "sent": true,
+        "clear": true,
+        "focused": true
+      }
+    ],
+    "screens": [
+      {
+        "file": "/private/tmp/CB-261226-E53E-RC2.2-QA-A.vs5UKO/synthetic-qa22/browser-evidence/c2305626fa67b.jpg",
+        "sha": "68ed9ef8da12d4b9d15a54af870e29b130651a068a37de82c2d466cc3b2a236e",
+        "size": 20555,
+        "stamp": "c2305626fa67b"
+      },
+      {
+        "file": "/private/tmp/CB-261226-E53E-RC2.2-QA-A.vs5UKO/synthetic-qa22/browser-evidence/c2305626fa67c.jpg",
+        "sha": "061e247a40f6e176c565acf9f54fab5fcfd977854257644a3b231b6330ee4a10",
+        "size": 24696,
+        "stamp": "c2305626fa67c"
+      },
+      {
+        "file": "/private/tmp/CB-261226-E53E-RC2.2-QA-A.vs5UKO/synthetic-qa22/browser-evidence/c2305626fa67d.jpg",
+        "sha": "11586e3daad6cf6b2e88384029956ccae5a6035a3acd12b6550f4c709cb57946",
+        "size": 22699,
+        "stamp": "c2305626fa67d"
+      }
+    ],
+    "webOK": true,
+    "visible": "\n工作区\n清除筛选\n没有匹配的工作区\n使用情况\nCore Bot\n消息\n巩少杰的MacBook Air\n自动选择\nhi\n23:26\n你好\n23:26\n糯米好\n23:26\n\nSYNTH-糯米好-3\n\n23:26\n你你好\n\nSYNTH-你好-2\n\n23:26\n你hi\n\nSYNTH-hi-1\n\n23:26\n工具\ngpt-6.3-astra\n只读问答",
+    "summary": [
+      6,
+      0,
+      "2824949d-9902-4c06-a94e-5229211eeccc"
+    ],
+    "records": [
+      [
+        "214c88cf-c5d9-49e0-bea4-0dfcc7d2fe46_20261226T152634.542Z+0000_000001",
+        "hi",
+        "2026-12-26T15:26:34.542Z",
+        "answered",
+        null,
+        [
+          [
+            "214c88cf-c5d9-49e0-bea4-0dfcc7d2fe46_20261226T152649.044Z+0000_000006",
+            "SYNTH-hi-1",
+            "2026-12-26T15:26:49.044Z"
+          ]
+        ]
+      ],
+      [
+        "214c88cf-c5d9-49e0-bea4-0dfcc7d2fe46_20261226T152634.814Z+0000_000002",
+        "你好",
+        "2026-12-26T15:26:34.814Z",
+        "answered",
+        null,
+        [
+          [
+            "214c88cf-c5d9-49e0-bea4-0dfcc7d2fe46_20261226T152645.452Z+0000_000005",
+            "SYNTH-你好-2",
+            "2026-12-26T15:26:45.452Z"
+          ]
+        ]
+      ],
+      [
+        "214c88cf-c5d9-49e0-bea4-0dfcc7d2fe46_20261226T152635.082Z+0000_000003",
+        "糯米好",
+        "2026-12-26T15:26:35.082Z",
+        "answered",
+        null,
+        [
+          [
+            "214c88cf-c5d9-49e0-bea4-0dfcc7d2fe46_20261226T152642.565Z+0000_000004",
+            "SYNTH-糯米好-3",
+            "2026-12-26T15:26:42.565Z"
+          ]
+        ]
+      ]
+    ],
+    "events": [
+      [
+        "2026-12-26T15:26:41.832Z",
+        "hi",
+        "start",
+        1,
+        0
+      ],
+      [
+        "2026-12-26T15:26:41.833Z",
+        "你好",
+        "start",
+        2,
+        0
+      ],
+      [
+        "2026-12-26T15:26:42.043Z",
+        "糯米好",
+        "start",
+        3,
+        0
+      ],
+      [
+        "2026-12-26T15:26:42.545Z",
+        "糯米好",
+        "end",
+        2,
+        0
+      ],
+      [
+        "2026-12-26T15:26:45.434Z",
+        "你好",
+        "end",
+        1,
+        0
+      ],
+      [
+        "2026-12-26T15:26:49.034Z",
+        "hi",
+        "end",
+        0,
+        0
+      ]
+    ]
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:26:56.053Z"
+}

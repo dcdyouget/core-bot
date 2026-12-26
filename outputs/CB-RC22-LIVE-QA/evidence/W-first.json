@@ -1,0 +1,86 @@
+{
+  "d": "W",
+  "id": "srv_F_2LjA89xLVt",
+  "tag": "first",
+  "at": "2026-12-26T15:57:29.400Z",
+  "script": "ask",
+  "digest": "4487618f4638edbb7e58869168ea675d350fcbf1dcf75fed646f5cb2df6d38ed",
+  "terminal": "CB-live-first-W",
+  "data": {
+    "d": "W",
+    "id": "srv_F_2LjA89xLVt",
+    "mode": "ask",
+    "at": "2026-12-26T15:57:18.898Z",
+    "ok": true,
+    "mark": "CBL96EBB68CW",
+    "origin": "http://127.0.0.1:6767",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "idMatched": true,
+    "path": "~\\PaseoPlugins\\CB-live-25c40410e4b8\\core-bot",
+    "loaded": true,
+    "runtime": 66,
+    "runtimeManifest": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+    "status": "running",
+    "links": [
+      {
+        "to": "M",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      },
+      {
+        "to": "A",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      }
+    ],
+    "before": {
+      "primary": true,
+      "provider": "codex/gpt-6.3-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 26,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "state": {
+      "primary": true,
+      "provider": "codex/gpt-6.3-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 26,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "trial": {
+      "marker": "CBL96EBB68CW-H",
+      "clientMessageId": "934ef879-44c1-41e6-8a54-02df322829c3",
+      "at": "2026-12-26T15:57:19.390Z",
+      "mode": "private-no-history",
+      "accepted": "2026-12-26T15:57:19.404Z",
+      "confirm": {
+        "state": "unknown",
+        "same": true,
+        "status": "isolation_or_tools",
+        "expected": false,
+        "exact": false,
+        "characters": 46
+      },
+      "messageCountUnchanged": true
+    },
+    "end": "2026-12-26T15:57:22.304Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:57:35.703Z"
+}

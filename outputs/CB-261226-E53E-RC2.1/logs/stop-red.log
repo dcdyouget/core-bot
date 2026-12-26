@@ -1,0 +1,213 @@
+✖ RC2.1 stop acknowledgement tracks the same run: canceled first (113.662625ms)
+✖ RC2.1 stop acknowledgement tracks the same run: cancel then lost ACK (79.684167ms)
+✖ RC2.1 stop acknowledgement tracks the same run: completed (96.845583ms)
+✖ RC2.1 stop acknowledgement tracks the same run: failed (89.687125ms)
+✖ RC2.1 stop acknowledgement tracks the same run: run (64.217333ms)
+✖ RC2.1 stop acknowledgement tracks the same run: attempt (63.728708ms)
+✖ RC2.1 stop acknowledgement tracks the same run: worker (73.691083ms)
+✖ RC2.1 stop acknowledgement tracks the same run: permission (64.101417ms)
+✖ RC2.1 stop acknowledgement tracks the same run: unconfirmed (62.062958ms)
+✖ RC2.1 stop acknowledgement tracks the same run: transport (64.057917ms)
+✖ RC2.1 stop acknowledgement tracks the same run: ownership (66.786667ms)
+✖ RC2.1 cross-host stop honors a committed cancellation without duplicate delivery (73.649584ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 0
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1018.105917
+
+✖ failing tests:
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: canceled first (113.662625ms)
+  AssertionError [ERR_ASSERTION]: {"ack":"暂时无法停止该会话。","trace":[["执行已停止",true],["用户取消了任务",false]]}
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:757:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '暂时无法停止该会话。',
+    expected: /本轮已停止/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: cancel then lost ACK (79.684167ms)
+  AssertionError [ERR_ASSERTION]: {"ack":"暂时无法停止该会话。","trace":[["执行已停止",true]]}
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:757:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '暂时无法停止该会话。',
+    expected: /本轮已停止/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: completed (96.845583ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /本轮已完成/. Input:
+  
+  '暂时无法停止该会话。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:758:39)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '暂时无法停止该会话。',
+    expected: /本轮已完成/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: failed (89.687125ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /本轮执行失败/. Input:
+  
+  '暂时无法停止该会话。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:759:35)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '暂时无法停止该会话。',
+    expected: /本轮执行失败/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: run (64.217333ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /轮次.*变化/. Input:
+  
+  '暂时无法停止该会话。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:760:61)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '暂时无法停止该会话。',
+    expected: /轮次.*变化/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: attempt (63.728708ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /轮次.*变化/. Input:
+  
+  '暂时无法停止该会话。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:760:61)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '暂时无法停止该会话。',
+    expected: /轮次.*变化/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: worker (73.691083ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /轮次.*变化/. Input:
+  
+  '暂时无法停止该会话。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:760:61)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '暂时无法停止该会话。',
+    expected: /轮次.*变化/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: permission (64.101417ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /等待.*确认|尚未确认/. Input:
+  
+  '暂时无法停止该会话。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:763:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '暂时无法停止该会话。',
+    expected: /等待.*确认|尚未确认/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: unconfirmed (62.062958ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /等待.*确认|尚未确认/. Input:
+  
+  '已提交停止请求。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:763:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '已提交停止请求。',
+    expected: /等待.*确认|尚未确认/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: transport (64.057917ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /等待.*确认|尚未确认/. Input:
+  
+  '暂时无法停止该会话。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:763:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '暂时无法停止该会话。',
+    expected: /等待.*确认|尚未确认/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: ownership (66.786667ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /未能.*停止.*归属|权限/. Input:
+  
+  '暂时无法停止该会话。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:761:38)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '暂时无法停止该会话。',
+    expected: /未能.*停止.*归属|权限/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/v3-execution.test.mjs:766:1
+✖ RC2.1 cross-host stop honors a committed cancellation without duplicate delivery (73.649584ms)
+  Error: 操作未确认
+      at ExecutionRegistry.perform (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/server/execution-registry.ts:381:27)
+      at async MemoryLinks.receiveExecution (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/server/memory-sync.ts:323:20)
+      at async MemoryLinks.execution (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/server/memory-sync.ts:313:33)
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/v3-execution.test.mjs:779:36)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

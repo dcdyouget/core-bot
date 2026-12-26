@@ -1,0 +1,281 @@
+{
+  "d": "M",
+  "tag": "rrMA2",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:31:26.009Z",
+    "mode": "i1",
+    "ok": true,
+    "first": {
+      "at": "2026-12-26T14:31:26.045Z",
+      "text": "请只运行 node qa-hold.mjs CBXMAXMA2 5 ，返回 HOST 与 MARKER 和 DONE-CBXMAXMA2，范围限该测试目录。",
+      "uuid": "18a5d4dc-4459-4c60-8e4b-b6490fad41a5",
+      "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143126.031Z+0000_000351",
+      "state": "queued"
+    },
+    "markers": [
+      "CBXMAXMA2",
+      "CBXAMXMA2",
+      "CBXMMYMA2"
+    ],
+    "second": {
+      "at": "2026-12-26T14:31:29.660Z",
+      "text": "请只运行 node qa-hold.mjs CBXMMYMA2 5 ，返回 HOST 与 MARKER 和 DONE-CBXMMYMA2，范围限该测试目录。",
+      "uuid": "9b4d0704-4c18-4642-8e32-ad84a8996bdf",
+      "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143129.648Z+0000_000352",
+      "state": "queued"
+    },
+    "pre": [
+      [
+        "task_3e527e2f-d24e-42be-b5ec-f69990faccc9",
+        "queued",
+        "task_3e527e2f-d24e-42be-b5ec-f69990faccc9",
+        null,
+        "2026-12-26T14:31:29.660Z",
+        "s CBXMMYMA2 5 "
+      ],
+      [
+        "task_3599707b-0f12-47da-a067-cfc1a925a581",
+        "running",
+        "task_3599707b-0f12-47da-a067-cfc1a925a581",
+        "3891dd9e-2c0a-4f39-bfcc-1cf7770ed614",
+        "2026-12-26T14:31:26.341Z",
+        "s CBXAMXMA2 5 "
+      ]
+    ],
+    "cancel": {
+      "at": "2026-12-26T14:31:30.032Z",
+      "text": "停止",
+      "uuid": "6a1f3634-7f8b-4db1-bf52-19f6b46038ca",
+      "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143130.023Z+0000_000353",
+      "state": "queued"
+    },
+    "stop": {
+      "at": "2026-12-26T14:31:32.653Z",
+      "text": "停止",
+      "uuid": "82ea9c4c-f8eb-4b1a-aee2-9d7ae82b70b8",
+      "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143132.639Z+0000_000356",
+      "state": "queued"
+    },
+    "observed": {
+      "at": "2026-12-26T14:31:35.270Z",
+      "messages": [
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143130.023Z+0000_000353",
+          "r": "user",
+          "t": "停止",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143129.648Z+0000_000352",
+          "key": "6a1f3634-7f8b-4db1-bf52-19f6b46038ca",
+          "state": "answered",
+          "at": "2026-12-26T14:31:30.023Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143130.037Z+0000_000354",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143129.648Z+0000_000352",
+          "task": "task_3e527e2f-d24e-42be-b5ec-f69990faccc9",
+          "at": "2026-12-26T14:31:30.037Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143130.059Z+0000_000355",
+          "r": "bot",
+          "t": "已提交停止请求。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143130.023Z+0000_000353",
+          "at": "2026-12-26T14:31:30.059Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143132.639Z+0000_000356",
+          "r": "user",
+          "t": "停止",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143126.031Z+0000_000351",
+          "key": "82ea9c4c-f8eb-4b1a-aee2-9d7ae82b70b8",
+          "state": "answered",
+          "task": "task_f0d701fa-18d0-45f0-ada6-55e2c32a0cf1",
+          "at": "2026-12-26T14:31:32.639Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143132.777Z+0000_000242",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143126.031Z+0000_000351",
+          "at": "2026-12-26T14:31:32.777Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143132.903Z+0000_000243",
+          "r": "user",
+          "t": "停止",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143126.270Z+0000_000237",
+          "at": "2026-12-26T14:31:32.903Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143133.057Z+0000_000358",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143126.270Z+0000_000237",
+          "task": "task_3599707b-0f12-47da-a067-cfc1a925a581",
+          "at": "2026-12-26T14:31:33.057Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143133.277Z+0000_000244",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143132.903Z+0000_000243",
+          "at": "2026-12-26T14:31:33.277Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_3599707b-0f12-47da-a067-cfc1a925a581",
+          "t": "请只运行 node qa-hold.mjs CBXAMXMA2 5 ，返回 HOST 与 MARKER 和 DONE-CBXAMXMA2，范围限该测试目录。",
+          "source": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143126.270Z+0000_000237",
+          "roundSource": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143126.270Z+0000_000237",
+          "job": "3599707b-0f12-47da-a067-cfc1a925a581",
+          "origin": "srv_L7dJQtPS7wQ4",
+          "target": "srv_MQbnvZmnUxNl",
+          "publisher": "executor",
+          "run": "task_3599707b-0f12-47da-a067-cfc1a925a581",
+          "turn": "codex-turn-0304e406-5d27-4884-929d-73a00e895a72-0",
+          "worker": "3891dd9e-2c0a-4f39-bfcc-1cf7770ed614",
+          "project": "prj_504a26e83a8bff2f",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_3599707b-0f12-47da-a067-cfc1a925a581",
+              "canceled",
+              "codex-turn-0304e406-5d27-4884-929d-73a00e895a72-0",
+              "2026-12-26T14:31:33.068Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T14:31:26.341Z",
+          "updated": "2026-12-26T14:31:33.068Z",
+          "agent": {
+            "id": "3891dd9e-2c0a-4f39-bfcc-1cf7770ed614",
+            "name": "qa-shop · 请只运行 node qa-hold.mjs CBXAMXMA2 5 ，返回 HOST 与",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "0600913212ab10b50c1d4c08d5b830f438d42d5e30c511f7e314d4b750755554"
+          },
+          "events": [
+            [
+              "2026-12-26T14:31:33.042Z",
+              "codex-turn-0304e406-5d27-4884-929d-73a00e895a72-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "task_3e527e2f-d24e-42be-b5ec-f69990faccc9",
+          "t": "请只运行 node qa-hold.mjs CBXMMYMA2 5 ，返回 HOST 与 MARKER 和 DONE-CBXMMYMA2，范围限该测试目录。",
+          "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143129.648Z+0000_000352",
+          "roundSource": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143129.648Z+0000_000352",
+          "job": "3e527e2f-d24e-42be-b5ec-f69990faccc9",
+          "origin": "srv_MQbnvZmnUxNl",
+          "target": "srv_MQbnvZmnUxNl",
+          "run": "task_3e527e2f-d24e-42be-b5ec-f69990faccc9",
+          "project": "prj_504a26e83a8bff2f",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "用户取消了任务",
+          "summary": "",
+          "results": [
+            [
+              "task_3e527e2f-d24e-42be-b5ec-f69990faccc9",
+              "canceled",
+              null,
+              "2026-12-26T14:31:30.054Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T14:31:29.660Z",
+          "updated": "2026-12-26T14:31:30.054Z",
+          "events": []
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "5f80aa82669b4bd3fb809de232e890a42010439b92c97f395f3adfeb5916bfcc",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "edc76cad7284f6c2bd80ae3601a8f6822650189189b26e53f9db1c76bfdadeec",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "b368133aad99cc14fab1a67eb5b02e970127ec9f67b1408420de5e32c0374db4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "235f4bef2eb11f36f08207ce1570a1ae8e8ba38e7cba2abba9e910508a66f3d4",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 44
+    },
+    "msg": [
+      {
+        "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143130.023Z+0000_000353",
+        "r": "user",
+        "t": "停止",
+        "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143129.648Z+0000_000352",
+        "key": "6a1f3634-7f8b-4db1-bf52-19f6b46038ca",
+        "state": "answered",
+        "at": "2026-12-26T14:31:30.023Z"
+      },
+      {
+        "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143130.037Z+0000_000354",
+        "r": "bot",
+        "t": "任务已停止。",
+        "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143129.648Z+0000_000352",
+        "task": "task_3e527e2f-d24e-42be-b5ec-f69990faccc9",
+        "at": "2026-12-26T14:31:30.037Z"
+      },
+      {
+        "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143130.059Z+0000_000355",
+        "r": "bot",
+        "t": "已提交停止请求。",
+        "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143130.023Z+0000_000353",
+        "at": "2026-12-26T14:31:30.059Z"
+      },
+      {
+        "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143132.639Z+0000_000356",
+        "r": "user",
+        "t": "停止",
+        "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143126.031Z+0000_000351",
+        "key": "82ea9c4c-f8eb-4b1a-aee2-9d7ae82b70b8",
+        "state": "answered",
+        "task": "task_f0d701fa-18d0-45f0-ada6-55e2c32a0cf1",
+        "at": "2026-12-26T14:31:32.639Z"
+      },
+      {
+        "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143132.777Z+0000_000242",
+        "r": "bot",
+        "t": "任务已停止。",
+        "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143126.031Z+0000_000351",
+        "at": "2026-12-26T14:31:32.777Z"
+      },
+      {
+        "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143132.872Z+0000_000357",
+        "r": "bot",
+        "t": "任务已停止。",
+        "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143132.639Z+0000_000356",
+        "at": "2026-12-26T14:31:32.872Z"
+      }
+    ],
+    "end": "2026-12-26T14:31:35.275Z"
+  }
+}

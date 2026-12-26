@@ -1,0 +1,135 @@
+{
+  "d": "M",
+  "tag": "checkSlash",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:13:47.316Z",
+    "mode": "audit",
+    "ok": true,
+    "stats": {
+      "when": "2026-12-26T15:13:47.334Z",
+      "tasks": {
+        "canceled": 56
+      },
+      "decisions": 0,
+      "jobs": [],
+      "total": 775
+    },
+    "matched": [
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150841.884Z+0000_000213",
+        "answered",
+        "QASLASHM_99 合成短问",
+        null,
+        [
+          [
+            "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150842.169Z+0000_000217",
+            "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。"
+          ]
+        ],
+        []
+      ],
+      [
+        "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T150848.364Z+0000_000166",
+        null,
+        "QASLASHA_99 合成短问",
+        null,
+        [
+          [
+            "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T150848.685Z+0000_000167",
+            "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。"
+          ]
+        ],
+        []
+      ],
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151338.121Z+0000_000297",
+        "answered",
+        "QASLASHM_99 合成短问",
+        null,
+        [
+          [
+            "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151338.399Z+0000_000298",
+            "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。"
+          ]
+        ],
+        []
+      ]
+    ],
+    "events": [
+      [
+        "qa-blue",
+        "53d5d5230bd267275f59ed6f80a2995694b258e4f84388bb62cf7ec5bffbc471",
+        []
+      ],
+      [
+        "qa-four",
+        "92d005a7a9eedfc433b8ebd783f5846c263761ad68825b3f526224f9c605118e",
+        []
+      ],
+      [
+        "qa-green",
+        "5bb4e3a38ef4dea1d8c8de5d87ccd206651c69b51c6ef9059c79bfffcf79efa4",
+        []
+      ],
+      [
+        "qa-shop",
+        "a1cb6519c563f3539bec16c132d5074556c5435ee3c95fe52ea52d3c0a277aae",
+        []
+      ]
+    ],
+    "active": {
+      "self": "srv__fcE_WBan4tg",
+      "at": "2026-12-26T15:13:47.350Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_6f39d66fa053d74f",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_e8bdfb270a5b658d",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_6f5960b3fae03170",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_d833fbc6bccd8721",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 56,
+      "approvals": 0,
+      "chat": true
+    },
+    "grants": "",
+    "end": "2026-12-26T15:13:47.351Z"
+  }
+}

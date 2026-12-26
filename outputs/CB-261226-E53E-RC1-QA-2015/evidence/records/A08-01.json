@@ -1,0 +1,42 @@
+{
+  "rid": "A08-01",
+  "code": "A08",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "保护目录、永久任务和活跃会话",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "准备保留会话、工作树、待交付、正在运行、后台清单未知和归属不明对象。",
+  "action": "推进超过设置时间，分别执行自动扫描、进程重建和显式归档检查。",
+  "expected": "自动策略不处理受保护对象。合法归档也只涉及会话，项目文件、工作区、任务结果及相应链接保留。",
+  "required": "保护原因、归档清单、磁盘文件对照",
+  "basis": "QA2-N8",
+  "module": "审批与归档",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "8 个样本自动及重建只归档闲置项。显式归档拦截运行、忙碌和归属不明项。摘要、链接及标记文件摘要保留。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/decisions.log",
+    "evidence/simulation/cases06.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    24,
+    134,
+    205
+  ],
+  "ts": "2026-12-26T12:22:56.471Z",
+  "ref": "evidence/records/A08-01.json",
+  "assigned": "审批与归档 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:56 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "准备保留会话、工作树、待交付、正在运行、后台清单未知和归属不明对象。 推进超过设置时间，分别执行自动扫描、进程重建和显式归档检查。"
+}

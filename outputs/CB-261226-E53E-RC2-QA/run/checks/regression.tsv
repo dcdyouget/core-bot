@@ -1,0 +1,13 @@
+﻿历史编号	结论	备注	本轮证据
+CB-01	已修，限副本	H07。三平台各 14 项身份丢失、改名、历史保护与恢复续号通过。无实机断电推论。	run/auto/single-v3-identity-loss-1.log
+CB-04	已修，限模拟	U08。卡片迟到、并发和重载等 6 项通过。真实审批及全部编辑边界缺证。	run/auto/single-v3-card-delivery-1.log
+CB-03	旧提权归因误判，业务仍现	C04、A09、Q08、I04。9 条阻塞任务无 Worker。真实工具只读与新摘要任务的 ID 仍需复测。	run/checks/readonly.tsv
+CB-02	已修，限组件与副本	A05。16 项验证合法改名与错误归属拒绝，三机已执行。真实双端归档图形切换未核全。	run/auto/single-v3-archive-entry-1.log
+CB-05	重复终答归因误判	I07。回执重试多次，恢复后按键仅一条。真实业务 24 组不据此关闭。	run/checks/maintenance.json
+RC1-01	本轮未复现，关闭证据不足	I01。六方向各三轮的主任务均 canceled，未报成功。缺 START 后及真实成功对照。B01 另案。	run/checks/rc1-01.tsv
+RC1-02	标识已完整，关闭证据不足	I02。三机默认均为 provider/model，A 初始无项目。未获真实答复。	run/logs/A-resetcycle.json
+RC1-03	专项通过，真机证据不足	I03。原受限模式未知分支未原样触发。拒绝授权的样本不能代替。	run/auto/single-rc2-terminal-1.log
+RC1-04	仍现	I04。保留安全拒绝。只读审查、顾问和委员会业务未恢复。	tickets/RC2-UR02.md
+RC1-05	本轮通过，限 M	I05。默认全量、串行、V3、inbox、history 均各 4 轮，未复现 ENOTEMPTY。保留上轮首败。	run/checks/automation.tsv
+RC1-06	证据不足	I06。Air 有离线、重连与重载样本，缺监听释放回基线的完整轨迹。	run/logs/A-resetcycle.json
+RC1-07	仍现，优化	I07。单键重试成本见 UX02。	tickets/RC2-UX02.md

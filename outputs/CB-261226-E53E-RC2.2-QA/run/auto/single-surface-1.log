@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Escape reaches a focused input in capture phase but leaves modal and composition keys alone
+ok 1 - Escape reaches a focused input in capture phase but leaves modal and composition keys alone
+  ---
+  duration_ms: 0.374166
+  type: 'test'
+  ...
+# Subtest: panel is opt-in, remembers width and expansion per host, and resets independently
+ok 2 - panel is opt-in, remembers width and expansion per host, and resets independently
+  ---
+  duration_ms: 0.103958
+  type: 'test'
+  ...
+# Subtest: composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone
+ok 3 - composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone
+  ---
+  duration_ms: 0.218583
+  type: 'test'
+  ...
+# Subtest: RC2 binary paste is intercepted on the custom field without eating text paste
+ok 4 - RC2 binary paste is intercepted on the custom field without eating text paste
+  ---
+  duration_ms: 0.112
+  type: 'test'
+  ...
+# Subtest: RC2.1 missing suffix and oversized normalized PNG refuse without replacing the draft
+ok 5 - RC2.1 missing suffix and oversized normalized PNG refuse without replacing the draft
+  ---
+  duration_ms: 1.770208
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 106.096166

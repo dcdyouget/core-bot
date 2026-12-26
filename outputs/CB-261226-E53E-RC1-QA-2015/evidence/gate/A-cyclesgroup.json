@@ -1,0 +1,221 @@
+{
+  "d": "A",
+  "id": "srv_oj9wenQO_lYT",
+  "initial": {
+    "at": "2026-12-26T12:26:11.952Z",
+    "peers": [],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": null,
+    "messages": 0,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 0,
+    "unavailable": [],
+    "settings": false,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "M",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 0
+  },
+  "op": "add",
+  "actions": [
+    [
+      "W",
+      null,
+      "connecting"
+    ],
+    [
+      "M",
+      null,
+      "connecting"
+    ],
+    [
+      "reload",
+      "2026-12-26T12:26:14.538Z",
+      "running"
+    ]
+  ],
+  "c": [
+    {
+      "at": "2026-12-26T12:26:15.805Z",
+      "peers": [
+        [
+          "unknown",
+          "connecting"
+        ],
+        [
+          "M",
+          "online"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": null,
+      "messages": 0,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 0,
+      "unavailable": [
+        {
+          "label": "RC1-W",
+          "reason": "连接中"
+        }
+      ],
+      "settings": false,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "M",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 0
+    },
+    {
+      "at": "2026-12-26T12:26:19.417Z",
+      "peers": [
+        [
+          "unknown",
+          "connecting"
+        ],
+        [
+          "M",
+          "online"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": null,
+      "messages": 0,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 0,
+      "unavailable": [
+        {
+          "label": "RC1-W",
+          "reason": "连接中"
+        }
+      ],
+      "settings": false,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "M",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 0
+    },
+    {
+      "at": "2026-12-26T12:26:23.023Z",
+      "peers": [
+        [
+          "unknown",
+          "connecting"
+        ],
+        [
+          "M",
+          "online"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": null,
+      "messages": 0,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 0,
+      "unavailable": [
+        {
+          "label": "RC1-W",
+          "reason": "连接中"
+        }
+      ],
+      "settings": false,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "M",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 0
+    }
+  ],
+  "mode": "WMA",
+  "net": {
+    "before": {
+      "daemon": {},
+      "files": {
+        "M": {
+          "poll": 33,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798287932076,
+          "last": 1798287970777
+        }
+      },
+      "at": 1798287898378
+    },
+    "after": {
+      "daemon": {
+        "M": 2
+      },
+      "files": {
+        "M": {
+          "poll": 42,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798287932076,
+          "last": 1798287981334
+        }
+      },
+      "at": 1798287898378
+    },
+    "errors": []
+  },
+  "status": "running"
+}

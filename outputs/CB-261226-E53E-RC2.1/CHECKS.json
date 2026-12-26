@@ -1,0 +1,70 @@
+[
+  {
+    "name": "RC2 冻结 ZIP、105 个源文件、64 个运行文件及 5 个新增路径逐项核对",
+    "status": "passed"
+  },
+  {
+    "name": "RC1、RC2 交付清单及 9 份 QA 引用材料复核",
+    "status": "passed"
+  },
+  {
+    "name": "根目录、开发副本、ZIP 解压内容对齐，依赖锁未变，逆向补丁预检通过",
+    "status": "passed"
+  },
+  {
+    "name": "Z01 类型、增量与根目录差异检查",
+    "status": "passed"
+  },
+  {
+    "name": "Z02 全量 30 文件 444 项，并行、串行、解压复验各 444 项通过",
+    "status": "passed"
+  },
+  {
+    "name": "Z03 专项覆盖 V3 92 项、QA2 与编排串行 145 项、边界与记忆 27 项",
+    "status": "passed"
+  },
+  {
+    "name": "冻结及解压后核心回归各 135 项，计数与全量重叠",
+    "status": "passed"
+  },
+  {
+    "name": "B02 正式私有存储配置、故障注入、并行计划和旧记录升级测试（模拟宿主）",
+    "status": "passed"
+  },
+  {
+    "name": "停止竞态、未提交忙锁、跨机丢回执、轮次变更与审批保护（模拟）",
+    "status": "passed"
+  },
+  {
+    "name": "远程新任务选模、同键去重与本机普通问答（模拟）",
+    "status": "passed"
+  },
+  {
+    "name": "附件草稿、回执恢复、拒绝分支、听写确认及输入互斥（模拟）",
+    "status": "passed"
+  },
+  {
+    "name": "macOS 真实 Codex CLI 0.177.1，空账号就绪判断及只读握手，UTF-8 与 PNG 回环收件各一次",
+    "status": "passed"
+  },
+  {
+    "name": "实验性独立 Chromium 脚本复跑不稳定，完整浏览器到 CLI 联测未通过",
+    "status": "failed"
+  },
+  {
+    "name": "官方 Web 文件选择、系统剪贴板与 JPEG 经转码后全链路，待独立 QA",
+    "status": "untested"
+  },
+  {
+    "name": "W/M/A 真机、跨机授权和真实模型生成，待独立 QA",
+    "status": "untested"
+  },
+  {
+    "name": "手机系统听写与输入法，待独立 QA",
+    "status": "untested"
+  },
+  {
+    "name": "原生移动端附件未提供，无法证明禁写的项目只读路径仍停用",
+    "status": "blocked"
+  }
+]

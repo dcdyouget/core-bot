@@ -1,0 +1,35 @@
+✔ the receiving entry loads without a local node_modules or the optional dialer (189.627375ms)
+✔ native client modules contain no HTML, DOM access or node imports (32.830833ms)
+✔ offline V1 additions rebase on V3, older edits and tombstones survive replay and restart (49.787708ms)
+✔ simultaneous V2 compaction and same-time conflicting writes converge regardless of merge order (59.078416ms)
+✔ 32 nodes converge by neighbor exchanges with pagination and duplicate delivery (452.214458ms)
+✔ a mixed or interrupted snapshot is never committed as a full checkpoint (44.4975ms)
+✔ history folding, torn tail repair, and refusal to overwrite a broken checkpoint (247.269042ms)
+✔ legacy logs stay readable, forgotten rows do not come back after a restart (3.740042ms)
+✔ encrypted, pinned links reject third parties, wrong keys and replayed responses (18.478042ms)
+✔ tools keep same-named projects separate across hosts and only inject relevant facts (18.365667ms)
+✔ tools deduplicate exact notes, suggest similar notes and check revisions on merge, edit and forget (21.195833ms)
+✔ interrupted multi-page push cannot publish a partial version, retry starts cleanly (82.901708ms)
+✔ old stage transcripts remain readable locally but are never paired automatically (11.647375ms)
+✔ Paseo availability pauses all dialing, reconnect exchanges local changes and closes the old link (1130.297792ms)
+✔ launch selects the exact project before bounding memories and work results (76.278958ms)
+✔ memory guards reject embedded credentials in notes, topics, results and merges (16.052833ms)
+✔ a write on every continuation still publishes one whole snapshot and catches up next pass (60.307583ms)
+✔ negotiated pull and push stay atomic on disconnect and keep encrypted packets bounded (45.162375ms)
+✔ new senders negotiate larger pushes but fall back safely with old receivers (12.88175ms)
+✔ retrieval handles inflections, paraphrases and multilingual developer vocabulary (25.721083ms)
+✔ rare terms and query coverage outrank boilerplate and short fragments (16.437916ms)
+✔ two identifier hops recover a bridge without crossing targets or leaking filtered kinds (19.253084ms)
+✔ memory tool filters by UTC date/time, kind, target and limit before ranking (5.9665ms)
+✔ near-duplicate results request review within the same scope and support distinct (14.796041ms)
+✔ encrypted pages honor the wire cap and report completion to passive monitors (45.794541ms)
+✔ three local chats can send concurrently, relay links and quote across devices without replay (10.766083ms)
+✔ chat sync is opt-in, resumes after a partial page and skips unaccepted prompts (4.250959ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2628.27625

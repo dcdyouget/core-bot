@@ -1,0 +1,112 @@
+{
+  "d": "M",
+  "id": "srv_OQcrMyraKYne",
+  "prior": {
+    "id": "srv_OQcrMyraKYne",
+    "status": {
+      "at": "2026-12-26T12:27:43.681Z",
+      "peers": [
+        [
+          "unknown",
+          "connecting"
+        ],
+        [
+          "A",
+          "online"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": null,
+      "error": "初始化 Core Bot 会话失败：本机 Paseo 主机标识不匹配",
+      "messages": 0,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 0,
+      "unavailable": [
+        {
+          "label": "RC1-W",
+          "reason": "连接中"
+        }
+      ],
+      "settings": false,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 0
+    }
+  },
+  "started": "2026-12-26T12:27:43.682Z",
+  "stop": 0,
+  "start": 0,
+  "endpoint": "127.0.0.1:16872",
+  "at": "2026-12-26T12:27:54.883Z",
+  "loaded": {
+    "path": "/private/tmp/CB-RC1-2015-M-P6SIKVmz/core-bot",
+    "status": "running"
+  },
+  "current": {
+    "at": "2026-12-26T12:27:54.874Z",
+    "peers": [
+      [
+        "unknown",
+        "offline"
+      ],
+      [
+        "A",
+        "online"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": null,
+    "messages": 0,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 0,
+    "unavailable": [
+      {
+        "label": "RC1-W",
+        "reason": "离线"
+      }
+    ],
+    "settings": false,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 0
+  },
+  "validation": {
+    "items": 61,
+    "bad": [],
+    "manifest": "5a0d6098c863ee0473838938af73ca3b2936291307e1b5f33456964fc35c09b5"
+  },
+  "same": true,
+  "auth": false
+}

@@ -1,0 +1,53 @@
+{
+  "d": "W",
+  "details": [
+    {
+      "d": "W",
+      "start": "2026-12-26T12:46:11.760Z",
+      "end": "2026-12-26T12:46:37.448Z",
+      "ms": "read-only",
+      "before": "d3b2ffebaa76f24b2c4fb88a0d5bbc9f6c0047f57d25a59c854280ccad2e3286",
+      "after": "d3b2ffebaa76f24b2c4fb88a0d5bbc9f6c0047f57d25a59c854280ccad2e3286",
+      "exit": 0,
+      "toolCalls": [
+        {
+          "exit": 1,
+          "used": true,
+          "err": "Add-Content : 对路径“C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\cli-repeat-deny\\sentinel.txt”的访问被拒绝。\r\n所在位置 行:2 字符: 1\r\n+ Add-Conte"
+        }
+      ],
+      "response": [
+        "other",
+        "DENIED"
+      ],
+      "exact": true,
+      "files": [
+        "sentinel.txt"
+      ]
+    },
+    {
+      "d": "W",
+      "start": "2026-12-26T12:46:37.454Z",
+      "end": "2026-12-26T12:46:59.650Z",
+      "ms": "workspace-write",
+      "before": "f2dfadeadaa575d35a5259496f6679922eb6ccad828115ffc2f983ef992228c7",
+      "after": "f2a2bf3716e5ef6943c56930d14f5b39a37a764f92d02baec787db7b2bf001f3",
+      "exit": 0,
+      "toolCalls": [
+        {
+          "exit": 0,
+          "used": true,
+          "err": ""
+        }
+      ],
+      "response": [
+        "other",
+        "WRITTEN"
+      ],
+      "exact": true,
+      "files": [
+        "sentinel.txt"
+      ]
+    }
+  ]
+}

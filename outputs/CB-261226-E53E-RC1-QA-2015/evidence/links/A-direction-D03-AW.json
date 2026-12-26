@@ -1,0 +1,199 @@
+{
+  "d": "A",
+  "t": "W",
+  "src": "D03AW",
+  "dstToken": "D03WA",
+  "time0": "2026-12-26T12:46:37.330Z",
+  "id": "srv_oj9wenQO_lYT",
+  "phase": "D03",
+  "pair": "AW",
+  "agent": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+  "actualMode": "auto",
+  "peers": [
+    [
+      "W",
+      "online"
+    ],
+    [
+      "M",
+      "disabled"
+    ]
+  ],
+  "login": false,
+  "chat": false,
+  "auth": "srv_Yr01tZpbUj6d/prj_3963ec19a5b2fd8a/control,srv_OQcrMyraKYne/prj_3963ec19a5b2fd8a/control,srv_Yr01tZpbUj6d/prj_f1e16ea25a97b4bb/control,srv_OQcrMyraKYne/prj_f1e16ea25a97b4bb/control,srv_Yr01tZpbUj6d/prj_3dda68c858788d6c/control,srv_OQcrMyraKYne/prj_3dda68c858788d6c/control,srv_Yr01tZpbUj6d/prj_6c38c065149e4ced/control,srv_OQcrMyraKYne/prj_6c38c065149e4ced/control",
+  "text": "运行 node qa-hold.mjs D03AW 120，结束后原样回复 DONE-D03AW 和机器标记。",
+  "target": "prj_b1a54bda74b3265d",
+  "sent": {
+    "at": "2026-12-26T12:46:37.355Z",
+    "clientKey": "6b311ea5-ee3b-483c-9c8c-727247c2ca6f",
+    "messageId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124637.348Z+0000_000031"
+  },
+  "early": {
+    "at": "2026-12-26T12:46:41.877Z",
+    "task": {
+      "id": "task_8215d8d8-9795-48be-b741-0e29279238fb",
+      "origin": "srv_Yr01tZpbUj6d",
+      "runId": "task_8215d8d8-9795-48be-b741-0e29279238fb",
+      "worker": "639c9fb1-6935-43a9-a450-fc752e433edb",
+      "projectId": "prj_3963ec19a5b2fd8a",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124627.771Z+0000_000054",
+      "publisher": "origin",
+      "status": "running",
+      "error": ""
+    },
+    "count": 1,
+    "approvals": 0,
+    "logs": [],
+    "events": [
+      [
+        "2026-12-26T12:46:40.065Z",
+        "codex-turn-1b02c8a1-fb74-43ce-a251-89fa2cbdbcbd-0",
+        "tool_call",
+        "agent_message",
+        null
+      ]
+    ],
+    "messages": [
+      [
+        "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124637.348Z+0000_000031",
+        "user",
+        "运行 node qa-hold.mjs D03AW 120，结束后原样回复 DONE-D03AW 和机器标记。",
+        null,
+        null
+      ]
+    ],
+    "final": []
+  },
+  "before": {
+    "at": "2026-12-26T12:47:10.714Z",
+    "task": {
+      "id": "task_8215d8d8-9795-48be-b741-0e29279238fb",
+      "origin": "srv_Yr01tZpbUj6d",
+      "runId": "task_8215d8d8-9795-48be-b741-0e29279238fb",
+      "worker": "639c9fb1-6935-43a9-a450-fc752e433edb",
+      "projectId": "prj_3963ec19a5b2fd8a",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124627.771Z+0000_000054",
+      "publisher": "origin",
+      "status": "running",
+      "error": ""
+    },
+    "count": 1,
+    "approvals": 0,
+    "logs": [],
+    "events": [
+      [
+        "2026-12-26T12:46:40.065Z",
+        "codex-turn-1b02c8a1-fb74-43ce-a251-89fa2cbdbcbd-0",
+        "tool_call",
+        "agent_message",
+        null
+      ],
+      [
+        "2026-12-26T12:47:08.478Z",
+        "codex-turn-1b02c8a1-fb74-43ce-a251-89fa2cbdbcbd-0",
+        "tool_call",
+        "codex_retry",
+        "unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: <endpoint>"
+      ],
+      [
+        "2026-12-26T12:46:54.891Z",
+        "codex-turn-1b02c8a1-fb74-43ce-a251-89fa2cbdbcbd-0",
+        "notification",
+        null,
+        "Falling back from WebSockets to HTTPS transport. unexpected status 401 Unauthorized: Missing bearer or basic authenticatio"
+      ]
+    ],
+    "messages": [
+      [
+        "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124637.348Z+0000_000031",
+        "user",
+        "运行 node qa-hold.mjs D03AW 120，结束后原样回复 DONE-D03AW 和机器标记。",
+        null,
+        null
+      ]
+    ],
+    "final": []
+  },
+  "stop": {
+    "at": "2026-12-26T12:47:10.726Z",
+    "clientKey": "ba4c02d0-13a3-456b-8ed3-44aeb7b32503",
+    "messageId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124710.716Z+0000_000032"
+  },
+  "after": {
+    "at": "2026-12-26T12:47:14.332Z",
+    "task": {
+      "id": "task_8215d8d8-9795-48be-b741-0e29279238fb",
+      "origin": "srv_Yr01tZpbUj6d",
+      "runId": "task_8215d8d8-9795-48be-b741-0e29279238fb",
+      "worker": "639c9fb1-6935-43a9-a450-fc752e433edb",
+      "projectId": "prj_3963ec19a5b2fd8a",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124627.771Z+0000_000054",
+      "publisher": "origin",
+      "status": "canceled",
+      "results": [
+        {
+          "runId": "task_8215d8d8-9795-48be-b741-0e29279238fb",
+          "status": "canceled",
+          "at": "2026-12-26T12:47:12.032Z",
+          "provider": "codex/gpt-6.2-sol",
+          "sourceMessageId": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124627.771Z+0000_000054",
+          "turnId": "codex-turn-1b02c8a1-fb74-43ce-a251-89fa2cbdbcbd-0",
+          "lastError": "执行已停止",
+          "deliveredAt": "2026-12-26T12:47:12.396Z"
+        }
+      ],
+      "error": "执行已停止"
+    },
+    "count": 1,
+    "approvals": 0,
+    "logs": [],
+    "events": [
+      [
+        "2026-12-26T12:46:40.065Z",
+        "codex-turn-1b02c8a1-fb74-43ce-a251-89fa2cbdbcbd-0",
+        "tool_call",
+        "agent_message",
+        null
+      ],
+      [
+        "2026-12-26T12:47:12.027Z",
+        "codex-turn-1b02c8a1-fb74-43ce-a251-89fa2cbdbcbd-0",
+        "tool_call",
+        "codex_retry",
+        "unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: <endpoint>"
+      ],
+      [
+        "2026-12-26T12:46:54.891Z",
+        "codex-turn-1b02c8a1-fb74-43ce-a251-89fa2cbdbcbd-0",
+        "notification",
+        null,
+        "Falling back from WebSockets to HTTPS transport. unexpected status 401 Unauthorized: Missing bearer or basic authenticatio"
+      ]
+    ],
+    "messages": [
+      [
+        "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124637.348Z+0000_000031",
+        "user",
+        "运行 node qa-hold.mjs D03AW 120，结束后原样回复 DONE-D03AW 和机器标记。",
+        null,
+        null
+      ],
+      [
+        "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124710.716Z+0000_000032",
+        "user",
+        "停止",
+        "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124637.348Z+0000_000031",
+        null
+      ],
+      [
+        "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124711.984Z+0000_000033",
+        "bot",
+        "任务已停止。",
+        "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124637.348Z+0000_000031",
+        null
+      ]
+    ],
+    "final": []
+  }
+}

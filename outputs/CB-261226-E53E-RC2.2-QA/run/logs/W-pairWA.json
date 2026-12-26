@@ -1,0 +1,101 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:24:41.171Z",
+  "tag": "pairWA",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_sxfRHHIE8PLg",
+    "at": "2026-12-26T15:24:30.473Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv_sxfRHHIE8PLg",
+      "at": "2026-12-26T15:24:33.120Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "9deecccb-7600-4f9b-903e-7f1a2265e8b2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_0077308c3d3df147",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_2d134960f9923051",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_7255285de330d108",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_f815ecad13b86949",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_15f695a26866923a",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_9e4196bf9179dd0d",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f587492307f22394",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_bb0ce129c806f1ec",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 4,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 68684,
+      "at": 1798298672417,
+      "mode": "WA",
+      "sockets": 7,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "M": 2,
+          "A-in": 1
+        },
+        "files": {},
+        "at": 1798298450002
+      }
+    },
+    "end": "2026-12-26T15:24:33.121Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:24:46.337Z"
+}

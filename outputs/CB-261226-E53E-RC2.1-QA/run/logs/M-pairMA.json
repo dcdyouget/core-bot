@@ -1,0 +1,97 @@
+{
+  "d": "M",
+  "tag": "pairMA",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:08:45.192Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv__fcE_WBan4tg",
+      "at": "2026-12-26T15:08:48.869Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_6f39d66fa053d74f",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_e8bdfb270a5b658d",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_6f5960b3fae03170",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_d833fbc6bccd8721",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 47,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 80776,
+      "at": 1798297727955,
+      "mode": "MA",
+      "sockets": 5,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "W": 3,
+          "A-in": 1
+        },
+        "files": {},
+        "at": 1798297135552
+      }
+    },
+    "end": "2026-12-26T15:08:48.870Z"
+  }
+}

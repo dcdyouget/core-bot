@@ -1,0 +1,109 @@
+✔ RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once (956.115542ms)
+✔ RC2 long question allows a short answer and project to start, with scoped memory and frozen model (266.482458ms)
+✔ RC2 stop and status of one model call never stop another or launch a worker (226.096708ms)
+✔ RC1-05 dispose waits for pending async work and releases all jobs (64.9335ms)
+✔ RC2 retained project does not turn greetings, questions or a chat quote into writes (1684.478667ms)
+✔ RC2 quote from project A never writes to project B or a renamed root (34.88325ms)
+✔ RC2 unavailable chat model doesn't consume the next request or inherit write access (93.652958ms)
+✔ RC2 W answers locally in M project scope including quoted chat, no remote dispatch (97.722916ms)
+✔ RC2 explicit tools save one preference, run a restricted two-step plan, refuse unsafe review (340.920334ms)
+✔ RC2 lost ACK, process reload and repeated receipt keep one question and one reply (101.933166ms)
+✔ RC2 fourth message quotes the first of three concurrent project workers (141.385583ms)
+✔ RC2 host disabled tools are rejected without mutating memory or creating workers (5.50725ms)
+✔ RC2 waiting question stopped before slot release never runs or answers twice (422.625333ms)
+✔ RC2 default intent keeps conceptual, historical and ambiguous noun phrases in chat (710.227541ms)
+✔ RC2 cold policy: no hook, disabled, revoked, malformed, unrelated and restored direct actions (163.528375ms)
+✔ RC2 plan progress and stop bind only the source plan including pending children (186.530625ms)
+✔ RC2 memory search, confirm, revision conflict, scope, update and forget (20.683458ms)
+✔ RC2 durable cancel during worker creation before (76.847042ms)
+✔ RC2 durable cancel during worker creation in-flight (77.704958ms)
+✔ RC2.1 remote new project preflight keeps the same request, without affecting chat or accepted jobs (113.618375ms)
+✔ RC2.1 missing remote catalog does not assert incompatibility or dispatch (5.624291ms)
+✔ RC2.1 stop acknowledgement tracks the same run: canceled first (93.760083ms)
+✔ RC2.1 stop acknowledgement tracks the same run: cancel then lost ACK (95.519459ms)
+✔ RC2.1 stop acknowledgement tracks the same run: completed (94.32675ms)
+✔ RC2.1 stop acknowledgement tracks the same run: failed (82.874584ms)
+✔ RC2.1 stop acknowledgement tracks the same run: run (74.690458ms)
+✔ RC2.1 stop acknowledgement tracks the same run: attempt (74.186917ms)
+✖ RC2.1 stop acknowledgement tracks the same run: worker (71.923625ms)
+✔ RC2.1 stop acknowledgement tracks the same run: permission (76.84725ms)
+✔ RC2.1 stop acknowledgement tracks the same run: unconfirmed (73.104208ms)
+✔ RC2.1 stop acknowledgement tracks the same run: transport (74.445375ms)
+✔ RC2.1 stop acknowledgement tracks the same run: ownership (71.645375ms)
+✔ RC1-01 during timeline.refetch cancel (72.162041ms)
+✔ RC1-01 during timeline.refetch failed (109.482833ms)
+✔ RC1-01 during timeline.refetch stale (122.612584ms)
+✔ RC1-01 during timeline.refetch next (92.027792ms)
+✔ RC1-01 empty (84.188375ms)
+✔ RC1-01 instructions only (74.724375ms)
+✔ RC1-01 commentary (77.631916ms)
+✔ RC1-01 answer (105.474292ms)
+✔ RC1-02 model catalog must be ready, complete and selectable (897.421166ms)
+✔ RC1-03 reject without a worker does not reveal internals or suggest opening it (0.251458ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=true (231.788333ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=false (226.747875ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=true (174.167625ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=false (222.708875ms)
+✔ V3-11 two callers race one real pending id, stale or elevated bindings fail (151.801208ms)
+✔ V3-10 revoke publish permission while executor finishes (104.865083ms)
+✔ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (336.320708ms)
+✔ V3-05/11 shared task edits never authorize a private execution and registrations survive reopen (106.510708ms)
+✔ V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker (490.224833ms)
+✔ V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker (66.949583ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/v3-execution.test.mjs:473:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ V3-11 only deny and stop remain available on mode drift with the same live bindings (134.767583ms)
+✔ V3-10 lost request before acceptance pauses with a read-only recheck (103.868458ms)
+✔ V3-01/10 unavailable shared event directory preserves local registration and settlement (131.91575ms)
+✔ V3-09/11 an independent caller queues on the same directory and can stop only its pending run (188.302209ms)
+✔ V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full (82.795375ms)
+✔ V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial (101.205583ms)
+✔ RC1-03 remote mode unknown never opens a worker or directs the user to a missing session (54.419334ms)
+✔ RC2 executor checks cold named policy on start and follow, keeping read and stop (79.052125ms)
+✔ RC2 remote authenticated stop can reach creating before a worker is allocated (70.579542ms)
+✔ RC2.1 cross-host stop honors a committed cancellation without duplicate delivery (70.352542ms)
+✔ V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer (565.296792ms)
+✔ V3-09 real temporary directories, symlink and concurrent reservations (34.273875ms)
+✔ V3-12 subscription before ACK reconciles the client alias to one canonical bubble (0.396792ms)
+✔ V3-07/09 three live workers overlap, fourth waits, independent data query unaffected (421.044667ms)
+✔ V3-07 selection consumes an ambiguous request once and rechecks the local registration (112.824083ms)
+✔ V3-09 real temporary Git worktrees, plan quota and approval release (179.383542ms)
+✔ V3-11 the mode name alone cannot authorize automated work (8.360625ms)
+✔ V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier (1.597542ms)
+✔ V3-12 legacy receipt compatibility matches the canonical ACK and the early subscription on retries (70.776417ms)
+✔ V3-07/11 explicitly read-only requests cannot start a project writer (78.64725ms)
+✔ V3-09 a removed workspace cannot block healthy directories or give up its compute slot (29.431625ms)
+✔ V3-07/11 an earlier waiting follow-up cannot block status and stop (316.078375ms)
+✔ V3-07 a transient worker lock leaves the follow-up queued with its original id (232.046917ms)
+✔ RC2 receipted is distinct from waiting and a recheck keeps the last verified reason (6.594292ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 75
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6896.462334
+
+✖ failing tests:
+
+test at tests/rc2-inbox.test.mjs:708:2
+✖ RC2.1 stop acknowledgement tracks the same run: worker (71.923625ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /轮次.*变化/. Input:
+  
+  '停止请求已确认，本轮已停止。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:760:61)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '停止请求已确认，本轮已停止。',
+    expected: /轮次.*变化/,
+    operator: 'match',
+    diff: 'simple'
+  }

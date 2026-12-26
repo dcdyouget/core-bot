@@ -1,0 +1,134 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:10:30.866Z",
+  "tag": "standalone",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_6v2pejySoD7k",
+    "at": "2026-12-26T15:10:31.120Z",
+    "mode": "offline",
+    "ok": true,
+    "status": {
+      "self": "srv_6v2pejySoD7k",
+      "at": "2026-12-26T15:10:31.129Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "908e152e-c6d6-4df4-85a0-0e159e8460a7",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 42,
+      "approvals": 0,
+      "chat": true
+    },
+    "a": {
+      "at": "2026-12-26T15:10:31.137Z",
+      "text": "RCFORESTA 离线短句",
+      "uuid": "5b29f61d-88a6-40c2-932a-6206f690b5c2",
+      "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151031.131Z+0000_000216",
+      "state": "queued"
+    },
+    "stop": {
+      "at": "2026-12-26T15:10:31.161Z",
+      "text": "停止",
+      "uuid": "8eb50874-e793-4095-b7ef-a2a3b261e087",
+      "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151031.144Z+0000_000217",
+      "state": "queued"
+    },
+    "check": {
+      "at": "2026-12-26T15:10:32.534Z",
+      "messages": [
+        {
+          "id": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151031.131Z+0000_000216",
+          "r": "user",
+          "t": "RCFORESTA 离线短句",
+          "key": "5b29f61d-88a6-40c2-932a-6206f690b5c2",
+          "state": "answered",
+          "at": "2026-12-26T15:10:31.131Z"
+        },
+        {
+          "id": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151031.144Z+0000_000217",
+          "r": "user",
+          "t": "停止",
+          "reply": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151031.131Z+0000_000216",
+          "key": "8eb50874-e793-4095-b7ef-a2a3b261e087",
+          "state": "answered",
+          "at": "2026-12-26T15:10:31.144Z"
+        },
+        {
+          "id": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151031.169Z+0000_000219",
+          "r": "bot",
+          "t": "已停止本条问答。",
+          "reply": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151031.131Z+0000_000216",
+          "at": "2026-12-26T15:10:31.169Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "a07b94ff245f396561884c0ae666ae6b48ccfe4fb0eb74011a0edaad94073bd3",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "2df7d7d57cd70281af11af025bb04a87b902d702ea966ff2588c3c7e0194e0fd",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "c804f96ab7d66d676f5f79d3b07ce273f86ed007c4e55e058180e8cbfca45154",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "7f8d58728eec73bb35486993cb9e7c4c3291a02a0c02e0fcbcba54f91fb2990e",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 42
+    },
+    "end": "2026-12-26T15:10:32.534Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:10:32.607Z"
+}

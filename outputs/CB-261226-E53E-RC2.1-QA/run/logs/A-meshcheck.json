@@ -1,0 +1,64 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:59:00.824Z",
+  "tag": "meshcheck",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_6v2pejySoD7k",
+    "at": "2026-12-26T14:59:01.071Z",
+    "mode": "observe",
+    "ok": true,
+    "state": {
+      "self": "srv_6v2pejySoD7k",
+      "at": "2026-12-26T14:59:01.073Z",
+      "peers": [],
+      "agent": "908e152e-c6d6-4df4-85a0-0e159e8460a7",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ]
+      ],
+      "messages": 44,
+      "tasks": 4,
+      "approvals": 0,
+      "chat": false
+    },
+    "metrics": {
+      "pid": 48406,
+      "at": 1798297140640,
+      "mode": "",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {},
+        "files": {},
+        "at": 1798297135826
+      }
+    },
+    "finger": "98379e8d4e9bbb896796a003351503af61e299bfb4d7867ce0cfd925ddc08b99",
+    "end": "2026-12-26T14:59:01.074Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:59:01.305Z"
+}

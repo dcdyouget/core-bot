@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: RC1-01 during timeline.refetch cancel
+ok 1 - RC1-01 during timeline.refetch cancel
+  ---
+  duration_ms: 22.77425
+  type: 'test'
+  ...
+# Subtest: RC1-01 during timeline.refetch failed
+ok 2 - RC1-01 during timeline.refetch failed
+  ---
+  duration_ms: 16.896334
+  type: 'test'
+  ...
+# Subtest: RC1-01 during timeline.refetch stale
+ok 3 - RC1-01 during timeline.refetch stale
+  ---
+  duration_ms: 17.8515
+  type: 'test'
+  ...
+# Subtest: RC1-01 during timeline.refetch next
+ok 4 - RC1-01 during timeline.refetch next
+  ---
+  duration_ms: 13.079875
+  type: 'test'
+  ...
+# Subtest: RC1-01 empty
+ok 5 - RC1-01 empty
+  ---
+  duration_ms: 15.706334
+  type: 'test'
+  ...
+# Subtest: RC1-01 instructions only
+ok 6 - RC1-01 instructions only
+  ---
+  duration_ms: 15.820166
+  type: 'test'
+  ...
+# Subtest: RC1-01 commentary
+ok 7 - RC1-01 commentary
+  ---
+  duration_ms: 15.302375
+  type: 'test'
+  ...
+# Subtest: RC1-01 answer
+ok 8 - RC1-01 answer
+  ---
+  duration_ms: 19.27825
+  type: 'test'
+  ...
+# Subtest: RC1-02 model catalog must be ready, complete and selectable
+ok 9 - RC1-02 model catalog must be ready, complete and selectable
+  ---
+  duration_ms: 887.613083
+  type: 'test'
+  ...
+# Subtest: RC1-03 reject without a worker does not reveal internals or suggest opening it
+ok 10 - RC1-03 reject without a worker does not reveal internals or suggest opening it
+  ---
+  duration_ms: 0.185792
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1165.801291

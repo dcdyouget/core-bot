@@ -1,0 +1,93 @@
+{
+  "at": "2026-12-26T13:41:58.047Z",
+  "device": "W",
+  "mode": "projects",
+  "host": "srv_F_2LjA89xLVt",
+  "workspace": "wks_4f753755e194fe7f",
+  "control": "Paseo terminal SDK 0.22.4",
+  "terminal": "ffd35419-f3e1-420e-8838-3aaf97680215",
+  "result": {
+    "device": "W",
+    "mode": "projects",
+    "at": "2026-12-26T13:41:47.338Z",
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "node": "v24.14.0",
+    "exit": 1,
+    "data": {
+      "at": "2026-12-26T13:41:47.389Z",
+      "root": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz",
+      "device": "W",
+      "mode": "projects",
+      "port": 17871,
+      "platform": "win32",
+      "release": "10.0.26300",
+      "osUser": "root",
+      "osHome": "C:\\Users\\13763",
+      "node": "v24.14.0",
+      "testHome": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\test-home",
+      "paseoHome": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\test-home\\.paseo",
+      "codexHome": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\test-home\\.codex",
+      "filteredEnvironment": true,
+      "share": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\unpaired-share\\history-v3",
+      "shareEmpty": true,
+      "hasBot": false,
+      "paseoExecutable": "C:\\Users\\13763\\AppData\\Local\\Programs\\Paseo\\resources\\bin\\paseo.cmd",
+      "codexExecutable": "C:\\Users\\13763\\AppData\\Local\\Programs\\OpenAI\\Codex\\bin\\codex.exe",
+      "versions": {
+        "paseo": "0.22.4",
+        "codex": "0.179.0",
+        "codes": [
+          0,
+          0
+        ]
+      },
+      "execFlags": {
+        "--ephemeral": true,
+        "--ignore-user-config": true,
+        "--ignore-rules": true,
+        "--skip-git-repo-check": true,
+        "--sandbox": true,
+        "--no-tools": false,
+        "--disable-tools": false,
+        "--tools": false,
+        "--no-mcp": false
+      },
+      "isolatedLogin": {
+        "exit": 1,
+        "state": "not_logged_in",
+        "code": ""
+      },
+      "loginLauncher": {
+        "exit": 1,
+        "state": null
+      },
+      "browserCandidates": [
+        "chrome.exe",
+        "msedge.exe"
+      ],
+      "daemon": {
+        "serverId": "srv_JPlZYKpVnbi2",
+        "pid": 21348,
+        "workerPid": 40740,
+        "startedAt": "2026-12-26T13:41:30.086Z",
+        "version": "0.22.4",
+        "listen": "127.0.0.1:17871",
+        "relayEnabled": false,
+        "reachable": "reachable",
+        "desktopManaged": false,
+        "codexProvider": true
+      },
+      "listRc": 0,
+      "registeredCount": 0,
+      "projects": [],
+      "ok": false,
+      "error": "ERR_ASSERTION",
+      "line": "standalone.cjs:97",
+      "msg": "fixture creation failed\n\n1 !== 0\n"
+    },
+    "ok": true
+  },
+  "terminalClosed": true,
+  "finished": "2026-12-26T13:42:00.713Z"
+}

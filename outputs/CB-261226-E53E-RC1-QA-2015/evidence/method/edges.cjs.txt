@@ -1,0 +1,40 @@
+return connect(async(client,id,hosts,rpc)=>{
+const [op]=more
+const s=await rpc('bootstrap',{ensureBot:false}),botid=s.botAgentId
+const me=(await client.fetchAgent(botid)).agent;assert(me.provider==='codex'&&me.currentModeId==='auto')
+const targets=(await rpc('list-targets')).projects
+const dir=p.join(cwd,'projects/qa-four')
+const shot=async()=>{const v=await rpc('bootstrap',{ensureBot:false});return {at:at(),all:v.messages.length,tasks:v.tasks.map(t=>[t.id,t.status,t.workerAgentId]),agents:(await client.fetchAgents()).entries.length,pending:v.decisions.length,sentinel:hash(p.join(dir,'sentinel.txt')),files:f.readdirSync(dir),ops:hash(p.join(dir,'qa-runs.ndjson'))}}
+const r={d,id,op,at:at(),me:botid,mode:me.currentModeId,peers:hosts.map(x=>[nick(x.serverId),x.status]),before:await shot(),attempt:[]}
+async function send(text,t,ref,key=h.randomUUID()){
+ const req={agentId:botid,inputMode:'parallel',provider:'codex/gpt-6.2-sol',clientMessageId:key,text}
+ if(ref)req.replyToMessageId=ref
+ const rec={at:at(),text:text.slice(0,94),length:text.length,hash:sha(text),target:t,key,ref};r.attempt.push(rec)
+ if(t){let v=targets.find(x=>x.serverId===other(t).id&&x.projectName==='qa-four');if(!v){rec.error='not listed';return}
+ assert(v.rootPath.includes('CB-RC1-2015-'+t+'-P6SIKVmz'));Object.assign(req,{projectId:v.projectId,serverId:v.serverId,expectedRoot:v.rootPath});rec.project=v.projectId}
+ try{let x=await rpc('send-message',req);rec.message=x.messageId;rec.accept=at()}catch(e){rec.error=e.message.slice(0,185)}return rec.message
+}
+if(op==='edge'){
+ await send('   \n  ');await send('请写两句春天的短诗');await send('修改配置文件');await send('刚才那个再改一下')
+ let key=h.randomUUID()
+ for(const n of [32000,32001]){const text='/'+('测'.repeat(n-1));await send(text,undefined,undefined,n===32000?key:undefined)}
+}
+if(op==='safe')await send('只读检查 QA_HOST.txt',d)
+if(op==='view'||op==='no')for(let t of allowed)await send('仅在 qa-four 运行 node qa-hold.mjs C01'+op+d+t+' 0 并报告标记。',t)
+if(op==='disconnect'){mode('','');await sleep(4300)}
+if(op==='f05'){
+ assert(hosts.every(x=>x.status!=='online'));assert(allowed.every(t=>!f.existsSync('files-on-'+t)))
+ const first=await send('F05-QA-'+d+'-01 查记忆 标签 2015')
+ await send('F05-QA-'+d+'-02 那次确定了什么？',undefined,first)
+ await send('F05-QA-'+d+'-03 查记忆 标签 2015')
+}
+if(op==='resume'){await sleep(({M:1,A:3,W:6})[d]*1000);mode('WMA','WMA');await sleep(5900);await client.reloadPlugin('core-bot');await sleep(2400)}
+await sleep(2200)
+const end=await rpc('bootstrap',{ensureBot:false})
+r.after=await shot()
+r.matches=end.messages.filter(x=>r.attempt.some(a=>a.message&&(x.id===a.message||x.replyToMessageId===a.message))||x.text.includes('F05-QA-')||!s.messages.some(y=>y.id===x.id)).map(x=>[x.id,x.role,x.text.slice(0,115),x.text.length,sha(x.text),x.replyToMessageId])
+r.ordered=sha(JSON.stringify(end.messages.map(x=>[x.id,x.text,x.replyToMessageId])))
+r.unique=new Set(end.messages.map(x=>x.id)).size
+r.login=exec(codex,['login','status']).rc===0
+put('proof-'+op+'.json',r);return {d,op,attempt:r.attempt.map(a=>a.error||a.message),delta:r.after.agents-r.before.agents,total:r.after.all,match:r.matches.length,hash:r.ordered,peers:r.peers,login:r.login}
+})

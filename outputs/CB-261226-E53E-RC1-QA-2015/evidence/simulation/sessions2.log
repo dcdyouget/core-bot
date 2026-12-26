@@ -1,0 +1,21 @@
+TAP version 13
+# L09 {"active":"primary","ids":["primary"],"errors":["Core Bot 只使用一个主会话，请通过搜索查看旧消息","Core Bot 只使用一个主会话，请通过搜索查看旧消息"],"res":[["reset-session","primary",null,["primary","legacy","removed"]],["bootstrap","primary",null,["primary","legacy","removed"]],["refresh","primary",null,["primary","legacy","removed"]]],"effects":0}
+# L09 {"active":"removed","ids":[],"errors":["Core Bot 只使用一个主会话，请通过搜索查看旧消息","Core Bot 只使用一个主会话，请通过搜索查看旧消息"],"res":[["reset-session",null,"初始化 Core Bot 会话失败：存在多个主会话，无法确认原绑定",[]],["bootstrap",null,"初始化 Core Bot 会话失败：存在多个主会话，无法确认原绑定",[]],["refresh",null,"初始化 Core Bot 会话失败：存在多个主会话，无法确认原绑定",[]]],"effects":0}
+# L09 {"active":"recovered","ids":[],"errors":["Core Bot 只使用一个主会话，请通过搜索查看旧消息","Core Bot 只使用一个主会话，请通过搜索查看旧消息"],"res":[["reset-session","primary",null,["primary","legacy","removed"]],["bootstrap","primary",null,["primary","legacy","removed"]],["refresh","primary",null,["primary","legacy","removed"]]],"effects":0}
+# Subtest: cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+ok 1 - cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+  ---
+  duration_ms: 66.613375
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 198.718292
+
+

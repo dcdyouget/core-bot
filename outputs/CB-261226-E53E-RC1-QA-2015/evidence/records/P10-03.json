@@ -1,0 +1,40 @@
+{
+  "rid": "P10-03",
+  "code": "P10",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A→W",
+  "title": "旧入口与新入口同目录冲突",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "仅在无业务数据的临时仓库中测试。旧版原生远程任务和 V3 指向 M 同一真实目录。",
+  "action": "原生路径启动 OLD 长任务并确认 START，再由另一个入口向同目录发 NEW。重复一次颠倒顺序。使用独立编号观察各自开始时间。",
+  "expected": "第二个写任务排队或在启动前被明确阻止。若重叠，按失败记录跨版本风险，暂停混用同目录。仅分目录成功不能代替本项。",
+  "required": "两条入口及各自版本、真实路径、两组时间",
+  "basis": "V3-09",
+  "module": "并发调度与目录锁",
+  "fact": "缺能正常启动的原生 CLI 与新入口真实目录争用样例。未执行「旧入口与新入口同目录冲突」完整步骤。",
+  "paths": [
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/A-verify.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "前置阻塞",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/P10-03.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "仅在无业务数据的临时仓库中测试。旧版原生远程任务和 V3 指向 M 同一真实目录。 原生路径启动 OLD 长任务并确认 START，再由另一个入口向同目录发 NEW。重复一次颠倒顺序。使用独立编号观察各自开始时间。"
+}

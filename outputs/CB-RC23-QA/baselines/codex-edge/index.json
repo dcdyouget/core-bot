@@ -1,0 +1,178 @@
+{
+  "source": "evidence/models/projection.json",
+  "sourceSha256": "2ac640a4072158ccba8630056a0d2d55963cd81d20f757525c4817dc39f3c640",
+  "model": "codex/gpt-6.2-sol",
+  "controls": [
+    {
+      "type": "select",
+      "key": "service_tier",
+      "label": "Speed",
+      "description": "Choose processing speed. Faster tiers increase usage.",
+      "tooltip": "Select speed",
+      "icon": "zap",
+      "desktopTrigger": "icon",
+      "defaultValue": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Normal"
+        },
+        {
+          "value": "priority",
+          "label": "Fast"
+        }
+      ]
+    }
+  ],
+  "mode": "Paseo.app native controls, offline fixture, model catalog and exact Speed metadata, synthetic 25% usage, no chat",
+  "views": [
+    {
+      "version": "Chrome/159.0.8154.113",
+      "servedLocally": 1,
+      "denied": 0,
+      "result": {
+        "width": 390,
+        "tier": "default",
+        "buttons": [
+          {
+            "label": "添加附件",
+            "id": "message-input-attach-button",
+            "tab": 0,
+            "size": [
+              36,
+              36
+            ],
+            "visibleText": ""
+          },
+          {
+            "label": "选择模型（gpt-6.2-sol）",
+            "id": "combined-model-selector",
+            "tab": 0,
+            "size": [
+              143,
+              36
+            ],
+            "visibleText": "gpt-6.2-sol\ngpt-6.2-sol\ngpt-6.2-sol\nLow"
+          },
+          {
+            "label": "上下文窗口已使用 25%",
+            "id": "context-window-meter",
+            "tab": 0,
+            "size": [
+              46,
+              36
+            ],
+            "visibleText": "25%"
+          },
+          {
+            "label": "开始听写",
+            "tab": 0,
+            "size": [
+              36,
+              36
+            ],
+            "visibleText": ""
+          },
+          {
+            "label": "发送消息",
+            "tab": 0,
+            "size": [
+              36,
+              36
+            ],
+            "visibleText": ""
+          }
+        ],
+        "image": "width-390.png",
+        "hit": {
+          "plus": [
+            13.71875,
+            49.71875
+          ],
+          "model": [
+            47.71875,
+            191.078125
+          ],
+          "overlap": 2,
+          "x": 48.71875,
+          "y": 291,
+          "target": "model"
+        }
+      }
+    },
+    {
+      "version": "Chrome/159.0.8154.113",
+      "servedLocally": 1,
+      "denied": 0,
+      "result": {
+        "width": 320,
+        "tier": "default",
+        "buttons": [
+          {
+            "label": "添加附件",
+            "id": "message-input-attach-button",
+            "tab": 0,
+            "size": [
+              36,
+              36
+            ],
+            "visibleText": ""
+          },
+          {
+            "label": "选择模型（gpt-6.2-sol）",
+            "id": "combined-model-selector",
+            "tab": 0,
+            "size": [
+              113,
+              36
+            ],
+            "visibleText": "gpt-6.2-sol\ngpt-6.2-sol\ngpt-6.2-sol"
+          },
+          {
+            "label": "上下文窗口已使用 25%",
+            "id": "context-window-meter",
+            "tab": 0,
+            "size": [
+              46,
+              36
+            ],
+            "visibleText": "25%"
+          },
+          {
+            "label": "开始听写",
+            "tab": 0,
+            "size": [
+              36,
+              36
+            ],
+            "visibleText": ""
+          },
+          {
+            "label": "发送消息",
+            "tab": 0,
+            "size": [
+              36,
+              36
+            ],
+            "visibleText": ""
+          }
+        ],
+        "image": "width-320.png",
+        "hit": {
+          "plus": [
+            13.71875,
+            49.71875
+          ],
+          "model": [
+            47.71875,
+            161.078125
+          ],
+          "overlap": 2,
+          "x": 48.71875,
+          "y": 291,
+          "target": "model"
+        }
+      }
+    }
+  ]
+}

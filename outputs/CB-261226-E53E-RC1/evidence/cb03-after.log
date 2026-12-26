@@ -1,0 +1,109 @@
+TAP version 13
+# Subtest: P1-12 snapshot validates the local result before dispatch
+ok 1 - P1-12 snapshot validates the local result before dispatch
+  ---
+  duration_ms: 23.138416
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | full-access directory labels a review but never starts an unverified writer
+ok 2 - CB-03 A09 | full-access directory labels a review but never starts an unverified writer
+  ---
+  duration_ms: 13.763292
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | full-access worktree labels a review but never starts an unverified writer
+ok 3 - CB-03 A09 | full-access worktree labels a review but never starts an unverified writer
+  ---
+  duration_ms: 3.581417
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | auto directory labels a review but never starts an unverified writer
+ok 4 - CB-03 A09 | auto directory labels a review but never starts an unverified writer
+  ---
+  duration_ms: 4.397917
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | auto worktree labels a review but never starts an unverified writer
+ok 5 - CB-03 A09 | auto worktree labels a review but never starts an unverified writer
+  ---
+  duration_ms: 3.838458
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | native source promise survives a false flag and a substituted implement preset
+ok 6 - CB-03 A09 | native source promise survives a false flag and a substituted implement preset
+  ---
+  duration_ms: 7.177458
+  type: 'test'
+  ...
+# Subtest: CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only
+ok 7 - CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only
+  ---
+  duration_ms: 23.492209
+  type: 'test'
+  ...
+# Subtest: CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive
+ok 8 - CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive
+  ---
+  duration_ms: 5.7675
+  type: 'test'
+  ...
+# Subtest: CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable
+not ok 9 - CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable
+  ---
+  duration_ms: 6.818041
+  type: 'test'
+  location: '<isolated>/src/tests/v3-read-only-boundary.test.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file://<isolated>/src/tests/v3-read-only-boundary.test.mjs:86:5)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# [core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+#     at DecisionRouter.publishDecisionCard (file://<isolated>/src/server/decision-router.ts:165:88)
+#     at DecisionRouter.createQuestionDecision (file://<isolated>/src/server/decision-router.ts:312:16)
+#     at async TestContext.<anonymous> (file://<isolated>/src/tests/v3-read-only-boundary.test.mjs:106:16)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+#     at DecisionRouter.publishDecisionCard (file://<isolated>/src/server/decision-router.ts:165:88)
+#     at DecisionRouter.submitDecision (file://<isolated>/src/server/decision-router.ts:546:16)
+#     at async TestContext.<anonymous> (file://<isolated>/src/tests/v3-read-only-boundary.test.mjs:108:20)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# Subtest: CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker
+not ok 10 - CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker
+  ---
+  duration_ms: 6.677792
+  type: 'test'
+  location: '<isolated>/src/tests/v3-read-only-boundary.test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-read-only-boundary.test.mjs:109:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 8
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 226.26325

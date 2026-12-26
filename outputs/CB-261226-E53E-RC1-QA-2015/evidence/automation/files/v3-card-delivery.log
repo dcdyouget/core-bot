@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+ok 1 - CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+  ---
+  duration_ms: 25.15825
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | completed tool transport cannot stand in for a failed card
+ok 2 - CB-04 U08 | completed tool transport cannot stand in for a failed card
+  ---
+  duration_ms: 6.413375
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | finish during append cannot steal next turn or create fallback
+ok 3 - CB-04 U08 | finish during append cannot steal next turn or create fallback
+  ---
+  duration_ms: 10.142792
+  type: 'test'
+  ...
+# Subtest: CB-04 | ordinary completion is single even with concurrent re-entry and reload
+ok 4 - CB-04 | ordinary completion is single even with concurrent re-entry and reload
+  ---
+  duration_ms: 4.627583
+  type: 'test'
+  ...
+# Subtest: CB-04 | a real plugin card alone survives reload even if the private receipt is lost
+ok 5 - CB-04 | a real plugin card alone survives reload even if the private receipt is lost
+  ---
+  duration_ms: 11.039709
+  type: 'test'
+  ...
+# Subtest: CB-04 | a card for another task cannot suppress an ordinary answer after reload
+ok 6 - CB-04 | a card for another task cannot suppress an ordinary answer after reload
+  ---
+  duration_ms: 8.736583
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 201.945459

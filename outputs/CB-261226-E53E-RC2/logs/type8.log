@@ -1,0 +1,15 @@
+
+> core-bot@0.0.0 typecheck
+> tsc --noEmit
+
+server/message-inbox.ts(581,9): error TS2345: Argument of type '"auto" | "auto-review" | "chat"' is not assignable to parameter of type '"auto" | "auto-review" | undefined'.
+  Type '"chat"' is not assignable to type '"auto" | "auto-review" | undefined'.
+server/message-inbox.ts(615,25): error TS18048: 'original.scope' is possibly 'undefined'.
+server/worker-manager.ts(2655,46): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+server/worker-manager.ts(2811,46): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+server/worker-manager.ts(2863,40): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+server/worker-manager.ts(3043,84): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.

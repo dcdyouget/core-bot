@@ -1,0 +1,199 @@
+{
+  "d": "M",
+  "tag": "reopenMA",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:35:37.036Z",
+    "mode": "reload",
+    "ok": true,
+    "before": {
+      "self": "srv_R3JFOLOzPJot",
+      "at": "2026-12-26T15:35:37.040Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 37,
+      "approvals": 0,
+      "chat": true
+    },
+    "loaded": "running",
+    "after": {
+      "self": "srv_R3JFOLOzPJot",
+      "at": "2026-12-26T15:35:39.893Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 37,
+      "approvals": 0,
+      "chat": true
+    },
+    "check": {
+      "at": "2026-12-26T15:35:39.901Z",
+      "messages": [
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.079Z+0000_000202",
+          "r": "user",
+          "t": "QAGAPMAM-短问甲，请只回答小写 a",
+          "key": "c182a28a-2493-4f26-b6db-5e9cec0d643d",
+          "state": "answered",
+          "at": "2026-12-26T15:35:24.079Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.091Z+0000_000203",
+          "r": "user",
+          "t": "QAGAPMAM-短问乙，请只回答小写 b",
+          "key": "29017b62-3cb2-453c-92df-0bbc68dc2c58",
+          "state": "answered",
+          "at": "2026-12-26T15:35:24.091Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.214Z+0000_000204",
+          "r": "bot",
+          "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.079Z+0000_000202",
+          "at": "2026-12-26T15:35:24.214Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.233Z+0000_000205",
+          "r": "bot",
+          "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.091Z+0000_000203",
+          "at": "2026-12-26T15:35:24.233Z"
+        },
+        {
+          "id": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153524.325Z+0000_000176",
+          "r": "user",
+          "t": "QAGAPMAA-短问甲，请只回答小写 a",
+          "at": "2026-12-26T15:35:24.325Z"
+        },
+        {
+          "id": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153524.336Z+0000_000177",
+          "r": "user",
+          "t": "QAGAPMAA-短问乙，请只回答小写 b",
+          "at": "2026-12-26T15:35:24.336Z"
+        },
+        {
+          "id": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153524.438Z+0000_000178",
+          "r": "bot",
+          "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+          "reply": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153524.325Z+0000_000176",
+          "at": "2026-12-26T15:35:24.438Z"
+        },
+        {
+          "id": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153524.452Z+0000_000179",
+          "r": "bot",
+          "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+          "reply": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153524.336Z+0000_000177",
+          "at": "2026-12-26T15:35:24.452Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "3594acd60a35f0ce100fc9416b992ec19e941835363f1e003b9c60722f877cd7",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "b98b0bd066672eb53d2604a50f7b0f87468dccde05804a1ed49395a50429c25b",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "f8661f3bbecf3ad8106612aba750abe1854e2ad6d27a59d274ce76d9ab22d36f",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "9b49976c6c05b48172b818c5741a4fab783e36f1ed26d3f9574e4c791f249115",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 37
+    },
+    "end": "2026-12-26T15:35:39.901Z"
+  }
+}

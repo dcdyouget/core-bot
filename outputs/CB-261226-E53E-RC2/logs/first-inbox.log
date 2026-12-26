@@ -1,0 +1,76 @@
+✖ RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once (2791.154291ms)
+✖ RC2 long question allows a short answer and project to start, with scoped memory and frozen model (2726.808459ms)
+✖ RC2 stop and status of one model call never stop another or launch a worker (2771.0435ms)
+✖ RC1-05 dispose waits for pending async work and releases all jobs (34.063958ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8458.542042
+
+✖ failing tests:
+
+test at tests/rc2-inbox.test.mjs:25:1
+✖ RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once (2791.154291ms)
+  AssertionError [ERR_ASSERTION]: condition timed out
+      at until (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:14:10)
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:34:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:48:1
+✖ RC2 long question allows a short answer and project to start, with scoped memory and frozen model (2726.808459ms)
+  AssertionError [ERR_ASSERTION]: condition timed out
+      at until (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:14:10)
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:55:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:68:1
+✖ RC2 stop and status of one model call never stop another or launch a worker (2771.0435ms)
+  AssertionError [ERR_ASSERTION]: condition timed out
+      at until (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:14:10)
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:73:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:84:1
+✖ RC1-05 dispose waits for pending async work and releases all jobs (34.063958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:96:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

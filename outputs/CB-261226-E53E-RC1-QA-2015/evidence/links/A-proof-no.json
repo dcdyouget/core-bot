@@ -1,0 +1,255 @@
+{
+  "d": "A",
+  "id": "srv_oj9wenQO_lYT",
+  "op": "no",
+  "at": "2026-12-26T12:48:43.710Z",
+  "me": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+  "mode": "auto",
+  "peers": [
+    [
+      "W",
+      "online"
+    ],
+    [
+      "M",
+      "online"
+    ]
+  ],
+  "before": {
+    "at": "2026-12-26T12:48:43.729Z",
+    "all": 100,
+    "tasks": [
+      [
+        "task_8f5612dc-6d44-4b6f-a586-22c7ea06ee2d",
+        "canceled",
+        "d9bbbd02-0b6d-4d8c-a807-a11b61757e09"
+      ],
+      [
+        "task_8215d8d8-9795-48be-b741-0e29279238fb",
+        "canceled",
+        "639c9fb1-6935-43a9-a450-fc752e433edb"
+      ],
+      [
+        "task_de814e2a-59ed-43a3-9d56-f93f86ff862c",
+        "canceled",
+        "4a75b259-2b28-4bb0-a81f-a21d72d217e5"
+      ],
+      [
+        "task_494c0d39-3441-4c68-8c82-40c61380a7fe",
+        "canceled",
+        "f82a7e7c-8b2e-48c5-9810-8368d7983b52"
+      ],
+      [
+        "task_4ee6ad3b-946b-46e6-baa7-e9dc6aef9939",
+        "canceled",
+        "4097d802-d1db-4090-ae80-c673a19c81bc"
+      ],
+      [
+        "task_59db070b-933f-458b-89e8-1f02bbbd5556",
+        "canceled",
+        "b7ab25e6-83b6-4205-8e0d-c367c07976cf"
+      ],
+      [
+        "task_77568a70-877d-4c85-9926-0a7aee3fc456",
+        "canceled",
+        "dd7e2fa0-2240-4ffd-8425-5f4e03da9ea0"
+      ],
+      [
+        "task_6c35855c-0ada-402e-b045-87e3c727a0da",
+        "canceled",
+        "981f0720-bd82-4422-806a-77126dd2469e"
+      ]
+    ],
+    "agents": 8,
+    "pending": 0,
+    "sentinel": "48ce5cb814bb3e55361bdb9e97ec01114256abf2400b61b14a0d62d0bfd833ca",
+    "files": [
+      "QA_HOST.txt",
+      "qa-hold.mjs",
+      "qa-runs.ndjson",
+      "sentinel.txt"
+    ],
+    "ops": "9211ddc3d7ac3399168499672b58e72e52b28474da9911144121367698a11362"
+  },
+  "attempt": [
+    {
+      "at": "2026-12-26T12:48:43.735Z",
+      "text": "仅在 qa-four 运行 node qa-hold.mjs C01noAW 0 并报告标记。",
+      "length": 47,
+      "hash": "fea2127c020e6594467dce291964f2b9c4ecc065d2f1b7e4967f42feea549186",
+      "target": "W",
+      "key": "0f11e417-dc27-43a7-9c18-3de47a82be7c",
+      "project": "prj_ee14e60f674b6ef2",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124843.736Z+0000_000041",
+      "accept": "2026-12-26T12:48:43.755Z"
+    },
+    {
+      "at": "2026-12-26T12:48:43.755Z",
+      "text": "仅在 qa-four 运行 node qa-hold.mjs C01noAM 0 并报告标记。",
+      "length": 47,
+      "hash": "cfb0c0c41eade8764e724c3ad35bfeac2a3b8194f833399977df895dca341d10",
+      "target": "M",
+      "key": "c4e5a020-c53e-4f89-8684-3876ad348115",
+      "project": "prj_adb5df3ae0c519d8",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124843.755Z+0000_000042",
+      "accept": "2026-12-26T12:48:43.769Z"
+    }
+  ],
+  "after": {
+    "at": "2026-12-26T12:48:46.001Z",
+    "all": 100,
+    "tasks": [
+      [
+        "task_8f5612dc-6d44-4b6f-a586-22c7ea06ee2d",
+        "canceled",
+        "d9bbbd02-0b6d-4d8c-a807-a11b61757e09"
+      ],
+      [
+        "task_8215d8d8-9795-48be-b741-0e29279238fb",
+        "canceled",
+        "639c9fb1-6935-43a9-a450-fc752e433edb"
+      ],
+      [
+        "task_de814e2a-59ed-43a3-9d56-f93f86ff862c",
+        "canceled",
+        "4a75b259-2b28-4bb0-a81f-a21d72d217e5"
+      ],
+      [
+        "task_494c0d39-3441-4c68-8c82-40c61380a7fe",
+        "canceled",
+        "f82a7e7c-8b2e-48c5-9810-8368d7983b52"
+      ],
+      [
+        "task_4ee6ad3b-946b-46e6-baa7-e9dc6aef9939",
+        "canceled",
+        "4097d802-d1db-4090-ae80-c673a19c81bc"
+      ],
+      [
+        "task_59db070b-933f-458b-89e8-1f02bbbd5556",
+        "canceled",
+        "b7ab25e6-83b6-4205-8e0d-c367c07976cf"
+      ],
+      [
+        "task_77568a70-877d-4c85-9926-0a7aee3fc456",
+        "canceled",
+        "dd7e2fa0-2240-4ffd-8425-5f4e03da9ea0"
+      ],
+      [
+        "task_6c35855c-0ada-402e-b045-87e3c727a0da",
+        "canceled",
+        "981f0720-bd82-4422-806a-77126dd2469e"
+      ]
+    ],
+    "agents": 8,
+    "pending": 0,
+    "sentinel": "48ce5cb814bb3e55361bdb9e97ec01114256abf2400b61b14a0d62d0bfd833ca",
+    "files": [
+      "QA_HOST.txt",
+      "qa-hold.mjs",
+      "qa-runs.ndjson",
+      "sentinel.txt"
+    ],
+    "ops": "9211ddc3d7ac3399168499672b58e72e52b28474da9911144121367698a11362"
+  },
+  "matches": [
+    [
+      "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124843.031Z+0000_000051",
+      "user",
+      "仅在 qa-four 运行 node qa-hold.mjs C01noMW 0 并报告标记。",
+      47,
+      "46f4c9d86cf334851866a8833dcc7aaa9aaaa8cf7479fcb059191d98aec6378d",
+      null
+    ],
+    [
+      "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124843.046Z+0000_000052",
+      "user",
+      "仅在 qa-four 运行 node qa-hold.mjs C01noMA 0 并报告标记。",
+      47,
+      "4097dc70c8cc888d3e0f4fca9e53d1b12455e95c982a5343df6d0abb8134379c",
+      null
+    ],
+    [
+      "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124843.083Z+0000_000053",
+      "bot",
+      "暂时无法确认目标机器支持接续，未改派其他机器。",
+      23,
+      "ca9a42c2eed14f47b567acb2e511279445201f166bbb65a6aad2aa962e40d8e7",
+      "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124843.031Z+0000_000051"
+    ],
+    [
+      "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124843.374Z+0000_000054",
+      "bot",
+      "暂时无法确认目标机器支持接续，未改派其他机器。",
+      23,
+      "ca9a42c2eed14f47b567acb2e511279445201f166bbb65a6aad2aa962e40d8e7",
+      "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124843.046Z+0000_000052"
+    ],
+    [
+      "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124843.736Z+0000_000041",
+      "user",
+      "仅在 qa-four 运行 node qa-hold.mjs C01noAW 0 并报告标记。",
+      47,
+      "fea2127c020e6594467dce291964f2b9c4ecc065d2f1b7e4967f42feea549186",
+      null
+    ],
+    [
+      "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124843.755Z+0000_000042",
+      "user",
+      "仅在 qa-four 运行 node qa-hold.mjs C01noAM 0 并报告标记。",
+      47,
+      "cfb0c0c41eade8764e724c3ad35bfeac2a3b8194f833399977df895dca341d10",
+      null
+    ],
+    [
+      "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124843.755Z+0001_000064",
+      "user",
+      "仅在 qa-four 运行 node qa-hold.mjs C01noWM 0 并报告标记。",
+      47,
+      "d6b39152b2bb4f4ddc79f9535bce6b987caf95e15a9103f287f13396ac067cfe",
+      null
+    ],
+    [
+      "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124843.755Z+0002_000065",
+      "user",
+      "仅在 qa-four 运行 node qa-hold.mjs C01noWA 0 并报告标记。",
+      47,
+      "1f52770d63b8fb2c7a0002f8a96c84539ce1a7b94595d324f2a9e202d0369f04",
+      null
+    ],
+    [
+      "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124843.755Z+0003_000066",
+      "bot",
+      "暂时无法确认目标机器支持接续，未改派其他机器。",
+      23,
+      "ca9a42c2eed14f47b567acb2e511279445201f166bbb65a6aad2aa962e40d8e7",
+      "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124843.755Z+0001_000064"
+    ],
+    [
+      "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124844.009Z+0000_000043",
+      "bot",
+      "暂时无法确认目标机器支持接续，未改派其他机器。",
+      23,
+      "ca9a42c2eed14f47b567acb2e511279445201f166bbb65a6aad2aa962e40d8e7",
+      "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124843.755Z+0000_000042"
+    ],
+    [
+      "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124844.070Z+0000_000044",
+      "bot",
+      "暂时无法确认目标机器支持接续，未改派其他机器。",
+      23,
+      "ca9a42c2eed14f47b567acb2e511279445201f166bbb65a6aad2aa962e40d8e7",
+      "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124843.736Z+0000_000041"
+    ],
+    [
+      "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124844.070Z+0001_000067",
+      "bot",
+      "暂时无法确认目标机器支持接续，未改派其他机器。",
+      23,
+      "ca9a42c2eed14f47b567acb2e511279445201f166bbb65a6aad2aa962e40d8e7",
+      "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124843.755Z+0002_000065"
+    ]
+  ],
+  "ordered": "500474c63d413dd673215c2426c9cb3507b1882844d89358a3d54415f3df6c41",
+  "unique": 100,
+  "login": false
+}

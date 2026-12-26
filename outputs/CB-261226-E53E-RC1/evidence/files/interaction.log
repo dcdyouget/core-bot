@@ -1,0 +1,48 @@
+✔ Enter consumes one draft synchronously, Shift, repeated and composing keys never submit (1.517209ms)
+✔ RPC failure, retry and late ACK leave newer input and quote untouched (0.486125ms)
+✔ live subscription before RPC ACK cannot recreate an optimistic bubble (0.076375ms)
+✔ five active opens, leave/return and a host switch isolate target, position and draft (0.104333ms)
+✔ scroll-up freezes follow mode, unread counts bot only, history and reduced motion never animate (0.075667ms)
+✔ quote whole message or selection, cancel, forward snapshot to model, retain original link after recall (10.158834ms)
+✔ three sends, duplicate retries, a worker turn and two prompts in a single provider turn (251.244542ms)
+✔ explicit reply IDs can reverse the order within a batch and cannot escape this turn (3.871209ms)
+✔ workspace removal leaves read-only history, a stale agent can never submit (8.016416ms)
+✔ two mounted decision consumers share a synchronous lock, failure unlocks without losing custom text (0.435541ms)
+✔ decision race 1 delivers only one result, including identical retry and conflicting replay (21.734708ms)
+✔ decision race 2 delivers only one result, including identical retry and conflicting replay (11.432458ms)
+✔ decision race 3 delivers only one result, including identical retry and conflicting replay (6.50425ms)
+✔ decision delivery retry after transport and journal errors never double-sends a receipt (6.590625ms)
+✔ a lost daemon ACK with a visible queue item cannot enqueue a duplicate (1.717208ms)
+✔ a late timeline event still links the correct prompt before the reply is published (127.170417ms)
+✔ history and sidebar previews strip formatting, collapse lines and keep emoji intact (0.40825ms)
+✔ simulated permission.after racing custom denial preserves the same refusal on retry (7.222333ms)
+✔ a single main thread searches, pages and quotes legacy messages without editing their source (5.713042ms)
+✔ project groups keep same-named remote projects and legacy paths separate (0.215833ms)
+✔ a synced journal shares memory but cannot transfer ownership or reassign a worker (20.882292ms)
+✔ replying in a native draft retains the exact draft and rejects a forged, ambiguous or missing quote (1.16975ms)
+✔ a native user prompt and a steer share the selected project and bind to separate replies (4.965625ms)
+✔ image-only native prompts remain attributable without copying attachments to history (1.810917ms)
+✔ Paseo's slash command keeps the originating agent separate and preserves Core Bot's unfinished draft (1.609333ms)
+✔ an invalid native destination restores only the originating empty composer (0.136583ms)
+✔ native sends bind exactly once to the live primary turn, without replaying worker reports or history (4.973333ms)
+✔ event files merge in the background without opening a panel or calling refresh (212.307584ms)
+✔ header selection reuses the agent's existing target across auto, host and project choices (2.015791ms)
+✔ target picker nests projects under each host, expands on toggle or search, and caches snapshots (0.381541ms)
+✔ atomic snapshot merges with only a temporary-name event or no notification at all (1005.3235ms)
+✔ project lookup errors stay distinct from empty hosts and 本机 matches local targets (0.233083ms)
+✔ preview truncation counts grapheme clusters and respects identifiers and arithmetic (0.1385ms)
+✔ blank message searches never enumerate history (1.450542ms)
+✔ multiple dispatch sources require a matching user ID and an unknown report never borrows another question (2.7875ms)
+✔ old acknowledgements repair mixed and report-only turns exactly once, without editing message bodies (2.916875ms)
+✔ completed question follows up once (custom=true) (3.642375ms)
+✔ completed question follows up once (custom=false) (15.1265ms)
+✔ completed review follows up once (custom=true) (5.634708ms)
+✔ completed review follows up once (custom=false) (3.755625ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1924.227125

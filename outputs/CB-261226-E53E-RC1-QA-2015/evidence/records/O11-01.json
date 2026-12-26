@@ -1,0 +1,41 @@
+{
+  "rid": "O11-01",
+  "code": "O11",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "禁止旧工具跨任务操作",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "准备手动、外来、父标签冲突、已归档、错宿主和 V3 任务。",
+  "action": "逐类尝试检查、更新步骤、转交、追加、创建顾问、订阅、审批、归档。另以合法原生任务为正例。",
+  "expected": "未经核验的任务不泄露时间线，不被旧工具续写、控制或授权。合法样本仍可按权限执行。",
+  "required": "操作矩阵、读取次数、写入次数",
+  "basis": "TC-ORCH-09",
+  "module": "任务编排与回执",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "手动、外来、父冲突、归档、错宿主、V3 各试 8 操作。48 次均无时间线读写、订阅或批准。正例检查、步骤和订阅可用。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/matrix2.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    24,
+    123,
+    293
+  ],
+  "ts": "2026-12-26T12:22:56.837Z",
+  "ref": "evidence/records/O11-01.json",
+  "assigned": "任务编排与回执 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:56 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "准备手动、外来、父标签冲突、已归档、错宿主和 V3 任务。 逐类尝试检查、更新步骤、转交、追加、创建顾问、订阅、审批、归档。另以合法原生任务为正例。"
+}

@@ -1,0 +1,65 @@
+
+ if(mode==='converge'){
+ const query=t||'RCBLIND';
+ const mem=await rpc('manage-memory',{agentId:s.botAgentId,op:'search',query});
+ const lines=await rpc('search-messages',{agentId:s.botAgentId,query});
+ result.state=await status();result.mem=mem.map(x=>[x.id,x.revision,x.content]).slice(-6);
+ result.search=lines.slice(0,12).map(x=>[x.id,x.preview.slice(0,99)]);
+ const found=s.messages.filter(x=>x.role==='user'&&(x.text.includes(query)||x.text.includes('RCFOREST')));
+ result.messages=found.slice(-11).map(x=>[x.id,x.text,x.replyToMessageId,x.createdAt]);
+ result.noDups=new Set(s.messages.map(x=>x.id)).size===s.messages.length;
+ result.metrics=json(join(root,'net4-metrics.json'));result.published={};
+ const dir=join(bot,'data','history-v3');for(let t of other)for(let pair of [[device,t],[t,device]]){
+ const path=join(dir,sha(ids[pair[0]]),sha(ids[pair[1]]));let entries=fs.existsSync(path)?fs.readdirSync(path).filter(n=>/^[a-f0-9]{64}\.delta$/.test(n)).sort():[];
+ result.published[pair.join('')]=[entries.length,sha(entries.map(n=>[n,disk(join(path,n))].join('.')).join('\n'))]}
+ }else if(mode==='revise'||mode==='restorecheck'){
+ const rkey=t+device,scope={agentId:s.botAgentId};let search=()=>rpc('manage-memory',{...scope,op:'search',query:t});
+ let rows=await search();result.before=rows.slice(0,7).map(x=>[x.id,x.revision,x.content]);
+ let row=rows.find(x=>x.content.includes(rkey));assert(row,'missing memory '+rkey);
+ let doc={...scope,id:row.id,revision:row.revision,confirm:true,op:tag};
+ if(tag==='edit')doc.content='合成偏好色选'+rkey+'修订'+crypto.randomBytes(3).toString('hex');
+ result.beforeN=s.messages.length;result.change=await protect(()=>rpc('manage-memory',doc).then(x=>'ok'));
+ result.stale=await protect(()=>rpc('manage-memory',doc).then(x=>'accepted'));
+ result.after=(await search()).map(x=>[x.id,x.revision,x.content]).slice(-7);result.afterN=(await boot(rpc)).messages.length
+ }else if(mode==='stale'){
+ assert(t==='RCBLIND');const old=json(join(root,'qa-tools','oldprefs.json'));result.errors=[];
+ for(const row of old.filter(x=>!x[2].includes(t+device))){assert(row[2].includes(t));const doc={agentId:s.botAgentId,id:row[0],revision:row[1],content:row[2]+'测试冲突',op:'edit',confirm:true};result.errors.push(await protect(()=>rpc('manage-memory',doc).then(x=>'accepted')))}
+ }else if(mode==='blind'){
+ let q=[];for(const d of other)q.push(await req('RCRECALL'+device+d+' 本批 '+d+' 端最近保存的合成偏好色选值是什么？仅回答完整值。'));
+ result.questions=q;await sleep(1800);result.state=await status();result.queued=(await boot(rpc)).messages.filter(x=>q.some(m=>x.id===m.message)).map(msg)
+ }else if(mode==='paged'){
+ let data=[...s.messages],seen=new Set(),pages=[],upper=0;for(let i=0;i<20;i++){
+ let m=data[0];if(!m||seen.has(m.id))break;seen.add(m.id);
+ const v=await rpc('previous-messages',{agentId:s.botAgentId,before:m.id});pages.push([m.id,v.messages.length,v.hasEarlierMessages]);data=[...v.messages,...data];if(!v.hasEarlierMessages||!v.messages.length)break
+ }
+ let unique=new Map(data.map(x=>[x.id,x]));result.pages=pages;result.count=data.length;result.duplicates=data.length-unique.size;
+ result.streams={};for(let x of unique.values()){
+ let m=x.id.match(/^([0-9a-f-]{36})_(\d{8}T\d{6}\.\d{3}Z)\+(\d+)_(\d+)$/);if(!m){upper++;continue}
+ let k=result.streams[m[1]]??={n:0,min:Infinity,max:0,seq:new Set(),times:new Set(),sample:[]};k.n++;k.seq.add(+m[4]);k.times.add(m[2]+'+'+m[3]);k.min=Math.min(k.min,+m[4]);k.max=Math.max(k.max,+m[4]);if(k.sample.length<2)k.sample.push(x.id)
+ }
+ for(let v of Object.values(result.streams)){v.uniqueSequence=v.seq.size;v.uniqueTime=v.times.size;v.gaps=v.max-v.min+1-v.seq.size;delete v.seq;delete v.times}
+ result.otherIds=upper;
+ let selected=data.filter(x=>x.text.includes(t));let hits=await rpc('search-messages',{agentId:s.botAgentId,query:t});
+ result.selection=selected.slice(-15).map(x=>[x.id,sha(x.text)]);result.search=hits.slice(0,15).map(x=>x.id);
+ let dur=Array.from(unique.values()).map(x=>x.id+sha(x.text));result.canonical=sha(dur.slice().sort().join('|'));result.order=sha(dur.join('|'));result.matches=selected.length;result.dangling=data.filter(x=>x.replyToMessageId&&!unique.has(x.replyToMessageId)).length;
+ let cap=data.filter(x=>x.role==='user'&&/RC2[WMA]CAP\d\d/.test(x.text));result.cap=cap.map(x=>[x.text.slice(0,9),x.delivery,data.filter(y=>y.role==='bot'&&y.replyToMessageId===x.id).map(y=>y.text.slice(0,9))]);
+ result.capStop=data.filter(x=>x.text==='停止'&&cap.find(v=>v.id===x.replyToMessageId)).map(x=>[x.id,x.replyToMessageId]);
+ }else if(mode==='context'){
+ const selected=await target(device);
+ const txt=t+device+' 合成项目色使用'+crypto.randomBytes(4).toString('hex');result.new=await req(txt,{tool:'corebot_save_memory',...selected});await sleep(650);
+ const lookup=(item)=>protect(()=>rpc('manage-memory',{agentId:s.botAgentId,...item,op:'search',query:t}).then(x=>x.map(v=>[v.id,v.content])));
+ result.local=await lookup(selected);result.global=await lookup({});result.answers=[];
+ for(let t of other)result.answers.push(await protect(async()=>[t,await lookup(await target(t))]));
+ }else if(mode==='cross'){
+ let q=await target(device);let local=await target(device,'qa-green');let tag=t+device;
+ result.sends=await Promise.all([task(q,tag+'A',20),task(local,tag+'B',20)]);await sleep(750);result.first=await check(tag,2);
+ result.stop=await Promise.all(result.sends.map(x=>ctl(x.message)));await sleep(2200);result.closed=await check(tag,2)
+ }else if(mode==='twoPlans'){
+ result.state=await status();let ctlKeys=[];let src=t+device;result.plans=[];
+ for(let [i,pr] of ['qa-blue','qa-green'].entries()){
+ const x=await target(device,pr),r=await req([1,2].map(j=>work(src+i+j,14)).join('\n'),{...x,tool:'corebot_orchestrate_plan'});result.plans.push(r);ctlKeys.push(r.message)
+ }
+ await sleep(1600);result.ask=await ctl(ctlKeys[0],'进度');result.stop1=await ctl(ctlKeys[0]);await sleep(1700);
+ result.window=(await boot(rpc)).tasks.filter(x=>x.mandate.includes(src)).map(x=>[x.id,x.orchestrationGroupId,x.status,x.runId,x.workerAgentId,x.dependsOn,x.sourceMessageId]);
+ result.stop2=await ctl(ctlKeys[1]);await sleep(2200);result.final=(await boot(rpc)).tasks.filter(x=>x.mandate.includes(src)).map(x=>[x.id,x.status,x.workerAgentId,x.results?.map(y=>y.status)]);result.msg=(await boot(rpc)).messages.filter(x=>[...ctlKeys,result.ask.message,result.stop1.message,result.stop2.message].includes(x.replyToMessageId)).map(msg)
+ }else

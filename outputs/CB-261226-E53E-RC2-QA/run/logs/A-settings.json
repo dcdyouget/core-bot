@@ -1,0 +1,121 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:17:02.727Z",
+  "tag": "settings",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:17:03.005Z",
+    "mode": "profile",
+    "ok": true,
+    "status": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:17:03.006Z",
+      "peers": [
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 18,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": true
+    },
+    "initial": {
+      "dataDir": "",
+      "executionGrants": "",
+      "archivePolicy": "preview",
+      "archiveHours": 24,
+      "botWorkspacePath": "",
+      "defaultBotProvider": "",
+      "defaultWorkerProvider": "",
+      "workspaceMode": "directory",
+      "defaultPresetId": "implement",
+      "autoNotifyOnFinish": true,
+      "autoNotifyOnDecision": true
+    },
+    "flip": "saved",
+    "check": {
+      "dataDir": "",
+      "executionGrants": "",
+      "archivePolicy": "preview",
+      "archiveHours": 24,
+      "botWorkspacePath": "",
+      "defaultBotProvider": "",
+      "defaultWorkerProvider": "",
+      "workspaceMode": "directory",
+      "defaultPresetId": "implement",
+      "autoNotifyOnFinish": false,
+      "autoNotifyOnDecision": false
+    },
+    "stale": "conflict",
+    "afterStale": {
+      "dataDir": "",
+      "executionGrants": "",
+      "archivePolicy": "preview",
+      "archiveHours": 24,
+      "botWorkspacePath": "",
+      "defaultBotProvider": "",
+      "defaultWorkerProvider": "",
+      "workspaceMode": "directory",
+      "defaultPresetId": "implement",
+      "autoNotifyOnFinish": false,
+      "autoNotifyOnDecision": false
+    },
+    "restore": "saved",
+    "after": {
+      "dataDir": "",
+      "executionGrants": "",
+      "archivePolicy": "preview",
+      "archiveHours": 24,
+      "botWorkspacePath": "",
+      "defaultBotProvider": "",
+      "defaultWorkerProvider": "",
+      "workspaceMode": "directory",
+      "defaultPresetId": "implement",
+      "autoNotifyOnFinish": true,
+      "autoNotifyOnDecision": true
+    },
+    "end": "2026-12-26T14:17:03.018Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:17:03.113Z"
+}

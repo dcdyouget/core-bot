@@ -3,12 +3,13 @@ import { Icon, Loading } from "@getpaseo/plugin/client/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
-import { Recovery } from "./recovery";
+
 import {
   getBootstrapRpc,
   monitorSubscription,
   type MonitorSnapshot,
   type WorkerLink,
+  type LiveSession,
 } from "../shared/contracts";
 import { ScopeHeaderItem } from "./scope-composer-item";
 import { WorkerChat } from "./worker-chat";
@@ -17,7 +18,7 @@ import { MonitorPanel } from "./monitor-panel";
 import { ActionButton } from "./controls";
 import { Divider, panelWidth } from "./divider";
 import { readPanelWidth, panelOpen, rememberPanel, onEscape } from "./web";
-import { cachedSnapshot, rememberSnapshot } from "./state";
+import { activityCounts, cachedSnapshot, rememberSnapshot } from "./state";
 
 export function BotScreen(props: PluginScreenProps) {
   return <HostScreen key={props.host.id} {...props} />;
@@ -32,7 +33,7 @@ function HostScreen({ theme, layout, host }: PluginScreenProps) {
   const [available, setAvailable] = useState(0);
   const [preferred, setPreferred] = useState(() => readPanelWidth(host.id));
   const [collapsed, setCollapsed] = useState(() => !panelOpen(host.id));
-  const [worker, openWorker] = useState<WorkerLink>();
+  const [worker, openWorker] = useState<WorkerLink | LiveSession>();
   const [choosing, setChoosing] = useState(false);
   const [updating, setUpdating] = useState(false);
   const [mobilePanel, setMobilePanel] = useState(false);
@@ -61,7 +62,9 @@ function HostScreen({ theme, layout, host }: PluginScreenProps) {
     staleTime: 10000,
     refetchInterval: stream.status === "error" || stream.status === "closed" ? 5000 : false,
   });
-  const snapshot = query.data;
+  const snapshot = query.data && stream.status !== "live"
+    ? { ...query.data, activity: undefined, decisions: query.data.decisions.filter(d => d.status !== "pending") }
+    : query.data;
   const toggle = () => {
     if (compact) setMobilePanel(!mobilePanel);
     else {
@@ -89,7 +92,7 @@ function HostScreen({ theme, layout, host }: PluginScreenProps) {
       <Text style={{ color: c.foreground, fontSize: base, fontWeight: "500" }}>
         {snapshot?.botAgentId ? "对话暂时只读" : "暂时无法连接本机 Core Bot"}
       </Text>
-      <Text style={{ color: c.foregroundMuted, fontSize: sm, textAlign: "center" }}>{error}</Text>
+      <Text style={{ color: c.foregroundMuted, fontSize: sm, textAlign: "center" }}>{error || "请重试，已保留对话与草稿。"}</Text>
       <View style={{ flexDirection: "row", gap: 6 }}>
         <ActionButton
           theme={theme}
@@ -124,9 +127,7 @@ function HostScreen({ theme, layout, host }: PluginScreenProps) {
         )}
       </View>
     );
-  const running = snapshot.tasks.filter((t) => t.status === "running").length;
-  const paused = snapshot.tasks.filter((t) => t.pause);
-  const pending = snapshot.decisions.filter((d) => d.status === "pending").length + paused.length;
+  const { running, pending } = activityCounts(snapshot);
   return (
     <View
       key="loaded"
@@ -163,7 +164,7 @@ function HostScreen({ theme, layout, host }: PluginScreenProps) {
             消息
           </Text>
           <Text numberOfLines={1} style={{ flex: 1, fontSize: sm, color: c.foregroundMuted }}>
-            {[snapshot.selfHostLabel, error ? "只读" : running ? running + " 个子会话执行中" : ""]
+            {[snapshot.selfHostLabel, error ? "只读" : running ? running + " 个会话运行中" : ""]
               .filter(Boolean)
               .join(" · ")}
           </Text>
@@ -201,15 +202,6 @@ function HostScreen({ theme, layout, host }: PluginScreenProps) {
         </View>
         <View style={{ flex: 1, minHeight: 0, display: compact && showPanel ? "none" : "flex" }}>
           {recovery && <View style={{ alignItems: "center", padding: 8 }}>{recovery}</View>}
-          {snapshot.botPause && <Recovery key={snapshot.botPause.id} theme={theme} snapshot={snapshot} />}
-          {!showPanel && !!paused.length && (
-            <ActionButton
-              theme={theme}
-              label={paused.length + " 个任务已暂停，查看原因"}
-              showLabel
-              onPress={toggle}
-            />
-          )}
           <Conversation
             key={snapshot.botAgentId}
             hidden={!!worker || (compact && showPanel)}
@@ -248,10 +240,10 @@ function HostScreen({ theme, layout, host }: PluginScreenProps) {
           task={worker}
           snapshot={snapshot}
           readOnly={
-            worker.originServerId !== snapshot.selfServerId ||
+            ("native" in worker && worker.native) || worker.originServerId !== snapshot.selfServerId ||
             !snapshot.tasks.some(
               (t) =>
-                t.id === worker.id &&
+                !t.jobId && t.id === worker.id &&
                 t.workerAgentId === worker.workerAgentId &&
                 (t.controllerId || t.botAgentId) === snapshot.botAgentId &&
                 !t.pause,

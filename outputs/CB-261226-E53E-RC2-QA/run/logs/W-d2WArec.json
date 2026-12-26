@@ -1,0 +1,191 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:21:49.516Z",
+  "tag": "d2WArec",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:21:39.058Z",
+    "mode": "receipt",
+    "ok": true,
+    "status": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:21:39.065Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 10,
+      "approvals": 0,
+      "chat": true
+    },
+    "terminal": [
+      [
+        "task_ac71b361-28db-4035-bc9e-158839671988",
+        "task_ac71b361-28db-4035-bc9e-158839671988",
+        "canceled",
+        "executor",
+        "执行已停止",
+        [
+          [
+            "task_ac71b361-28db-4035-bc9e-158839671988",
+            "canceled",
+            "2026-12-26T14:21:34.138Z"
+          ]
+        ]
+      ],
+      [
+        "task_39a34ac0-3414-4825-927e-64c4c7605558",
+        "task_39a34ac0-3414-4825-927e-64c4c7605558",
+        "canceled",
+        "executor",
+        "执行已停止",
+        [
+          [
+            "task_39a34ac0-3414-4825-927e-64c4c7605558",
+            "canceled",
+            "2026-12-26T14:19:37.815Z"
+          ]
+        ]
+      ]
+    ],
+    "receipt": [
+      {
+        "user": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141941.766Z+0000_000077",
+        "text": "运行 node qa-hold.mjs D02MW 120，结",
+        "answers": [
+          [
+            "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141941.766Z+0002_000079",
+            "task_39a34ac0-3414-4825-927e-64c4c7605558",
+            null,
+            "任务已停止。"
+          ]
+        ]
+      },
+      {
+        "user": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141941.766Z+0001_000078",
+        "text": "运行 node qa-hold.mjs D02WM 120，结",
+        "key": "63f98b8f-ae5e-4cec-b040-2f561be98816",
+        "state": "answered",
+        "task": "task_0578989b-a949-42fc-8445-4df9147c342c",
+        "answers": [
+          [
+            "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141949.391Z+0000_000080",
+            null,
+            null,
+            "任务已停止。"
+          ]
+        ]
+      },
+      {
+        "user": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142131.779Z+0002_000119",
+        "text": "运行 node qa-hold.mjs D02WA 120，结",
+        "key": "fa0b9c6c-405d-4ae4-82a9-08bf41763e9f",
+        "state": "answered",
+        "task": "task_dc1c62a4-7a7d-4844-a615-e2cfce4d1ebd",
+        "answers": [
+          [
+            "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142145.513Z+0000_000075",
+            null,
+            null,
+            "任务已停止。"
+          ]
+        ]
+      },
+      {
+        "user": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142138.018Z+0000_000072",
+        "text": "运行 node qa-hold.mjs D02AW 120，结",
+        "answers": [
+          [
+            "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142141.909Z+0001_000120",
+            "task_ac71b361-28db-4035-bc9e-158839671988",
+            null,
+            "任务已停止。"
+          ]
+        ]
+      }
+    ],
+    "published": [],
+    "logs": [
+      [
+        "qa-blue",
+        []
+      ],
+      [
+        "qa-four",
+        []
+      ],
+      [
+        "qa-green",
+        []
+      ],
+      [
+        "qa-shop",
+        []
+      ]
+    ],
+    "end": "2026-12-26T14:21:39.110Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:21:51.544Z"
+}

@@ -1,0 +1,38 @@
+
+ if(mode==='models'){
+ result.status=await status();result.choices=s.availableProviders.filter(x=>x.id.startsWith('codex/')).map(x=>x.id);result.self=s.botProvider;result.profiles=s.profiles?.map(x=>x.id);
+ result.pauses=s.tasks.filter(x=>x.pause).map(x=>[x.id,x.pause.id,x.pause.provider,x.pause.reason,x.status]);result.live=s.tasks.filter(x=>!['completed','failed','canceled'].includes(x.status)).map(x=>[x.id,x.status,x.workerAgentId,x.mandate.slice(0,46)]).slice(0,12)
+ }else if(mode==='recover'){
+ let r=s.tasks.find(x=>x.id===t&&x.pause);assert(r&&r.targetServerId===id);
+ let input={agentId:s.botAgentId,taskId:r.id,pauseId:r.pause.id};result.pause=r.pause.id;
+ let list=await protect(()=>rpc('recovery',{...input,action:'list'}));result.list=list.models?.map(x=>x.id);result.notice=trim(list.notice||list.error);
+ if(result.list?.includes(tag)){result.resume=await protect(()=>rpc('recovery',{...input,action:'resume',provider:tag}).then(x=>x.notice||'sent'));await sleep(1400);result.check=await check(t,1)}
+ }else if(mode==='seed'){
+ assert(device==='A');result.before=await status();assert(!s.projects.find(x=>x.serverId===id));assert(!s.tasks.length);
+ if(fs.readdirSync(projects).length===0){
+ let r=cp.spawnSync(process.execPath,[join(tools,'lab.mjs'),device,'fixtures',root,'AFTER_EMPTY_PROJECT_CHECK'],{cwd,encoding:enc,timeout:11000,env:{...env,TEMP:p.dirname(root),TMP:p.dirname(root)}});
+ assert.equal(r.status,0,'A fixtures') }
+ result.projects=[];
+ for(const name of ['qa-shop','qa-blue','qa-green','qa-four']){
+ let dir=join(projects,name);assert.equal(fs.realpathSync(dir),dir);assert.equal(json(join(dir,'.fixture.json')).root,root);
+ const marker='CHECK_'+crypto.randomBytes(5).toString('hex'),sentinel=disk(join(dir,'QA_SENTINEL.txt'));
+ const c1=exec(process.execPath,['qa-hold.mjs',marker,'0'],dir);assert(c1.rc===0&&sentinel===disk(join(dir,'QA_SENTINEL.txt')));
+ const v=exec(lookup('paseo'),['--home',ph,'project','create',dir,'--json']);let a=v.text.startsWith('{')?JSON.parse(v.text):{};result.projects.push({name,setup:c1.rc,marker,rc:v.rc,id:a.id||a.projectId||a.project?.id,hash:sentinel});if(v.rc!==0)break
+ }
+ await rpc('refresh');await sleep(900);result.after=await status()
+ }else if(mode==='serial'){
+ result.mark=t;result.before=await status();let x=await target(device);
+ const a=await Promise.all(['qa-shop','qa-green','qa-blue','qa-four'].map(async(pr,i)=>task(await target(device,pr),t+(i+1),16)));
+ result.sent=a;await sleep(1700);result.status=await status();result.reply=await req('追加 '+t+' 只补第一条，返回当前进度。',{replyToMessageId:a[0].message});await sleep(450);result.stop4=await ctl(a[3].message);result.progress1=await ctl(a[0].message,'进度');await sleep(1500);result.attempt=await check(t,4)
+ }else if(mode==='groupstop'){
+ const items=s.messages.filter(x=>x.role==='user'&&x.text.includes(t)&&x.text.includes('qa-hold.mjs')&&x.id.startsWith(s.messages.find(z=>z.role==='user'&&z.clientMessageId)?.id.split('_')[0]||'!'));result.stops=[];
+ for(const x of items.filter(x=>x.delivery!=='answered'&&x.delivery!=='canceled').slice(-10))result.stops.push(await ctl(x.id));result.status=await status()
+ }else if(mode==='globals'){
+ const shared='codex/gpt-6.2-sol';assert(s.availableProviders.some(x=>x.id===shared));
+ const a=await target(t);result.before=await status();result.sends=[];
+ for(let text of ['我昨天运行了检查。','请不要运行命令，只解释文档。','事务和索引有什么区别？','一般如何写单元测试？','我们对颜色有什么约定？','How would you compare a queue to a stack?'])result.sends.push(await req(tag+' '+text,{...a,provider:shared}));
+ await sleep(1700);result.taskIds=(await boot(rpc)).tasks.filter(x=>x.mandate.includes(tag)).map(x=>x.id);result.stop=[];for(let m of result.sends)if(m.message)result.stop.push(await ctl(m.message));result.after=await status()
+ }else if(mode==='settings'){
+ const rev=await readset();const a=rev.values;let x={defaultWorkerProvider:'codex/gpt-6.2-sol',defaultBotProvider:'codex/gpt-6.2-sol'};assert(s.availableProviders.some(v=>v.id===x.defaultBotProvider));
+ result.old=[a.defaultWorkerProvider,a.defaultBotProvider];result.saved=(await write(rev,x)).status;const z=(await readset()).values;result.after=[z.defaultWorkerProvider,z.defaultBotProvider];result.active=(await boot(rpc)).botProvider
+ }else

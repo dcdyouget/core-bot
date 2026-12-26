@@ -1,0 +1,48 @@
+✖ RC2 W answers locally in M project scope including quoted chat, no remote dispatch (56.232834ms)
+✖ RC2 explicit tools save one preference, run a restricted two-step plan, refuse unsafe review (109.803ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 314.78725
+
+✖ failing tests:
+
+test at tests/rc2-inbox.test.mjs:131:1
+✖ RC2 W answers locally in M project scope including quoted chat, no remote dispatch (56.232834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '问答仅在本机运行，请切回本机。未向其他机器派发。'
+  - 'local 你好'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:141:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '问答仅在本机运行，请切回本机。未向其他机器派发。',
+    expected: 'local 你好',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:149:1
+✖ RC2 explicit tools save one preference, run a restricted two-step plan, refuse unsafe review (109.803ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /已保存/. Input:
+  
+  'chat'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:163:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'chat',
+    expected: /已保存/,
+    operator: 'match',
+    diff: 'simple'
+  }

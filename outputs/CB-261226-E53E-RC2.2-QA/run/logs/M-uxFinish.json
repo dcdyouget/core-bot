@@ -1,0 +1,156 @@
+{
+  "d": "M",
+  "tag": "uxFinish",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:24:06.490Z",
+    "mode": "kill",
+    "ok": true,
+    "cmd": [],
+    "check": {
+      "at": "2026-12-26T15:24:07.252Z",
+      "messages": [
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152351.847Z+0000_000042",
+          "r": "bot",
+          "t": "停止请求已确认，本轮已停止。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152350.619Z+0000_000039",
+          "at": "2026-12-26T15:23:51.847Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152353.174Z+0000_000043",
+          "r": "user",
+          "t": "运行 node qa-hold.mjs QAORIGW22 18，只回本批标记。",
+          "key": "dd681341-0d15-442f-ab64-3798f7a2c0e3",
+          "state": "answered",
+          "task": "task_55ab73eb-ae2c-4417-bee1-113c15615113",
+          "at": "2026-12-26T15:23:53.174Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152353.187Z+0000_000044",
+          "r": "bot",
+          "t": "任务已停止，未发送补充。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152349.203Z+0000_000037",
+          "at": "2026-12-26T15:23:53.187Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152400.021Z+0000_000045",
+          "r": "user",
+          "t": "QAQUOTEW22 按原要求补充\n第二行",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152353.174Z+0000_000043",
+          "key": "2f04eabf-2ada-4f6d-8991-43eca6dd632a",
+          "state": "answered",
+          "at": "2026-12-26T15:24:00.021Z"
+        },
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152400.021Z+0001_000034",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152353.174Z+0000_000043",
+          "at": "2026-12-26T15:23:50.421Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152401.443Z+0000_000046",
+          "r": "user",
+          "t": "停止",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152400.021Z+0000_000045",
+          "key": "65104188-3e5b-4639-b716-fcd697b4618a",
+          "state": "answered",
+          "task": "task_55ab73eb-ae2c-4417-bee1-113c15615113",
+          "at": "2026-12-26T15:24:01.443Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152401.492Z+0000_000047",
+          "r": "user",
+          "t": "停止",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152353.174Z+0000_000043",
+          "key": "d0626f85-a6fc-4863-aa77-f4787ac27096",
+          "state": "answered",
+          "task": "task_55ab73eb-ae2c-4417-bee1-113c15615113",
+          "at": "2026-12-26T15:24:01.492Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152403.902Z+0000_000050",
+          "r": "bot",
+          "t": "任务已停止，未发送补充。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152400.021Z+0000_000045",
+          "at": "2026-12-26T15:24:03.902Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_d7171604-cd57-4f8c-82e8-64dd01b839d8",
+          "t": "运行 node qa-hold.mjs QAORIGM22 18，只回本批标记。",
+          "source": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152342.331Z+0000_000036",
+          "roundSource": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152342.331Z+0000_000036",
+          "job": "d7171604-cd57-4f8c-82e8-64dd01b839d8",
+          "origin": "srv_R3JFOLOzPJot",
+          "target": "srv_R3JFOLOzPJot",
+          "run": "task_d7171604-cd57-4f8c-82e8-64dd01b839d8",
+          "turn": "codex-turn-3fed2926-9f21-4b70-8d0e-435e3ebc0afa-0",
+          "worker": "e3898cb8-a0a6-4050-8643-ed824fca2c2d",
+          "project": "prj_3fb653447e7dee03",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_d7171604-cd57-4f8c-82e8-64dd01b839d8",
+              "canceled",
+              "codex-turn-3fed2926-9f21-4b70-8d0e-435e3ebc0afa-0",
+              "2026-12-26T15:23:50.750Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T15:23:42.351Z",
+          "updated": "2026-12-26T15:23:50.750Z",
+          "agent": {
+            "id": "e3898cb8-a0a6-4050-8643-ed824fca2c2d",
+            "name": "qa-shop · 运行 node qa-hold.mjs QAORIGM22 18，只回本批标记。",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "cf49faf1c23dcff268e24c1d9fbb18f113d18b298ea57aec55dbec73f24bfe33"
+          },
+          "events": [
+            [
+              "2026-12-26T15:23:50.655Z",
+              "codex-turn-3fed2926-9f21-4b70-8d0e-435e3ebc0afa-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "3594acd60a35f0ce100fc9416b992ec19e941835363f1e003b9c60722f877cd7",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "b98b0bd066672eb53d2604a50f7b0f87468dccde05804a1ed49395a50429c25b",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "f8661f3bbecf3ad8106612aba750abe1854e2ad6d27a59d274ce76d9ab22d36f",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "9b49976c6c05b48172b818c5741a4fab783e36f1ed26d3f9574e4c791f249115",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 2
+    },
+    "end": "2026-12-26T15:24:07.252Z"
+  }
+}

@@ -1,0 +1,33 @@
+OBS {"phase":"late","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ late #1 (80.997542ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 244.581875
+
+✖ failing tests:
+
+test at stop-binding.test.mjs:26:1
+✖ late #1 (80.997542ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/rc21-stop-binding.Vp1w4stv/stop-binding.test.mjs:137:14)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

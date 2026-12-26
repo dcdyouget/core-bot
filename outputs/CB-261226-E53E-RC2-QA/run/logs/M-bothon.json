@@ -1,0 +1,143 @@
+{
+  "d": "M",
+  "tag": "bothon",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:27:16.696Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv_MQbnvZmnUxNl",
+      "at": "2026-12-26T14:27:19.311Z",
+      "peers": [
+        [
+          "W",
+          "online",
+          true,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ],
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 21,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 52306,
+      "at": 1798295238758,
+      "mode": "WMA",
+      "sockets": 19,
+      "errors": [
+        {
+          "code": "EPIPE",
+          "time": 1798295064586
+        },
+        {
+          "code": "EPIPE",
+          "time": 1798295170290
+        }
+      ],
+      "evidence": {
+        "daemon": {
+          "W": 6,
+          "A-in": 8
+        },
+        "files": {
+          "W": {
+            "poll": 90,
+            "added": 302,
+            "identical": 23349,
+            "conflict": 0,
+            "first": 1798295066545,
+            "last": 1798295237800
+          },
+          "A": {
+            "poll": 79,
+            "added": 295,
+            "identical": 20248,
+            "conflict": 0,
+            "first": 1798295100988,
+            "last": 1798295237786
+          }
+        },
+        "at": 1798294847034
+      }
+    },
+    "end": "2026-12-26T14:27:19.311Z"
+  }
+}

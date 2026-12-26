@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+not ok 1 - CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 30.071042
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ENOENT'
+  operator: 'rejects'
+  stack: |-
+    async file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:67:21
+    async boot (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:23:5)
+    async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:66:23)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+not ok 2 - CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 16.908625
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ENOENT'
+  operator: 'rejects'
+  stack: |-
+    async file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:67:21
+    async boot (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:23:5)
+    async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:66:23)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+not ok 3 - CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 15.065667
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:68:16
+    boot (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:23:18)
+    async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:66:23)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+not ok 4 - CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 14.914125
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:68:16
+    boot (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:23:18)
+    async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:66:23)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+not ok 5 - CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 14.722834
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: `Unexpected token 'i', "invalid" is not valid JSON`
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    MessageIdentityLog.open (file://<isolated>/baseline/server/message-identity.ts:75:37)
+    async boot (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:22:17)
+    async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:66:23)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+not ok 6 - CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 13.74925
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    MessageIdentityLog.open (file://<isolated>/baseline/server/message-identity.ts:70:27)
+    async boot (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:22:17)
+    async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:66:23)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+not ok 7 - CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 18.550333
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:88:14)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+not ok 8 - CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 15.007
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:68:16
+    boot (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:23:18)
+    async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:66:23)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 | private only, losing committed rows without a replica still stops allocation
+not ok 9 - CB-01 | private only, losing committed rows without a replica still stops allocation
+  ---
+  duration_ms: 10.812375
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:110:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:114:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 | blank and legacy-only migration allocate exactly once without replay
+ok 10 - CB-01 | blank and legacy-only migration allocate exactly once without replay
+  ---
+  duration_ms: 12.880959
+  type: 'test'
+  ...
+# Subtest: CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+not ok 11 - CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+  ---
+  duration_ms: 16.584625
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:143:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:146:3)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+not ok 12 - CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+  ---
+  duration_ms: 26.542209
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:157:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'a0c23439-b997-4d61-8ca5-69f1b51ab902_20261226T000000.000Z+0000_000001'
+    - 'a589b735-3b7c-4943-9877-0c6cc0792b1d_20261226T000000.000Z+0000_000001'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'a589b735-3b7c-4943-9877-0c6cc0792b1d_20261226T000000.000Z+0000_000001'
+  actual: 'a0c23439-b997-4d61-8ca5-69f1b51ab902_20261226T000000.000Z+0000_000001'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:170:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 | an interrupted replica and missing identity are not an empty first launch
+not ok 13 - CB-01 | an interrupted replica and missing identity are not an empty first launch
+  ---
+  duration_ms: 23.676583
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:178:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:188:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 | a header alone with pre-checkpoint execution history is not a blank device
+not ok 14 - CB-01 | a header alone with pre-checkpoint execution history is not a blank device
+  ---
+  duration_ms: 13.394417
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-identity-loss.test.mjs:193:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-identity-loss.test.mjs:201:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 1
+# fail 13
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 378.961666

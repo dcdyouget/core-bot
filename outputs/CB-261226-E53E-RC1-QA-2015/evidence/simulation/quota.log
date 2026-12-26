@@ -1,0 +1,250 @@
+TAP version 13
+# Q02 {"index":0,"role":"last","text":"⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.","primary":true,"expected":true,"states":["paused_model","queued","queued"],"turn":"QA-quota","reason":"⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s."}
+# Subtest: Q02 | sample 0 last
+ok 1 - Q02 | sample 0 last
+  ---
+  duration_ms: 35.210625
+  type: 'test'
+  ...
+# Q02 {"index":0,"role":"failure","text":"⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.","primary":true,"expected":true,"states":["paused_model","queued","queued"],"turn":"QA-quota","reason":"⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s."}
+# Subtest: Q02 | sample 0 failure
+ok 2 - Q02 | sample 0 failure
+  ---
+  duration_ms: 24.285834
+  type: 'test'
+  ...
+# Q02 {"index":0,"role":"tool","text":"⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 0 tool
+ok 3 - Q02 | sample 0 tool
+  ---
+  duration_ms: 25.702041
+  type: 'test'
+  ...
+# Q02 {"index":0,"role":"diagnostic","text":"⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 0 diagnostic
+ok 4 - Q02 | sample 0 diagnostic
+  ---
+  duration_ms: 24.223625
+  type: 'test'
+  ...
+# Q02 {"index":1,"role":"last","text":"model unavailable: provider offline","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 1 last
+ok 5 - Q02 | sample 1 last
+  ---
+  duration_ms: 25.419916
+  type: 'test'
+  ...
+# Q02 {"index":1,"role":"failure","text":"model unavailable: provider offline","primary":true,"expected":true,"states":["paused_model","queued","queued"],"turn":"QA-quota","reason":"model unavailable: provider offline"}
+# Subtest: Q02 | sample 1 failure
+ok 6 - Q02 | sample 1 failure
+  ---
+  duration_ms: 23.386083
+  type: 'test'
+  ...
+# Q02 {"index":1,"role":"tool","text":"model unavailable: provider offline","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 1 tool
+ok 7 - Q02 | sample 1 tool
+  ---
+  duration_ms: 23.6945
+  type: 'test'
+  ...
+# Q02 {"index":1,"role":"diagnostic","text":"model unavailable: provider offline","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 1 diagnostic
+ok 8 - Q02 | sample 1 diagnostic
+  ---
+  duration_ms: 25.998208
+  type: 'test'
+  ...
+# Q02 {"index":2,"role":"last","text":"compile failed","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 2 last
+ok 9 - Q02 | sample 2 last
+  ---
+  duration_ms: 26.831833
+  type: 'test'
+  ...
+# Q02 {"index":2,"role":"failure","text":"compile failed","primary":false,"expected":false,"states":["failed","running","canceled"],"turn":"QA-quota","reason":"compile failed"}
+# Subtest: Q02 | sample 2 failure
+ok 10 - Q02 | sample 2 failure
+  ---
+  duration_ms: 24.325583
+  type: 'test'
+  ...
+# Q02 {"index":2,"role":"tool","text":"compile failed","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 2 tool
+ok 11 - Q02 | sample 2 tool
+  ---
+  duration_ms: 24.8665
+  type: 'test'
+  ...
+# Q02 {"index":2,"role":"diagnostic","text":"compile failed","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 2 diagnostic
+ok 12 - Q02 | sample 2 diagnostic
+  ---
+  duration_ms: 23.90875
+  type: 'test'
+  ...
+# Q02 {"index":3,"role":"last","text":"Worker subscription failed: subscription expired","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 3 last
+ok 13 - Q02 | sample 3 last
+  ---
+  duration_ms: 24.542375
+  type: 'test'
+  ...
+# Q02 {"index":3,"role":"failure","text":"Worker subscription failed: subscription expired","primary":false,"expected":false,"states":["running","queued","queued"],"turn":"QA-quota","reason":"Worker subscription failed: subscription expired","diagnostic":"Worker subscription failed: subscription expired"}
+# Subtest: Q02 | sample 3 failure
+ok 14 - Q02 | sample 3 failure
+  ---
+  duration_ms: 22.517625
+  type: 'test'
+  ...
+# Q02 {"index":3,"role":"tool","text":"Worker subscription failed: subscription expired","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 3 tool
+ok 15 - Q02 | sample 3 tool
+  ---
+  duration_ms: 24.482041
+  type: 'test'
+  ...
+# Q02 {"index":3,"role":"diagnostic","text":"Worker subscription failed: subscription expired","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 3 diagnostic
+ok 16 - Q02 | sample 3 diagnostic
+  ---
+  duration_ms: 26.951375
+  type: 'test'
+  ...
+# Q02 {"index":4,"role":"last","text":"quota query failed: timeout","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 4 last
+ok 17 - Q02 | sample 4 last
+  ---
+  duration_ms: 24.450333
+  type: 'test'
+  ...
+# Q02 {"index":4,"role":"failure","text":"quota query failed: timeout","primary":false,"expected":false,"states":["running","queued","queued"],"turn":"QA-quota","reason":"quota query failed: timeout","diagnostic":"quota query failed: timeout"}
+# Subtest: Q02 | sample 4 failure
+ok 18 - Q02 | sample 4 failure
+  ---
+  duration_ms: 23.4055
+  type: 'test'
+  ...
+# Q02 {"index":4,"role":"tool","text":"quota query failed: timeout","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 4 tool
+ok 19 - Q02 | sample 4 tool
+  ---
+  duration_ms: 22.694875
+  type: 'test'
+  ...
+# Q02 {"index":4,"role":"diagnostic","text":"quota query failed: timeout","primary":false,"expected":false,"states":["completed","running","running"],"turn":"QA-quota"}
+# Subtest: Q02 | sample 4 diagnostic
+ok 20 - Q02 | sample 4 diagnostic
+  ---
+  duration_ms: 23.866958
+  type: 'test'
+  ...
+# [core-bot] result pending task_e7ee382037c9 Error: report timeout
+#     at x.send (file://<QA>/qa/quota.mjs:73:92)
+#     at deliverResult (file://<QA>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<QA>/qa/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<QA>/qa/quota.mjs:76:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_e7ee382037c9 Error: report timeout
+#     at x.send (file://<QA>/qa/quota.mjs:73:92)
+#     at deliverResult (file://<QA>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<QA>/qa/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<QA>/qa/quota.mjs:76:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_e7ee382037c9 Error: report timeout
+#     at x.send (file://<QA>/qa/quota.mjs:73:92)
+#     at deliverResult (file://<QA>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<QA>/qa/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<QA>/qa/quota.mjs:76:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"native":true,"task":"task_e7ee382037c9","run":"task_e7ee382037c9","wakes":3,"rows":[]}
+# Subtest: O14 | report timeout, native=true
+not ok 21 - O14 | report timeout, native=true
+  ---
+  duration_ms: 4.580041
+  type: 'test'
+  location: '<QA>/qa/quota.mjs:69:34'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<QA>/qa/quota.mjs:79:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# [core-bot] result pending task_af3e0fbecfba Error: report timeout
+#     at x.send (file://<QA>/qa/quota.mjs:73:92)
+#     at deliverResult (file://<QA>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.notifyBotOfWorkerResult (file://<QA>/qa/server/worker-manager.ts:2501:5)
+#     at async WorkerManager.setCompleted (file://<QA>/qa/server/worker-manager.ts:2470:5)
+#     at async WorkerManager.settleOnce (file://<QA>/qa/server/worker-manager.ts:2249:7)
+#     at async Object.completeWorker (file://<QA>/qa/tests/orchestration-harness.mjs:312:5)
+#     at async TestContext.<anonymous> (file://<QA>/qa/quota.mjs:74:2)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_af3e0fbecfba Error: report timeout
+#     at x.send (file://<QA>/qa/quota.mjs:73:92)
+#     at deliverResult (file://<QA>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<QA>/qa/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<QA>/qa/quota.mjs:76:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_af3e0fbecfba Error: report timeout
+#     at x.send (file://<QA>/qa/quota.mjs:73:92)
+#     at deliverResult (file://<QA>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<QA>/qa/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<QA>/qa/quota.mjs:76:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_af3e0fbecfba Error: report timeout
+#     at x.send (file://<QA>/qa/quota.mjs:73:92)
+#     at deliverResult (file://<QA>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<QA>/qa/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<QA>/qa/quota.mjs:76:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"native":false,"task":"task_af3e0fbecfba","run":"task_af3e0fbecfba","wakes":4,"rows":[]}
+# Subtest: O14 | report timeout, native=false
+not ok 22 - O14 | report timeout, native=false
+  ---
+  duration_ms: 3.907709
+  type: 'test'
+  location: '<QA>/qa/quota.mjs:69:34'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<QA>/qa/quota.mjs:79:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 20
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 754.150833
+
+

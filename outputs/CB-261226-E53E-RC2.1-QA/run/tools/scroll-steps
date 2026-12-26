@@ -1,0 +1,27 @@
+ if(output.focusCount===1&&mode==='scroll'){
+ const surface='[...document.querySelectorAll("div")].filter(x=>x.scrollHeight>x.clientHeight+150&&x.clientHeight>170&&/auto|scroll/.test(getComputedStyle(x).overflowY)&&/任务|QA|登录/.test(x.innerText)).sort((a,b)=>b.scrollHeight-a.scrollHeight)[0]';
+ const mark='QAUNREAD'+device+'21';
+ const observe=async label=>{await wait(350);let data=await get('(()=>{let e='+surface+';return [e?.scrollHeight,e?.clientHeight,e?.scrollTop,[...document.querySelectorAll("[aria-label]")].map(x=>x.getAttribute("aria-label")).filter(v=>/更新|加载更早|新消息|跳到最新/.test(v)),matchMedia("(prefers-reduced-motion: reduce)").matches,matchMedia("(prefers-color-scheme: dark)").matches,document.querySelectorAll('+JSON.stringify(field)+').length]})()');output.actions.push({label,data,at:new Date().toISOString()});output.screens.push(await snap(label));return data};
+ const theme=async dark=>call('Emulation.setEmulatedMedia',{media:'screen',features:[{name:'prefers-reduced-motion',value:dark?'reduce':'no-preference'},{name:'prefers-color-scheme',value:dark?'dark':'light'}]});
+ const move=async y=>get('(()=>{let e='+surface+';if(!e)return false;e.scrollTop='+y+';return true})()');
+ await theme(true);await observe('dark');if(await move('Math.max(0,e.scrollHeight-e.clientHeight-1400)')){
+ await observe('up');
+ const {DaemonClient}=await import(require('url').pathToFileURL(join(root,'core-bot','node_modules/@getpaseo/client/dist/daemon-client.js')).href);
+ let client=new DaemonClient({url:'ws://'+addr+'/ws',clientId:crypto.randomUUID(),clientType:'cli',capabilities:{projectless_workspaces:true},connectTimeoutMs:6600,reconnect:{enabled:false}});
+ try{
+ await client.connect();assert.equal((await client.listHosts()).self.serverId,id);
+ let rpc=(name,data)=>client.invokePluginRpc('core-bot','core-bot.'+name,data);
+ const boot=()=>rpc('bootstrap',{ensureBot:false});
+ const s=await boot();output.messages=[];
+ for(let i=1;i<3;i++){let key=crypto.randomUUID(),r=await rpc('send-message',{agentId:s.botAgentId,clientMessageId:key,provider:s.botProvider,text:mark+i+' 简答',mode:'chat'});output.messages.push([key,r.messageId])}
+ await wait(2450);await observe('incoming');
+ await click(['给 Core Bot 发消息'],'textarea,input');await call('Input.insertText',{text:mark+'3 本机输入'});await wait(230);if(await get('document.querySelector('+JSON.stringify(field)+').value')===mark+'3 本机输入')output.didSend=await click(['发送']);
+ await wait(2100);let after=await observe('sent');
+ await move('0');await wait(500);let top=await observe('top');
+ if(top[3].includes('加载更早的消息'))output.page=await click(['加载更早的消息']);await wait(900);
+ let v=await observe('older');let name=v[3].find(x=>/新消息|跳到最新/.test(x));
+ if(name)output.jump=await click([name]);await wait(800);await theme(false);await observe('bottom');
+ let b=await boot();output.linked=b.messages.filter(x=>x.text.includes(mark)).map(m=>[m.id,m.delivery,b.messages.filter(x=>x.replyToMessageId===m.id).map(x=>[x.id,x.text.slice(0,50)])]);
+ }finally{await client.close()}
+ }
+ }

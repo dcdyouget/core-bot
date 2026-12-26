@@ -1,0 +1,101 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:06:43.037Z",
+  "tag": "pairWA",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_6v2pejySoD7k",
+    "at": "2026-12-26T15:06:43.292Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv_6v2pejySoD7k",
+      "at": "2026-12-26T15:06:46.789Z",
+      "peers": [
+        [
+          "W",
+          "online",
+          true,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "908e152e-c6d6-4df4-85a0-0e159e8460a7",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ],
+        [
+          "W",
+          "prj_03f691160092d973",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_b58432ba3828fc3a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e47f195a078e3489",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_186e4281c79cb549",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 24,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 48406,
+      "at": 1798297605694,
+      "mode": "WA",
+      "sockets": 4,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "W-out": 1,
+          "W": 1
+        },
+        "files": {},
+        "at": 1798297135826
+      }
+    },
+    "end": "2026-12-26T15:06:46.789Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:06:47.162Z"
+}

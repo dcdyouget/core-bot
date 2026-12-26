@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: visible messages are scoped to the caller, editable in place and durable
+ok 1 - visible messages are scoped to the caller, editable in place and durable
+  ---
+  duration_ms: 135.172875
+  type: 'test'
+  ...
+# Subtest: failed sends restore the composer path without leaving phantom messages
+ok 2 - failed sends restore the composer path without leaving phantom messages
+  ---
+  duration_ms: 2.090083
+  type: 'test'
+  ...
+# Subtest: only a final answer can be delivered as fallback, scoped to the finished turn
+ok 3 - only a final answer can be delivered as fallback, scoped to the finished turn
+  ---
+  duration_ms: 2.7945
+  type: 'test'
+  ...
+# Subtest: concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace
+ok 4 - concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace
+  ---
+  duration_ms: 3.136625
+  type: 'test'
+  ...
+# Subtest: a new primary never consumes legacy results without explicit adoption
+ok 5 - a new primary never consumes legacy results without explicit adoption
+  ---
+  duration_ms: 2.800792
+  type: 'test'
+  ...
+# Subtest: explicit targets win over the default and private bot paths are excluded
+ok 6 - explicit targets win over the default and private bot paths are excluded
+  ---
+  duration_ms: 1.098292
+  type: 'test'
+  ...
+# Subtest: working indicator stops in the same update as a reply, before the provider finishes
+ok 7 - working indicator stops in the same update as a reply, before the provider finishes
+  ---
+  duration_ms: 2.270709
+  type: 'test'
+  ...
+# Subtest: waiting state is cleared on cancellation, error and normal completion without a message tool
+ok 8 - waiting state is cleared on cancellation, error and normal completion without a message tool
+  ---
+  duration_ms: 1.514542
+  type: 'test'
+  ...
+# Subtest: the main policy only trusts this plugin's exact Paseo chat and query identities
+ok 9 - the main policy only trusts this plugin's exact Paseo chat and query identities
+  ---
+  duration_ms: 0.460958
+  type: 'test'
+  ...
+# Subtest: a new router cannot register its private directory as a project
+ok 10 - a new router cannot register its private directory as a project
+  ---
+  duration_ms: 1.482083
+  type: 'test'
+  ...
+# Subtest: new workers use full access even when a profile would ask for every command
+ok 11 - new workers use full access even when a profile would ask for every command
+  ---
+  duration_ms: 2.3215
+  type: 'test'
+  ...
+# Subtest: automatic remote dispatch resolves full access on the destination before starting work
+ok 12 - automatic remote dispatch resolves full access on the destination before starting work
+  ---
+  duration_ms: 1.706583
+  type: 'test'
+  ...
+# Subtest: only equivalent unattended modes qualify and Pi receives no mode ID
+ok 13 - only equivalent unattended modes qualify and Pi receives no mode ID
+  ---
+  duration_ms: 0.493333
+  type: 'test'
+  ...
+# Subtest: an unavailable full access mode stops dispatch before creating a worktree
+ok 14 - an unavailable full access mode stops dispatch before creating a worktree
+  ---
+  duration_ms: 1.800084
+  type: 'test'
+  ...
+# Subtest: E CONTROL resolves through the registry and reuses a matching root workspace on a later page
+ok 15 - E CONTROL resolves through the registry and reuses a matching root workspace on a later page
+  ---
+  duration_ms: 0.320583
+  type: 'test'
+  ...
+# Subtest: missing, ambiguous, removed or contradictory targets never open a workspace or start work
+ok 16 - missing, ambiguous, removed or contradictory targets never open a workspace or start work
+  ---
+  duration_ms: 0.407417
+  type: 'test'
+  ...
+# Subtest: a new directory or worktree always has a registered owner and an authoritative path
+ok 17 - a new directory or worktree always has a registered owner and an authoritative path
+  ---
+  duration_ms: 0.372208
+  type: 'test'
+  ...
+# Subtest: failed workspace listing or inconsistent ownership does not start a worker
+ok 18 - failed workspace listing or inconsistent ownership does not start a worker
+  ---
+  duration_ms: 0.319
+  type: 'test'
+  ...
+# Subtest: concurrent tasks share workspace creation and a mid-lookup project removal stops creation
+ok 19 - concurrent tasks share workspace creation and a mid-lookup project removal stops creation
+  ---
+  duration_ms: 2.070875
+  type: 'test'
+  ...
+# Subtest: the installed permission hook skips cards only after a matching request succeeds
+ok 20 - the installed permission hook skips cards only after a matching request succeeds
+  ---
+  duration_ms: 44.984334
+  type: 'test'
+  ...
+# Subtest: Windows paths match the registered root only and the host's original spelling wins
+ok 21 - Windows paths match the registered root only and the host's original spelling wins
+  ---
+  duration_ms: 0.35425
+  type: 'test'
+  ...
+# Subtest: manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved
+ok 22 - manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved
+  ---
+  duration_ms: 1.987083
+  type: 'test'
+  ...
+# Subtest: remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion
+ok 23 - remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion
+  ---
+  duration_ms: 1.462125
+  type: 'test'
+  ...
+# Subtest: host reconnect replaces the prior remote watch and only one failure is reported
+ok 24 - host reconnect replaces the prior remote watch and only one failure is reported
+  ---
+  duration_ms: 0.825541
+  type: 'test'
+  ...
+# Subtest: a worker losing its binding closes only its own cards, with no permission response
+ok 25 - a worker losing its binding closes only its own cards, with no permission response
+  ---
+  duration_ms: 0.408959
+  type: 'test'
+  ...
+# Subtest: idle between queued turns cannot trigger a premature result, even through the hook
+ok 26 - idle between queued turns cannot trigger a premature result, even through the hook
+  ---
+  duration_ms: 0.334959
+  type: 'test'
+  ...
+# Subtest: a completed fast worker can be recovered without observing the initial running transition
+ok 27 - a completed fast worker can be recovered without observing the initial running transition
+  ---
+  duration_ms: 0.16125
+  type: 'test'
+  ...
+# Subtest: cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host
+ok 28 - cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host
+  ---
+  duration_ms: 1.441458
+  type: 'test'
+  ...
+# Subtest: duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route
+ok 29 - duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route
+  ---
+  duration_ms: 0.99825
+  type: 'test'
+  ...
+# Subtest: failed project lists are distinct from an empty project registry and can recover
+ok 30 - failed project lists are distinct from an empty project registry and can recover
+  ---
+  duration_ms: 0.876542
+  type: 'test'
+  ...
+# Subtest: losing access to the host directory cannot silently dispatch using stale targets
+ok 31 - losing access to the host directory cannot silently dispatch using stale targets
+  ---
+  duration_ms: 0.830458
+  type: 'test'
+  ...
+# Subtest: a named search cannot reuse a local-only cache after a Windows host connects
+ok 32 - a named search cannot reuse a local-only cache after a Windows host connects
+  ---
+  duration_ms: 0.913084
+  type: 'test'
+  ...
+# Subtest: remote project updates refresh the panel automatically and disconnect releases the subscription
+ok 33 - remote project updates refresh the panel automatically and disconnect releases the subscription
+  ---
+  duration_ms: 0.905709
+  type: 'test'
+  ...
+# Subtest: the primary open hook actually exposes all-host search, preserves tool restrictions and checks independent inbox input
+ok 34 - the primary open hook actually exposes all-host search, preserves tool restrictions and checks independent inbox input
+  ---
+  duration_ms: 57.0285
+  type: 'test'
+  ...
+# Subtest: a stalled desktop cannot delay startup or refreshing the local project list
+ok 35 - a stalled desktop cannot delay startup or refreshing the local project list
+  ---
+  duration_ms: 1.551667
+  type: 'test'
+  ...
+# Subtest: single-machine mode works without terminal, project creation, or a remote connection
+ok 36 - single-machine mode works without terminal, project creation, or a remote connection
+  ---
+  duration_ms: 2.141542
+  type: 'test'
+  ...
+# Subtest: cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+ok 37 - cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+  ---
+  duration_ms: 45.533333
+  type: 'test'
+  ...
+# Subtest: native dispatch records its originating request before the worker reports in a different turn
+ok 38 - native dispatch records its originating request before the worker reports in a different turn
+  ---
+  duration_ms: 7.017291
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 484.4335

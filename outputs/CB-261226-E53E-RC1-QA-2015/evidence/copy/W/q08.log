@@ -1,0 +1,18 @@
+TAP version 13
+# Q08 {"stage":"cancel-and-invalid","restored":0,"reads":0,"calls":[["legacy","old-quota",false],["legacy","old-quota",false],["legacy","old-quota",false]]}
+# Q08 {"stage":"confirmed","restored":1,"reads":2,"calls":[["legacy","old-quota",false],["legacy","old-quota",false],["legacy","old-quota",false],["legacy","old-quota",false],["legacy","old-quota",true],["snapshot","historical",false]],"old":"old-quota","original":"historical","newId":"task_697e19ab0702","readOnly":true,"newTask":"task_697e19ab0702","status":"blocked","worker":null,"createDelta":0}
+# Subtest: Q08 | old session copy, explicit cancel, binding, confirm and snapshot via Recovery
+ok 1 - Q08 | old session copy, explicit cancel, binding, confirm and snapshot via Recovery
+  ---
+  duration_ms: 297.2653
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1172.2026

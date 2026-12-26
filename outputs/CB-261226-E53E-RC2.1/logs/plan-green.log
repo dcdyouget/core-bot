@@ -1,0 +1,21 @@
+{"priv":false,"mode":"auto","inLegacy":true,"privatePlan":0,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=false mode=auto (79.690083ms)
+{"priv":true,"mode":"full-access","inLegacy":false,"privatePlan":1,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=true mode=full-access (69.688667ms)
+{"priv":true,"mode":"auto","inLegacy":false,"privatePlan":1,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=true mode=auto (83.620542ms)
+✔ B02 1/2/12 rows with concurrent retries, 13 refused, independent of remote lookup (277.231916ms)
+[core-bot] plan 登记 TypeError
+✔ B02 before registration fault never re-registers or leaks exception text (58.806166ms)
+[core-bot] plan 登记 TypeError
+✔ B02 after registration fault never re-registers or leaks exception text (58.137792ms)
+[core-bot] plan 启动 TypeError
+✔ B02 launch registration fault never re-registers or leaks exception text (60.573208ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 836.038166

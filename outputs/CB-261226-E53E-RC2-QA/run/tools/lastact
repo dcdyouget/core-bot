@@ -1,0 +1,36 @@
+
+ if(mode==='finishblocked'){
+ const pending=s.tasks.filter(x=>!['completed','canceled','failed'].includes(x.status));result.pending=pending.map(x=>[x.id,x.status,x.workerAgentId,x.mandate.slice(0,56)]);result.control=[];
+ for(let x of pending)if(x.status==='blocked'&&!x.workerAgentId&&x.mandate.includes('QA_SENTINEL')&&x.mandate.includes('RC2'))result.control.push(await protect(()=>rpc('worker-followup',{taskId:x.id,action:'cancel'})));
+ await sleep(900);result.left=(await boot(rpc)).tasks.filter(x=>!['completed','canceled','failed'].includes(x.status)).map(x=>[x.id,x.status,x.workerAgentId]);result.status=await status()
+ }else if(mode==='localcheck'){
+ const project=await target(device);const k=crypto.randomUUID(),m='运行 node qa-hold.mjs RCSAME'+device+' 8',a={...project,tool:'corebot_dispatch_worker'};
+ let both=await Promise.all([req(m,a,k),req(m,a,k)]);result.same=both;
+ result.conflict=await req(m+' 再次',a,k);await sleep(1700);result.first=await check('RCSAME',1);if(both[0].message)result.stop=await ctl(both[0].message);await sleep(1500);result.newKey=await req(m,a);await sleep(800);if(result.newKey.message)result.stop2=await ctl(result.newKey.message);await sleep(1200);result.next=await check('RCSAME',2)
+ }else if(mode==='settings2'){
+ const r=await readset();assert.equal(r.values.executionGrants,'');assert.equal(r.values.archivePolicy,'preview');result.before=r.values;
+ let prior=r.values;const mod={autoNotifyOnFinish:false,autoNotifyOnDecision:true,archivePolicy:'preview',archiveHours:device==='M'?48:device==='A'?36:72,workspaceMode:'worktree',defaultPresetId:'review'};
+ const changed=await protect(()=>write(r,mod));result.update=changed.status||changed.error;result.current=(await readset()).values;
+ if(result.update==='saved'){
+  result.settings2=await protect(async()=>write(await readset(),{autoNotifyOnFinish:true,autoNotifyOnDecision:false}).then(x=>x.status));result.second=(await readset()).values;
+ }
+ result.restore=await protect(async()=>write(await readset(),prior).then(x=>x.status));result.after=(await readset()).values;
+ result.same=s.messages.at(-1)?.id===(await boot(rpc)).messages.at(-1)?.id;
+ }else if(mode==='cycle'){
+ const busy=s.tasks.filter(x=>['running','queued','waiting_decision'].includes(x.status));assert(!busy.length&&!s.decisions.some(x=>x.status==='pending'));
+ let check=async()=>{let b=await rpc('bootstrap',{ensureBot:true}),a=await plugin(c);
+ return [at(),a.status,!!b.botAgentId,b.botAgentId,b.botProvider,b.messages.length,b.tasks.length,b.botInitError?trim(b.botInitError):null,b.availableProviders.some(p=>p.id===b.botProvider)]};
+ result.start=await status();result.catalog=[];for(let i=0;i<5;i++){result.catalog.push(await check());await sleep(130)}
+ result.cycle=[];
+ for(let i=0;i<2;i++){await c.reloadPlugin('core-bot');await sleep(1600);result.cycle.push(await check())}
+ try{
+  await c.disablePlugin('core-bot');await sleep(950);result.disabled=(await plugin(c)).status;result.rpcWorking=await protect(async()=>{await boot(rpc);return true})
+ }finally{await c.enablePlugin('core-bot');await sleep(1900)}
+ result.active=await check();result.after=await status();result.settings=(await readset()).values;result.scope=await protect(async()=>{const projects=(await rpc('list-targets')).projects;return projects.filter(t=>t.serverId===id).map(t=>t.projectName)})
+ }else if(mode==='audit'){
+ let lines=[...s.messages];for(let i=0;i<25;i++){if(!lines.length)break;let earlier=await rpc('previous-messages',{agentId:s.botAgentId,before:lines[0].id});if(!earlier.messages.length)break;lines=[...earlier.messages,...lines];if(!earlier.hasEarlierMessages)break}
+ let map=new Map(lines.map(m=>[m.id,m]));const counts={};for(let t of s.tasks)counts[t.status]=(counts[t.status]||0)+1;
+ result.stats={when:at(),tasks:counts,decisions:s.decisions.filter(x=>x.status==='pending').length,jobs:lines.filter(x=>['processing','queued','paused'].includes(x.delivery)).map(x=>[x.id,x.delivery,x.text.slice(0,41)]).slice(-12),total:lines.length};
+ result.matched=lines.filter(m=>m.role==='user'&&new RegExp(t).test(m.text)).map(m=>[m.id,m.delivery,m.text.slice(0,52),m.replyToMessageId,lines.filter(x=>x.role==='bot'&&x.replyToMessageId===m.id).map(x=>[x.id,x.text.slice(0,57)]),lines.filter(x=>x.text==='停止'&&x.replyToMessageId===m.id).map(x=>x.id)]).slice(-20);
+ result.events=(await check('.',1)).files.map(x=>[x.pr,x.hash,x.events]);result.active=await status();result.grants=(await readset()).values.executionGrants;
+ }else

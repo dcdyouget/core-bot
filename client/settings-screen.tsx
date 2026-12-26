@@ -54,6 +54,13 @@ export function CoreBotSettingsScreen({ theme, layout }: PluginSurfaceProps) {
     >
       <SettingsSection title="工作区与调度策略">
         <SettingsCard>
+          <SettingsInput
+            label="允许接续的设备和项目"
+            hint="只接受已配对设备。每项填设备 ID/项目 ID/view 或设备 ID/项目 ID/control，多个用逗号分隔。留空拒绝远程接续。"
+            initialValue={values.executionGrants}
+            placeholder="保持关闭"
+            onChangeText={text => void updateField("executionGrants", text)}
+          />
           <SettingsSelect
             label="临时会话归档"
             hint="仅处理本机新建且已成功交付的临时会话。无法确认空闲时跳过，保留工作区和代码。"

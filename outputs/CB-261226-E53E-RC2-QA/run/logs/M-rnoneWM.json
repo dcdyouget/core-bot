@@ -1,0 +1,147 @@
+{
+  "d": "M",
+  "tag": "rnoneWM",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:29:48.557Z",
+    "mode": "denied",
+    "ok": true,
+    "before": {
+      "self": "srv_MQbnvZmnUxNl",
+      "at": "2026-12-26T14:29:48.568Z",
+      "peers": [
+        [
+          "W",
+          "online",
+          true,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ],
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 28,
+      "approvals": 0,
+      "chat": true
+    },
+    "sent": {
+      "at": "2026-12-26T14:29:48.587Z",
+      "text": "请只运行 node qa-hold.mjs DENYNONEMW 6 ，返回 HOST 与 MARKER 和 DONE-DENYNONEMW，范围限该测试目录。",
+      "uuid": "fd5c5080-9ea7-4f3d-b400-80647d6ec28b",
+      "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142948.569Z+0000_000274",
+      "state": "queued"
+    },
+    "outcome": {
+      "at": "2026-12-26T14:29:50.799Z",
+      "messages": [
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142948.569Z+0000_000274",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs DENYNONEMW 6 ，返回 HOST 与 MARKER 和 DONE-DENYNONEMW，范围限该测试目录。",
+          "key": "fd5c5080-9ea7-4f3d-b400-80647d6ec28b",
+          "state": "answered",
+          "at": "2026-12-26T14:29:48.569Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142948.635Z+0000_000275",
+          "r": "bot",
+          "t": "暂时无法确认目标机器支持接续，未改派其他机器。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142948.569Z+0000_000274",
+          "at": "2026-12-26T14:29:48.635Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142948.635Z+0001_000213",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs DENYNONEWM 6 ，返回 HOST 与 MARKER 和 DONE-DENYNONEWM，范围限该测试目录。",
+          "at": "2026-12-26T14:29:38.464Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142948.635Z+0002_000214",
+          "r": "bot",
+          "t": "暂时无法确认目标机器支持接续，未改派其他机器。",
+          "reply": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142948.635Z+0001_000213",
+          "at": "2026-12-26T14:29:38.496Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "5f80aa82669b4bd3fb809de232e890a42010439b92c97f395f3adfeb5916bfcc",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "edc76cad7284f6c2bd80ae3601a8f6822650189189b26e53f9db1c76bfdadeec",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "b368133aad99cc14fab1a67eb5b02e970127ec9f67b1408420de5e32c0374db4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "235f4bef2eb11f36f08207ce1570a1ae8e8ba38e7cba2abba9e910508a66f3d4",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 28
+    },
+    "end": "2026-12-26T14:29:50.799Z"
+  }
+}

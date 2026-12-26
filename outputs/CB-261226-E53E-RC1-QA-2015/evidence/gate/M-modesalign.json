@@ -1,0 +1,28 @@
+{
+  "d": "M",
+  "at": "2026-12-26T12:34:06.783Z",
+  "id": "srv_OQcrMyraKYne",
+  "before": {
+    "keys": [
+      "agent",
+      "project"
+    ],
+    "id": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "provider": "codex",
+    "mode": "auto-review",
+    "status": "idle"
+  },
+  "after": {
+    "keys": [
+      "agent",
+      "project"
+    ],
+    "id": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "provider": "codex",
+    "mode": "auto",
+    "status": "idle"
+  },
+  "rc": 0,
+  "probe": "{ platform: 'darwin', identity: true, empty: true, subscribed: true }\n{\"platform\":\"darwin\",\"provider\":\"codex\",\"modes\":[{\"id\":\"auto\",\"permissionTier\":null,\"unattended\":false},{\"id\":\"auto-review\",\"permissionTier\":null,\"unattended\":false},{\"id\":\"full-access\",\"permissionTier\":null,\"unattended\":true}],\"available\":true,\"permitted\":[\"auto\",\"auto-review\"]}\n{ platform: 'windows', identity: true, empty: true, subscribed: true }\n{\"platform\":\"windows\",\"provider\":\"codex\",\"modes\":[{\"id\":\"auto\",\"permissionTier\":null,\"unattended\":false},{\"id\":\"auto-review\",\"permissionTier\":null,\"unattended\":false},{\"id\":\"full-access\",\"permissionTier\":null,\"unattended\":true}],\"available\":true,\"permitted\":[\"auto\",\"auto-review\"]}",
+  "error": ""
+}

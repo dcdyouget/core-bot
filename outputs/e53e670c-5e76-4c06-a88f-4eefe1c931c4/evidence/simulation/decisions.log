@@ -1,0 +1,60 @@
+TAP version 13
+# A08 {"phase":"first","archived":["worker_1"],"states":[["idle","worker_1","completed",true,true],["unknown","worker_2","completed",true,null],["persist","worker_3","completed",true,null],["active","worker_4","running",false,null],["tree","worker_6","completed",true,null],["unowned","worker_7","completed",true,null],["pending","worker_8","completed",true,null],["busy","worker_9","completed",true,null]],"file":"14f5a1dcf45e0667e7f915e1f6e82de94566f70adb14a906108875ce086c4e4c"}
+# A08 {"phase":"reopen","archived":["worker_1"],"states":[["idle","worker_1","completed",true,true],["unknown","worker_2","completed",true,null],["persist","worker_3","completed",true,null],["active","worker_4","running",false,null],["tree","worker_6","completed",true,null],["unowned","worker_7","completed",true,null],["pending","worker_8","completed",true,null],["busy","worker_9","completed",true,null]],"file":"14f5a1dcf45e0667e7f915e1f6e82de94566f70adb14a906108875ce086c4e4c"}
+# A08 {"phase":"manual","key":"unknown","ok":true,"archive":true,"id":"worker_2","summary":"done-unknown","result":1,"file":"14f5a1dcf45e0667e7f915e1f6e82de94566f70adb14a906108875ce086c4e4c"}
+# A08 {"phase":"manual","key":"persist","ok":true,"archive":true,"id":"worker_3","summary":"done-persist","result":1,"file":"14f5a1dcf45e0667e7f915e1f6e82de94566f70adb14a906108875ce086c4e4c"}
+# A08 {"phase":"manual","key":"active","ok":false,"error":"仍在执行，请先停止任务","archive":false,"id":"worker_4","file":"14f5a1dcf45e0667e7f915e1f6e82de94566f70adb14a906108875ce086c4e4c"}
+# A08 {"phase":"manual","key":"tree","ok":true,"archive":true,"id":"worker_6","summary":"done-tree","result":1,"file":"14f5a1dcf45e0667e7f915e1f6e82de94566f70adb14a906108875ce086c4e4c"}
+# A08 {"phase":"manual","key":"unowned","ok":false,"error":"无法确认子会话归属，已停止操作","archive":false,"id":"worker_7","summary":"done-unowned","result":1,"file":"14f5a1dcf45e0667e7f915e1f6e82de94566f70adb14a906108875ce086c4e4c"}
+# A08 {"phase":"manual","key":"pending","ok":true,"archive":true,"id":"worker_8","summary":"done-pending","result":1,"file":"14f5a1dcf45e0667e7f915e1f6e82de94566f70adb14a906108875ce086c4e4c"}
+# A08 {"phase":"manual","key":"busy","ok":false,"error":"仍在执行，请先停止任务","archive":false,"id":"worker_9","summary":"done-busy","result":1,"file":"14f5a1dcf45e0667e7f915e1f6e82de94566f70adb14a906108875ce086c4e4c"}
+# Subtest: A08 | auto-maintenance reopens protected records with project files intact
+ok 1 - A08 | auto-maintenance reopens protected records with project files intact
+  ---
+  duration_ms: 52.27375
+  type: 'test'
+  ...
+# A03 {"kind":"archived","first":false,"error":"回传到目标主机失败：子会话已归档","retry":false,"retryError":"回传到目标主机失败：子会话已归档","deliveries":0,"status":"pending","card":"dec_557538b331ab","run":"task_4b77dfd5ac6d"}
+# Subtest: A03 | archived
+ok 2 - A03 | archived
+  ---
+  duration_ms: 7.057625
+  type: 'test'
+  ...
+# A03 {"kind":"mode","first":false,"error":"回传到目标主机失败：权限模式已变更，请核实子会话权限","retry":false,"retryError":"回传到目标主机失败：权限模式已变更，请核实子会话权限","deliveries":0,"status":"pending","card":"dec_13fc4767d08e","run":"task_607d4603f18b"}
+# Subtest: A03 | mode
+ok 3 - A03 | mode
+  ---
+  duration_ms: 16.025167
+  type: 'test'
+  ...
+# A03 {"kind":"parent","first":false,"error":"回传到目标主机失败：无法确认子会话归属，已停止操作","retry":false,"retryError":"回传到目标主机失败：无法确认子会话归属，已停止操作","deliveries":0,"status":"pending","card":"dec_ec9bdde09a6a","run":"task_458712b7a79e"}
+# Subtest: A03 | parent
+ok 4 - A03 | parent
+  ---
+  duration_ms: 8.38425
+  type: 'test'
+  ...
+# A03 {"kind":"after-archive","first":true,"retry":true,"deliveries":1,"status":"resolved","card":"dec_a8ac8574233a","run":"task_c27f2ba9fe65"}
+# Subtest: A03 | after-archive
+ok 5 - A03 | after-archive
+  ---
+  duration_ms: 13.769625
+  type: 'test'
+  ...
+# A03 {"kind":"after-mode","first":true,"retry":true,"deliveries":1,"status":"resolved","card":"dec_74d40166f051","run":"task_8e7cce747e77"}
+# Subtest: A03 | after-mode
+ok 6 - A03 | after-mode
+  ---
+  duration_ms: 13.394792
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 375.833041

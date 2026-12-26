@@ -1,6 +1,8 @@
 import { defineAgentTool } from "@getpaseo/plugin/server";
 import { z } from "zod";
 import type { CoreBotEventStore } from "./event-store";
+import { ManageMemorySchema, type ManageMemoryInput } from "../shared/contracts";
+import type { BotSessionManager } from "./bot-session";
 import type { HostRegistry } from "./host-registry";
 
 const key = z.string().trim().min(1).max(512);
@@ -51,8 +53,7 @@ function resolveTarget(hosts: HostRegistry, input: Target) {
         (!projectId || p.projectId === projectId) &&
         (!projectName || p.projectName === projectName),
     );
-  if (matches.length !== 1)
-    throw Error("项目不存在或不唯一，请先用 corebot_list_targets 确认主机和项目 ID");
+  if (matches.length !== 1) throw Error("项目不存在或不唯一，请先用 corebot_list_targets 确认主机和项目 ID");
   const p = matches[0];
   return {
     scope: "project" as const,
@@ -72,7 +73,7 @@ const sensitiveText = [
   /eyJ[\w-]{5,}\.[\w-]+\.[\w-]+/u,
 ];
 
-function checkText(text: string, topic?: string) {
+export function checkText(text: string, topic?: string) {
   if (sensitiveText.some((pattern) => pattern.test(text) || (topic && pattern.test(topic))))
     throw Error("请仅保存简短结论，不含凭据、对话记录或代码块");
 }
@@ -91,7 +92,7 @@ async function result(fn: () => Promise<unknown>) {
   }
 }
 
-export function createMemoryTools(store: CoreBotEventStore, hosts: HostRegistry) {
+function memoryWriter(store: CoreBotEventStore, hosts: HostRegistry) {
   async function save(
     input: Target & { topic?: string; updates?: string; expectedRevision?: string; distinct?: boolean },
     content: string,
@@ -129,6 +130,65 @@ export function createMemoryTools(store: CoreBotEventStore, hosts: HostRegistry)
       };
     return { ok: true, version: journal.version, ...saved };
   }
+  return save;
+}
+
+// Both the explicit, user-confirmed action and corebot_save_memory apply
+// identical target, duplicate, revision and sensitive-text checks.
+export function savePreference(
+  store: CoreBotEventStore,
+  hosts: HostRegistry,
+  input: Target & { content: string },
+) {
+  return memoryWriter(store, hosts)(input, input.content, "memory");
+}
+
+// Explicit UI edits are scoped to the displayed version. Keep management
+// outside chat history so forgotten content is not copied into new bubbles.
+export async function manageMemory(
+  bot: BotSessionManager,
+  store: CoreBotEventStore,
+  hosts: HostRegistry,
+  raw: ManageMemoryInput,
+) {
+  const input = ManageMemorySchema.parse(raw);
+  await bot.assertAction(input.agentId, "corebot_search_memory");
+  if (input.op !== "search")
+    await bot.assertAction(
+      input.agentId,
+      input.op === "forget" ? "corebot_forget_memory" : "corebot_save_memory",
+    );
+  if (bot.messages.readOnly || !!input.projectId !== !!input.serverId) throw Error("当前无法核对记忆范围");
+  if (
+    input.projectId &&
+    !hosts.getProjects().some((p) => p.serverId === input.serverId && p.projectId === input.projectId)
+  )
+    throw Error("项目已变化，请重新选择");
+  const rows = store.memory
+    .visible()
+    .memories.filter((m) =>
+      input.projectId
+        ? m.scope === "project" && m.projectId === input.projectId && m.targetServerId === input.serverId
+        : m.scope === "global" && !m.targetServerId && !m.projectId,
+    );
+  if (input.op === "search") {
+    const query = input.query.trim().toLowerCase();
+    return rows.filter((r) => (r.content + " " + (r.topic ?? "")).toLowerCase().includes(query)).slice(0, 50);
+  }
+  const match = rows.find((m) => m.id === input.id && m.revision === input.revision);
+  if (!match) throw Error("记忆已变化，请重新查询后确认");
+  if (input.op === "forget") await store.memory.forget(input.id, input.revision);
+  else
+    await memoryWriter(store, hosts)(
+      { updates: input.id, expectedRevision: input.revision },
+      input.content,
+      "memory",
+    );
+  return [];
+}
+
+export function createMemoryTools(store: CoreBotEventStore, hosts: HostRegistry) {
+  const save = memoryWriter(store, hosts);
   return [
     defineAgentTool({
       name: "corebot_search_memory",
@@ -163,7 +223,7 @@ export function createMemoryTools(store: CoreBotEventStore, hosts: HostRegistry)
         distinct: z.boolean().optional().describe("核实相似提示是不同事实后才使用"),
       }),
       async execute(input) {
-        return result(() => save(input, input.content, "memory"));
+        return result(() => savePreference(store, hosts, input));
       },
     }),
     defineAgentTool({
@@ -183,8 +243,7 @@ export function createMemoryTools(store: CoreBotEventStore, hosts: HostRegistry)
     defineAgentTool({
       name: "corebot_forget_memory",
       title: "遗忘一条记忆",
-      description:
-        "仅用户明确要求遗忘该条时使用。先用查询工具核实 id 和 revision。遗忘会同步到配对主机。",
+      description: "仅用户明确要求遗忘该条时使用。先用查询工具核实 id 和 revision。遗忘会同步到配对主机。",
       input: ref,
       async execute({ id, revision }) {
         return result(async () => {

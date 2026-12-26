@@ -1,0 +1,40 @@
+{
+  "rid": "M06-01",
+  "code": "M06",
+  "priority": "P1",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "启动上下文容量和项目优先",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "准备超过 12 条偏好和 5 条结果，同时存在全局及两个同名项目。",
+  "action": "比较未选项目和选中项目时新会话的启动上下文，分别减少一方记录。打开后更新事实并再次查询。",
+  "expected": "最多 12 条偏好和 5 条结果。选定项目优先 8 条与 4 条，空余可互补，其他项目不进入上下文，后续查询读到新值。",
+  "required": "注入记录的 ID、数量、作用域",
+  "basis": "记忆",
+  "module": "记忆与副本",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "无项目及选中项目均限 12 条偏好和 5 条结果。项目优先 8 和 4，双向补空位，同名隔离，更新后可查。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/cases02.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    93,
+    98
+  ],
+  "ts": "2026-12-26T12:22:49.720Z",
+  "ref": "evidence/records/M06-01.json",
+  "assigned": "记忆与副本 QA",
+  "fixPriority": "P1",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:49 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "准备超过 12 条偏好和 5 条结果，同时存在全局及两个同名项目。 比较未选项目和选中项目时新会话的启动上下文，分别减少一方记录。打开后更新事实并再次查询。"
+}

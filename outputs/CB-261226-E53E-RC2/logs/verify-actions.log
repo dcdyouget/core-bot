@@ -1,0 +1,17 @@
+✔ RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once (447.444875ms)
+✔ RC2 long question allows a short answer and project to start, with scoped memory and frozen model (187.6525ms)
+✔ RC2 stop and status of one model call never stop another or launch a worker (144.342458ms)
+✔ RC1-05 dispose waits for pending async work and releases all jobs (52.0245ms)
+✔ RC2 retained project does not turn greetings, questions or a chat quote into writes (1167.689917ms)
+✔ RC2 quote from project A never writes to project B or a renamed root (37.859209ms)
+✔ RC2 unavailable chat model doesn't consume the next request or inherit write access (98.68275ms)
+✔ RC2 W answers locally in M project scope including quoted chat, no remote dispatch (103.316375ms)
+✔ RC2 explicit tools save one preference, run a restricted two-step plan, refuse unsafe review (344.911083ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2750.907292

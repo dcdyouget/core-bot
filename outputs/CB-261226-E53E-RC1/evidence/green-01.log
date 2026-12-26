@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+ok 1 - CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 45.5735
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+ok 2 - CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 33.055667
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+ok 3 - CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 34.084166
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+ok 4 - CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 35.032958
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+ok 5 - CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 35.826334
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+ok 6 - CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 32.808584
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+ok 7 - CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 33.155625
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+ok 8 - CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 33.949209
+  type: 'test'
+  ...
+# Subtest: CB-01 | private only, losing committed rows without a replica still stops allocation
+ok 9 - CB-01 | private only, losing committed rows without a replica still stops allocation
+  ---
+  duration_ms: 23.755917
+  type: 'test'
+  ...
+# Subtest: CB-01 | blank and legacy-only migration allocate exactly once without replay
+ok 10 - CB-01 | blank and legacy-only migration allocate exactly once without replay
+  ---
+  duration_ms: 16.276625
+  type: 'test'
+  ...
+# Subtest: CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+ok 11 - CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+  ---
+  duration_ms: 21.06
+  type: 'test'
+  ...
+# Subtest: CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+ok 12 - CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+  ---
+  duration_ms: 27.349708
+  type: 'test'
+  ...
+# Subtest: CB-01 | an interrupted replica and missing identity are not an empty first launch
+ok 13 - CB-01 | an interrupted replica and missing identity are not an empty first launch
+  ---
+  duration_ms: 21.834208
+  type: 'test'
+  ...
+# Subtest: CB-01 | a header alone with pre-checkpoint execution history is not a blank device
+ok 14 - CB-01 | a header alone with pre-checkpoint execution history is not a blank device
+  ---
+  duration_ms: 20.972583
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 566.333083

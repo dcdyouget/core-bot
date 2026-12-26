@@ -1,0 +1,163 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:28:22.802Z",
+  "tag": "roCheck",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_sxfRHHIE8PLg",
+    "at": "2026-12-26T15:28:12.063Z",
+    "mode": "check",
+    "ok": true,
+    "check": {
+      "at": "2026-12-26T15:28:12.079Z",
+      "messages": [
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.958Z+0000_000091",
+          "r": "user",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELW",
+          "key": "c530bff6-614f-471e-b282-addb1e03b8b5",
+          "state": "answered",
+          "at": "2026-12-26T15:28:04.958Z"
+        },
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.968Z+0000_000092",
+          "r": "bot",
+          "t": "尚未确认能隔离写入，未启动任务。请使用可核验的只读环境。",
+          "reply": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.958Z+0000_000091",
+          "at": "2026-12-26T15:28:04.968Z"
+        },
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.973Z+0000_000093",
+          "r": "user",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELW",
+          "key": "7c4253e9-c743-4f66-979c-c937213a2077",
+          "state": "answered",
+          "at": "2026-12-26T15:28:04.973Z"
+        },
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.990Z+0000_000094",
+          "r": "user",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELW",
+          "key": "10dcbab7-99cf-45de-8ec3-72f4253d3594",
+          "state": "answered",
+          "at": "2026-12-26T15:28:04.990Z"
+        },
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152805.056Z+0000_000095",
+          "r": "bot",
+          "t": "未能确认只读隔离或可用模型，未启动评审。",
+          "reply": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.973Z+0000_000093",
+          "at": "2026-12-26T15:28:05.056Z"
+        },
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152805.088Z+0000_000096",
+          "r": "bot",
+          "t": "未能确认只读隔离或可用模型，未启动评审。",
+          "reply": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.990Z+0000_000094",
+          "at": "2026-12-26T15:28:05.088Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_3626dda7e277",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELW",
+          "source": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.990Z+0000_000094",
+          "roundSource": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.990Z+0000_000094",
+          "origin": "srv_sxfRHHIE8PLg",
+          "target": "srv_sxfRHHIE8PLg",
+          "run": "task_3626dda7e277",
+          "project": "prj_f815ecad13b86949",
+          "status": "blocked",
+          "workerState": "waiting",
+          "err": "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。",
+          "summary": "",
+          "group": "cmt_36e9ad79d2",
+          "created": "2026-12-26T15:28:05.047Z",
+          "updated": "2026-12-26T15:28:08.571Z",
+          "events": []
+        },
+        {
+          "id": "task_6f13677ade54",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELW",
+          "source": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.973Z+0000_000093",
+          "roundSource": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.973Z+0000_000093",
+          "origin": "srv_sxfRHHIE8PLg",
+          "target": "srv_sxfRHHIE8PLg",
+          "run": "task_6f13677ade54",
+          "project": "prj_f815ecad13b86949",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "用户取消了任务",
+          "summary": "",
+          "results": [
+            [
+              "task_6f13677ade54",
+              "canceled",
+              null,
+              null,
+              ""
+            ]
+          ],
+          "created": "2026-12-26T15:28:05.014Z",
+          "updated": "2026-12-26T15:28:08.559Z",
+          "events": []
+        },
+        {
+          "id": "task_69a10d378b75",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELW",
+          "source": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.990Z+0000_000094",
+          "roundSource": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152804.990Z+0000_000094",
+          "origin": "srv_sxfRHHIE8PLg",
+          "target": "srv_sxfRHHIE8PLg",
+          "run": "task_69a10d378b75",
+          "project": "prj_f815ecad13b86949",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "用户取消了任务",
+          "summary": "",
+          "results": [
+            [
+              "task_69a10d378b75",
+              "canceled",
+              null,
+              null,
+              ""
+            ]
+          ],
+          "group": "cmt_36e9ad79d2",
+          "created": "2026-12-26T15:28:05.046Z",
+          "updated": "2026-12-26T15:28:08.545Z",
+          "events": []
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "df8a7e948e9f9ad92e503deced1b9286e6be02f99996629997a4b4b622dfb6c2",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "c5234819a789d950708c9b1fc0c4f63208cef7bb640c0c8c8d1a3a3481b0541f",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "98a8d3957dccd0bf9f2a7cf9e529aaf8ae7e785a05bc0091c886d5d1355f0cce",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "3895bc9f6605a5d34bd3bdb97a9f289d7ab42d78857a9898fb76b69cfaefea36",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 10
+    },
+    "end": "2026-12-26T15:28:12.079Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:28:25.276Z"
+}

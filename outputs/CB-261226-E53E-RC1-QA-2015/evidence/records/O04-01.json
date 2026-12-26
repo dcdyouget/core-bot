@@ -1,0 +1,42 @@
+{
+  "rid": "O04-01",
+  "code": "O04",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W→M",
+  "title": "并行根任务汇合再评审",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "原生输入，准备独立工作区与不同的上游结果标记。",
+  "action": "用 corebot_orchestrate_plan 创建 A、B 并行，C 依赖 A 与 B，D 依赖 C。A 先完后追加一轮，B 后完。查看 C、D 首条输入和原消息。",
+  "expected": "根任务有重叠，C 在两项原轮均成功后只启动一次，收到原始 A 和 B 标记。D 在 C 后启动。各阶段归属一致。",
+  "required": "依赖图、各轮次、时间和输入摘要",
+  "basis": "TC-ORCH-04",
+  "module": "任务编排与回执",
+  "fact": "真实自动评审缺可证明禁写的工具边界。未执行「并行根任务汇合再评审」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/W-verify.json",
+    "evidence/gate/M-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/O04-01.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [
+    "RC1-04"
+  ],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "原生输入，准备独立工作区与不同的上游结果标记。 用 corebot_orchestrate_plan 创建 A、B 并行，C 依赖 A 与 B，D 依赖 C。A 先完后追加一轮，B 后完。查看 C、D 首条输入和原消息。"
+}

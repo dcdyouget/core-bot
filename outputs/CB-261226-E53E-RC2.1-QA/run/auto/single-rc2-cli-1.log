@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: RC2 Windows executable selection skips .cmd, relative paths, UNC and shell wrappers
+ok 1 - RC2 Windows executable selection skips .cmd, relative paths, UNC and shell wrappers
+  ---
+  duration_ms: 1.066833
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport valid
+ok 2 - RC2 simulated app-server transport valid
+  ---
+  duration_ms: 7.194708
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport no account
+ok 3 - RC2 simulated app-server transport no account
+  ---
+  duration_ms: 0.968625
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport account error
+ok 4 - RC2 simulated app-server transport account error
+  ---
+  duration_ms: 0.901458
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport malformed account
+ok 5 - RC2 simulated app-server transport malformed account
+  ---
+  duration_ms: 0.750417
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport anonymous provider
+ok 6 - RC2 simulated app-server transport anonymous provider
+  ---
+  duration_ms: 0.877958
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport early
+ok 7 - RC2 simulated app-server transport early
+  ---
+  duration_ms: 0.789625
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport item only
+ok 8 - RC2 simulated app-server transport item only
+  ---
+  duration_ms: 1.350375
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport other thread
+ok 9 - RC2 simulated app-server transport other thread
+  ---
+  duration_ms: 0.815791
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport proxy
+ok 10 - RC2 simulated app-server transport proxy
+  ---
+  duration_ms: 1.915458
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport sandbox
+ok 11 - RC2 simulated app-server transport sandbox
+  ---
+  duration_ms: 1.175875
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport network
+ok 12 - RC2 simulated app-server transport network
+  ---
+  duration_ms: 0.654458
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport approval
+ok 13 - RC2 simulated app-server transport approval
+  ---
+  duration_ms: 0.679
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport environment
+ok 14 - RC2 simulated app-server transport environment
+  ---
+  duration_ms: 0.531916
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport instructions
+ok 15 - RC2 simulated app-server transport instructions
+  ---
+  duration_ms: 0.451916
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport model
+ok 16 - RC2 simulated app-server transport model
+  ---
+  duration_ms: 0.443
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport provider
+ok 17 - RC2 simulated app-server transport provider
+  ---
+  duration_ms: 0.457167
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport MCP
+ok 18 - RC2 simulated app-server transport MCP
+  ---
+  duration_ms: 0.802916
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport approval event
+ok 19 - RC2 simulated app-server transport approval event
+  ---
+  duration_ms: 0.515459
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport tool
+ok 20 - RC2 simulated app-server transport tool
+  ---
+  duration_ms: 0.421417
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport wrong turn
+ok 21 - RC2 simulated app-server transport wrong turn
+  ---
+  duration_ms: 0.442584
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport no final
+ok 22 - RC2 simulated app-server transport no final
+  ---
+  duration_ms: 1.140667
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport stop
+ok 23 - RC2 simulated app-server transport stop
+  ---
+  duration_ms: 0.637625
+  type: 'test'
+  ...
+# Subtest: RC2 system paths and unauthenticated proxies only, no credential passthrough or error echo
+ok 24 - RC2 system paths and unauthenticated proxies only, no credential passthrough or error echo
+  ---
+  duration_ms: 0.179791
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 118.385708

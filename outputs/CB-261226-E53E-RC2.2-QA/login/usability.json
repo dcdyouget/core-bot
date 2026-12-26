@@ -1,0 +1,285 @@
+{
+  "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+  "scope": "本地 QA 试用。非系统级空白认证",
+  "ready": "可打开和试发。真实模型及项目执行未验通。",
+  "entry": "login/ready.md",
+  "fresh": [
+    {
+      "device": "W",
+      "cli": "not_logged_in",
+      "actual": {
+        "path": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2.2-QA-W.eUfiHt\\core-bot",
+        "status": "running",
+        "host": "0.22.4",
+        "startedAt": "2026-12-26T15:18:02.847Z",
+        "serverId": "srv_sxfRHHIE8PLg",
+        "matched": true
+      },
+      "statusTime": "2026-12-26T15:24:34.841Z",
+      "hello": 3,
+      "helloReplies": 3,
+      "cap": 11,
+      "rejections": 14,
+      "msMin": 224,
+      "msMax": 334,
+      "modelAnswers": 0,
+      "web": "Chrome/159.0.8154.113",
+      "evidence": [
+        "run/logs/W-install.json",
+        "run/logs/W-greet.json",
+        "run/logs/W-ten.json",
+        "run/logs/W-original.json",
+        "run/logs/W-loginCheck.json",
+        "run/logs/W-probe.json"
+      ]
+    },
+    {
+      "device": "M",
+      "cli": "not_logged_in",
+      "actual": {
+        "path": "/private/tmp/CB-261226-E53E-RC2.2-QA-M.jWgwPj/core-bot",
+        "status": "running",
+        "host": "0.22.4",
+        "startedAt": "2026-12-26T15:18:10.399Z",
+        "serverId": "srv_R3JFOLOzPJot",
+        "matched": true
+      },
+      "statusTime": "2026-12-26T15:24:45.794Z",
+      "hello": 3,
+      "helloReplies": 3,
+      "cap": 11,
+      "rejections": 14,
+      "msMin": 117,
+      "msMax": 187,
+      "modelAnswers": 0,
+      "web": "Chrome/159.0.8154.113",
+      "evidence": [
+        "run/logs/M-install.json",
+        "run/logs/M-greet.json",
+        "run/logs/M-ten.json",
+        "run/logs/M-original.json",
+        "run/logs/M-loginCheck.json",
+        "run/logs/M-probe.json"
+      ]
+    },
+    {
+      "device": "A",
+      "cli": "not_logged_in",
+      "actual": {
+        "path": "/private/tmp/CB-261226-E53E-RC2.2-QA-A.vs5UKO/core-bot",
+        "status": "running",
+        "host": "0.22.4",
+        "startedAt": "2026-12-26T15:18:13.335Z",
+        "serverId": "srv__FxDDArynWEt",
+        "matched": true
+      },
+      "statusTime": "2026-12-26T15:24:46.013Z",
+      "hello": 3,
+      "helloReplies": 3,
+      "cap": 11,
+      "rejections": 14,
+      "msMin": 73,
+      "msMax": 88,
+      "modelAnswers": 0,
+      "web": "Chrome/159.0.8154.113",
+      "evidence": [
+        "run/logs/A-install.json",
+        "run/logs/A-greet.json",
+        "run/logs/A-ten.json",
+        "run/logs/A-original.json",
+        "run/logs/A-loginCheck.json",
+        "run/logs/A-probe.json"
+      ]
+    }
+  ],
+  "synthetic": [
+    {
+      "device": "W",
+      "questions": 15,
+      "hello": 3,
+      "longShort": 2,
+      "burst": 10,
+      "unique": 15,
+      "shortFirst": true,
+      "evidence": [
+        "run/logs/W-loop-load.json",
+        "run/logs/W-loop-greet.json",
+        "run/logs/W-loop-ten.json",
+        "run/logs/W-syn-ten.json",
+        "run/logs/W-syn-standby.json"
+      ]
+    },
+    {
+      "device": "M",
+      "questions": 15,
+      "hello": 3,
+      "longShort": 2,
+      "burst": 10,
+      "unique": 15,
+      "shortFirst": true,
+      "evidence": [
+        "run/logs/M-loopinstall.json",
+        "run/synthetic/main/index.json",
+        "run/synthetic/events-19979.jsonl",
+        "run/checks/synthetic-M.json",
+        "run/checks/synstate.log"
+      ]
+    },
+    {
+      "device": "A",
+      "questions": 15,
+      "hello": 3,
+      "longShort": 2,
+      "burst": 10,
+      "unique": 15,
+      "shortFirst": true,
+      "evidence": [
+        "run/logs/A-loop-load.json",
+        "run/logs/A-loop-greet.json",
+        "run/logs/A-loop-ten.json",
+        "run/logs/A-syn-ten.json",
+        "run/logs/A-syn-standby.json"
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "route": "W→M",
+      "matched": 3,
+      "seen": 3,
+      "starts": 0,
+      "denied": true,
+      "supplement": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152422.263Z+0001_000040",
+      "progress": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152422.263Z+0002_000041",
+      "otherOff": "disabled",
+      "proof": "run/logs/M-cross1.json"
+    },
+    {
+      "route": "M→W",
+      "matched": 3,
+      "seen": 3,
+      "starts": 0,
+      "denied": true,
+      "supplement": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152422.012Z+0000_000056",
+      "progress": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152422.031Z+0000_000057",
+      "otherOff": "disabled",
+      "proof": "run/logs/W-cross1.json"
+    },
+    {
+      "route": "W→A",
+      "matched": 3,
+      "seen": 3,
+      "starts": 0,
+      "denied": true,
+      "supplement": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152458.823Z+0001_000060",
+      "progress": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152458.823Z+0002_000061",
+      "otherOff": "disabled",
+      "proof": "run/logs/A-cross2.json"
+    },
+    {
+      "route": "A→W",
+      "matched": 3,
+      "seen": 3,
+      "starts": 0,
+      "denied": true,
+      "supplement": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152458.774Z+0000_000038",
+      "progress": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152458.786Z+0000_000039",
+      "otherOff": "disabled",
+      "proof": "run/logs/W-cross2.json"
+    },
+    {
+      "route": "M→A",
+      "matched": 3,
+      "seen": 3,
+      "starts": 0,
+      "denied": true,
+      "supplement": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152529.069Z+0000_000076",
+      "progress": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152529.080Z+0000_000077",
+      "otherOff": "disabled",
+      "proof": "run/logs/A-cross3.json"
+    },
+    {
+      "route": "A→M",
+      "matched": 3,
+      "seen": 3,
+      "starts": 0,
+      "denied": true,
+      "supplement": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152529.327Z+0000_000058",
+      "progress": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152529.346Z+0000_000059",
+      "otherOff": "disabled",
+      "proof": "run/logs/M-cross3.json"
+    }
+  ],
+  "memory": [
+    {
+      "route": "W→M",
+      "before": true,
+      "received": true,
+      "edit": true,
+      "forget": true,
+      "rpcOff": true,
+      "matchedFile": true,
+      "deviceId": "mem_b08cb5abe6cfaeb7adced1b6e860d2bba9bfd834ac4f8ba02cb521506b530cd2",
+      "evidence": "run/logs/M-prefread.json run/logs/M-reEdits.json run/logs/M-reForget.json"
+    },
+    {
+      "route": "M→W",
+      "before": true,
+      "received": true,
+      "edit": true,
+      "forget": true,
+      "rpcOff": true,
+      "matchedFile": true,
+      "deviceId": "mem_53d331f63d8d44cd198f8a4077deaf6aca29194e7197a69cfca2f1d1741656bf",
+      "evidence": "run/logs/W-prefread.json run/logs/W-reEdits.json run/logs/W-reForget.json"
+    },
+    {
+      "route": "W→A",
+      "before": true,
+      "received": true,
+      "edit": true,
+      "forget": true,
+      "rpcOff": true,
+      "matchedFile": true,
+      "deviceId": "mem_b08cb5abe6cfaeb7adced1b6e860d2bba9bfd834ac4f8ba02cb521506b530cd2",
+      "evidence": "run/logs/A-prefread.json run/logs/A-reEdits.json run/logs/A-reForget.json"
+    },
+    {
+      "route": "A→W",
+      "before": true,
+      "received": true,
+      "edit": true,
+      "forget": true,
+      "rpcOff": true,
+      "matchedFile": true,
+      "deviceId": "mem_2525c4134230437b8d051c496c31857f3a5f4825ba5e2f7b0dff1866bd66c969",
+      "evidence": "run/logs/W-prefread.json run/logs/W-reEdits.json run/logs/W-reForget.json"
+    },
+    {
+      "route": "M→A",
+      "before": true,
+      "received": true,
+      "edit": true,
+      "forget": true,
+      "rpcOff": true,
+      "matchedFile": true,
+      "deviceId": "mem_53d331f63d8d44cd198f8a4077deaf6aca29194e7197a69cfca2f1d1741656bf",
+      "evidence": "run/logs/A-prefread.json run/logs/A-reEdits.json run/logs/A-reForget.json"
+    },
+    {
+      "route": "A→M",
+      "before": true,
+      "received": true,
+      "edit": true,
+      "forget": true,
+      "rpcOff": true,
+      "matchedFile": true,
+      "deviceId": "mem_2525c4134230437b8d051c496c31857f3a5f4825ba5e2f7b0dff1866bd66c969",
+      "evidence": "run/logs/M-prefread.json run/logs/M-reEdits.json run/logs/M-reForget.json"
+    }
+  ],
+  "realGeneration": 0,
+  "scriptStart": 0,
+  "scopeHold": "B03 按用户要求暂缓",
+  "results": "以同批 QA_DEV_HANDOFF.md 与 summary.json 为准"
+}

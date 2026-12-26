@@ -1,0 +1,135 @@
+{
+  "d": "M",
+  "tag": "afterSync",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:26:28.340Z",
+    "mode": "audit",
+    "ok": true,
+    "stats": {
+      "when": "2026-12-26T15:26:28.343Z",
+      "tasks": {
+        "canceled": 8
+      },
+      "decisions": 0,
+      "jobs": [],
+      "total": 242
+    },
+    "matched": [
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152534.681Z+0000_000075",
+        null,
+        "旅行车票优先挑靠窗座位RCPREFW-fde736c9",
+        null,
+        [
+          [
+            "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152534.728Z+0000_000076",
+            "已保存共同记忆。"
+          ]
+        ],
+        []
+      ],
+      [
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152545.513Z+0000_000091",
+        "answered",
+        "海报署名沿用江南笔名RCPREFM-1b0923ba",
+        null,
+        [
+          [
+            "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152545.546Z+0000_000092",
+            "已保存共同记忆。"
+          ]
+        ],
+        []
+      ],
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152545.832Z+0000_000073",
+        null,
+        "咖啡点单需要燕麦奶RCPREFA-29a20f4c",
+        null,
+        [
+          [
+            "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152545.861Z+0000_000074",
+            "已保存共同记忆。"
+          ]
+        ],
+        []
+      ]
+    ],
+    "events": [
+      [
+        "qa-blue",
+        "3594acd60a35f0ce100fc9416b992ec19e941835363f1e003b9c60722f877cd7",
+        []
+      ],
+      [
+        "qa-four",
+        "b98b0bd066672eb53d2604a50f7b0f87468dccde05804a1ed49395a50429c25b",
+        []
+      ],
+      [
+        "qa-green",
+        "f8661f3bbecf3ad8106612aba750abe1854e2ad6d27a59d274ce76d9ab22d36f",
+        []
+      ],
+      [
+        "qa-shop",
+        "9b49976c6c05b48172b818c5741a4fab783e36f1ed26d3f9574e4c791f249115",
+        []
+      ]
+    ],
+    "active": {
+      "self": "srv_R3JFOLOzPJot",
+      "at": "2026-12-26T15:26:28.361Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 8,
+      "approvals": 0,
+      "chat": true
+    },
+    "grants": "",
+    "end": "2026-12-26T15:26:28.362Z"
+  }
+}

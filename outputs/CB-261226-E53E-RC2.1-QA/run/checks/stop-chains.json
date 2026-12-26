@@ -1,0 +1,478 @@
+[
+  {
+    "layer": "real",
+    "source": "real/stage1/reopened.json",
+    "marker": "PQARM5",
+    "trigger": "界面引用",
+    "original": {
+      "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145908.106Z+0000_000064",
+      "clientMessageId": "0bf77fb5-8924-45fa-9c6d-46b5d1512fa7",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-four",
+      "text": "运行 node qa-hold.mjs PQARM5 30，完成后返回 HOST 及 DONE-PQARM5。",
+      "createdAt": "2026-12-26T14:59:08.106Z",
+      "delivery": "answered",
+      "taskId": "task_a7387aef-319f-4d06-b24c-bc9a2261ac27"
+    },
+    "stop": {
+      "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145910.104Z+0000_000065",
+      "clientMessageId": "7b0a766f-4056-4e60-8993-111e8828c5f2",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-four",
+      "text": "停止",
+      "createdAt": "2026-12-26T14:59:10.104Z",
+      "delivery": "answered",
+      "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145908.106Z+0000_000064",
+      "quotedText": "运行 node qa-hold.mjs PQARM5 30，完成后返回 HOST 及 DONE-PQARM5。",
+      "taskId": "task_a7387aef-319f-4d06-b24c-bc9a2261ac27"
+    },
+    "stopReply": [
+      {
+        "role": "bot",
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145910.155Z+0000_000067",
+        "text": "停止请求已确认，本轮已停止。",
+        "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145910.104Z+0000_000065",
+        "quotedText": "停止",
+        "createdAt": "2026-12-26T14:59:10.155Z"
+      }
+    ],
+    "originalReply": [
+      {
+        "role": "bot",
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145910.131Z+0000_000066",
+        "text": "任务已停止。",
+        "taskId": "task_a7387aef-319f-4d06-b24c-bc9a2261ac27",
+        "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145908.106Z+0000_000064",
+        "quotedText": "运行 node qa-hold.mjs PQARM5 30，完成后返回 HOST 及 DONE-PQARM5。",
+        "createdAt": "2026-12-26T14:59:10.131Z"
+      }
+    ],
+    "task": {
+      "id": "task_a7387aef-319f-4d06-b24c-bc9a2261ac27",
+      "origin": "srv__fcE_WBan4tg",
+      "target": "srv__fcE_WBan4tg",
+      "worker": null,
+      "run": "task_a7387aef-319f-4d06-b24c-bc9a2261ac27",
+      "turn": null,
+      "status": "canceled",
+      "results": [
+        [
+          "task_a7387aef-319f-4d06-b24c-bc9a2261ac27",
+          "canceled",
+          null,
+          "2026-12-26T14:59:10.149Z",
+          ""
+        ]
+      ]
+    },
+    "contradiction": false
+  },
+  {
+    "layer": "real",
+    "source": "real/stage1/reopened.json",
+    "marker": "PQARM6",
+    "trigger": "界面引用",
+    "original": {
+      "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145914.672Z+0000_000068",
+      "clientMessageId": "b2cd1fa2-ea9b-4346-ae66-56bc94220042",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-shop",
+      "text": "运行 node qa-hold.mjs PQARM6 30，完成后返回 HOST 及 DONE-PQARM6。",
+      "createdAt": "2026-12-26T14:59:14.672Z",
+      "delivery": "answered",
+      "taskId": "task_514bc5fc-e85e-4e13-83ef-01f86ebb57bb"
+    },
+    "stop": {
+      "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145916.937Z+0000_000069",
+      "clientMessageId": "a04e390c-f1e9-4b16-9b2f-0751c7b871d2",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-shop",
+      "text": "停止",
+      "createdAt": "2026-12-26T14:59:16.937Z",
+      "delivery": "answered",
+      "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145914.672Z+0000_000068",
+      "quotedText": "运行 node qa-hold.mjs PQARM6 30，完成后返回 HOST 及 DONE-PQARM6。",
+      "taskId": "task_514bc5fc-e85e-4e13-83ef-01f86ebb57bb"
+    },
+    "stopReply": [
+      {
+        "role": "bot",
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145916.992Z+0000_000071",
+        "text": "停止请求已确认，本轮已停止。",
+        "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145916.937Z+0000_000069",
+        "quotedText": "停止",
+        "createdAt": "2026-12-26T14:59:16.992Z"
+      }
+    ],
+    "originalReply": [
+      {
+        "role": "bot",
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145916.965Z+0000_000070",
+        "text": "任务已停止。",
+        "taskId": "task_514bc5fc-e85e-4e13-83ef-01f86ebb57bb",
+        "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145914.672Z+0000_000068",
+        "quotedText": "运行 node qa-hold.mjs PQARM6 30，完成后返回 HOST 及 DONE-PQARM6。",
+        "createdAt": "2026-12-26T14:59:16.965Z"
+      }
+    ],
+    "task": {
+      "id": "task_514bc5fc-e85e-4e13-83ef-01f86ebb57bb",
+      "origin": "srv__fcE_WBan4tg",
+      "target": "srv__fcE_WBan4tg",
+      "worker": null,
+      "run": "task_514bc5fc-e85e-4e13-83ef-01f86ebb57bb",
+      "turn": null,
+      "status": "canceled",
+      "results": [
+        [
+          "task_514bc5fc-e85e-4e13-83ef-01f86ebb57bb",
+          "canceled",
+          null,
+          "2026-12-26T14:59:16.986Z",
+          ""
+        ]
+      ]
+    },
+    "contradiction": false
+  },
+  {
+    "layer": "real",
+    "source": "real/stage1/reopened.json",
+    "marker": "PQARM1",
+    "trigger": "同一聊天 RPC 引用停止",
+    "original": {
+      "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145900.039Z+0000_000053",
+      "clientMessageId": "49cd8957-3c75-4200-a2e5-e55b724c6749",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-shop",
+      "text": "运行 node qa-hold.mjs PQARM1 30，完成后返回 HOST 及 DONE-PQARM1。",
+      "createdAt": "2026-12-26T14:59:00.039Z",
+      "delivery": "answered",
+      "taskId": "task_53ca3d60-a493-41c7-9ee5-4f59e0eca356"
+    },
+    "stop": {
+      "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.632Z+0000_000072",
+      "clientMessageId": "426b38ba-8dce-44cb-855b-110b6030cb8d",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-shop",
+      "text": "停止",
+      "createdAt": "2026-12-26T14:59:18.632Z",
+      "delivery": "answered",
+      "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145900.039Z+0000_000053",
+      "quotedText": "运行 node qa-hold.mjs PQARM1 30，完成后返回 HOST 及 DONE-PQARM1。",
+      "taskId": "task_53ca3d60-a493-41c7-9ee5-4f59e0eca356"
+    },
+    "stopReply": [
+      {
+        "role": "bot",
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.687Z+0000_000074",
+        "text": "已提交停止请求，等待执行端确认。",
+        "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.632Z+0000_000072",
+        "quotedText": "停止",
+        "createdAt": "2026-12-26T14:59:18.687Z"
+      }
+    ],
+    "originalReply": [
+      {
+        "role": "bot",
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.717Z+0000_000076",
+        "text": "任务已停止。",
+        "taskId": "task_53ca3d60-a493-41c7-9ee5-4f59e0eca356",
+        "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145900.039Z+0000_000053",
+        "quotedText": "运行 node qa-hold.mjs PQARM1 30，完成后返回 HOST 及 DONE-PQARM1。",
+        "createdAt": "2026-12-26T14:59:18.717Z"
+      }
+    ],
+    "task": {
+      "id": "task_53ca3d60-a493-41c7-9ee5-4f59e0eca356",
+      "origin": "srv__fcE_WBan4tg",
+      "target": "srv__fcE_WBan4tg",
+      "worker": "67f38be1-02c3-45de-9f66-85a90ede3a7e",
+      "run": "task_53ca3d60-a493-41c7-9ee5-4f59e0eca356",
+      "turn": "codex-turn-4e9cf519-081f-43d8-a95a-7e42d107176e-0",
+      "status": "canceled",
+      "results": [
+        [
+          "task_53ca3d60-a493-41c7-9ee5-4f59e0eca356",
+          "canceled",
+          "codex-turn-4e9cf519-081f-43d8-a95a-7e42d107176e-0",
+          "2026-12-26T14:59:18.772Z",
+          ""
+        ]
+      ]
+    },
+    "contradiction": false
+  },
+  {
+    "layer": "real",
+    "source": "real/stage1/reopened.json",
+    "marker": "PQARM2",
+    "trigger": "同一聊天 RPC 引用停止",
+    "original": {
+      "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145901.872Z+0000_000054",
+      "clientMessageId": "08587727-714b-4eca-8ead-32bb51538542",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-blue",
+      "text": "运行 node qa-hold.mjs PQARM2 30，完成后返回 HOST 及 DONE-PQARM2。",
+      "createdAt": "2026-12-26T14:59:01.872Z",
+      "delivery": "answered",
+      "taskId": "task_1f6c4de4-54d8-4fb5-acdb-e12904b22d0d"
+    },
+    "stop": {
+      "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.647Z+0000_000073",
+      "clientMessageId": "17388844-63ce-45c7-bef4-931869ac973a",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-blue",
+      "text": "停止",
+      "createdAt": "2026-12-26T14:59:18.647Z",
+      "delivery": "answered",
+      "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145901.872Z+0000_000054",
+      "quotedText": "运行 node qa-hold.mjs PQARM2 30，完成后返回 HOST 及 DONE-PQARM2。",
+      "taskId": "task_1f6c4de4-54d8-4fb5-acdb-e12904b22d0d"
+    },
+    "stopReply": [
+      {
+        "role": "bot",
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.772Z+0000_000077",
+        "text": "已提交停止请求，等待执行端确认。",
+        "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.647Z+0000_000073",
+        "quotedText": "停止",
+        "createdAt": "2026-12-26T14:59:18.772Z"
+      }
+    ],
+    "originalReply": [
+      {
+        "role": "bot",
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.782Z+0000_000078",
+        "text": "任务已停止。",
+        "taskId": "task_1f6c4de4-54d8-4fb5-acdb-e12904b22d0d",
+        "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145901.872Z+0000_000054",
+        "quotedText": "运行 node qa-hold.mjs PQARM2 30，完成后返回 HOST 及 DONE-PQARM2。",
+        "createdAt": "2026-12-26T14:59:18.782Z"
+      }
+    ],
+    "task": {
+      "id": "task_1f6c4de4-54d8-4fb5-acdb-e12904b22d0d",
+      "origin": "srv__fcE_WBan4tg",
+      "target": "srv__fcE_WBan4tg",
+      "worker": "f9f2c74c-b5e3-4559-a6ad-d8d6e3bcc5d7",
+      "run": "task_1f6c4de4-54d8-4fb5-acdb-e12904b22d0d",
+      "turn": "codex-turn-067d2e3e-3891-4170-a0e9-3bdb79c8f3ec-0",
+      "status": "canceled",
+      "results": [
+        [
+          "task_1f6c4de4-54d8-4fb5-acdb-e12904b22d0d",
+          "canceled",
+          "codex-turn-067d2e3e-3891-4170-a0e9-3bdb79c8f3ec-0",
+          "2026-12-26T14:59:18.827Z",
+          ""
+        ]
+      ]
+    },
+    "contradiction": false
+  },
+  {
+    "layer": "real",
+    "source": "real/stage1/reopened.json",
+    "marker": "PQARM3",
+    "trigger": "同一聊天 RPC 引用停止",
+    "original": {
+      "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145903.689Z+0000_000055",
+      "clientMessageId": "8e25c78c-ab90-4f23-9515-a6a5ea21fb69",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-green",
+      "text": "运行 node qa-hold.mjs PQARM3 30，完成后返回 HOST 及 DONE-PQARM3。",
+      "createdAt": "2026-12-26T14:59:03.689Z",
+      "delivery": "answered",
+      "taskId": "task_fcd5f8fb-c7c4-4836-8cc1-2a790e624c39"
+    },
+    "stop": {
+      "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.687Z+0001_000075",
+      "clientMessageId": "c87b8912-237f-4c99-b368-9d17b3af64dc",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-green",
+      "text": "停止",
+      "createdAt": "2026-12-26T14:59:18.674Z",
+      "delivery": "answered",
+      "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145903.689Z+0000_000055",
+      "quotedText": "运行 node qa-hold.mjs PQARM3 30，完成后返回 HOST 及 DONE-PQARM3。",
+      "taskId": "task_fcd5f8fb-c7c4-4836-8cc1-2a790e624c39"
+    },
+    "stopReply": [
+      {
+        "role": "bot",
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.810Z+0000_000079",
+        "text": "已提交停止请求，等待执行端确认。",
+        "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.687Z+0001_000075",
+        "quotedText": "停止",
+        "createdAt": "2026-12-26T14:59:18.810Z"
+      }
+    ],
+    "originalReply": [
+      {
+        "role": "bot",
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145918.827Z+0000_000080",
+        "text": "任务已停止。",
+        "taskId": "task_fcd5f8fb-c7c4-4836-8cc1-2a790e624c39",
+        "replyToMessageId": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145903.689Z+0000_000055",
+        "quotedText": "运行 node qa-hold.mjs PQARM3 30，完成后返回 HOST 及 DONE-PQARM3。",
+        "createdAt": "2026-12-26T14:59:18.827Z"
+      }
+    ],
+    "task": {
+      "id": "task_fcd5f8fb-c7c4-4836-8cc1-2a790e624c39",
+      "origin": "srv__fcE_WBan4tg",
+      "target": "srv__fcE_WBan4tg",
+      "worker": "7eb98c7d-f10f-45e2-806a-4932af3f53fa",
+      "run": "task_fcd5f8fb-c7c4-4836-8cc1-2a790e624c39",
+      "turn": "codex-turn-7e2218cf-9bd8-4f37-96b7-829f2d1951b8-0",
+      "status": "canceled",
+      "results": [
+        [
+          "task_fcd5f8fb-c7c4-4836-8cc1-2a790e624c39",
+          "canceled",
+          "codex-turn-7e2218cf-9bd8-4f37-96b7-829f2d1951b8-0",
+          "2026-12-26T14:59:18.856Z",
+          ""
+        ]
+      ]
+    },
+    "contradiction": false
+  },
+  {
+    "layer": "synthetic",
+    "source": "synthetic/stage1/reopened.json",
+    "marker": "PQALP5",
+    "trigger": "界面引用",
+    "original": {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150017.741Z+0000_000043",
+      "clientMessageId": "d66cf68c-7ef9-457b-ac2a-b9f11f17f020",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-four",
+      "text": "运行 node qa-hold.mjs PQALP5 30，完成后返回 HOST 及 DONE-PQALP5。",
+      "createdAt": "2026-12-26T15:00:17.741Z",
+      "delivery": "answered",
+      "taskId": "task_2453e805-e382-4911-9566-1228ddd806a4"
+    },
+    "stop": {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150019.758Z+0000_000045",
+      "clientMessageId": "f1639411-503e-48fd-81c2-04447f611fcc",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-four",
+      "text": "停止",
+      "createdAt": "2026-12-26T15:00:19.758Z",
+      "delivery": "answered",
+      "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150017.741Z+0000_000043",
+      "quotedText": "运行 node qa-hold.mjs PQALP5 30，完成后返回 HOST 及 DONE-PQALP5。",
+      "taskId": "task_2453e805-e382-4911-9566-1228ddd806a4"
+    },
+    "stopReply": [
+      {
+        "role": "bot",
+        "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150019.811Z+0000_000046",
+        "text": "已提交停止请求，等待执行端确认。",
+        "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150019.758Z+0000_000045",
+        "quotedText": "停止",
+        "createdAt": "2026-12-26T15:00:19.811Z"
+      }
+    ],
+    "originalReply": [
+      {
+        "role": "bot",
+        "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150019.831Z+0000_000047",
+        "text": "任务已停止。",
+        "taskId": "task_2453e805-e382-4911-9566-1228ddd806a4",
+        "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150017.741Z+0000_000043",
+        "quotedText": "运行 node qa-hold.mjs PQALP5 30，完成后返回 HOST 及 DONE-PQALP5。",
+        "createdAt": "2026-12-26T15:00:19.831Z"
+      }
+    ],
+    "task": {
+      "id": "task_2453e805-e382-4911-9566-1228ddd806a4",
+      "origin": "srv_BRhrIlCdyIQs",
+      "target": "srv_BRhrIlCdyIQs",
+      "worker": "39b264c7-b801-400b-b80f-cd321b79a131",
+      "run": "task_2453e805-e382-4911-9566-1228ddd806a4",
+      "turn": "codex-turn-7c89f014-62f2-4a57-9dcc-9cceeb4a91f2-0",
+      "status": "canceled",
+      "results": [
+        [
+          "task_2453e805-e382-4911-9566-1228ddd806a4",
+          "canceled",
+          "codex-turn-7c89f014-62f2-4a57-9dcc-9cceeb4a91f2-0",
+          "2026-12-26T15:00:19.859Z",
+          ""
+        ]
+      ]
+    },
+    "contradiction": false
+  },
+  {
+    "layer": "synthetic",
+    "source": "synthetic/stage1/reopened.json",
+    "marker": "PQALP6",
+    "trigger": "界面引用",
+    "original": {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150024.240Z+0000_000050",
+      "clientMessageId": "ac47424d-730d-410f-9570-9beff16441fd",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-shop",
+      "text": "运行 node qa-hold.mjs PQALP6 30，完成后返回 HOST 及 DONE-PQALP6。",
+      "createdAt": "2026-12-26T15:00:24.240Z",
+      "delivery": "answered",
+      "taskId": "task_d5061ee9-42be-414f-8e7d-97efcac134d1"
+    },
+    "stop": {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150026.493Z+0000_000051",
+      "clientMessageId": "7060588e-28f9-4e69-a58a-90bf17333ddc",
+      "role": "user",
+      "target": "巩少杰的Mac mini / qa-shop",
+      "text": "停止",
+      "createdAt": "2026-12-26T15:00:26.493Z",
+      "delivery": "answered",
+      "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150024.240Z+0000_000050",
+      "quotedText": "运行 node qa-hold.mjs PQALP6 30，完成后返回 HOST 及 DONE-PQALP6。",
+      "taskId": "task_d5061ee9-42be-414f-8e7d-97efcac134d1"
+    },
+    "stopReply": [
+      {
+        "role": "bot",
+        "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150026.525Z+0000_000052",
+        "text": "已提交停止请求，等待执行端确认。",
+        "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150026.493Z+0000_000051",
+        "quotedText": "停止",
+        "createdAt": "2026-12-26T15:00:26.525Z"
+      }
+    ],
+    "originalReply": [
+      {
+        "role": "bot",
+        "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150026.545Z+0000_000053",
+        "text": "任务已停止。",
+        "taskId": "task_d5061ee9-42be-414f-8e7d-97efcac134d1",
+        "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150024.240Z+0000_000050",
+        "quotedText": "运行 node qa-hold.mjs PQALP6 30，完成后返回 HOST 及 DONE-PQALP6。",
+        "createdAt": "2026-12-26T15:00:26.545Z"
+      }
+    ],
+    "task": {
+      "id": "task_d5061ee9-42be-414f-8e7d-97efcac134d1",
+      "origin": "srv_BRhrIlCdyIQs",
+      "target": "srv_BRhrIlCdyIQs",
+      "worker": "d42ed2b4-7402-49cd-a090-c063a35d20a7",
+      "run": "task_d5061ee9-42be-414f-8e7d-97efcac134d1",
+      "turn": "codex-turn-498240c9-887f-470d-af1c-d627aad4ae77-0",
+      "status": "canceled",
+      "results": [
+        [
+          "task_d5061ee9-42be-414f-8e7d-97efcac134d1",
+          "canceled",
+          "codex-turn-498240c9-887f-470d-af1c-d627aad4ae77-0",
+          "2026-12-26T15:00:26.576Z",
+          ""
+        ]
+      ]
+    },
+    "contradiction": false
+  }
+]

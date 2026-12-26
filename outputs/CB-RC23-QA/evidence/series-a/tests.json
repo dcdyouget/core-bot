@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Q01 实际组件宽屏八项、可见图标和命中区域",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q02 第一条未回执时第二条独立发出、乱序回挂和重开",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q03 真实页面切换思考、加速、权限、上下文并核对两次请求快照",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q04 投影目录切模型、保留草稿、清不兼容选项、保留禁带历史",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q05 显式模型从目录消失及空目录均不静默换模型",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q06 加速 priority、正常 default、缺省与无效能力",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q07 TXT 真实选择、附件隔离、普通问答不夹带、私密回执",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q08 png 粘贴、预览、清除历史参数与受限通道",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q09 jpeg 粘贴、预览、清除历史参数与受限通道",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q10 附件超限及移除保护已有草稿",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q11 附件断路只查同号回执、取回不重发、确认前锁定",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q12 附件显式拒绝后取回，恢复附件并保持原模型作用域",
+    "status": "failed",
+    "message": "The expression evaluated to a falsy value:\n\n  assert(d.now.attachment==='text'&&d.provider===d.original)\n"
+  }
+]

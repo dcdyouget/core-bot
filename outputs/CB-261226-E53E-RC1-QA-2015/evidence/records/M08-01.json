@@ -1,0 +1,43 @@
+{
+  "rid": "M08-01",
+  "code": "M08",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "分页同步、混版与失败恢复",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "三端模拟，两端新版，一端旧协议。生成 300 条不同短记录。",
+  "action": "分别测试双向推拉、每页新增修改、删除、第二页掉线后重连、旧端回退、离线停止拨号。",
+  "expected": "中断不能把部分数据当完整快照。新写入随后追平，旧端按协商容量处理。恢复后无错版、漏删或重复。",
+  "required": "代次、分页、断点和最终 ID 清单",
+  "basis": "记忆",
+  "module": "记忆与副本",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "300 条双向第二页中断未发布半页。跨页新增、更新、删除后再同步，三端摘要相同。旧版每页上限 8，离线停止拨号。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/cases02.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    95,
+    97,
+    100,
+    101,
+    102
+  ],
+  "ts": "2026-12-26T12:22:49.720Z",
+  "ref": "evidence/records/M08-01.json",
+  "assigned": "记忆与副本 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:49 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "三端模拟，两端新版，一端旧协议。生成 300 条不同短记录。 分别测试双向推拉、每页新增修改、删除、第二页掉线后重连、旧端回退、离线停止拨号。"
+}

@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: Enter consumes one draft synchronously, Shift, repeated and composing keys never submit
+ok 1 - Enter consumes one draft synchronously, Shift, repeated and composing keys never submit
+  ---
+  duration_ms: 1.557958
+  type: 'test'
+  ...
+# Subtest: RPC failure, retry and late ACK leave newer input and quote untouched
+ok 2 - RPC failure, retry and late ACK leave newer input and quote untouched
+  ---
+  duration_ms: 0.533375
+  type: 'test'
+  ...
+# Subtest: live subscription before RPC ACK cannot recreate an optimistic bubble
+ok 3 - live subscription before RPC ACK cannot recreate an optimistic bubble
+  ---
+  duration_ms: 0.08375
+  type: 'test'
+  ...
+# Subtest: five active opens, leave/return and a host switch isolate target, position and draft
+ok 4 - five active opens, leave/return and a host switch isolate target, position and draft
+  ---
+  duration_ms: 0.112709
+  type: 'test'
+  ...
+# Subtest: scroll-up freezes follow mode, unread counts bot only, history and reduced motion never animate
+ok 5 - scroll-up freezes follow mode, unread counts bot only, history and reduced motion never animate
+  ---
+  duration_ms: 0.081583
+  type: 'test'
+  ...
+# Subtest: quote whole message or selection, cancel, forward snapshot to model, retain original link after recall
+ok 6 - quote whole message or selection, cancel, forward snapshot to model, retain original link after recall
+  ---
+  duration_ms: 9.259125
+  type: 'test'
+  ...
+# Subtest: three sends, duplicate retries, a worker turn and two prompts in a single provider turn
+ok 7 - three sends, duplicate retries, a worker turn and two prompts in a single provider turn
+  ---
+  duration_ms: 248.9375
+  type: 'test'
+  ...
+# Subtest: explicit reply IDs can reverse the order within a batch and cannot escape this turn
+ok 8 - explicit reply IDs can reverse the order within a batch and cannot escape this turn
+  ---
+  duration_ms: 1.418917
+  type: 'test'
+  ...
+# Subtest: workspace removal leaves read-only history, a stale agent can never submit
+ok 9 - workspace removal leaves read-only history, a stale agent can never submit
+  ---
+  duration_ms: 2.817708
+  type: 'test'
+  ...
+# Subtest: two mounted decision consumers share a synchronous lock, failure unlocks without losing custom text
+ok 10 - two mounted decision consumers share a synchronous lock, failure unlocks without losing custom text
+  ---
+  duration_ms: 0.15525
+  type: 'test'
+  ...
+# Subtest: decision race 1 delivers only one result, including identical retry and conflicting replay
+ok 11 - decision race 1 delivers only one result, including identical retry and conflicting replay
+  ---
+  duration_ms: 5.7235
+  type: 'test'
+  ...
+# Subtest: decision race 2 delivers only one result, including identical retry and conflicting replay
+ok 12 - decision race 2 delivers only one result, including identical retry and conflicting replay
+  ---
+  duration_ms: 3.573667
+  type: 'test'
+  ...
+# Subtest: decision race 3 delivers only one result, including identical retry and conflicting replay
+ok 13 - decision race 3 delivers only one result, including identical retry and conflicting replay
+  ---
+  duration_ms: 3.183917
+  type: 'test'
+  ...
+# Subtest: decision delivery retry after transport and journal errors never double-sends a receipt
+ok 14 - decision delivery retry after transport and journal errors never double-sends a receipt
+  ---
+  duration_ms: 3.110834
+  type: 'test'
+  ...
+# Subtest: a lost daemon ACK with a visible queue item cannot enqueue a duplicate
+ok 15 - a lost daemon ACK with a visible queue item cannot enqueue a duplicate
+  ---
+  duration_ms: 0.847541
+  type: 'test'
+  ...
+# Subtest: a late timeline event still links the correct prompt before the reply is published
+ok 16 - a late timeline event still links the correct prompt before the reply is published
+  ---
+  duration_ms: 120.791334
+  type: 'test'
+  ...
+# Subtest: history and sidebar previews strip formatting, collapse lines and keep emoji intact
+ok 17 - history and sidebar previews strip formatting, collapse lines and keep emoji intact
+  ---
+  duration_ms: 0.361959
+  type: 'test'
+  ...
+# Subtest: simulated permission.after racing custom denial preserves the same refusal on retry
+ok 18 - simulated permission.after racing custom denial preserves the same refusal on retry
+  ---
+  duration_ms: 3.09475
+  type: 'test'
+  ...
+# Subtest: a single main thread searches, pages and quotes legacy messages without editing their source
+ok 19 - a single main thread searches, pages and quotes legacy messages without editing their source
+  ---
+  duration_ms: 3.433208
+  type: 'test'
+  ...
+# Subtest: project groups keep same-named remote projects and legacy paths separate
+ok 20 - project groups keep same-named remote projects and legacy paths separate
+  ---
+  duration_ms: 0.1545
+  type: 'test'
+  ...
+# Subtest: a synced journal shares memory but cannot transfer ownership or reassign a worker
+ok 21 - a synced journal shares memory but cannot transfer ownership or reassign a worker
+  ---
+  duration_ms: 13.2165
+  type: 'test'
+  ...
+# Subtest: replying in a native draft retains the exact draft and rejects a forged, ambiguous or missing quote
+ok 22 - replying in a native draft retains the exact draft and rejects a forged, ambiguous or missing quote
+  ---
+  duration_ms: 0.443625
+  type: 'test'
+  ...
+# Subtest: a native user prompt and a steer share the selected project and bind to separate replies
+ok 23 - a native user prompt and a steer share the selected project and bind to separate replies
+  ---
+  duration_ms: 2.293916
+  type: 'test'
+  ...
+# Subtest: image-only native prompts remain attributable without copying attachments to history
+ok 24 - image-only native prompts remain attributable without copying attachments to history
+  ---
+  duration_ms: 0.734958
+  type: 'test'
+  ...
+# Subtest: Paseo's slash command keeps the originating agent separate and preserves Core Bot's unfinished draft
+ok 25 - Paseo's slash command keeps the originating agent separate and preserves Core Bot's unfinished draft
+  ---
+  duration_ms: 1.00925
+  type: 'test'
+  ...
+# Subtest: an invalid native destination restores only the originating empty composer
+ok 26 - an invalid native destination restores only the originating empty composer
+  ---
+  duration_ms: 0.104791
+  type: 'test'
+  ...
+# Subtest: native sends bind exactly once to the live primary turn, without replaying worker reports or history
+ok 27 - native sends bind exactly once to the live primary turn, without replaying worker reports or history
+  ---
+  duration_ms: 2.0525
+  type: 'test'
+  ...
+# Subtest: event files merge in the background without opening a panel or calling refresh
+ok 28 - event files merge in the background without opening a panel or calling refresh
+  ---
+  duration_ms: 207.444334
+  type: 'test'
+  ...
+# Subtest: header selection reuses the agent's existing target across auto, host and project choices
+ok 29 - header selection reuses the agent's existing target across auto, host and project choices
+  ---
+  duration_ms: 1.36225
+  type: 'test'
+  ...
+# Subtest: target picker nests projects under each host, expands on toggle or search, and caches snapshots
+ok 30 - target picker nests projects under each host, expands on toggle or search, and caches snapshots
+  ---
+  duration_ms: 0.329083
+  type: 'test'
+  ...
+# Subtest: atomic snapshot merges with only a temporary-name event or no notification at all
+ok 31 - atomic snapshot merges with only a temporary-name event or no notification at all
+  ---
+  duration_ms: 1004.543541
+  type: 'test'
+  ...
+# Subtest: project lookup errors stay distinct from empty hosts and 本机 matches local targets
+ok 32 - project lookup errors stay distinct from empty hosts and 本机 matches local targets
+  ---
+  duration_ms: 0.267042
+  type: 'test'
+  ...
+# Subtest: preview truncation counts grapheme clusters and respects identifiers and arithmetic
+ok 33 - preview truncation counts grapheme clusters and respects identifiers and arithmetic
+  ---
+  duration_ms: 0.139291
+  type: 'test'
+  ...
+# Subtest: blank message searches never enumerate history
+ok 34 - blank message searches never enumerate history
+  ---
+  duration_ms: 0.900792
+  type: 'test'
+  ...
+# Subtest: multiple dispatch sources require a matching user ID and an unknown report never borrows another question
+ok 35 - multiple dispatch sources require a matching user ID and an unknown report never borrows another question
+  ---
+  duration_ms: 1.667834
+  type: 'test'
+  ...
+# Subtest: old acknowledgements repair mixed and report-only turns exactly once, without editing message bodies
+ok 36 - old acknowledgements repair mixed and report-only turns exactly once, without editing message bodies
+  ---
+  duration_ms: 1.967292
+  type: 'test'
+  ...
+# Subtest: completed question follows up once (custom=true)
+ok 37 - completed question follows up once (custom=true)
+  ---
+  duration_ms: 2.800458
+  type: 'test'
+  ...
+# Subtest: completed question follows up once (custom=false)
+ok 38 - completed question follows up once (custom=false)
+  ---
+  duration_ms: 4.653875
+  type: 'test'
+  ...
+# Subtest: completed review follows up once (custom=true)
+ok 39 - completed review follows up once (custom=true)
+  ---
+  duration_ms: 3.611584
+  type: 'test'
+  ...
+# Subtest: completed review follows up once (custom=false)
+ok 40 - completed review follows up once (custom=false)
+  ---
+  duration_ms: 3.259834
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1804.193875

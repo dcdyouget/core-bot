@@ -19,7 +19,7 @@ const { BotSessionManager } = await import("../server/bot-session.ts");
 const { MessageChannel } = await import("../server/message-channel.ts");
 export async function makeHarness(t, opts = {}) {
   const dir = await mkdtemp(join(tmpdir(), "core-bot-orch-"));
-  t.after(() => rm(dir, { recursive: true, force: true }));
+  const resources = [];
 
   const selfId = opts.selfId ?? "mini";
   const sessions = [];
@@ -84,7 +84,7 @@ export async function makeHarness(t, opts = {}) {
   const makeWorkspaceHandle = (id, projectId) => ({
     id,
     projectId,
-    directory: projectRoot,
+    directory: projects.find(p => p.projectId === projectId)?.projectRootPath ?? projectRoot,
     agents: {
       create: async (payload) => {
         const agentId = `worker_${++seq}`;
@@ -143,11 +143,11 @@ export async function makeHarness(t, opts = {}) {
     providers: {
       snapshot: async () => ({ entries: defaultProviders }),
       listModes: async () => ({
-        modes: [{ id: "full-access", permissionTier: "dangerous", isUnattended: true }, { id: "auto" }],
+        modes: [{ id: "full-access", permissionTier: "dangerous", isUnattended: true }, { id: "auto", permissionTier: "moderate" }],
       }),
     },
     config: {
-      get: async () => ({ config: configPayload }),
+      get: async () => ({ config: {providers:{},...configPayload} }),
     },
     workspaces: {
       list: async ({ filter }) => ({
@@ -232,16 +232,17 @@ export async function makeHarness(t, opts = {}) {
   };
 
   const eventStore = new CoreBotEventStore({
+    privateDir: opts.privateStore ? join(dir, "messages") : undefined,
     dataDir: join(dir, "data"),
     botWorkspacePath: join(dir, "bot"),
     serverId: selfId,
   });
   await eventStore.init();
-  t.after(() => eventStore.dispose());
+
 
   const hostRegistry = new HostRegistry(paseo);
   await hostRegistry.init();
-  t.after(() => hostRegistry.dispose());
+
 
   const messages = new MessageChannel(
     join(dir, "messages"),
@@ -300,7 +301,15 @@ export async function makeHarness(t, opts = {}) {
   botSession.setNativeSubscriptionHandler((...args) => workerManager.setNativeSubscribedByWorker(...args));
   // Avoid background websocket tracking interference in deterministic unit tests
   workerManager.startTracking = async () => {};
-  t.after(() => workerManager.dispose());
+  t.after(async () => {
+    await Promise.all(resources.map(r => r.dispose()));
+    await workerManager.dispose();
+    await botSession.dispose();
+    await messages.drain();
+    eventStore.dispose();
+    await hostRegistry.dispose();
+    await rm(dir, { recursive: true, force: true });
+  });
 
   const completeWorker = async (taskId, summary) => {
     const task = eventStore.getTask(taskId);
@@ -322,6 +331,7 @@ export async function makeHarness(t, opts = {}) {
   };
 
   return {
+    track: resource => {resources.push(resource);return resource;},
     dir,
     settings,
     timelineEntries,
@@ -342,4 +352,15 @@ export async function makeHarness(t, opts = {}) {
     failWorker,
     emitBotTimeline: (ev) => botTimelineHandler?.(ev),
   };
+}
+
+// Only business-flow tests that need a successful read-only worker opt in.
+// This fake mode has no provider and is never evidence of filesystem isolation.
+export async function makeReadOnlySimulation(t, options) {
+  const h = await makeHarness(t, options);
+  const wm = h.workerManager;
+  const original = wm.workerMode.bind(wm);
+  t.mock.method(wm, "workerMode", async (task, ...args) =>
+    task.readOnly ? "simulated-read-only" : original(task, ...args));
+  return h;
 }

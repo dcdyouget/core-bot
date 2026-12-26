@@ -1,0 +1,38 @@
+{
+  "baseline": "CB-261226-E53E-RC2-f1723382de3e",
+  "matchedBefore": 105,
+  "newPathsVacant": [
+    "scripts/rc21-web-input.mjs",
+    "server/attachment.ts",
+    "shared/attachments.ts",
+    "tests/rc21-plan.test.mjs",
+    "tests/stop-transport.mjs"
+  ],
+  "modified": [
+    "OVERVIEW.md",
+    "client/conversation.tsx",
+    "client/message.tsx",
+    "client/state.ts",
+    "client/web.ts",
+    "docs/RC2.md",
+    "index.server.ts",
+    "scripts/rc2-cli-probe.mjs",
+    "server/event-store.ts",
+    "server/execution-registry.ts",
+    "server/execution.ts",
+    "server/message-channel.ts",
+    "server/message-identity.ts",
+    "server/message-inbox.ts",
+    "server/restricted-chat.ts",
+    "server/worker-manager.ts",
+    "shared/contracts.ts",
+    "tests/V3_ACCEPTANCE.md",
+    "tests/rc2-cli.test.mjs",
+    "tests/rc2-composer.test.mjs",
+    "tests/rc2-inbox.test.mjs",
+    "tests/surface.test.mjs",
+    "tests/v3-execution.test.mjs"
+  ],
+  "matchedAfter": 110,
+  "sourceManifestSHA256": "6df05f15992e748a076baced0132993935a9d42d74e4d2a4e3af0cdf2bbb1c4a"
+}

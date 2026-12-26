@@ -1,0 +1,155 @@
+{
+  "id": "srv_D_MQHTISD3QC",
+  "port": 19972,
+  "scope": "offline synthetic loopback",
+  "tag": "main",
+  "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+  "start": "2026-12-26T15:19:37.181Z",
+  "steps": [
+    {
+      "at": "2026-12-26T15:19:41.252Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T15:19:43.860Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T15:19:44.388Z",
+      "type": "submit",
+      "text": "hi",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:19:44.664Z",
+      "type": "submit",
+      "text": "你好",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:19:44.945Z",
+      "type": "submit",
+      "text": "糯米好",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:19:56.664Z",
+      "type": "submit",
+      "text": "QALONG_01 请写一个长回答",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:19:56.948Z",
+      "type": "submit",
+      "text": "QASHORT_01 简答",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:14.678Z",
+      "type": "submit",
+      "text": "QACAP_01",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:14.961Z",
+      "type": "submit",
+      "text": "QACAP_02",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:15.245Z",
+      "type": "submit",
+      "text": "QACAP_03",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:15.528Z",
+      "type": "submit",
+      "text": "QACAP_04",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:15.837Z",
+      "type": "submit",
+      "text": "QACAP_05",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:16.186Z",
+      "type": "submit",
+      "text": "QACAP_06",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:16.466Z",
+      "type": "submit",
+      "text": "QACAP_07",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:16.774Z",
+      "type": "submit",
+      "text": "QACAP_08",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:17.097Z",
+      "type": "submit",
+      "text": "QACAP_09",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:17.416Z",
+      "type": "submit",
+      "text": "QACAP_10",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:45.895Z",
+      "type": "submit",
+      "text": "QACAPNEXT_12",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:20:52.303Z",
+      "type": "reload"
+    }
+  ],
+  "screens": [
+    "open",
+    "greet",
+    "answers",
+    "short",
+    "long",
+    "full",
+    "free",
+    "positive",
+    "reopen"
+  ],
+  "first": {
+    "agent": null,
+    "model": null,
+    "messages": 0,
+    "projects": 4
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T15:20:52.565Z"
+}

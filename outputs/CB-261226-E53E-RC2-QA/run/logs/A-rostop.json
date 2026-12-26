@@ -1,0 +1,82 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:19:24.571Z",
+  "tag": "rostop",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:19:24.842Z",
+    "mode": "clear",
+    "ok": true,
+    "cleanup": [
+      {
+        "at": "2026-12-26T14:19:24.852Z",
+        "text": "停止",
+        "uuid": "ccf47a3d-283f-4c3a-b789-94d4d388fc2f",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141924.843Z+0000_000030",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:19:24.858Z",
+        "text": "停止",
+        "uuid": "09ff189c-9a01-4b18-9a9c-af7ef960dd3b",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141924.853Z+0000_000031",
+        "state": "queued"
+      }
+    ],
+    "after": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:19:26.367Z",
+      "peers": [
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 3,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T14:19:26.367Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:19:26.350Z"
+}

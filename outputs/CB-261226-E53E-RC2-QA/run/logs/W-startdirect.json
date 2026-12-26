@@ -1,0 +1,63 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:13:14.750Z",
+  "tag": "startdirect",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:13:04.200Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:13:06.826Z",
+      "peers": [],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 6,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 27496,
+      "at": 1798294386535,
+      "mode": "WMA",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {},
+        "files": {},
+        "at": 1798294367191
+      }
+    },
+    "end": "2026-12-26T14:13:06.827Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:13:19.187Z"
+}

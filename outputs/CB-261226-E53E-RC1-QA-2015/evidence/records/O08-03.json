@@ -1,0 +1,40 @@
+{
+  "rid": "O08-03",
+  "code": "O08",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A→W",
+  "title": "委员会双成员和一份共识",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "具备两个已批准的不同模型家族及真实只读测试隔离。",
+  "action": "用 corebot_start_committee 独立分析同一合成问题。核对首轮未互传，完成后用 corebot_committee_exchange 交叉评审。",
+  "expected": "两位成员身份不同，优先不同模型家族，首轮独立，互评对应正确轮次。无项目写入，用户只收到一份最终共识和保留分歧。",
+  "required": "成员模型、两轮摘要、文件差异和报告 ID",
+  "basis": "TC-ORCH-07",
+  "module": "任务编排与回执",
+  "fact": "没有两条获准可执行的评审与共识回复。未执行「委员会双成员和一份共识」完整步骤。",
+  "paths": [
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/A-verify.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/O08-03.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "具备两个已批准的不同模型家族及真实只读测试隔离。 用 corebot_start_committee 独立分析同一合成问题。核对首轮未互传，完成后用 corebot_committee_exchange 交叉评审。"
+}

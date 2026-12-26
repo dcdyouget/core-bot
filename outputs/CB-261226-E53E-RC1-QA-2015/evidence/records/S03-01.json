@@ -1,0 +1,43 @@
+{
+  "rid": "S03-01",
+  "code": "S03",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M→W",
+  "title": "反向操作且无需第三机",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "M 到 W 有独立直连和控制授权。S02 和 S03 期间断开 A 的测试连接，完成后恢复。",
+  "action": "M 选 W 的 qa-shop，发「运行 node qa-hold.mjs MW 0，回复机器标记和编号」。分别在 W 和 M 打开原消息。",
+  "expected": "仅 W 上启动，返回 WIN 标记。M 能看到正确终答和会话，两次派发均未依赖 A。",
+  "required": "两次链路方向、WIN 输出和会话归属",
+  "basis": "V3-01",
+  "module": "主流程与派发",
+  "fact": "第三机断连，反向建单且目标在 W。没有 WIN 执行标记或成功终答。",
+  "paths": [
+    "evidence/api/M-actionmw.json",
+    "evidence/api/M-parallel.json",
+    "evidence/api/W-parallel.json",
+    "evidence/api/M-actionmwstop.json",
+    "evidence/gate/W-cycless02.json",
+    "evidence/gate/M-cycless02.json",
+    "evidence/gate/A-cycless02.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/S03-01.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:35:31.186Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:35:31 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "M 到 W 有独立直连和控制授权。S02 和 S03 期间断开 A 的测试连接，完成后恢复。 M 选 W 的 qa-shop，发「运行 node qa-hold.mjs MW 0，回复机器标记和编号」。分别在 W 和 M 打开原消息。"
+}

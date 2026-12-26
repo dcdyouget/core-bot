@@ -1,0 +1,127 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:24:25.565Z",
+  "tag": "rc2sim",
+  "op": "run",
+  "data": {
+    "ok": false,
+    "mode": "sim",
+    "device": "A",
+    "at": "2026-12-26T14:24:25.677Z",
+    "platform": "darwin",
+    "release": "27.3.0",
+    "node": "v22.23.1",
+    "verified": 110,
+    "zip": "01514de9b16413b2ff8761653c1d7f1dffb4704f33b07dbbb7c2848275012112",
+    "tests": [
+      {
+        "file": "rc2-cli",
+        "at": "2026-12-26T14:24:25.902Z",
+        "rc": 0,
+        "sha": "d0db579ea6dba1f60cc3f103d4d0e80f4c35d36d5a512838a378d09dbf59a0a1",
+        "err": "",
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": []
+      },
+      {
+        "file": "rc2-composer",
+        "at": "2026-12-26T14:24:26.052Z",
+        "rc": 1,
+        "sha": "79d450c4bb0b53a9ec013647ed0046787723d14f69f52a64e7037965827f68fa",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'typescript' imported from <QA>/",
+          "not ok 1 - tests/rc2-composer.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "rc2-inbox",
+        "at": "2026-12-26T14:24:26.211Z",
+        "rc": 1,
+        "sha": "db13364bf59df915df91094752d3c13ae0a77250421156f932bca5f2804d8ff1",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@getpaseo/plugin' imported from",
+          "not ok 1 - tests/rc2-inbox.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "v3-execution",
+        "at": "2026-12-26T14:24:26.382Z",
+        "rc": 1,
+        "sha": "5ea447218dc018df8bd0637975ca76e47881817db8d900ff5756c96bbc397ce5",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@getpaseo/plugin' imported from",
+          "not ok 1 - tests/v3-execution.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "v3-card-delivery",
+        "at": "2026-12-26T14:24:26.540Z",
+        "rc": 1,
+        "sha": "4b30830ad1b747337bbfbe9adb8d50e3c9f9202674e02bc95c2650f6fb8ed750",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@getpaseo/plugin' imported from",
+          "not ok 1 - tests/v3-card-delivery.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "v3-inbox",
+        "at": "2026-12-26T14:24:26.692Z",
+        "rc": 1,
+        "sha": "3a36ea89400b1ee17e0d65fa1894dc199619ecada1957a532ef42228950b2d0a",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@getpaseo/plugin' imported from",
+          "not ok 1 - tests/v3-inbox.test.mjs",
+          "  error: 'test failed'"
+        ]
+      }
+    ],
+    "verifiedAfter": 110,
+    "end": "2026-12-26T14:24:26.852Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:24:26.891Z"
+}

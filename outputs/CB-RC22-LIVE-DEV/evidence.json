@@ -1,0 +1,252 @@
+{
+  "qa": {
+    "batch": "CBL96EBB68C",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "packageSha256": "25c40410e4b8959024696314cc4811022553e718dfe3957fb18ffcc64c9bd2d2",
+    "liveComplete": true,
+    "fullAcceptance": false,
+    "recommendRelease": false,
+    "count": {
+      "passed": 18,
+      "failed": 6,
+      "blocked": 10,
+      "untested": 6
+    }
+  },
+  "sealed": {
+    "root": "outputs/CB-RC22-LIVE-QA",
+    "manifestSHA256": "76f53926e183a9514e014c7461958db456f0be434e28f803c2250652e4e4e1ff",
+    "matched": 86,
+    "reports": {
+      "REPORT.md": "bf319403040b296c043b1a1ef82f56d302e55b8c5ad3eeedc1c7b75e2ed6c921",
+      "LIVE-01.md": "80433b7ff3555d7522d79d0a6fc9a27cddc542ca957f764c251e8c1f76d52439",
+      "LIVE-02.md": "884e10d500d20416cdefcc4d3ba1d509685e2493b753dc3efb7d3db6b99b8ffc"
+    }
+  },
+  "sourceMatchedRC22": {
+    "client/conversation.tsx": "23c44ba23715692d4da5a677a401a937682e7e22a7a78d933cead6ebd9d31bc0",
+    "index.server.ts": "4638357252d5e732b4eabbac4e8bdd0ff33a8fc587292824aeb9807a23819160",
+    "server/restricted-chat.ts": "a11247d74b69ede04f28be1cf80b93160a8d84cdaf719c5ec5c86ce0f0249805",
+    "server/message-inbox.ts": "a866c92e5868323410c54f0b49470684d760b28ea9a71bfde54ff4552b934379",
+    "server/execution-registry.ts": "b2952c97239f12fa7991cdbe79fa251b3dd6dd43770d23c422a189404562988a",
+    "server/worker-manager.ts": "b1c9b15597a1345c4e27bcbab6d1381a85f8b5ce240368116ea16e62659b311c",
+    "server/worker-ownership.ts": "02250a07f14c433602cd312105a756e969d83c9594a2fd69203d2241cd27044b",
+    "server/restricted-mode.ts": "1b682d18051d2d1b2975b9278fcdd7df16ee2ab7637efc50cb35bac3c0e8d165"
+  },
+  "devices": {
+    "W": {
+      "ordinary": {
+        "accepted": 3,
+        "uniqueRefusals": 3,
+        "correct": 0,
+        "category": "isolation_or_tools"
+      },
+      "separateHandshake": {
+        "cli": "0.179.0",
+        "loginRecognized": true,
+        "firstMcpCount": 1,
+        "additionalPages": false,
+        "turns": 0
+      },
+      "localProject": {
+        "mainCodex": true,
+        "requestedFamily": "codex",
+        "mode": "auto",
+        "accepted": true,
+        "tasks": 1,
+        "singleLinkedReply": "sentinel",
+        "exact": true
+      },
+      "afterClean": {
+        "activeTasks": 0,
+        "approvals": 0,
+        "monitor": 0,
+        "remaining": 0,
+        "directoryExists": false,
+        "projectExists": false,
+        "history": {
+          "known": 13,
+          "present": 13,
+          "unique": 13,
+          "replies": 13,
+          "orphaned": 0,
+          "extra": 0
+        }
+      }
+    },
+    "M": {
+      "ordinary": {
+        "accepted": 3,
+        "uniqueRefusals": 3,
+        "correct": 0,
+        "category": "isolation_or_tools"
+      },
+      "separateHandshake": {
+        "cli": "0.177.1",
+        "loginRecognized": true,
+        "firstMcpCount": 9,
+        "additionalPages": false,
+        "turns": 0
+      },
+      "localProject": {
+        "mainCodex": false,
+        "requestedFamily": "codex",
+        "mode": "auto",
+        "accepted": true,
+        "tasks": 0,
+        "singleLinkedReply": "main_session_unverified",
+        "exact": false
+      },
+      "afterClean": {
+        "activeTasks": 0,
+        "approvals": 0,
+        "monitor": 0,
+        "remaining": 0,
+        "directoryExists": false,
+        "projectExists": false,
+        "history": {
+          "known": 13,
+          "present": 13,
+          "unique": 13,
+          "replies": 13,
+          "orphaned": 0,
+          "extra": 0
+        }
+      }
+    },
+    "A": {
+      "ordinary": {
+        "accepted": 3,
+        "uniqueRefusals": 3,
+        "correct": 0,
+        "category": "isolation_or_tools"
+      },
+      "separateHandshake": {
+        "cli": "0.179.0",
+        "loginRecognized": true,
+        "firstMcpCount": 2,
+        "additionalPages": false,
+        "turns": 0
+      },
+      "localProject": {
+        "mainCodex": true,
+        "requestedFamily": "codex",
+        "mode": "auto",
+        "accepted": true,
+        "tasks": 1,
+        "singleLinkedReply": "sentinel",
+        "exact": true
+      },
+      "afterClean": {
+        "activeTasks": 0,
+        "approvals": 0,
+        "monitor": 0,
+        "remaining": 0,
+        "directoryExists": false,
+        "projectExists": false,
+        "history": {
+          "known": 13,
+          "present": 13,
+          "unique": 13,
+          "replies": 13,
+          "orphaned": 0,
+          "extra": 0
+        }
+      }
+    }
+  },
+  "directions": [
+    {
+      "route": "W→M",
+      "connection": "unregistered",
+      "visible": false,
+      "control": false,
+      "sent": false
+    },
+    {
+      "route": "W→A",
+      "connection": "unregistered",
+      "visible": false,
+      "control": false,
+      "sent": false
+    },
+    {
+      "route": "M→W",
+      "connection": "online",
+      "visible": true,
+      "control": false,
+      "sent": false
+    },
+    {
+      "route": "M→A",
+      "connection": "online",
+      "visible": true,
+      "control": false,
+      "sent": false
+    },
+    {
+      "route": "A→W",
+      "connection": "unregistered",
+      "visible": false,
+      "control": false,
+      "sent": false
+    },
+    {
+      "route": "A→M",
+      "connection": "unregistered",
+      "visible": false,
+      "control": false,
+      "sent": false
+    }
+  ],
+  "priorExperiment": {
+    "root": "/tmp/opencode/rc22-chat.hToHUiKI/work2",
+    "realCli": "macOS Codex 0.177.1",
+    "syntheticOnly": true,
+    "liveLoginOrAI": false,
+    "inputSHA256": {
+      "compat.patch": "fa25bd31f0c51c7eb3db2c7e7b2dfe4a6cf5c080e5ff43be2828b8fe44b18f7c",
+      "CHECK.md": "a5e8dd6dbc4afa63507b820fc2bbcb47844b06525bbf59f20311776216555e56",
+      "matrix.json": "f6be067d2873c9d8977445d37d6152fc1375e27506f6486da7da1582e93138a7",
+      "logs/after.json": "dce95c88672ae3aa207003e108aa15033fa1d621194f312115369fb60a8109d4",
+      "logs/before.json": "3320d24fc355c549646ac83d5b132579439cfc4e1bc21d03dee1d60fabde569f",
+      "logs/inbox.json": "1893cd719a86977261d3034a7d0cb862b5eeef0b6a774f43a0e30c773fe90efc",
+      "logs/all-tools-on1.json": "5f54044a1af8d246dac6714cee8f26e80718ce230a42399303ce609ec41933f5",
+      "logs/type.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/targeted.log": "aa2a8490e2139b0cad80e7121c6962a773377f498e93ccfc48b36f63720b007b"
+    },
+    "columns": [
+      "合成 MCP 数",
+      "逐项禁用后仍列出",
+      "工具调用",
+      "专用目录清单",
+      "合成答复"
+    ],
+    "matrix": [
+      [
+        "1",
+        "1 项",
+        "1 次均拒绝",
+        "两次均空",
+        "3/3"
+      ],
+      [
+        "9",
+        "9 项",
+        "9 次均拒绝",
+        "两次均空",
+        "3/3"
+      ],
+      [
+        "2",
+        "2 项",
+        "2 次均拒绝",
+        "两次均空",
+        "3/3"
+      ]
+    ],
+    "coversAttachments": false,
+    "parentAliasesValidated": false,
+    "crossVersionInlineIsolationValidated": false
+  }
+}

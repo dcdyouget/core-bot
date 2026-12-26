@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: offline V1 additions rebase on V3, older edits and tombstones survive replay and restart
+ok 1 - offline V1 additions rebase on V3, older edits and tombstones survive replay and restart
+  ---
+  duration_ms: 49.420333
+  type: 'test'
+  ...
+# Subtest: simultaneous V2 compaction and same-time conflicting writes converge regardless of merge order
+ok 2 - simultaneous V2 compaction and same-time conflicting writes converge regardless of merge order
+  ---
+  duration_ms: 51.631084
+  type: 'test'
+  ...
+# Subtest: 32 nodes converge by neighbor exchanges with pagination and duplicate delivery
+ok 3 - 32 nodes converge by neighbor exchanges with pagination and duplicate delivery
+  ---
+  duration_ms: 461.001083
+  type: 'test'
+  ...
+# Subtest: a mixed or interrupted snapshot is never committed as a full checkpoint
+ok 4 - a mixed or interrupted snapshot is never committed as a full checkpoint
+  ---
+  duration_ms: 49.8645
+  type: 'test'
+  ...
+# Subtest: history folding, torn tail repair, and refusal to overwrite a broken checkpoint
+ok 5 - history folding, torn tail repair, and refusal to overwrite a broken checkpoint
+  ---
+  duration_ms: 253.007834
+  type: 'test'
+  ...
+# Subtest: legacy logs stay readable, forgotten rows do not come back after a restart
+ok 6 - legacy logs stay readable, forgotten rows do not come back after a restart
+  ---
+  duration_ms: 4.890167
+  type: 'test'
+  ...
+# Subtest: encrypted, pinned links reject third parties, wrong keys and replayed responses
+ok 7 - encrypted, pinned links reject third parties, wrong keys and replayed responses
+  ---
+  duration_ms: 19.49575
+  type: 'test'
+  ...
+# Subtest: tools keep same-named projects separate across hosts and only inject relevant facts
+ok 8 - tools keep same-named projects separate across hosts and only inject relevant facts
+  ---
+  duration_ms: 16.294834
+  type: 'test'
+  ...
+# Subtest: tools deduplicate exact notes, suggest similar notes and check revisions on merge, edit and forget
+ok 9 - tools deduplicate exact notes, suggest similar notes and check revisions on merge, edit and forget
+  ---
+  duration_ms: 22.055334
+  type: 'test'
+  ...
+# Subtest: interrupted multi-page push cannot publish a partial version, retry starts cleanly
+ok 10 - interrupted multi-page push cannot publish a partial version, retry starts cleanly
+  ---
+  duration_ms: 81.985708
+  type: 'test'
+  ...
+# Subtest: old stage transcripts remain readable locally but are never paired automatically
+ok 11 - old stage transcripts remain readable locally but are never paired automatically
+  ---
+  duration_ms: 13.776833
+  type: 'test'
+  ...
+# Subtest: Paseo availability pauses all dialing, reconnect exchanges local changes and closes the old link
+ok 12 - Paseo availability pauses all dialing, reconnect exchanges local changes and closes the old link
+  ---
+  duration_ms: 1129.086959
+  type: 'test'
+  ...
+# Subtest: launch selects the exact project before bounding memories and work results
+ok 13 - launch selects the exact project before bounding memories and work results
+  ---
+  duration_ms: 77.274125
+  type: 'test'
+  ...
+# Subtest: memory guards reject embedded credentials in notes, topics, results and merges
+ok 14 - memory guards reject embedded credentials in notes, topics, results and merges
+  ---
+  duration_ms: 17.06075
+  type: 'test'
+  ...
+# Subtest: a write on every continuation still publishes one whole snapshot and catches up next pass
+ok 15 - a write on every continuation still publishes one whole snapshot and catches up next pass
+  ---
+  duration_ms: 61.088625
+  type: 'test'
+  ...
+# Subtest: negotiated pull and push stay atomic on disconnect and keep encrypted packets bounded
+ok 16 - negotiated pull and push stay atomic on disconnect and keep encrypted packets bounded
+  ---
+  duration_ms: 44.33125
+  type: 'test'
+  ...
+# Subtest: new senders negotiate larger pushes but fall back safely with old receivers
+ok 17 - new senders negotiate larger pushes but fall back safely with old receivers
+  ---
+  duration_ms: 16.799959
+  type: 'test'
+  ...
+# Subtest: retrieval handles inflections, paraphrases and multilingual developer vocabulary
+ok 18 - retrieval handles inflections, paraphrases and multilingual developer vocabulary
+  ---
+  duration_ms: 27.781042
+  type: 'test'
+  ...
+# Subtest: rare terms and query coverage outrank boilerplate and short fragments
+ok 19 - rare terms and query coverage outrank boilerplate and short fragments
+  ---
+  duration_ms: 16.54875
+  type: 'test'
+  ...
+# Subtest: two identifier hops recover a bridge without crossing targets or leaking filtered kinds
+ok 20 - two identifier hops recover a bridge without crossing targets or leaking filtered kinds
+  ---
+  duration_ms: 18.288166
+  type: 'test'
+  ...
+# Subtest: memory tool filters by UTC date/time, kind, target and limit before ranking
+ok 21 - memory tool filters by UTC date/time, kind, target and limit before ranking
+  ---
+  duration_ms: 5.860417
+  type: 'test'
+  ...
+# Subtest: near-duplicate results request review within the same scope and support distinct
+ok 22 - near-duplicate results request review within the same scope and support distinct
+  ---
+  duration_ms: 16.024917
+  type: 'test'
+  ...
+# Subtest: encrypted pages honor the wire cap and report completion to passive monitors
+ok 23 - encrypted pages honor the wire cap and report completion to passive monitors
+  ---
+  duration_ms: 44.679167
+  type: 'test'
+  ...
+# Subtest: three local chats can send concurrently, relay links and quote across devices without replay
+ok 24 - three local chats can send concurrently, relay links and quote across devices without replay
+  ---
+  duration_ms: 10.410583
+  type: 'test'
+  ...
+# Subtest: chat sync is opt-in, resumes after a partial page and skips unaccepted prompts
+ok 25 - chat sync is opt-in, resumes after a partial page and skips unaccepted prompts
+  ---
+  duration_ms: 4.583666
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2638.166417

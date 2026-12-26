@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: RC2 no host composer, layout observer, hidden fallback, or send switch
+ok 1 - RC2 no host composer, layout observer, hidden fallback, or send switch
+  ---
+  duration_ms: 2.153625
+  type: 'test'
+  ...
+# Subtest: RC2 actual RN input web clears synchronously, retains focus and freezes requests
+ok 2 - RC2 actual RN input web clears synchronously, retains focus and freezes requests
+  ---
+  duration_ms: 59.008375
+  type: 'test'
+  ...
+# Subtest: RC2 actual RN input ios clears synchronously, retains focus and freezes requests
+ok 3 - RC2 actual RN input ios clears synchronously, retains focus and freezes requests
+  ---
+  duration_ms: 23.186541
+  type: 'test'
+  ...
+# Subtest: RC2 actual RN input android clears synchronously, retains focus and freezes requests
+ok 4 - RC2 actual RN input android clears synchronously, retains focus and freezes requests
+  ---
+  duration_ms: 17.555167
+  type: 'test'
+  ...
+# Subtest: RC2 UI tools are explicit and consumed on exactly one send
+ok 5 - RC2 UI tools are explicit and consumed on exactly one send
+  ---
+  duration_ms: 16.0305
+  type: 'test'
+  ...
+# Subtest: RC2 no project write still permits personal memory, review drafts are preserved before submission
+ok 6 - RC2 no project write still permits personal memory, review drafts are preserved before submission
+  ---
+  duration_ms: 12.689708
+  type: 'test'
+  ...
+# Subtest: RC2 memory lookup stays reachable, private revisions are never displayed
+ok 7 - RC2 memory lookup stays reachable, private revisions are never displayed
+  ---
+  duration_ms: 16.54375
+  type: 'test'
+  ...
+# Subtest: RC2.1 explicit peer-only model applies just to the unsent bubble, same ID even after ACK loss
+ok 8 - RC2.1 explicit peer-only model applies just to the unsent bubble, same ID even after ACK loss
+  ---
+  duration_ms: 0.295083
+  type: 'test'
+  ...
+# Subtest: RC2.1 confirm dictation independently, retain drafts on unsupported platforms or scoped sends
+ok 9 - RC2.1 confirm dictation independently, retain drafts on unsupported platforms or scoped sends
+  ---
+  duration_ms: 23.209125
+  type: 'test'
+  ...
+# Subtest: RC2.1 private ACK loss uses only a read by original ID and unknown drafts are recoverable
+ok 10 - RC2.1 private ACK loss uses only a read by original ID and unknown drafts are recoverable
+  ---
+  duration_ms: 12.778792
+  type: 'test'
+  ...
+# Subtest: RC2.1 attachment refusal restores the real composer draft, never invokes ordinary send
+ok 11 - RC2.1 attachment refusal restores the real composer draft, never invokes ordinary send
+  ---
+  duration_ms: 16.8295
+  type: 'test'
+  ...
+# Subtest: RC2.1 remote model action from the rendered bubble keeps frozen destination and original key
+ok 12 - RC2.1 remote model action from the rendered bubble keeps frozen destination and original key
+  ---
+  duration_ms: 25.439708
+  type: 'test'
+  ...
+# Subtest: UX04 visible quote conflict A to B preserves draft, same target sends once
+ok 13 - UX04 visible quote conflict A to B preserves draft, same target sends once
+  ---
+  duration_ms: 12.422666
+  type: 'test'
+  ...
+# Subtest: UX04 visible quote conflict B to A preserves draft, same target sends once
+ok 14 - UX04 visible quote conflict B to A preserves draft, same target sends once
+  ---
+  duration_ms: 10.273667
+  type: 'test'
+  ...
+# Subtest: UX04 wrapped RPC project refusal, newer draft true
+ok 15 - UX04 wrapped RPC project refusal, newer draft true
+  ---
+  duration_ms: 16.882125
+  type: 'test'
+  ...
+# Subtest: UX04 wrapped RPC project refusal, newer draft false
+ok 16 - UX04 wrapped RPC project refusal, newer draft false
+  ---
+  duration_ms: 9.498667
+  type: 'test'
+  ...
+# Subtest: UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings
+ok 17 - UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings
+  ---
+  duration_ms: 10.132167
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 599.05375

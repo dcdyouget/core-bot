@@ -1,0 +1,352 @@
+TAP version 13
+# Subtest: visible messages are scoped to the caller, editable in place and durable
+ok 1 - visible messages are scoped to the caller, editable in place and durable
+  ---
+  duration_ms: 152.837083
+  type: 'test'
+  ...
+# Subtest: failed sends restore the composer path without leaving phantom messages
+ok 2 - failed sends restore the composer path without leaving phantom messages
+  ---
+  duration_ms: 8.099083
+  type: 'test'
+  ...
+# Subtest: only a final answer can be delivered as fallback, scoped to the finished turn
+ok 3 - only a final answer can be delivered as fallback, scoped to the finished turn
+  ---
+  duration_ms: 7.233333
+  type: 'test'
+  ...
+# Subtest: concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace
+ok 4 - concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace
+  ---
+  duration_ms: 2.914834
+  type: 'test'
+  ...
+# Subtest: a new primary never consumes legacy results without explicit adoption
+ok 5 - a new primary never consumes legacy results without explicit adoption
+  ---
+  duration_ms: 2.889459
+  type: 'test'
+  ...
+# Subtest: explicit targets win over the default and private bot paths are excluded
+ok 6 - explicit targets win over the default and private bot paths are excluded
+  ---
+  duration_ms: 1.154417
+  type: 'test'
+  ...
+# Subtest: working indicator stops in the same update as a reply, before the provider finishes
+ok 7 - working indicator stops in the same update as a reply, before the provider finishes
+  ---
+  duration_ms: 11.399167
+  type: 'test'
+  ...
+# Subtest: waiting state is cleared on cancellation, error and normal completion without a message tool
+ok 8 - waiting state is cleared on cancellation, error and normal completion without a message tool
+  ---
+  duration_ms: 3.131125
+  type: 'test'
+  ...
+# Subtest: the main policy only trusts this plugin's exact Paseo chat and query identities
+ok 9 - the main policy only trusts this plugin's exact Paseo chat and query identities
+  ---
+  duration_ms: 0.589584
+  type: 'test'
+  ...
+# Subtest: a new router cannot register its private directory as a project
+ok 10 - a new router cannot register its private directory as a project
+  ---
+  duration_ms: 4.522875
+  type: 'test'
+  ...
+# Subtest: new workers use full access even when a profile would ask for every command
+ok 11 - new workers use full access even when a profile would ask for every command
+  ---
+  duration_ms: 1.964042
+  type: 'test'
+  ...
+# Subtest: automatic remote dispatch resolves full access on the destination before starting work
+ok 12 - automatic remote dispatch resolves full access on the destination before starting work
+  ---
+  duration_ms: 1.820458
+  type: 'test'
+  ...
+# Subtest: only equivalent unattended modes qualify and Pi receives no mode ID
+ok 13 - only equivalent unattended modes qualify and Pi receives no mode ID
+  ---
+  duration_ms: 0.411792
+  type: 'test'
+  ...
+# Subtest: an unavailable full access mode stops dispatch before creating a worktree
+ok 14 - an unavailable full access mode stops dispatch before creating a worktree
+  ---
+  duration_ms: 1.88825
+  type: 'test'
+  ...
+# Subtest: E CONTROL resolves through the registry and reuses a matching root workspace on a later page
+ok 15 - E CONTROL resolves through the registry and reuses a matching root workspace on a later page
+  ---
+  duration_ms: 0.307125
+  type: 'test'
+  ...
+# Subtest: missing, ambiguous, removed or contradictory targets never open a workspace or start work
+ok 16 - missing, ambiguous, removed or contradictory targets never open a workspace or start work
+  ---
+  duration_ms: 0.35225
+  type: 'test'
+  ...
+# Subtest: a new directory or worktree always has a registered owner and an authoritative path
+ok 17 - a new directory or worktree always has a registered owner and an authoritative path
+  ---
+  duration_ms: 0.348167
+  type: 'test'
+  ...
+# Subtest: failed workspace listing or inconsistent ownership does not start a worker
+ok 18 - failed workspace listing or inconsistent ownership does not start a worker
+  ---
+  duration_ms: 0.354834
+  type: 'test'
+  ...
+# Subtest: concurrent tasks share workspace creation and a mid-lookup project removal stops creation
+ok 19 - concurrent tasks share workspace creation and a mid-lookup project removal stops creation
+  ---
+  duration_ms: 0.311916
+  type: 'test'
+  ...
+# Subtest: the installed permission hook skips cards only after a matching request succeeds
+ok 20 - the installed permission hook skips cards only after a matching request succeeds
+  ---
+  duration_ms: 49.302625
+  type: 'test'
+  ...
+# Subtest: Windows paths match the registered root only and the host's original spelling wins
+ok 21 - Windows paths match the registered root only and the host's original spelling wins
+  ---
+  duration_ms: 0.428208
+  type: 'test'
+  ...
+# Subtest: manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved
+ok 22 - manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved
+  ---
+  duration_ms: 2.329584
+  type: 'test'
+  ...
+# Subtest: remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion
+ok 23 - remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion
+  ---
+  duration_ms: 1.486833
+  type: 'test'
+  ...
+# Subtest: host reconnect replaces the prior remote watch and only one failure is reported
+ok 24 - host reconnect replaces the prior remote watch and only one failure is reported
+  ---
+  duration_ms: 0.470125
+  type: 'test'
+  ...
+# Subtest: a worker losing its binding closes only its own cards, with no permission response
+ok 25 - a worker losing its binding closes only its own cards, with no permission response
+  ---
+  duration_ms: 0.327875
+  type: 'test'
+  ...
+# Subtest: idle between queued turns cannot trigger a premature result, even through the hook
+ok 26 - idle between queued turns cannot trigger a premature result, even through the hook
+  ---
+  duration_ms: 0.249375
+  type: 'test'
+  ...
+# Subtest: a completed fast worker can be recovered without observing the initial running transition
+ok 27 - a completed fast worker can be recovered without observing the initial running transition
+  ---
+  duration_ms: 0.131792
+  type: 'test'
+  ...
+# Subtest: cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host
+ok 28 - cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host
+  ---
+  duration_ms: 1.371291
+  type: 'test'
+  ...
+# Subtest: duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route
+ok 29 - duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route
+  ---
+  duration_ms: 1.054375
+  type: 'test'
+  ...
+# Subtest: failed project lists are distinct from an empty project registry and can recover
+ok 30 - failed project lists are distinct from an empty project registry and can recover
+  ---
+  duration_ms: 0.928417
+  type: 'test'
+  ...
+# Subtest: losing access to the host directory cannot silently dispatch using stale targets
+ok 31 - losing access to the host directory cannot silently dispatch using stale targets
+  ---
+  duration_ms: 0.872
+  type: 'test'
+  ...
+# Subtest: a named search cannot reuse a local-only cache after a Windows host connects
+ok 32 - a named search cannot reuse a local-only cache after a Windows host connects
+  ---
+  duration_ms: 0.818458
+  type: 'test'
+  ...
+# Subtest: remote project updates refresh the panel automatically and disconnect releases the subscription
+ok 33 - remote project updates refresh the panel automatically and disconnect releases the subscription
+  ---
+  duration_ms: 0.872208
+  type: 'test'
+  ...
+# Subtest: the primary open hook actually exposes all-host search, preserves tool restrictions and checks native input
+ok 34 - the primary open hook actually exposes all-host search, preserves tool restrictions and checks native input
+  ---
+  duration_ms: 24.492875
+  type: 'test'
+  ...
+# Subtest: a stalled desktop cannot delay startup or refreshing the local project list
+ok 35 - a stalled desktop cannot delay startup or refreshing the local project list
+  ---
+  duration_ms: 1.004209
+  type: 'test'
+  ...
+# Subtest: single-machine mode works without terminal, project creation, or a remote connection
+ok 36 - single-machine mode works without terminal, project creation, or a remote connection
+  ---
+  duration_ms: 0.887791
+  type: 'test'
+  ...
+# Subtest: cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+ok 37 - cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+  ---
+  duration_ms: 48.389958
+  type: 'test'
+  ...
+# Subtest: native dispatch records its originating request before the worker reports in a different turn
+ok 38 - native dispatch records its originating request before the worker reports in a different turn
+  ---
+  duration_ms: 15.319792
+  type: 'test'
+  ...
+# Subtest: completed review double click starts one same-worker run and preserves dependency and quote
+ok 39 - completed review double click starts one same-worker run and preserves dependency and quote
+  ---
+  duration_ms: 100.308917
+  type: 'test'
+  ...
+# Subtest: unconfirmed delivery blocks replay
+ok 40 - unconfirmed delivery blocks replay
+  ---
+  duration_ms: 52.029292
+  type: 'test'
+  ...
+# Subtest: a new run wins while the router is checking ownership
+ok 41 - a new run wins while the router is checking ownership
+  ---
+  duration_ms: 49.648458
+  type: 'test'
+  ...
+# Subtest: follow-up settles before send acknowledges the pending review
+ok 42 - follow-up settles before send acknowledges the pending review
+  ---
+  duration_ms: 64.128584
+  type: 'test'
+  ...
+# Subtest: N3 stopped request cannot authorize a subscription turn or a new native batch
+ok 43 - N3 stopped request cannot authorize a subscription turn or a new native batch
+  ---
+  duration_ms: 1513.322042
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+ok 44 - CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+  ---
+  duration_ms: 53.377417
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | completed tool transport cannot stand in for a failed card
+ok 45 - CB-04 U08 | completed tool transport cannot stand in for a failed card
+  ---
+  duration_ms: 21.943166
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | finish during append cannot steal next turn or create fallback
+ok 46 - CB-04 U08 | finish during append cannot steal next turn or create fallback
+  ---
+  duration_ms: 30.68925
+  type: 'test'
+  ...
+# Subtest: CB-04 | ordinary completion is single even with concurrent re-entry and reload
+ok 47 - CB-04 | ordinary completion is single even with concurrent re-entry and reload
+  ---
+  duration_ms: 17.267084
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+ok 48 - CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 60.728292
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+ok 49 - CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 43.077083
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+ok 50 - CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 41.9745
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+ok 51 - CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 44.254375
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+ok 52 - CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 62.481584
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+ok 53 - CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 58.652916
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+ok 54 - CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 40.977917
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+ok 55 - CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 33.168833
+  type: 'test'
+  ...
+# Subtest: CB-01 | private only, losing committed rows without a replica still stops allocation
+ok 56 - CB-01 | private only, losing committed rows without a replica still stops allocation
+  ---
+  duration_ms: 20.742959
+  type: 'test'
+  ...
+# Subtest: CB-01 | blank and legacy-only migration allocate exactly once without replay
+ok 57 - CB-01 | blank and legacy-only migration allocate exactly once without replay
+  ---
+  duration_ms: 19.710041
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1734.756083

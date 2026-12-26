@@ -1,0 +1,155 @@
+{
+  "id": "srv_R3JFOLOzPJot",
+  "port": 19872,
+  "scope": "isolated live daemon",
+  "tag": "screen",
+  "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+  "start": "2026-12-26T15:30:53.220Z",
+  "steps": [
+    {
+      "at": "2026-12-26T15:30:57.684Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T15:31:02.283Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T15:31:02.909Z",
+      "type": "wide",
+      "inputCount": 1,
+      "focus": [
+        [
+          "给 Core Bot 发消息",
+          22,
+          true
+        ]
+      ],
+      "queue": false,
+      "value": "窄屏第一行 QA22DRAFT\n第二行 🧋",
+      "hasNative": false,
+      "submit": true
+    },
+    {
+      "at": "2026-12-26T15:31:04.302Z",
+      "type": "narrow",
+      "inputCount": 1,
+      "focus": [
+        [
+          "给 Core Bot 发消息",
+          22,
+          true
+        ]
+      ],
+      "queue": false,
+      "value": "窄屏第一行 QA22DRAFT\n第二行 🧋",
+      "hasNative": false,
+      "submit": true
+    },
+    {
+      "at": "2026-12-26T15:31:04.570Z",
+      "type": "narrowEdit",
+      "inputCount": 1,
+      "focus": [
+        [
+          "给 Core Bot 发消息",
+          27,
+          true
+        ]
+      ],
+      "queue": false,
+      "value": "窄屏第一行 QA22DRAFT\n第二行 🧋\n还未发送",
+      "hasNative": false,
+      "submit": true
+    },
+    {
+      "at": "2026-12-26T15:31:04.579Z",
+      "type": "click",
+      "s": "听写确认"
+    },
+    {
+      "at": "2026-12-26T15:31:04.768Z",
+      "type": "dictation",
+      "names": [
+        "取消听写",
+        "确认写入草稿"
+      ]
+    },
+    {
+      "at": "2026-12-26T15:31:04.774Z",
+      "type": "click",
+      "s": "取消听写"
+    },
+    {
+      "at": "2026-12-26T15:31:06.009Z",
+      "type": "restored",
+      "inputCount": 1,
+      "focus": [
+        [
+          "给 Core Bot 发消息",
+          27,
+          false
+        ]
+      ],
+      "queue": false,
+      "value": "窄屏第一行 QA22DRAFT\n第二行 🧋\n还未发送",
+      "hasNative": false,
+      "submit": true
+    },
+    {
+      "at": "2026-12-26T15:31:06.872Z",
+      "type": "submit",
+      "text": "QANARROW22 请只回一个字",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:31:09.136Z",
+      "type": "narrowSend",
+      "inputCount": 1,
+      "focus": [
+        [
+          "给 Core Bot 发消息",
+          0,
+          true
+        ]
+      ],
+      "queue": false,
+      "value": "",
+      "hasNative": false,
+      "submit": true
+    },
+    {
+      "at": "2026-12-26T15:31:09.142Z",
+      "type": "evidence",
+      "items": [
+        [
+          "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153106.685Z+0000_000173",
+          "answered",
+          "QANARROW22 请只回一个字",
+          [
+            "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153106.789Z+0000_000174"
+          ]
+        ]
+      ]
+    }
+  ],
+  "screens": [
+    "open",
+    "wide",
+    "narrow",
+    "narrowEdit",
+    "restored",
+    "narrowSend"
+  ],
+  "first": {
+    "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 100,
+    "projects": 8
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T15:31:09.143Z"
+}

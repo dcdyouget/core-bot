@@ -1,0 +1,32 @@
+﻿候选文件	文件摘要	行号	入口
+index.client.tsx	00dae2150aa4ad661f8bb0792026c67a950a5d34e620f922beb00770c03121b3	16	"import { nativeCommand, sendFromPaseo } from ""./client/native-command"";"
+index.client.tsx	00dae2150aa4ad661f8bb0792026c67a950a5d34e620f922beb00770c03121b3	96	name: nativeCommand,
+index.client.tsx	00dae2150aa4ad661f8bb0792026c67a950a5d34e620f922beb00770c03121b3	100	onSubmit: sendFromPaseo,
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	23	takeSubmission,
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	61	const field = useRef<TextInput>(null);
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	62	const send = useRpc(sendMessageRpc);
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	101	const retry = (o: Outgoing) => {
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	104	void deliver(store, o, () =>
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	152	const item = takeSubmission(store, false, undefined, {
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	159	retry(item);
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	170	retry={retry}
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	323	<TextInput
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	330	onKeyPress={composerKeyPress(submit)}
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	431	retry,
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	441	retry: (o: Outgoing) => void;
+client/conversation.tsx	5d60c4090b4dd114eeae711af31e721a933e135d29eb92667481d6687cb49ffc	631	retry={() => local && retry(local)}
+client/web.ts	420d022e9356a562e654d87f138ce1ead251aa9e153089f52e4e915f67d9eba3	17	"export function composerKeyPress(submit: () => void): TextInputProps[""onKeyPress""] {"
+client/web.ts	420d022e9356a562e654d87f138ce1ead251aa9e153089f52e4e915f67d9eba3	56	isComposing?: boolean;
+client/web.ts	420d022e9356a562e654d87f138ce1ead251aa9e153089f52e4e915f67d9eba3	96	e.isComposing ||
+client/native-command.ts	d7abddc4479e15330b875ca85fe79af20df6e660e742120f9789ef28ccd30670	3	"import { conversationState, deliver, takeSubmission } from ""./state"";"
+client/native-command.ts	d7abddc4479e15330b875ca85fe79af20df6e660e742120f9789ef28ccd30670	7	export async function sendFromPaseo({
+client/native-command.ts	d7abddc4479e15330b875ca85fe79af20df6e660e742120f9789ef28ccd30670	35	const outgoing = takeSubmission(store, false, text, mode);
+client/native-command.ts	d7abddc4479e15330b875ca85fe79af20df6e660e742120f9789ef28ccd30670	38	rpc(sendMessageRpc, { agentId, clientMessageId: outgoing.message.id, text, ...mode }),
+client/state.ts	f4a0e4c1ee477b9322913007d08e509cc2e7a83971cfb68944d5fd1a6fea3212	170	export function takeSubmission(store: Session, blocked: boolean, externalText?: string,
+client/state.ts	f4a0e4c1ee477b9322913007d08e509cc2e7a83971cfb68944d5fd1a6fea3212	202	export async function deliver(
+index.server.ts	505776573e564cbe35ca9bca6cb345115bff68846f566b8353133a5dfb9bcbd6	673	server.handle(sendMessageRpc, async (input, { paseo }) => {
+index.server.ts	505776573e564cbe35ca9bca6cb345115bff68846f566b8353133a5dfb9bcbd6	695	return rt.inbox.submit(
+server/message-inbox.ts	b58979b1f8d159d45922110d5047078d08ed16d5783d5bf5966d4f3a5219ccba	118	async submit(request: Request, scope?: TargetScope) {
+server/message-inbox.ts	b58979b1f8d159d45922110d5047078d08ed16d5783d5bf5966d4f3a5219ccba	540	private async runUserTool(agent: string, job: Job, source: string) {
+server/message-inbox.ts	b58979b1f8d159d45922110d5047078d08ed16d5783d5bf5966d4f3a5219ccba	715	const body = await this.runUserTool(agent, job, source).catch(
+server/restricted-chat.ts	18588e818fa91d9e5c241e9299b80e84fcd5aed2d7cf88f6b7c39f742c407711	171	"""app-server"","

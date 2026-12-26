@@ -1,15 +1,13 @@
 import type { PluginTheme } from "@getpaseo/plugin";
-import { useComposers } from "@getpaseo/plugin/client";
+import { useSyncExternalStore } from "react";
 import { Icon, useToast } from "@getpaseo/plugin/client/ui";
 import { Pressable, Text, View } from "react-native";
-import { CORE_BOT_SCOPE_KEY, type MonitorSnapshot } from "../shared/contracts";
+import { type MonitorSnapshot } from "../shared/contracts";
 import { ActionButton } from "./controls";
 import { currentTarget, targetMetadata } from "./target-scope";
-import { isValidTarget, type Target } from "./state";
+import { conversationState, isValidTarget, type Target } from "./state";
 import { TargetPicker } from "./target-picker";
 
-// This button lives only in Core Bot's screen header. Read the existing agent
-// metadata without contributing any controls to Paseo's native composer.
 export function ScopeHeaderItem({
   snapshot,
   theme,
@@ -29,18 +27,18 @@ export function ScopeHeaderItem({
   setUpdating: (v: boolean) => void;
   disabled: boolean;
 }) {
-  const [composer] = useComposers({ agentId: snapshot.botAgentId! });
+  const store = conversationState(snapshot.selfServerId, snapshot.botAgentId!);
   const toast = useToast();
-  const target = currentTarget(composer?.agent.metadata[CORE_BOT_SCOPE_KEY]);
+  const { target } = useSyncExternalStore(store.subscribe, store.get);
   const valid = isValidTarget(snapshot, target);
-  const blocked = !composer || disabled || updating;
+  const blocked = disabled || updating;
   const color = valid ? theme.colors.foregroundMuted : theme.colors.statusWarning;
   const label = valid ? target.label : "目标不可用";
   const select = async (next: Target) => {
-    if (!composer || blocked) return;
+    if (blocked) return;
     setUpdating(true);
     try {
-      await composer.setMetadata({ [CORE_BOT_SCOPE_KEY]: targetMetadata(snapshot, next) });
+      store.set({ target: currentTarget(targetMetadata(snapshot, next)), tool: undefined });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "未能保存目标");
     } finally {

@@ -1,0 +1,183 @@
+{
+  "id": "srv_D_MQHTISD3QC",
+  "port": 19972,
+  "scope": "offline synthetic loopback",
+  "tag": "files4",
+  "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+  "start": "2026-12-26T15:22:30.843Z",
+  "steps": [
+    {
+      "at": "2026-12-26T15:22:34.732Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T15:22:36.602Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T15:22:36.903Z",
+      "type": "click",
+      "s": "添加本机问答附件"
+    },
+    {
+      "at": "2026-12-26T15:22:37.982Z",
+      "type": "submit",
+      "k": "QASLOW_94",
+      "name": "test.txt"
+    },
+    {
+      "at": "2026-12-26T15:22:44.791Z",
+      "type": "cutQA",
+      "socks": 2,
+      "prior": 8,
+      "before": 9
+    },
+    {
+      "at": "2026-12-26T15:22:47.838Z",
+      "type": "lost",
+      "n": 32,
+      "historyHits": 0,
+      "tasks": 0,
+      "answer": [
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QASHORT_01-5",
+        "SYNTH-QALONG_01-4",
+        "SYNTH-QACAP_01-6",
+        "SYNTH-QACAP_02-7",
+        "SYNTH-QACAP_04-8",
+        "SYNTH-QACAP_03-9",
+        "SYNTH-QACAP_05-10",
+        "SYNTH-QACAP_06-11",
+        "SYNTH-QACAP_07-12",
+        "SYNTH-QACAP_08-13",
+        "SYNTH-QACAP_09-14",
+        "SYNTH-QACAP_10-15",
+        "SYNTH-QACAPNEXT_12-16"
+      ],
+      "draft": "",
+      "receipt": true
+    },
+    {
+      "at": "2026-12-26T15:22:49.485Z",
+      "type": "up",
+      "sockets": 2
+    },
+    {
+      "at": "2026-12-26T15:22:55.125Z",
+      "type": "restored",
+      "n": 32,
+      "historyHits": 0,
+      "tasks": 0,
+      "answer": [
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QASHORT_01-5",
+        "SYNTH-QALONG_01-4",
+        "SYNTH-QACAP_01-6",
+        "SYNTH-QACAP_02-7",
+        "SYNTH-QACAP_04-8",
+        "SYNTH-QACAP_03-9",
+        "SYNTH-QACAP_05-10",
+        "SYNTH-QACAP_06-11",
+        "SYNTH-QACAP_07-12",
+        "SYNTH-QACAP_08-13",
+        "SYNTH-QACAP_09-14",
+        "SYNTH-QACAP_10-15",
+        "SYNTH-QACAPNEXT_12-16"
+      ],
+      "draft": "",
+      "receipt": true
+    },
+    {
+      "at": "2026-12-26T15:22:55.127Z",
+      "type": "readOnlyCheck",
+      "j": 0,
+      "sockets": 2
+    },
+    {
+      "at": "2026-12-26T15:22:55.139Z",
+      "type": "click",
+      "s": "只查回执"
+    },
+    {
+      "at": "2026-12-26T15:23:01.071Z",
+      "type": "receipt0",
+      "n": 32,
+      "historyHits": 0,
+      "tasks": 0,
+      "answer": [
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QASHORT_01-5",
+        "SYNTH-QALONG_01-4",
+        "SYNTH-QACAP_01-6",
+        "SYNTH-QACAP_02-7",
+        "SYNTH-QACAP_04-8",
+        "SYNTH-QACAP_03-9",
+        "SYNTH-QACAP_05-10",
+        "SYNTH-QACAP_06-11",
+        "SYNTH-QACAP_07-12",
+        "SYNTH-QACAP_08-13",
+        "SYNTH-QACAP_09-14",
+        "SYNTH-QACAP_10-15",
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QASLOW_94-5"
+      ],
+      "draft": "",
+      "receipt": false
+    },
+    {
+      "at": "2026-12-26T15:23:04.242Z",
+      "type": "reload"
+    },
+    {
+      "at": "2026-12-26T15:23:04.488Z",
+      "type": "reopened",
+      "n": 32,
+      "historyHits": 0,
+      "tasks": 0,
+      "answer": [
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QASHORT_01-5",
+        "SYNTH-QALONG_01-4",
+        "SYNTH-QACAP_01-6",
+        "SYNTH-QACAP_02-7",
+        "SYNTH-QACAP_04-8",
+        "SYNTH-QACAP_03-9",
+        "SYNTH-QACAP_05-10",
+        "SYNTH-QACAP_06-11",
+        "SYNTH-QACAP_07-12",
+        "SYNTH-QACAP_08-13",
+        "SYNTH-QACAP_09-14",
+        "SYNTH-QACAP_10-15",
+        "SYNTH-QACAPNEXT_12-16"
+      ],
+      "draft": "",
+      "receipt": false
+    },
+    {
+      "at": "2026-12-26T15:23:04.492Z",
+      "type": "postflight",
+      "logsAvailable": true,
+      "logHits": [],
+      "historyN": 32,
+      "starts": 5
+    }
+  ],
+  "screens": [
+    "open",
+    "previewQASLOW_94",
+    "lost",
+    "restored",
+    "receipt0",
+    "reopened"
+  ],
+  "first": {
+    "agent": "12dbe7d2-d1f2-4501-97ec-164c288b779c",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 32,
+    "projects": 4
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T15:23:04.492Z"
+}

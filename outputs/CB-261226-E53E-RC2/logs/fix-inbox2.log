@@ -1,0 +1,56 @@
+✔ RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once (1076.208209ms)
+✔ RC2 long question allows a short answer and project to start, with scoped memory and frozen model (308.468834ms)
+✔ RC2 stop and status of one model call never stop another or launch a worker (249.859708ms)
+✔ RC1-05 dispose waits for pending async work and releases all jobs (59.6895ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=true (271.112ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=false (254.636292ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=true (249.962583ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=false (257.9815ms)
+✔ V3-11 two callers race one real pending id, stale or elevated bindings fail (154.714084ms)
+✔ V3-10 revoke publish permission while executor finishes (93.119083ms)
+✔ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (356.906125ms)
+✔ V3-05/11 shared task edits never authorize a private execution and registrations survive reopen (70.844834ms)
+✔ V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker (329.389375ms)
+✔ V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker (34.270292ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-execution.test.mjs:474:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ V3-11 only deny and stop remain available on mode drift with the same live bindings (53.784ms)
+✔ V3-10 lost request before acceptance pauses with a read-only recheck (55.655791ms)
+✔ V3-01/10 unavailable shared event directory preserves local registration and settlement (46.071125ms)
+✔ V3-09/11 an independent caller queues on the same directory and can stop only its pending run (101.4715ms)
+✔ V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full (44.999667ms)
+✔ V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial (47.745ms)
+✔ V3-04 durable device clock, rollback, cut tail, clone and causal merge (127.92275ms)
+✔ V3-05 old messages, links, edits and aliases survive restart without rewriting the source (141.62125ms)
+✔ V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall (488.677208ms)
+✔ V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded (97.39ms)
+✔ V3-04/05 a migration mapping arriving before the legacy body still closes the gap (104.725458ms)
+[core-bot] chat export unavailable
+[core-bot] chat export unavailable
+[core-bot] chat export unavailable
+✔ V3-04 publication retry reads the newest local revision and restarts without replay (116.603125ms)
+✔ V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer (713.7725ms)
+✔ V3-09 real temporary directories, symlink and concurrent reservations (27.48275ms)
+✔ V3-12 subscription before ACK reconciles the client alias to one canonical bubble (0.394375ms)
+✔ V3-07/09 three live workers overlap, fourth waits, independent data query unaffected (470.128125ms)
+✔ V3-07 selection consumes an ambiguous request once and rechecks the local registration (108.125208ms)
+✔ V3-09 real temporary Git worktrees, plan quota and approval release (182.692416ms)
+✔ V3-11 the mode name alone cannot authorize automated work (18.0285ms)
+✔ V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier (1.411ms)
+✔ V3-12 native fallback matches the canonical ACK and the early subscription on retries (86.534958ms)
+✔ V3-07/11 explicitly read-only requests cannot start a project writer (92.403083ms)
+✔ V3-09 a removed workspace cannot block healthy directories or give up its compute slot (9.791541ms)
+✔ V3-07/11 an earlier waiting follow-up cannot block status and stop (208.816ms)
+✔ V3-07 a transient worker lock leaves the follow-up queued with its original id (142.167458ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2666.963584

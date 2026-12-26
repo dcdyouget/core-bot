@@ -1,0 +1,68 @@
+
+const idle={},pools={},syncing=new Set(),remote=Object.keys(hosts).filter(t=>t!==d);
+function reverse(to){
+ if(d==='A'||to!=='A'||!writable(to))return;
+ let pool=pools[to]??=new Set();
+ if(pool.size>=3)return;
+ const s=tracked(tls.connect(address(to)),to);
+ pool.add(s);s.on('close',()=>pool.delete(s));s.setTimeout(20000,()=>s.destroy());
+ s.on('secureConnect',()=>s.write('B'));s.once('data',b=>{
+ if(b[0]!==82||!writable(to))return s.destroy();
+ pool.delete(s);s.setTimeout(0);if(b.length>1)s.unshift(b.subarray(1));
+ transfer(s,tracked(net.connect(me.port,loop),to));evidence.daemon[to+'-in']=(evidence.daemon[to+'-in']||0)+1;
+ })
+}
+const shareOn=to=>fs.existsSync('files-on-'+to);
+function payload(to){
+ const dir=path(d,to),files=fs.existsSync(dir)?fs.readdirSync(dir).filter(n=>/^[0-9a-f]{64}\.delta$/.test(n)&&fs.lstatSync(p.join(dir,n)).isFile()&&fs.statSync(p.join(dir,n)).size<3000000):[];
+ return JSON.stringify(files.map(n=>[n,fs.readFileSync(p.join(dir,n)).toString('base64')]))+'\n'
+}
+function receive(to,body){
+ if(!shareOn(to))return;
+ const results=JSON.parse(body),dir=path(to,d);fs.mkdirSync(dir,{recursive:true});
+ const stat=evidence.files[to]??={poll:0,added:0,identical:0,conflict:0,first:Date.now()};stat.poll++;stat.last=Date.now()
+ for(const [n,v] of results){
+ if(!/^[0-9a-f]{64}\.delta$/.test(n))throw Error('name');
+ const target=p.join(dir,n),bytes=Buffer.from(v,'base64');if(bytes.length>3000000)throw Error('size');
+ if(fs.existsSync(target)){if(sha(fs.readFileSync(target))!==sha(bytes))stat.conflict++;else stat.identical++;continue}
+ const temp=p.join(dir,'.qa-'+crypto.randomUUID());fs.writeFileSync(temp,bytes,{mode:0o600,flag:'wx'});fs.renameSync(temp,target);stat.added++
+ }
+}
+function collect(s,to,initial,respond){
+ let data=initial.toString('ascii');function chunk(b){data+=b.toString('ascii');if(data.length>30000000)return s.destroy();
+ if(data.endsWith('\n')){try{if(!shareOn(to))return s.destroy();receive(to,data);s.end(respond?payload(to):'')}catch(e){error(e);s.destroy()}}}
+ s.on('data',chunk);chunk('')
+}
+const serve=tls.createServer(serverOptions,s=>{
+ const to=authenticated.get(s);
+ if(!others.includes(to)||s.getCipher().name!==key.ciphers)return s.destroy();
+ s.on('error',error);s.setTimeout(12000,()=>s.destroy());
+ s.once('data',b=>{
+ if(b[0]===83&&writable(to)){s.setTimeout(0);if(b.length>1)s.unshift(b.subarray(1));const peer=tracked(net.connect(me.port,loop),to);transfer(tracked(s,to),peer);evidence.daemon[to]=(evidence.daemon[to]||0)+1;return}
+ if(b[0]===66&&writable(to)&&d==='A'){
+ tracked(s,to);let set=idle[to]??=new Set();set.add(s);s.on('close',()=>set.delete(s));return}
+ if(b[0]===70&&shareOn(to)){collect(s,to,b.subarray(1),true);return}
+ s.destroy()
+ })
+});
+serve.listen(me.port+200,me.addr);
+for(const to of remote)net.createServer(s=>{
+ if(!writable(to))return s.destroy();
+ if(d==='A'){
+ tracked(s,to);
+ let start=Date.now();
+ const attach=()=>{
+ if(s.destroyed||!writable(to)||Date.now()-start>4500)return s.destroy();
+ const t=[...(idle[to]||[])].find(x=>!x.destroyed);
+ if(!t)return setTimeout(attach,100);
+ idle[to].delete(t);t.setTimeout(0);t.write('R');transfer(s,t);evidence.daemon[to+'-out']=(evidence.daemon[to+'-out']||0)+1;
+ };return attach()
+ }
+ const t=tracked(tls.connect(address(to)),to);tracked(s,to);
+ t.on('secureConnect',()=>{t.write('S');transfer(s,t)});t.on('close',()=>s.destroy())
+}).listen(hosts[to].port,loop)
+function sync(to){
+ reverse(to);
+ if(d==='A'||(d==='W'&&to==='M')||syncing.has(to)||!shareOn(to))return;
+ syncing.add(to);const s=tls.connect(address(to));s.setTimeout(8000,()=>s.destroy());s.on('secureConnect',()=>{if(!shareOn(to))return s.destroy();s.write('F'+payload(to));collect(s,to,'',false)});s.on('error',error);s.on('close',()=>syncing.delete(to))
+}

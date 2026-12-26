@@ -1,0 +1,87 @@
+{
+  "d": "A",
+  "id": "srv_oj9wenQO_lYT",
+  "empty": {
+    "at": "2026-12-26T12:30:55.971Z",
+    "main": null,
+    "workspace": null,
+    "provider": null,
+    "err": null,
+    "projects": 0,
+    "messages": 0,
+    "tasks": 0,
+    "parallel": false
+  },
+  "auto": "",
+  "providers": [
+    "claude/claude-opus-5-5",
+    "claude/claude-opus-5",
+    "claude/claude-fable-5-2",
+    "claude/claude-fable-5-1"
+  ],
+  "explicit": {
+    "at": "2026-12-26T12:30:56.513Z",
+    "main": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+    "workspace": "wks_efa6e0778c60b1b6",
+    "provider": "codex/gpt-6.2-sol",
+    "err": null,
+    "projects": 0,
+    "messages": 1,
+    "tasks": 0,
+    "parallel": false
+  },
+  "repeat": {
+    "at": "2026-12-26T12:30:56.520Z",
+    "main": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+    "workspace": "wks_efa6e0778c60b1b6",
+    "provider": "codex/gpt-6.2-sol",
+    "err": null,
+    "projects": 0,
+    "messages": 1,
+    "tasks": 0,
+    "parallel": false
+  },
+  "end": {
+    "at": "2026-12-26T12:30:56.529Z",
+    "peers": [
+      [
+        "W",
+        "online"
+      ],
+      [
+        "M",
+        "online"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 0,
+    "unavailable": [],
+    "settings": false,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "M",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 1
+  },
+  "agents": 0,
+  "logs": [
+    "[core-bot] memory peer unavailable, will retry srv_Yr01tZpbUj6d handler_error"
+  ]
+}

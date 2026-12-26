@@ -1,0 +1,16 @@
+ client/conversation.tsx      |  15 +
+ client/message.tsx           |   2 +-
+ client/state.ts              |  40 ++-
+ docs/RC2.md                  |  10 +-
+ server/execution-registry.ts |  29 ++
+ server/message-inbox.ts      | 121 +++++--
+ server/native-session.ts     |   8 +-
+ server/worker-manager.ts     | 340 ++++++++++++++++++--
+ tests/V3_ACCEPTANCE.md       |   8 +
+ tests/rc2-composer.test.mjs  | 103 ++++++
+ tests/rc2-inbox.test.mjs     |   7 +-
+ tests/rc22-stop.test.mjs     | 743 +++++++++++++++++++++++++++++++++++++++++++
+ tests/stop-transport.mjs     |   9 +-
+ tests/v3-execution.test.mjs  | 117 +++++++
+ tests/v3-inbox.test.mjs      |  10 +-
+ 15 files changed, 1496 insertions(+), 66 deletions(-)

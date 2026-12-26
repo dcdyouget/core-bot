@@ -1,0 +1,19 @@
+return connect(async(client,id,hosts,rpc)=>{
+const [op]=more,prior=(await settings(client)).values
+const info={d,id,at:at(),op,prior,actual:[]}
+try{
+const a=await rpc('bootstrap',{ensureBot:false});assert(a.tasks.every(t=>!['running','queued','waiting','pending'].includes(t.status)))
+info.initial={id:a.botAgentId,count:a.messages.length,hash:sha(JSON.stringify(a.messages.map(x=>x.id)))}
+const options=['off','preview','auto'].flatMap(archivePolicy=>[24,48,72,168,720].map(archiveHours=>({archivePolicy,archiveHours})))
+const start='WMA'.indexOf(d)*5
+for(const input of options.slice(start).concat(options.slice(0,start))){
+await change(client,input);const r=await client.reloadPlugin('core-bot')
+const vals=(await settings(client)).values
+info.actual.push({at:at(),input,status:r.status,policy:vals.archivePolicy,hours:vals.archiveHours,ok:vals.archivePolicy===input.archivePolicy&&vals.archiveHours===input.archiveHours&&vals.executionGrants===prior.executionGrants})
+}
+}catch(e){info.err=e.message.slice(0,193)}finally{await change(client,prior)}
+const z=await rpc('bootstrap',{ensureBot:false})
+info.restored=(await settings(client)).values
+info.end={at:at(),id:z.botAgentId,count:z.messages.length,hash:sha(JSON.stringify(z.messages.map(x=>x.id)))}
+return info
+})

@@ -1,0 +1,216 @@
+{
+  "d": "M",
+  "tag": "auditMA",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:10:16.251Z",
+    "mode": "audit",
+    "ok": true,
+    "stats": {
+      "when": "2026-12-26T15:10:16.254Z",
+      "tasks": {
+        "canceled": 56
+      },
+      "decisions": 0,
+      "jobs": [],
+      "total": 264
+    },
+    "matched": [
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150531.238Z+0000_000181",
+        "answered",
+        "运行 node qa-hold.mjs QADC01MW 120，结束后原样回复 DONE-QADC01",
+        null,
+        [],
+        [
+          "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150538.175Z+0000_000182"
+        ]
+      ],
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150545.272Z+0000_000185",
+        "answered",
+        "运行 node qa-hold.mjs QADC02MW 120，结束后原样回复 DONE-QADC02",
+        null,
+        [],
+        [
+          "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150552.213Z+0000_000186"
+        ]
+      ],
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150606.471Z+0000_000189",
+        "answered",
+        "运行 node qa-hold.mjs QADC03MW 120，结束后原样回复 DONE-QADC03",
+        null,
+        [
+          [
+            "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150614.704Z+0000_000192",
+            "任务已停止。"
+          ]
+        ],
+        [
+          "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150613.406Z+0000_000190"
+        ]
+      ],
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150620.617Z+0000_000193",
+        "answered",
+        "运行 node qa-hold.mjs QADC04MW 120，结束后原样回复 DONE-QADC04",
+        null,
+        [
+          [
+            "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150628.725Z+0000_000196",
+            "任务已停止。"
+          ]
+        ],
+        [
+          "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150627.548Z+0000_000194"
+        ]
+      ],
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150922.880Z+0000_000247",
+        "answered",
+        "运行 node qa-hold.mjs QADC01MA 120，结束后原样回复 DONE-QADC01",
+        null,
+        [],
+        [
+          "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150929.846Z+0000_000248"
+        ]
+      ],
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150933.587Z+0000_000251",
+        "answered",
+        "运行 node qa-hold.mjs QADC02MA 120，结束后原样回复 DONE-QADC02",
+        null,
+        [],
+        [
+          "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150940.551Z+0000_000252"
+        ]
+      ],
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150951.784Z+0000_000255",
+        "answered",
+        "运行 node qa-hold.mjs QADC03MA 120，结束后原样回复 DONE-QADC03",
+        null,
+        [
+          [
+            "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150959.706Z+0000_000258",
+            "任务已停止。"
+          ]
+        ],
+        [
+          "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150958.715Z+0000_000256"
+        ]
+      ],
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151002.227Z+0000_000259",
+        "answered",
+        "运行 node qa-hold.mjs QADC04MA 120，结束后原样回复 DONE-QADC04",
+        null,
+        [
+          [
+            "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151009.704Z+0000_000262",
+            "任务已停止。"
+          ]
+        ],
+        [
+          "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151009.167Z+0000_000260"
+        ]
+      ]
+    ],
+    "events": [
+      [
+        "qa-blue",
+        "53d5d5230bd267275f59ed6f80a2995694b258e4f84388bb62cf7ec5bffbc471",
+        []
+      ],
+      [
+        "qa-four",
+        "92d005a7a9eedfc433b8ebd783f5846c263761ad68825b3f526224f9c605118e",
+        []
+      ],
+      [
+        "qa-green",
+        "5bb4e3a38ef4dea1d8c8de5d87ccd206651c69b51c6ef9059c79bfffcf79efa4",
+        []
+      ],
+      [
+        "qa-shop",
+        "a1cb6519c563f3539bec16c132d5074556c5435ee3c95fe52ea52d3c0a277aae",
+        []
+      ]
+    ],
+    "active": {
+      "self": "srv__fcE_WBan4tg",
+      "at": "2026-12-26T15:10:16.267Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_6f39d66fa053d74f",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_e8bdfb270a5b658d",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_6f5960b3fae03170",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_d833fbc6bccd8721",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 56,
+      "approvals": 0,
+      "chat": false
+    },
+    "grants": "",
+    "end": "2026-12-26T15:10:16.268Z"
+  }
+}

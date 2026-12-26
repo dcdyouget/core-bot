@@ -1,0 +1,75 @@
+{
+  "d": "M",
+  "tag": "stoprev",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:17:28.984Z",
+    "mode": "control",
+    "ok": true,
+    "sent": {
+      "at": "2026-12-26T14:17:29.014Z",
+      "text": "停止",
+      "uuid": "d64b9528-f39b-45c1-99a6-5cfa6be06dbf",
+      "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141728.986Z+0000_000025",
+      "state": "queued"
+    },
+    "check": {
+      "at": "2026-12-26T14:17:29.923Z",
+      "messages": [
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141559.110Z+0000_000007",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RC2S03MW 8 ，返回 HOST 与 MARKER 和 DONE-RC2S03MW，范围限该测试目录。",
+          "key": "45b38172-feb5-452e-acfa-7a39aef4c26c",
+          "state": "answered",
+          "task": "task_a9b6b226-9c1a-4644-8787-a869e921c075",
+          "at": "2026-12-26T14:15:59.110Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141728.737Z+0003_000019",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141559.110Z+0000_000007",
+          "at": "2026-12-26T14:17:18.224Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141728.986Z+0000_000025",
+          "r": "user",
+          "t": "停止",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141559.110Z+0000_000007",
+          "key": "d64b9528-f39b-45c1-99a6-5cfa6be06dbf",
+          "state": "answered",
+          "task": "task_a9b6b226-9c1a-4644-8787-a869e921c075",
+          "at": "2026-12-26T14:17:28.986Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "5f80aa82669b4bd3fb809de232e890a42010439b92c97f395f3adfeb5916bfcc",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "edc76cad7284f6c2bd80ae3601a8f6822650189189b26e53f9db1c76bfdadeec",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "b368133aad99cc14fab1a67eb5b02e970127ec9f67b1408420de5e32c0374db4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "235f4bef2eb11f36f08207ce1570a1ae8e8ba38e7cba2abba9e910508a66f3d4",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 4
+    },
+    "end": "2026-12-26T14:17:29.923Z"
+  }
+}

@@ -1,0 +1,27 @@
+✔ BUG01 rejects a stale dispatch when disk changes during the temporary write (30.475583ms)
+✔ BUG01 rejects a stale dispatch when memory changes during the temporary write (14.5685ms)
+✔ BUG01 rejects a stale dispatch when cleared changes during the temporary write (17.904958ms)
+✔ BUG01 a late timeline receipt cannot clear a newer disk pause during the temporary write (12.681541ms)
+✔ BUG01 rename failure cleans the temporary file and leaves the save queue usable (24.716709ms)
+✔ BUG01 a corrupt competing write is preserved and blocks dispatch (13.882667ms)
+✔ BUG01 existing two-argument saves preserve null and legacy JSON contents (7.489667ms)
+✔ BUG01 restoreExisting persists the native model pause and the first recovery sends once (10.810958ms)
+✔ BUG01 ensureMainSession persists the native model pause and the first recovery sends once (7.355291ms)
+✔ BUG01 competing disk pause wins while attach is staging the native error (11.501625ms)
+✔ BUG01 a queued primary failure takes priority over a synthesized native pause (5.087917ms)
+✔ BUG01 switching the active primary during attach cancels the obsolete write and binding (6.605167ms)
+✔ BUG01 attach leaves closed / subscription expired without a synthesized pause (3.189125ms)
+✔ BUG01 attach leaves idle / subscription expired without a synthesized pause (2.966208ms)
+✔ BUG01 attach leaves error / network timeout without a synthesized pause (4.559125ms)
+✔ BUG01 attach leaves error / business API 401 unauthorized without a synthesized pause (7.246375ms)
+✔ BUG01 attach leaves error / worker subscription failed: subscription expired without a synthesized pause (5.800625ms)
+✔ BUG01 an explicit clear while reattaching wins even when the old pause was null (6.88475ms)
+✔ BUG01 failed native pause persistence does not publish an unusable ID or poison the queue (13.97725ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 357.062625

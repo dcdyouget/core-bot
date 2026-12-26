@@ -1,13 +1,46 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type { ModelPause, TaskRecord, TaskStatus, RunResult } from "../shared/contracts";
 
 export function terminal(status: TaskStatus): status is RunResult["status"] {
   return status === "completed" || status === "canceled" || status === "failed";
 }
 export const runOf = (task: TaskRecord) => task.runId || task.id;
+export const ownsSource = (task: TaskRecord, source: string) =>
+  task.sourceMessageId === source || task.runSourceMessageId === source ||
+  !!task.results?.some(r => r.sourceMessageId === source);
 export const sourceOf = (task: TaskRecord) => task.runSourceMessageId || task.sourceMessageId;
+export const deliveryFor = (task: TaskRecord, run: string) => task.runOrigins?.[run] ?? task.execution;
 export const reportId = (task: TaskRecord, run: string) =>
-  ["corebot-result", task.originServerId, task.id, run].join(":");
+  ["corebot-result", deliveryFor(task, run)?.originServerId ?? task.originServerId, task.id, run].join(":");
+
+// Private stop receipt. A later attempt on the same task cannot satisfy it.
+export function stopTarget(t: TaskRecord) {
+  return createHash("sha256").update(JSON.stringify([
+    t.id, t.jobId, runOf(t), t.attempt, sourceOf(t), t.workerAgentId, t.workspaceId,
+    t.botAgentId, t.originServerId, t.targetServerId, t.projectId, t.projectPath,
+  ])).digest("hex");
+}
+export const stopStates = ["canceled", "completed", "failed", "changed", "pending", "unknown", "denied", "creating", "busy"] as const;
+export type StopState = typeof stopStates[number];
+export const stopNotice: Record<StopState, string> = {
+  canceled: "停止请求已确认，本轮已停止。",
+  completed: "本轮已完成，停止请求未改变结果。",
+  failed: "本轮执行失败，请核对原任务结果。",
+  changed: "原会话或轮次已变化，未确认原轮停止。请核对原任务。",
+  pending: "已提交停止请求，等待执行端确认。",
+  unknown: "尚未确认本轮是否停止，请核对原任务进度。",
+  denied: "未能提交停止请求，请核对会话归属和权限。",
+  busy: "原任务正在操作中，本次未提交停止，请稍后重试。",
+  creating: "已记录停止请求，创建结果仍待核对。请勿重复启动。",
+};
+export function stopState(key: string, task?: TaskRecord): StopState | undefined {
+  if (!task || key !== stopTarget(task)) return "changed";
+  if (!terminal(task.status)) return;
+  if (task.jobId && !task.results?.some(r => r.runId === runOf(task) && r.status === task.status &&
+    r.sourceMessageId === sourceOf(task) && (!r.turnId || !task.turnId || r.turnId === task.turnId)))
+    return "unknown";
+  return task.status;
+}
 
 export function upstreamFor(task: TaskRecord, dep: TaskRecord): TaskRecord | undefined {
   const runId = task.dependencyRuns?.[dep.id];

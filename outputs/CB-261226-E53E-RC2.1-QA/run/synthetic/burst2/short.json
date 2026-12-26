@@ -1,0 +1,144 @@
+{
+  "at": "2026-12-26T14:59:06.086Z",
+  "id": "srv_BRhrIlCdyIQs",
+  "agent": "47209042-409e-444c-ac7f-a37582f1cb33",
+  "provider": "codex/gpt-6.2-sol",
+  "status": "idle",
+  "initError": null,
+  "projects": [
+    {
+      "id": "prj_8ca32940fac6cf2d",
+      "host": "srv_BRhrIlCdyIQs",
+      "name": "qa-blue"
+    },
+    {
+      "id": "prj_96c9834f0078f95d",
+      "host": "srv_BRhrIlCdyIQs",
+      "name": "qa-four"
+    },
+    {
+      "id": "prj_ef78691e6bf68953",
+      "host": "srv_BRhrIlCdyIQs",
+      "name": "qa-green"
+    },
+    {
+      "id": "prj_3ae2c03267263f0b",
+      "host": "srv_BRhrIlCdyIQs",
+      "name": "qa-shop"
+    }
+  ],
+  "tasks": [],
+  "messages": [
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145849.568Z+0000_000001",
+      "clientMessageId": "cfc5f071-7aa4-41bb-848d-b0f4c7311e69",
+      "role": "user",
+      "text": "hi",
+      "createdAt": "2026-12-26T14:58:49.568Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145849.863Z+0000_000002",
+      "clientMessageId": "47201823-ffb7-4045-86b3-22d2706d0136",
+      "role": "user",
+      "text": "你好",
+      "createdAt": "2026-12-26T14:58:49.863Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145850.147Z+0000_000003",
+      "clientMessageId": "10d3438a-159b-4d10-9ce3-af29f95dd84b",
+      "role": "user",
+      "text": "糯米好",
+      "createdAt": "2026-12-26T14:58:50.147Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145858.323Z+0000_000004",
+      "text": "SYNTH-糯米好-3",
+      "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145850.147Z+0000_000003",
+      "quotedText": "糯米好",
+      "createdAt": "2026-12-26T14:58:58.323Z"
+    },
+    {
+      "role": "bot",
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145900.833Z+0000_000005",
+      "text": "SYNTH-你好-2",
+      "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145849.863Z+0000_000002",
+      "quotedText": "你好",
+      "createdAt": "2026-12-26T14:59:00.833Z"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145901.880Z+0000_000006",
+      "clientMessageId": "55d987ad-9006-42ca-a8bb-4d5aeaa3bd8f",
+      "role": "user",
+      "text": "QALONG_01 请写一个长回答",
+      "createdAt": "2026-12-26T14:59:01.880Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145902.162Z+0000_000007",
+      "clientMessageId": "32353e06-699a-4409-9209-865cc964d051",
+      "role": "user",
+      "text": "QASHORT_01 简答",
+      "createdAt": "2026-12-26T14:59:02.162Z",
+      "delivery": "processing"
+    },
+    {
+      "role": "bot",
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145903.871Z+0000_000008",
+      "text": "SYNTH-hi-1",
+      "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145849.568Z+0000_000001",
+      "quotedText": "hi",
+      "createdAt": "2026-12-26T14:59:03.871Z"
+    }
+  ],
+  "visible": "Core Bot\nSYNTH-hi-1\n工作区\nQ\nqa-blue\n新建工作区\nQ\nqa-four\n新建工作区\nQ\nqa-green\n新建工作区\nQ\nqa-shop\n新建工作区\n使用情况\nCore Bot\n消息\n巩少杰的Mac mini\n自动选择\nhi\n22:58\n你好\n22:58\n糯米好\n22:58\n\nSYNTH-糯米好-3\n\n22:58\n你你好\n\nSYNTH-你好-2\n\n22:59\nQALONG_01 请写一个长回答\n22:59 · 处理中\nQASHORT_01 简答\n22:59 · 处理中\n你hi\n\nSYNTH-hi-1\n\n22:59\n工具\ngpt-6.2-sol\n只读问答",
+  "fields": [
+    [
+      "给 Core Bot 发消息",
+      0,
+      true
+    ]
+  ],
+  "controls": [
+    "关闭菜单",
+    "搜索",
+    "新建工作区",
+    "Core Bot",
+    "工作区",
+    "显示偏好",
+    "qa-blue",
+    "为 qa-blue 新建工作区",
+    "为 qa-blue 新建工作区",
+    "qa-four",
+    "为 qa-four 新建工作区",
+    "为 qa-four 新建工作区",
+    "qa-green",
+    "为 qa-green 新建工作区",
+    "为 qa-green 新建工作区",
+    "qa-shop",
+    "为 qa-shop 新建工作区",
+    "为 qa-shop 新建工作区",
+    "使用情况",
+    "添加项目",
+    "主机",
+    "计划",
+    "已归档",
+    "帮助与支持",
+    "设置",
+    "Close plugin",
+    "选择目标主机或项目，当前自动选择",
+    "搜索消息",
+    "显示任务栏",
+    "定位原消息",
+    "定位原消息",
+    "给 Core Bot 发消息",
+    "工具",
+    "添加本机问答附件",
+    "听写确认",
+    "gpt-6.2-sol",
+    "发送"
+  ]
+}

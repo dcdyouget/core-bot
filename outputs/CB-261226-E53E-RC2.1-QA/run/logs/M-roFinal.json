@@ -1,0 +1,102 @@
+{
+  "d": "M",
+  "tag": "roFinal",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:15:01.727Z",
+    "mode": "finishblocked",
+    "ok": true,
+    "pending": [
+      [
+        "task_24920ff0-4ca7-4e3c-9482-4c895a3ce538",
+        "running",
+        "4bc27619-5dd2-4889-8115-c388963cb694",
+        "请只运行 node qa-hold.mjs QAV3SERIAL3 16 ，返回 HOST 与 MARKER 和"
+      ],
+      [
+        "task_c7b52905-dd85-416f-8969-5f91ea121bd7",
+        "running",
+        "9e4c386c-fedf-4bab-aaa3-eff19952e1df",
+        "请只运行 node qa-hold.mjs QAV3SERIAL2 16 ，返回 HOST 与 MARKER 和"
+      ],
+      [
+        "task_46a120e0-9123-45e1-b9e9-265a7450c163",
+        "running",
+        "b5c4a5e8-3ccd-4bd0-b2a1-1df96da77cf4",
+        "请只运行 node qa-hold.mjs QAV3SERIAL1 16 ，返回 HOST 与 MARKER 和"
+      ],
+      [
+        "task_9529cbb9eaa8",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELM"
+      ]
+    ],
+    "control": [
+      {
+        "ok": true,
+        "stop": "canceled",
+        "pendingStop": false
+      }
+    ],
+    "left": [
+      [
+        "task_46a120e0-9123-45e1-b9e9-265a7450c163",
+        "running",
+        "b5c4a5e8-3ccd-4bd0-b2a1-1df96da77cf4"
+      ]
+    ],
+    "status": {
+      "self": "srv__fcE_WBan4tg",
+      "at": "2026-12-26T15:15:02.656Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_6f39d66fa053d74f",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_e8bdfb270a5b658d",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_6f5960b3fae03170",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_d833fbc6bccd8721",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 65,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T15:15:02.657Z"
+  }
+}

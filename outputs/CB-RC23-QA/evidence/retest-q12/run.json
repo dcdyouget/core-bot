@@ -1,0 +1,130 @@
+{
+  "version": "Chrome/159.0.8154.113",
+  "servedLocally": 1,
+  "denied": 0,
+  "result": {
+    "before": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n随问题发给当前主机 QA Local 的只读模型服务。仅临时显示，请勿发送敏感内容。\nQA-only\n移除附件\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nhigh\n自动审查\n附件仅限本机问答 · 支持系统键盘听写",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "移除附件",
+        "工具",
+        "附件仅支持本机普通问答和桌面文件选择",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA附件参数",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      },
+      "attachment": "text",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "已切换模型，思考与加速恢复默认",
+        "已恢复草稿原模型 Codex · GPT-6.2-sol"
+      ],
+      "pending": [],
+      "focus": "input"
+    },
+    "log": [
+      {
+        "method": "core-bot.private-question",
+        "seq": 0,
+        "at": 1408,
+        "valid": true,
+        "payload": {
+          "op": "submit",
+          "composer": {
+            "thinkingOptionId": "high",
+            "fastMode": true,
+            "includeContext": false
+          },
+          "clientMessageId": "035691ca-3d12-47b1-9ffa-af4f1b9df9c9",
+          "agentId": "qa2",
+          "hostId": "local",
+          "text": "QA附件参数",
+          "provider": "codex/gpt-6.2-sol",
+          "attachment": {
+            "kind": "text",
+            "bytes": 7
+          }
+        },
+        "finished": 1445.5,
+        "outcome": "rejected"
+      },
+      {
+        "method": "core-bot.private-question",
+        "seq": 1,
+        "at": 1802,
+        "valid": true,
+        "payload": {
+          "op": "submit",
+          "composer": {
+            "thinkingOptionId": "high",
+            "fastMode": true,
+            "includeContext": false
+          },
+          "clientMessageId": "4f55ae04-fdcb-4ca3-9ccc-d19831cf0fe6",
+          "agentId": "qa2",
+          "hostId": "local",
+          "text": "QA附件参数",
+          "provider": "codex/gpt-6.2-sol",
+          "attachment": {
+            "kind": "text",
+            "bytes": 7
+          }
+        }
+      }
+    ],
+    "after": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n仅本机 · codex/gpt-6.2-sol · 草稿保留\nQA附件参数\n当前模型未提供所选思考程度，请重新选择或恢复默认。\n取回草稿\n丢弃此草稿\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nhigh\n自动审查\n25%",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "取回草稿",
+        "丢弃此草稿",
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      },
+      "uncertain": false,
+      "privateCards": [
+        {
+          "status": "rejected",
+          "id": "4f55ae04-fdcb-4ca3-9ccc-d19831cf0fe6"
+        }
+      ],
+      "outbox": [],
+      "notices": [
+        "已切换模型，思考与加速恢复默认",
+        "已恢复草稿原模型 Codex · GPT-6.2-sol"
+      ],
+      "pending": [],
+      "focus": "input"
+    }
+  }
+}

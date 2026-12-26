@@ -1,0 +1,71 @@
+✖ RC2 simulated app-server transport no account (6.371583ms)
+✖ RC2 simulated app-server transport account error (1.372791ms)
+✖ RC2 simulated app-server transport malformed account (1.032084ms)
+✖ RC2 simulated app-server transport anonymous provider (0.976875ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.390583
+
+✖ failing tests:
+
+test at tests/rc2-cli.test.mjs:63:3
+✖ RC2 simulated app-server transport no account (6.371583ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-cli.test.mjs:205:30)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /尚未登录/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/rc2-cli.test.mjs:63:3
+✖ RC2 simulated app-server transport account error (1.372791ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-cli.test.mjs:206:68)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/rc2-cli.test.mjs:63:3
+✖ RC2 simulated app-server transport malformed account (1.032084ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-cli.test.mjs:206:68)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/rc2-cli.test.mjs:63:3
+✖ RC2 simulated app-server transport anonymous provider (0.976875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-cli.test.mjs:209:14)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

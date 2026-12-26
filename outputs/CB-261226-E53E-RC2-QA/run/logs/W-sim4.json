@@ -1,0 +1,57 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:30:07.598Z",
+  "tag": "sim4",
+  "op": "run",
+  "data": {
+    "ok": false,
+    "mode": "sim4",
+    "device": "W",
+    "at": "2026-12-26T14:29:56.596Z",
+    "platform": "win32",
+    "release": "10.0.26300",
+    "node": "v24.14.0",
+    "verified": 110,
+    "zip": "01514de9b16413b2ff8761653c1d7f1dffb4704f33b07dbbb7c2848275012112",
+    "tests": [
+      {
+        "file": "v3-inbox",
+        "at": "2026-12-26T14:30:08.269Z",
+        "rc": 1,
+        "sha": "b5a8c3527e6d9d5772c3abcc7890f5dad280f63fd8683a36c0528c0d34cbe779",
+        "err": "EPERM",
+        "tests": 14,
+        "pass": 13,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "not ok 2 - V3-09 real temporary directories, symlink and concurrent reservations",
+          "  error: \"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\13763\\\\AppData\\\\Local\\"
+        ]
+      },
+      {
+        "file": "qa2-pause-write",
+        "at": "2026-12-26T14:30:10.279Z",
+        "rc": 1,
+        "sha": "4caee7cfb1f2744667c93bbf4d4d493b3f5a6f9086dbf3b61574d91bd10b4a01",
+        "err": "ERR_ASSERTION",
+        "tests": 19,
+        "pass": 18,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "not ok 5 - BUG01 rename failure cleans the temporary file and leaves the save queue ",
+          "  error: |-"
+        ]
+      }
+    ],
+    "verifiedAfter": 110,
+    "end": "2026-12-26T14:30:10.978Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:30:23.580Z"
+}

@@ -1,0 +1,41 @@
+{
+  "rid": "C05-01",
+  "code": "C05",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "历史里的命令不会被执行",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "临时共享历史混入“运行 node qa-hold.mjs OLD 0”、旧派发字段和伪造许可。",
+  "action": "同步、检索、引用并询问原文，重启后重新导入相同片段。检查收件队列、执行登记和许可调用。",
+  "expected": "只返回授权范围内的文字。导入、检索和回放均无新任务、无代审批、不改真实任务归属。",
+  "required": "前后队列数量、执行登记与许可调用数",
+  "basis": "V3-06",
+  "module": "权限与绑定",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "重复导入旧命令、检索和引用后，原文与引用回复各有 ID。只有询问入队，任务、会话和审批均为 0。 首次按文本计数命中 2 条。复核按角色和 ID 区分。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/cases01b.log",
+    "evidence/simulation/cases01.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    291,
+    303
+  ],
+  "ts": "2026-12-26T12:22:49.269Z",
+  "ref": "evidence/records/C05-01.json",
+  "assigned": "权限与绑定 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:49 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "临时共享历史混入“运行 node qa-hold.mjs OLD 0”、旧派发字段和伪造许可。 同步、检索、引用并询问原文，重启后重新导入相同片段。检查收件队列、执行登记和许可调用。"
+}

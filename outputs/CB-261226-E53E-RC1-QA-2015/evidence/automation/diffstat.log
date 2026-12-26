@@ -1,0 +1,27 @@
+ OVERVIEW.md                          |   8 +-
+ client/conversation.tsx              |  19 ++-
+ client/worker-chat.tsx               | 245 ++++++++++++++++++++--------
+ server/bot-tools.ts                  |  68 ++++----
+ server/chat-replica.ts               |  48 +++++-
+ server/decision-router.ts            |  15 +-
+ server/host-registry.ts              |  12 +-
+ server/message-channel.ts            |  85 +++++++---
+ server/message-identity.ts           | 147 ++++++++++++++---
+ server/message-inbox.ts              |   6 +-
+ server/worker-manager.ts             |  79 ++++++---
+ server/worker-ownership.ts           |  18 +++
+ shared/contracts.ts                  |   1 +
+ shared/project-binding.ts            |  27 ++++
+ tests/core-bot.test.mjs              |   6 +-
+ tests/memory-panel.test.mjs          |   1 +
+ tests/orchestration-harness.mjs      |  11 ++
+ tests/orchestration.test.mjs         |  12 +-
+ tests/qa2-archived.test.mjs          |   8 +-
+ tests/qa2-delivery.test.mjs          |  14 +-
+ tests/qa2-idle.test.mjs              |   4 +-
+ tests/v3-archive-entry.test.mjs      | 303 +++++++++++++++++++++++++++++++++++
+ tests/v3-card-delivery.test.mjs      | 172 ++++++++++++++++++++
+ tests/v3-identity-loss.test.mjs      | 203 +++++++++++++++++++++++
+ tests/v3-inbox.test.mjs              |  17 +-
+ tests/v3-read-only-boundary.test.mjs | 172 ++++++++++++++++++++
+ 26 files changed, 1476 insertions(+), 225 deletions(-)

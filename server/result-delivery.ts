@@ -1,6 +1,6 @@
 import { committee, includedRuns } from "./committee-delivery";
-import { reportId } from "./execution";
-import type { TaskRecord } from "../shared/contracts";
+import { deliveryFor, reportId } from "./execution";
+import type { RunResult, TaskRecord } from "../shared/contracts";
 import type { CoreBotEventStore } from "./event-store";
 import type { BotSessionManager } from "./bot-session";
 import type { OrchestrationAdvanceSummary } from "./worker-manager";
@@ -14,12 +14,35 @@ function awaitingSynthesis(members: TaskRecord[]) {
   return !members.some((m) => m.nativeSubscribed) || Date.now() - readyAt >= 60000;
 }
 
+// Never spend the sole delivery key on a clipped summary while a full
+// answer is temporarily unreadable. Recovery reads the same private file.
+export async function independentBody(
+  messages: BotSessionManager["messages"],
+  result: RunResult,
+  hasWorker = false,
+) {
+  if (result.status === "canceled") return "任务已停止。";
+  if (result.status !== "completed") {
+    const reason = result.lastError ?? "";
+    if (/未取得可核实的本轮终答/.test(reason)) return "未取得可核实的本轮终答，请核对执行结果。";
+    if (hasWorker) return "任务未能完成，请查看原会话。";
+    if (/权限|受限|隔离|模式/.test(reason))
+      return "无法核验执行端受限权限，未创建会话。请检查目标机器的权限模式。";
+    if (/模型|提供方|登录/.test(reason)) return "执行端模型不可用，未创建会话。请核对模型和登录状态。";
+    return "未取得执行会话，请核对目标项目和授权后重试。";
+  }
+  const body = await messages.savedPrompt("result-" + result.runId).catch(() => undefined);
+  if (body) return body;
+  if (result.summary && result.summary.length <= 900) return result.summary;
+}
+
 export interface DeliveryContext {
   botSession: BotSessionManager;
   eventStore: CoreBotEventStore;
   localPaseo: PaseoApi;
   reporting: Set<string>;
   authorized: (task: TaskRecord) => boolean;
+  canPublish?: (task: TaskRecord, run: string) => boolean;
 }
 
 // Delivery is independent of which listener detected completion. A sender
@@ -31,7 +54,28 @@ export async function deliverResult(
   advance?: OrchestrationAdvanceSummary,
 ) {
   const state = ctx.botSession.getState();
-  if (!ctx.authorized(task) || state.initError || state.pause || !state.agentId) return;
+  if (!ctx.authorized(task) || !state.agentId) return;
+  if (task.jobId) {
+    const result = ctx.eventStore.getTask(task.id)?.results?.find(r => r.runId === runId);
+    const delivery = deliveryFor(task, runId);
+    const remote = delivery && delivery.originServerId !== task.originServerId;
+    if (remote && (delivery.publisher !== "executor" || !ctx.canPublish?.(task,runId))) return;
+    if (!result?.sourceMessageId || result.deliveredAt) return;
+    const messages = ctx.botSession.messages;
+    const key = reportId(task, runId);
+    if (ctx.reporting.has(key)) return;
+    ctx.reporting.add(key);
+    try {
+      const body = await independentBody(messages, result, !!task.workerAgentId);
+      if (!body || !ctx.authorized(task)) return;
+      if (remote && !ctx.canPublish?.(task,runId)) return;
+      await messages.independentReply(state.agentId, key, result.sourceMessageId, body, task.id, undefined,
+        delivery?.sourceText);
+      await ctx.eventStore.receipt(task.id, runId, "deliveredAt");
+    } finally { ctx.reporting.delete(key); }
+    return;
+  }
+  if (state.initError || state.pause) return;
   task = ctx.eventStore.getTask(task.id) ?? task;
   const result = task.results?.find((r) => r.runId === runId);
   if (result?.deliveredAt || result?.status === "canceled") return;

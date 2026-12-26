@@ -1,0 +1,29 @@
+{
+  "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+  "baselineBuild": "CB-261226-E53E-RC2.1-6df05f15992e",
+  "baselineArchiveSHA256": "a2b647da3731e81f51ca7212d5e91aa536a5ac3e7d4db1aa06cc8b1ac2f824cf",
+  "batch": "CB-261226-E53E",
+  "status": "QA candidate",
+  "sourceSnapshot": "WS-d251c03346c7",
+  "baseCommitForReference": "1711464d130096e3bd9678063ad9b83d86cc0798",
+  "baselineManifestSHA256": "6df05f15992e748a076baced0132993935a9d42d74e4d2a4e3af0cdf2bbb1c4a",
+  "sourceManifestSHA256": "d251c03346c7148ef4849027af640220a952fe4e350e00272932a39718360c7f",
+  "runtimeManifestSHA256": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+  "testSourceManifestSHA256": "5c2592efe532a0b18d034efba294412163d17ff464182e8d0834766cd3430ab1",
+  "lockSHA256": "640fffb6bf9561fdbca7a27cf9ba4153c143fd6af1fbd71d5ec6058a5732e221",
+  "sourceFiles": 111,
+  "runtimeFiles": 66,
+  "testFiles": 31,
+  "plugin": "core-bot",
+  "requires": {
+    "paseo": ">=0.22.4"
+  },
+  "archiveRoot": "core-bot",
+  "dependencies": "Use npm ci in a separate test copy. QA installs production dependencies independently per host.",
+  "newFiles": [
+    "tests/rc22-stop.test.mjs"
+  ],
+  "archive": "core-bot-CB-261226-E53E-RC2.2-d251c03346c7.zip",
+  "sha256": "25c40410e4b8959024696314cc4811022553e718dfe3957fb18ffcc64c9bd2d2",
+  "archiveFileCount": 117
+}

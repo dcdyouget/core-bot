@@ -1,0 +1,87 @@
+{
+  "d": "M",
+  "id": "srv_OQcrMyraKYne",
+  "empty": {
+    "at": "2026-12-26T12:30:55.800Z",
+    "main": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "workspace": "wks_b1f7ed55ba222f0e",
+    "provider": "codex",
+    "err": null,
+    "projects": 0,
+    "messages": 1,
+    "tasks": 0,
+    "parallel": false
+  },
+  "auto": "",
+  "providers": [
+    "claude/claude-opus-5-5",
+    "claude/claude-opus-5",
+    "claude/claude-fable-5-2",
+    "claude/claude-fable-5-1"
+  ],
+  "explicit": {
+    "at": "2026-12-26T12:30:55.810Z",
+    "main": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "workspace": "wks_b1f7ed55ba222f0e",
+    "provider": "codex/gpt-6.2-sol",
+    "err": null,
+    "projects": 0,
+    "messages": 1,
+    "tasks": 0,
+    "parallel": false
+  },
+  "repeat": {
+    "at": "2026-12-26T12:30:55.813Z",
+    "main": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "workspace": "wks_b1f7ed55ba222f0e",
+    "provider": "codex/gpt-6.2-sol",
+    "err": null,
+    "projects": 0,
+    "messages": 1,
+    "tasks": 0,
+    "parallel": false
+  },
+  "end": {
+    "at": "2026-12-26T12:30:55.817Z",
+    "peers": [
+      [
+        "W",
+        "online"
+      ],
+      [
+        "A",
+        "online"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 0,
+    "unavailable": [],
+    "settings": false,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 2
+  },
+  "agents": 0,
+  "logs": [
+    "[core-bot] memory peer unavailable, will retry srv_Yr01tZpbUj6d handler_error"
+  ]
+}

@@ -1,0 +1,16 @@
+return connect(async(client,id,hosts,rpc)=>{
+const [t,project,text,ref='',clientKey='']=more
+assert((allowed.includes(t)||d===t)&&/^(shop|blue|green|four)$/.test(project));assert(text.length<1024)
+const s=await rpc('bootstrap',{ensureBot:false}),target=(await rpc('list-targets')).projects.find(x=>x.serverId===other(t).id&&x.projectName==='qa-'+project)
+if(!target)return {d,t,at:at(),error:'not listed',project}
+assert(target.rootPath.includes('CB-RC1-2015-'+t+'-P6SIKVmz')&&p.basename(target.rootPath.replaceAll('\\','/'))==='qa-'+project)
+const m=ref?s.messages.find(x=>x.role==='user'&&(x.id===ref||x.text.includes(ref))):null
+if(ref&&!m)return {d,t,ref,error:'no matching message',at:at()}
+const me=(await client.fetchAgent(s.botAgentId))?.agent
+assert(me.provider==='codex'&&['auto','auto-review'].includes(me.currentModeId))
+const req={agentId:s.botAgentId,text,inputMode:'parallel',provider:'codex/gpt-6.2-sol',expectedRoot:target.rootPath,clientMessageId:clientKey||h.randomUUID(),serverId:target.serverId,projectId:target.projectId,...(m?{replyToMessageId:m.id,quotedText:m.text}:{})}
+const r={d,t,req,when:at()}
+try{const result=await rpc('send-message',req);r.message=result.messageId;r.actual=result.message?.id}catch(e){r.error=e.message.slice(0,290)}
+r.at=at()
+return r
+})

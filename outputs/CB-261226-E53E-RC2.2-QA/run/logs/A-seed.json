@@ -1,0 +1,99 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:20:16.776Z",
+  "tag": "seed",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv__FxDDArynWEt",
+    "at": "2026-12-26T15:20:17.105Z",
+    "mode": "seed",
+    "ok": true,
+    "before": {
+      "self": "srv__FxDDArynWEt",
+      "at": "2026-12-26T15:20:17.107Z",
+      "peers": [],
+      "agent": "224e3f7b-d93c-4961-a7a8-d19df535b004",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [],
+      "messages": 6,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": false
+    },
+    "projects": [
+      {
+        "name": "qa-shop",
+        "setup": 0,
+        "marker": "CHECK_f8d438d6df",
+        "rc": 0,
+        "id": "prj_bb0ce129c806f1ec",
+        "hash": "8639ef5c642efe091f9d5927a4b5793741bcf02040b262109910aaca8e02503a"
+      },
+      {
+        "name": "qa-blue",
+        "setup": 0,
+        "marker": "CHECK_8c726fd137",
+        "rc": 0,
+        "id": "prj_15f695a26866923a",
+        "hash": "ffe3f0bac2f0a0c478b5412bded3dbbaf14760fc819d38ae363e4c98cd7a4c53"
+      },
+      {
+        "name": "qa-green",
+        "setup": 0,
+        "marker": "CHECK_f7802265c7",
+        "rc": 0,
+        "id": "prj_f587492307f22394",
+        "hash": "63a464706ed428bff0ec822e7a8fa39e8b5d1108c31592df104a07da349c29b7"
+      },
+      {
+        "name": "qa-four",
+        "setup": 0,
+        "marker": "CHECK_5aae9c891a",
+        "rc": 0,
+        "id": "prj_9e4196bf9179dd0d",
+        "hash": "3d122792b4dfc6acf52cd2c6c9dcf8b8d34542e6cba7be848a7ef8eef9410291"
+      }
+    ],
+    "after": {
+      "self": "srv__FxDDArynWEt",
+      "at": "2026-12-26T15:20:18.779Z",
+      "peers": [],
+      "agent": "224e3f7b-d93c-4961-a7a8-d19df535b004",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_15f695a26866923a",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_9e4196bf9179dd0d",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f587492307f22394",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_bb0ce129c806f1ec",
+          "qa-shop"
+        ]
+      ],
+      "messages": 6,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": false
+    },
+    "end": "2026-12-26T15:20:18.779Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:20:19.066Z"
+}

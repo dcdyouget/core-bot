@@ -1,0 +1,36 @@
+编号	开发结论	首败或基线	当前开发证据（相对 logs/）	实机关闭条件与未验证范围
+RC2-P0-输入	已修复，模拟通过	first-composer.log、first-inbox.log	files/rc2-composer.log、files/surface.log、files/core-bot.log、files/rc2-inbox.log	同一窗口十连发，hi、你好、糯米好分别生成。真手机焦点、输入法、听写、快捷键、亮暗色与小屏工具滚动待验。SDK 附件未达
+RC2-P0-并行	已修复，模拟通过	first-inbox.log	files/rc2-inbox.log、files/v3-inbox.log	短问先答、项目同时开始、三 Worker 重叠、第四条只补第一条。QA 核实际 START 与 END
+RC2-P0-意图	已修复，规则仍需真机回归	first-route.log、first-intent.log、first-second-review.log	files/rc2-inbox.log	已选项目下陈述、否定、历史和概念问题零派发。明确项目动作允许受限执行，含混自然语言仍有误判风险
+RC2-P0-范围	已修复，模拟通过	first-actions.log	files/rc2-inbox.log、files/v3-execution.log	W 选 M 时普通短问与引用留在 W 本机。项目重复名、变根与引用冲突均独立核对
+RC2-P0-问答	调用路径已实现，真实 AI 待验证	first-cli-edge.log	cli-isolated.log、unpack-cli.log、files/rc2-cli.log	真实 macOS CLI 加回环合成响应。待验证 Windows、默认用户目录额外配置、证书、代理与真实授权模型推理
+RC2-P0-权限	已修复，模拟通过	first-second-review.log、review2.log	files/rc2-inbox.log、files/v3-execution.log	冷启动、重载、命名禁用、禁止补充、跨机两端复核。不可用配置拒绝相关操作。正式策略变更未实测
+RC2-P0-记忆	已修复，模拟通过	first-tool-ui.log、first-controls.log、first-cli-edge.log	files/rc2-composer.log、files/rc2-inbox.log、files/memory.log	禁项目写时显式记忆、查询更正遗忘确认、旧版本冲突。待三机盲测
+RC2-P0-工具	本机分步计划及项目动作已恢复，部分能力未达	first-actions.log、first-tool-ui.log	files/rc2-composer.log、files/rc2-inbox.log、files/v3-read-only-boundary.log	顾问、委员会、只读审查和只读摘要未达，发前说明，禁止提权。跨机多步编排菜单未提供
+RC2-P0-停止	已修复，实际迟到写待验证	first-controls.log、first-second-review.log	files/rc2-inbox.log、files/v3-execution.log	第十一条零调用且一次停止，排队即交付，创建前拦截，创建中保留意图，计划只停止本组。真实已提交创建须核验窗口内写入
+RC2-P0-等待	已修复，模拟通过	first-waits.log、repeat/all-09.log、first-stable-wait.log	files/v3-inbox.log、files/rc2-inbox.log	初次调度前仅收件，目录、任务槽、原轮确认后才显示原因。复查期间保留原原因
+RC1-01	已修复，实机待验证	first-terminal.log	files/rc2-terminal.log、files/v3-execution.log	双向同目录任务三轮，时间线读取中取消和失败，核实际脚本与三元交付键
+RC1-02	已修复，实机待验证	first-terminal.log	files/rc2-terminal.log、files/rc2-inbox.log、files/core-bot.log	无项目首次启动、未登录、空或延迟模型、手动恢复、各端五次打开
+RC1-03	已修复，实机待验证	first-terminal.log、reload.log	files/rc2-terminal.log、files/v3-execution.log	未知受限模式无分配，拒绝无错误跳转，已分配和未确认分别核实
+RC1-04	安全拒绝保持，业务待验证	RC1 只读限制	files/v3-read-only-boundary.log、files/rc2-composer.log	须工具级真实禁写与读取正对照，未通过前禁止启动
+RC1-05	已修复并重复验证	first-primary.log、full-1.log、stable/all-06.log	subscription-20ms.log、subscription-after.log、subscription-final.log、verified/、stable/	检查全部测试自动退出，首败单列。真实断连订阅异常另计 RC1-06
+RC1-06	待验证，未宣称修复	RC1 QA 断线记录	files/v3-observer.log、files/orchestration.log	Air 断连、重载及释放时序待查，本轮改进收尾不等于实机证据
+RC1-07	建议优化，本轮无需改变语义	RC1 QA 持续断路	files/v3-history.log、files/v3-execution.log	重试频率和交付数分开，保持同键重试与未确认结果
+CB-01	沿用 RC1 修复，回归通过	RC1 身份连续性	files/v3-identity-loss.log	整份丢失、头部、截断、可信恢复，旧历史不重放
+CB-04	沿用 RC1 修复，回归通过	RC1 决策卡	files/v3-card-delivery.log	卡片成功后无额外兜底，下一轮不受影响
+CB-03	沿用 RC1 安全拒绝，业务仍未达	RC1 A09、Q08	files/v3-read-only-boundary.log	独立核对摘要新 ID，父会话继承不证明真实禁写
+CB-02	沿用 RC1 修复，回归通过	RC1 归档链接	files/v3-archive-entry.log	同 ID 改名与真实归属冲突，旧链接无项目 ID
+CB-05	本轮无需修改	RC1 O14	files/v3-execution.log	同键尝试次数不能替代可见终答数，不能超时删除待交付内容
+V3-01	模拟通过	无项目及跨机	files/core-bot.log、files/v3-execution.log	三台实际 CLI 与断第三机待验
+V3-02	模拟通过	界面与慢连接	files/interaction.log、files/memory-panel.log、files/rc2-composer.log	宽窄屏与实机主题待验
+V3-03	模拟通过	右栏两块与计数	files/v3-observer.log、files/interaction.log	多机原生会话与跳转待验
+V3-04	隔离回归通过	三段式 ID 与传播	files/v3-history.log、files/v3-identity-loss.log	真实共享文件系统断电未测
+V3-05	隔离回归通过	迁移与恢复	files/v3-identity-loss.log、files/v3-history.log	不操作个人历史
+V3-06	模拟通过	记忆范围	files/memory.log、files/rc2-inbox.log	跨机偏好盲测待验
+V3-07	模拟通过	独立输入	files/v3-inbox.log、files/rc2-inbox.log	实际资源并行待验
+V3-08	模拟通过	问答与等待	files/rc2-inbox.log、files/v3-inbox.log	真实 AI 长短问待验
+V3-09	真实临时目录与模拟任务通过	互斥与容量	files/v3-inbox.log	跨平台目录别名及写入时序待验
+V3-10	模拟通过	唯一交付	files/v3-execution.log、files/v3-card-delivery.log	故障网络与离线三机待验
+V3-11	模拟通过	授权收紧	files/v3-execution.log、files/v3-read-only-boundary.log	真实审批、沙箱和撤权待验
+V3-12	部分实现，SDK 限制	自定义编辑器	files/rc2-composer.log、files/surface.log、files/interaction.log	文件上传、系统听写、实体键盘和手机未签核
+V3-13	模拟回归通过，工具可用性部分受限	编排与恢复	files/orchestration.log、z03-serial.log、files/rc2-inbox.log	只读业务与旧复杂编排入口限制见交接单

@@ -1,0 +1,46 @@
+import {fleet,read,root,save} from './fleet.mjs'
+import {run} from './run.mjs'
+import fs from 'node:fs'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+const step=process.argv[2]
+await fleet(async(api,d,id)=>{
+const file=key=>root+'/'+d+'-'+key+'.json',st=read(file('stage')),prev=read(file('observed')),orig=read(file('probe')),now=read(file('shutdown')),p=d==='W'?path.win32:path.posix,folder='CB-RC1-2015-'+d+'-P6SIKVmz',dir=st.dir,parent=p.dirname(dir)
+assert(now.id!==id&&now.stop===0&&!now.reachable&&!now.loginFile&&now.transportClosed)
+assert.equal(dir,p.join(d==='W'?p.join(orig.home,'AppData','Local','Temp'):'/private/tmp',folder))
+const curr=async()=>{let a=(await api.listPlugins()).find(x=>x.id==='core-bot'),z=await api.getDaemonStatus()
+return {at:new Date().toISOString(),id,startedAt:z.startedAt,version:z.version,status:a?.status,samePath:a?.path===prev.p.path,sameStart:z.startedAt===prev.startedAt,project:(await api.listProjects()).projects.filter(x=>x.projectId===st.pid||x.id===st.pid||x.projectRootPath===dir).map(x=>[x.projectId||x.id,x.projectRootPath]),workspace:(await api.fetchWorkspaces()).entries.filter(x=>x.workspaceId===st.wid||x.id===st.wid||x.projectId===st.pid).map(x=>[x.workspaceId||x.id,x.projectId])}}
+const a=await curr()
+assert(a.samePath&&a.sameStart&&a.status===prev.p.status)
+if(step==='audit'||step==='purge'){
+assert.deepEqual(a.project,[[st.pid,dir]])
+assert(a.workspace.length<=1&&a.workspace.every(x=>x[0]===st.wid))
+const out=await run(api,d,"const real=f.realpathSync(process.cwd()),target="+JSON.stringify(dir)+",test="+JSON.stringify(now.id)+",name="+JSON.stringify(folder)+";"+String.raw`
+if(real.toLowerCase()!==target.toLowerCase()||p.basename(real)!==name||f.lstatSync(target).isSymbolicLink())throw Error('root')
+if(JSON.parse(f.readFileSync('runtime.json')).id!==test||!f.existsSync('net-stopped')||f.existsSync('test-home/.codex/auth.json'))throw Error('guard')
+const data=p.join(os.homedir(),'.paseo','core-bot'),ls=f.readdirSync(real)
+const pre={entries:f.readdirSync(data).length,testIdentity:f.existsSync(p.join(data,'messages',test)),items:ls.length,top:ls.filter(x=>!x.startsWith('qa-')&&!x.endsWith('.json')),hasCredentials:f.existsSync('test-home/.codex/auth.json')}
+`+(step==='purge'?"for(const item of ls){const loc=p.join(real,item);if(p.dirname(loc)!==real)throw Error('root');f.rmSync(loc,{recursive:true,force:true,maxRetries:4,retryDelay:350})}":"")+"return {...pre,remaining:f.readdirSync(real).length}",{poll:180})
+save(file(step),{d,pre:a,content:out,at:new Date().toISOString()});console.log(d,JSON.stringify(out).slice(0,630))
+}
+if(step==='remove'){
+assert.equal(read(file('purge')).content.remaining,0)
+if(a.project.length){
+assert.deepEqual(a.project,[[st.pid,dir]])
+assert(a.workspace.length<=1&&a.workspace.every(x=>x[0]===st.wid))
+if(a.workspace.length)await api.archiveWorkspace(st.wid)
+if((await curr()).project.length)await api.removeProject(st.pid)
+}
+const v=await curr()
+assert(!v.project.length&&!v.workspace.length)
+const content=await api.listDirectory(dir,'.')
+assert(!content.error&&Array.isArray(content.entries)&&content.entries.length===0)
+const removed=await api.deleteFileEntry({cwd:parent,path:folder})
+if(removed.error)throw Error('delete empty dir '+JSON.stringify(removed.error))
+const post=await api.listDirectory(parent,'.')
+assert(!post.error&&Array.isArray(post.entries))
+const exists=post.entries.some(q=>q.name===folder)
+const result={d,...v,exists,verified:!exists&&v.samePath&&v.sameStart}
+save(file('remove'),result);console.log(d,result)
+}
+})

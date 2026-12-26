@@ -1,0 +1,42 @@
+{
+  "rid": "R01-02",
+  "code": "R01",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M→A",
+  "title": "弱网时不打扰用户",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "桌面和窄屏，M 有一条已引用记录，另有可用 W 本机任务。",
+  "action": "模拟 M 慢响应、离线、恢复。期间在 W 发本地消息、浏览引用、尝试向 M 派发，逐一看聊天、侧栏、详情和通知。",
+  "expected": "本机仍能发消息。无配对文件、同步版本或人工合并提示。不把失联当完成或撤回。受影响请求明确提示，绝不改派 W。",
+  "required": "录屏、离线时间、恢复后执行端记录",
+  "basis": "V3-02",
+  "module": "监控与跳转",
+  "fact": "有真实掉线及恢复，未控制弱网抖动、长尾及提醒次数。",
+  "paths": [
+    "evidence/ui/W17-offline.jpg",
+    "evidence/ui/W17-offline.txt",
+    "evidence/api/M-extra-busy.json",
+    "evidence/api/A-extra-busy.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/A-preclose.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-03",
+  "depth": "证据不足",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/R01-02.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:52:04.336Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:52:04 +08",
+  "channel": "共存实测，Web 与 API 分列",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "桌面和窄屏，M 有一条已引用记录，另有可用 W 本机任务。 模拟 M 慢响应、离线、恢复。期间在 W 发本地消息、浏览引用、尝试向 M 派发，逐一看聊天、侧栏、详情和通知。"
+}

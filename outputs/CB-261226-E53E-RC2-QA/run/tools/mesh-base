@@ -1,0 +1,23 @@
+
+const fs=require('node:fs'),tls=require('node:tls'),net=require('node:net'),p=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),root=process.cwd(),[d,addr]=process.argv.slice(2);
+const read=x=>fs.readFileSync(x,'utf8').trim(),put=(x,data)=>fs.writeFileSync(x,JSON.stringify(data),{flag:'wx',mode:0o600});
+assert.equal(read('.qa-marker'),'CB-261226-E53E-RC2-QA\n'+d);
+const id=read('test-home/.paseo/server-id'),port={W:17871,M:17872,A:17873}[d];
+assert(/^192\.168\.31\.\d+$/.test(addr)&&port);
+const pair=crypto.generateKeyPairSync('x25519');
+put('public-qa.json',{id,port,addr,public:pair.publicKey.export({type:'spki',format:'der'}).toString('base64')});
+let start=Date.now();
+let timer=setInterval(()=>{
+ if(Date.now()-start>300000||fs.existsSync('net-stop'))process.exit();
+ if(!fs.existsSync('qa-tools/public-peers.json'))return;
+ clearInterval(timer);
+ const hosts=JSON.parse(read('qa-tools/public-peers.json')),me=hosts[d];
+ assert.deepEqual(me,JSON.parse(read('public-qa.json')));assert.equal(Object.keys(hosts).length,3);
+ const others=Object.keys(hosts).filter(t=>t!==d);
+ const derived=Object.fromEntries(others.map(t=>[t,crypto.diffieHellman({privateKey:pair.privateKey,publicKey:crypto.createPublicKey({key:Buffer.from(hosts[t].public,'base64'),format:'der',type:'spki'})})]));
+ const make=(t,which)=>Buffer.from(crypto.hkdfSync('sha256',derived[t],Buffer.from('CB-261226-E53E-RC2-QA'),Buffer.from(which),32));
+ put('test-home/.paseo/core-bot/memory-peers.json',{serverId:id,peers:others.map(t=>({serverId:hosts[t].id,secret:make(t,'test-group').toString('hex'),address:'127.0.0.1:'+hosts[t].port}))});
+ const key={minVersion:'TLSv1.2',maxVersion:'TLSv1.2',ciphers:'PSK-AES256-GCM-SHA384',secureOptions:crypto.constants.SSL_OP_NO_TICKET};
+ const authenticated=new WeakMap();
+ const address=to=>({...key,host:hosts[to].addr,port:hosts[to].port+200,localAddress:me.addr,rejectUnauthorized:false,pskCallback(){return {identity:d,psk:make(to,'network')}}});
+ const serverOptions={...key,pskCallback(s,identity){if(!others.includes(identity)||s.remoteAddress!==hosts[identity].addr)return null;authenticated.set(s,identity);return make(identity,'network')}};

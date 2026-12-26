@@ -1,0 +1,39 @@
+{
+  "rid": "L03-01",
+  "code": "L03",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "设置按主机保存及重置",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "新测试配置，留一条可验证历史。",
+  "action": "记录默认项。在一端更改连续输入、接续授权、工作区模式、预设及通知，重开并查另一端。恢复默认后复查数据。",
+  "expected": "修改持久化且仅当前主机生效。恢复默认不清空历史或更改数据目录。授权回到默认拒绝，连续输入默认关闭。恢复测试授权后继续。",
+  "required": "前后设置、另一端设置、历史 ID",
+  "basis": "设置",
+  "module": "生命周期与设置",
+  "fact": "真实设置 RPC 逐端更改后重载，检查另外两台。重置恢复空授权、连续输入关闭、原数据目录和消息 ID 摘要，测试设置已还原。",
+  "paths": [
+    "evidence/api/W-prefsW.json",
+    "evidence/api/M-prefsW.json",
+    "evidence/api/A-prefsW.json",
+    "evidence/api/W-prefsverify.json"
+  ],
+  "result": "通过",
+  "tid": "",
+  "depth": "实测达标",
+  "next": "仅限本条已验证范围。变更后按原条件复验。",
+  "ref": "evidence/records/L03-01.json",
+  "assigned": "生命周期与设置 QA",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:48:04.770Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:48:04 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "新测试配置，留一条可验证历史。 记录默认项。在一端更改连续输入、接续授权、工作区模式、预设及通知，重开并查另一端。恢复默认后复查数据。"
+}

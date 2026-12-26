@@ -1,0 +1,50 @@
+{
+  "rid": "O13-02",
+  "code": "O13",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M",
+  "title": "停止后保留合法汇报",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "已明确发起两项原生任务，记录各自原请求。",
+  "action": "停止其中一项对话请求，等待旧订阅通知，尝试沿用旧来源发起新任务。插入新用户消息，再收另一项此前获准的真实终报。",
+  "expected": "停止不会被迟到通知撤销。旧来源无权派生新任务，合法已授权结果仍可按原轮汇报，引用不会改为最新消息。",
+  "required": "停止时间、来源、派发数及引用",
+  "basis": "BUG-02",
+  "module": "任务编排与回执",
+  "fact": "W 引用停止时，M 的 Worker 仅有任务指令、无脚本事件，却发布已完成。后两轮取消未复现。其余迟到通知与合法终报仍待补。",
+  "paths": [
+    "evidence/api/W-extra-mutex.json",
+    "evidence/api/M-extra-mutex.json",
+    "evidence/api/M-diagnose.json",
+    "evidence/api/W-extra-CXR-mutex.json",
+    "evidence/api/M-extra-CXR-mutex.json",
+    "evidence/api/W-extra-CYR-mutex.json",
+    "evidence/api/M-extra-CYR-mutex.json",
+    "evidence/ui/W20-false-complete.jpg",
+    "evidence/ui/W20-false-complete.txt",
+    "evidence/ui/W21-origin-result.jpg",
+    "evidence/ui/W21-origin-result.txt",
+    "evidence/ui/W22-worker-history.jpg",
+    "evidence/ui/W22-worker-history.txt"
+  ],
+  "result": "失败",
+  "tid": "RC1-01",
+  "depth": "已证实偏差",
+  "next": "取消与终态竞争时不得凭空闲或无摘要宣布成功，按原轮确认停止、迟到与合法完成。",
+  "ref": "evidence/records/O13-02.json",
+  "assigned": "任务生命周期与交付负责人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:52:19.939Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:52:19 +08",
+  "channel": "共存实测，Web 与 API 分列",
+  "affected": [
+    "RC1-01"
+  ],
+  "ids": [
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "已明确发起两项原生任务，记录各自原请求。 停止其中一项对话请求，等待旧订阅通知，尝试沿用旧来源发起新任务。插入新用户消息，再收另一项此前获准的真实终报。"
+}

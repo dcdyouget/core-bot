@@ -1,0 +1,44 @@
+TAP version 13
+# T04 {"projectPath":"d:/试验 样本/qa 四/","ok":false,"created":[],"sessions":0}
+# Subtest: T04 | registered root with spaces and Chinese text
+not ok 1 - T04 | registered root with spaces and Chinese text
+  ---
+  duration_ms: 6.339125
+  type: 'test'
+  location: '<QA>/sandbox/runner/cases04b.mjs:184:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<QA>/sandbox/runner/cases04b.mjs:190:172)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# O15 {"stage":"reconnect0","n":1,"m":1,"status":"running","reports":0,"calls":["subscribe","timeline","unsubscribe","release","subscribe","timeline"]}
+# O15 {"stage":"reconnect1","n":1,"m":1,"status":"running","reports":0,"calls":["subscribe","timeline","unsubscribe","release","subscribe","timeline","unsubscribe","release","subscribe","timeline"]}
+# O15 {"stage":"done","n":0,"m":0,"status":"completed","reports":1,"calls":["subscribe","timeline","unsubscribe","release","subscribe","timeline","unsubscribe","release","subscribe","timeline","read","unsubscribe","release"]}
+# O15 {"stage":"follow","n":1,"m":1,"status":"running","reports":1,"calls":["subscribe","timeline","unsubscribe","release","subscribe","timeline","unsubscribe","release","subscribe","timeline","read","unsubscribe","release","send","subscribe","timeline"]}
+# O15 {"stage":"canceled","n":0,"m":0,"status":"canceled","reports":1,"calls":["subscribe","timeline","unsubscribe","release","subscribe","timeline","unsubscribe","release","subscribe","timeline","read","unsubscribe","release","send","subscribe","timeline","unsubscribe","release"]}
+# Subtest: O15 | two reconnects, turn boundary, completion and follow-up
+ok 2 - O15 | two reconnects, turn boundary, completion and follow-up
+  ---
+  duration_ms: 4.634417
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 140.339167

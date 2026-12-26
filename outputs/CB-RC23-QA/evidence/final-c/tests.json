@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Q01 实际组件宽屏八项、可见图标和命中区域",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q02 第一条未回执时第二条独立发出、乱序回挂和快照刷新",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q03 真实页面切换思考、加速、权限、上下文并核对两次请求快照",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q04 投影目录切模型、保留草稿、清不兼容选项、保留禁带历史",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q05 显式模型从目录消失及空目录均不静默换模型",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q06 加速 priority、正常 default、缺省与无效能力",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q07 TXT 真实选择、附件隔离、普通问答不夹带、私密回执",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q08 png 粘贴、预览、清除历史参数与受限通道",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q09 jpeg 粘贴、预览、清除历史参数与受限通道",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q10 附件超限及移除保护已有草稿",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q11 附件断路只查同号回执、取回不重发、确认前锁定",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q12 附件显式拒绝后取回，恢复附件并保持原模型作用域",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q13 取回先前附件时原模型消失，禁止自动改派",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q14 普通消息未派发原因分类及自动取回",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q15 拒绝发生时已有新草稿，取回不覆盖",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q16 网络异常与明确拒绝分流、同号重试",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q17 八项 Tab 与 Shift+Tab、展开关闭和焦点记录",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q18 键盘菜单焦点和原生选择路径",
+    "status": "failed",
+    "message": "The expression evaluated to a falsy value:\n\n  assert(d.afterEsc==='思考程度'&&[d.arrow,d.tab].some(k=>['low','high','模型默认','medium'].includes(k)))\n"
+  },
+  {
+    "name": "Q19 Shift+Enter、合成输入保护、Enter 与组合快捷键",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q20 项目权限缺失、普通问答可用、禁止代批或提升",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q21 本机项目选项与仅问答限制、项目不沿用历史",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q22 真实浏览器禁用麦克风策略下保留草稿",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q23 合成静音源经过真实 AudioContext 采集、取消、转写确认及编辑",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q24 系统听写降级草稿取消、确认和禁止自动发送",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q25 390 宽度，折叠菜单内选择思考、权限和加速再发送",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q26 五种宽度中心可点击，边缘对照官方原生命中区域",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q27 已拒附件切换到无档位模型、手动重发仍走原模型与原设置",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q28 同窗十次连续发出，RPC 反序受理、卸载重开核对",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q29 转写等待中取消，迟到回执不污染下一条草稿",
+    "status": "passed",
+    "message": ""
+  },
+  {
+    "name": "Q30 16kHz 不可用时回落系统听写，保留原草稿",
+    "status": "passed",
+    "message": ""
+  }
+]

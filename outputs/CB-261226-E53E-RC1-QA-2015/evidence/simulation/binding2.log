@@ -1,0 +1,42 @@
+TAP version 13
+# C03 {"k":"parent","op":"approve","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"parent","op":"stop","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"parent","op":"follow","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"workspace","op":"approve","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"workspace","op":"stop","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"workspace","op":"follow","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"server","op":"approve","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"server","op":"stop","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"server","op":"follow","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"project","op":"approve","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"project","op":"stop","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"project","op":"follow","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"worker","op":"approve","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"worker","op":"stop","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"worker","op":"follow","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"runId","op":"approve","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"runId","op":"stop","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"runId","op":"follow","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"mode","op":"approve","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"mode","op":"stop","reason":"操作未确认","approved":0,"sent":0}
+# C03 {"k":"mode","op":"follow","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"attempt","op":"approve","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"attempt","op":"stop","reason":"会话或轮次已变化","approved":0,"sent":0}
+# C03 {"k":"attempt","op":"follow","reason":"会话或轮次已变化","approved":0,"sent":0}
+# Subtest: V3-11 two callers race one real pending id, stale or elevated bindings fail
+ok 1 - V3-11 two callers race one real pending id, stale or elevated bindings fail
+  ---
+  duration_ms: 192.96925
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 354.800792
+
+

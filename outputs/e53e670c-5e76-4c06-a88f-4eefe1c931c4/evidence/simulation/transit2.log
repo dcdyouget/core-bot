@@ -1,0 +1,56 @@
+TAP version 13
+# D05 {"target":"start","loss":"before","stage":"before-check","ops":[["offer","task_21e8051f-2eb6-49b0-aa62-59602427a737",null],["read","task_21e8051f-2eb6-49b0-aa62-59602427a737",null],["start","task_21e8051f-2eb6-49b0-aa62-59602427a737",null],["read","task_21e8051f-2eb6-49b0-aa62-59602427a737",null]],"dropped":1,"sessions":0,"follow":0,"originSessions":0,"visible":[["db8cd7ea-a95b-4b51-80a5-ff8c63eb175c_20261226T105914.427Z+0000_000001","user","paused","QA-start",null]],"tasks":[]}
+# checks [["read"],"该选项已过期",[]]
+# D05 {"target":"start","loss":"before","stage":"settled","ops":[["offer","task_21e8051f-2eb6-49b0-aa62-59602427a737",null],["read","task_21e8051f-2eb6-49b0-aa62-59602427a737",null],["start","task_21e8051f-2eb6-49b0-aa62-59602427a737",null],["read","task_21e8051f-2eb6-49b0-aa62-59602427a737",null],["read","task_21e8051f-2eb6-49b0-aa62-59602427a737",null],["read","task_21e8051f-2eb6-49b0-aa62-59602427a737",null],["read","task_21e8051f-2eb6-49b0-aa62-59602427a737",null]],"dropped":1,"sessions":0,"follow":0,"originSessions":0,"visible":[["db8cd7ea-a95b-4b51-80a5-ff8c63eb175c_20261226T105914.427Z+0000_000001","user","processing","QA-start",null]],"tasks":[]}
+# Subtest: D05 | start before
+ok 1 - D05 | start before
+  ---
+  duration_ms: 107.352458
+  type: 'test'
+  ...
+# D05 {"target":"start","loss":"accepted","stage":"settled","ops":[["offer","task_a519fc57-91f0-4da8-8804-d20373dbd278",null],["read","task_a519fc57-91f0-4da8-8804-d20373dbd278",null],["start","task_a519fc57-91f0-4da8-8804-d20373dbd278",null],["read","task_a519fc57-91f0-4da8-8804-d20373dbd278",null],["read","task_a519fc57-91f0-4da8-8804-d20373dbd278",null],["receipt","task_a519fc57-91f0-4da8-8804-d20373dbd278","corebot-result:pc:task_a519fc57-91f0-4da8-8804-d20373dbd278:task_a519fc57-91f0-4da8-8804-d20373dbd278"]],"dropped":1,"sessions":1,"follow":0,"originSessions":0,"visible":[["d8864adc-0e56-44cc-be64-ae416c501514_20261226T105914.525Z+0000_000001","user","answered","QA-start",null],["d8864adc-0e56-44cc-be64-ae416c501514_20261226T105914.573Z+0000_000002","bot",null,"result-start-accepted","d8864adc-0e56-44cc-be64-ae416c501514_20261226T105914.525Z+0000_000001"]],"tasks":[["task_a519fc57-91f0-4da8-8804-d20373dbd278","task_a519fc57-91f0-4da8-8804-d20373dbd278","worker_1"]]}
+# Subtest: D05 | start accepted
+ok 2 - D05 | start accepted
+  ---
+  duration_ms: 95.488167
+  type: 'test'
+  ...
+# D05 {"target":"start","loss":"published","stage":"settled","ops":[["offer","task_6c04ce24-e794-4acc-bcb0-91af85a435fc",null],["read","task_6c04ce24-e794-4acc-bcb0-91af85a435fc",null],["start","task_6c04ce24-e794-4acc-bcb0-91af85a435fc",null],["read","task_6c04ce24-e794-4acc-bcb0-91af85a435fc",null],["read","task_6c04ce24-e794-4acc-bcb0-91af85a435fc",null],["receipt","task_6c04ce24-e794-4acc-bcb0-91af85a435fc","corebot-result:pc:task_6c04ce24-e794-4acc-bcb0-91af85a435fc:task_6c04ce24-e794-4acc-bcb0-91af85a435fc"],["read","task_6c04ce24-e794-4acc-bcb0-91af85a435fc",null],["receipt","task_6c04ce24-e794-4acc-bcb0-91af85a435fc","corebot-result:pc:task_6c04ce24-e794-4acc-bcb0-91af85a435fc:task_6c04ce24-e794-4acc-bcb0-91af85a435fc"]],"dropped":1,"sessions":1,"follow":0,"originSessions":0,"visible":[["7ebcfd02-b392-4266-be6e-fa275deaf7ce_20261226T105914.621Z+0000_000001","user","answered","QA-start",null],["7ebcfd02-b392-4266-be6e-fa275deaf7ce_20261226T105914.667Z+0000_000002","bot",null,"result-start-published","7ebcfd02-b392-4266-be6e-fa275deaf7ce_20261226T105914.621Z+0000_000001"]],"tasks":[["task_6c04ce24-e794-4acc-bcb0-91af85a435fc","task_6c04ce24-e794-4acc-bcb0-91af85a435fc","worker_1"]]}
+# Subtest: D05 | start published
+ok 3 - D05 | start published
+  ---
+  duration_ms: 91.660875
+  type: 'test'
+  ...
+# D05 {"target":"follow","loss":"before","stage":"before-check","ops":[["read","task_1e99c62d-38ea-4cd1-a2ce-663347604dcc",null],["follow","task_1e99c62d-38ea-4cd1-a2ce-663347604dcc",null],["read","task_1e99c62d-38ea-4cd1-a2ce-663347604dcc",null]],"dropped":1,"sessions":1,"follow":0,"originSessions":0,"visible":[["d924a0b4-f457-47d0-8d5f-020dee480125_20261226T105914.713Z+0000_000001","user","answered","QA-start",null],["d924a0b4-f457-47d0-8d5f-020dee480125_20261226T105914.750Z+0000_000002","bot",null,"first","d924a0b4-f457-47d0-8d5f-020dee480125_20261226T105914.713Z+0000_000001"],["d924a0b4-f457-47d0-8d5f-020dee480125_20261226T105914.771Z+0000_000003","user","paused","QA-follow","d924a0b4-f457-47d0-8d5f-020dee480125_20261226T105914.713Z+0000_000001"]],"tasks":[["task_1e99c62d-38ea-4cd1-a2ce-663347604dcc","task_1e99c62d-38ea-4cd1-a2ce-663347604dcc","worker_1"]]}
+# checks [["read"],"该选项已过期",[]]
+# D05 {"target":"follow","loss":"before","stage":"settled","ops":[["read","task_1e99c62d-38ea-4cd1-a2ce-663347604dcc",null],["follow","task_1e99c62d-38ea-4cd1-a2ce-663347604dcc",null],["read","task_1e99c62d-38ea-4cd1-a2ce-663347604dcc",null],["read","task_1e99c62d-38ea-4cd1-a2ce-663347604dcc",null],["read","task_1e99c62d-38ea-4cd1-a2ce-663347604dcc",null],["read","task_1e99c62d-38ea-4cd1-a2ce-663347604dcc",null]],"dropped":1,"sessions":1,"follow":0,"originSessions":0,"visible":[["d924a0b4-f457-47d0-8d5f-020dee480125_20261226T105914.713Z+0000_000001","user","answered","QA-start",null],["d924a0b4-f457-47d0-8d5f-020dee480125_20261226T105914.750Z+0000_000002","bot",null,"first","d924a0b4-f457-47d0-8d5f-020dee480125_20261226T105914.713Z+0000_000001"],["d924a0b4-f457-47d0-8d5f-020dee480125_20261226T105914.771Z+0000_000003","user","processing","QA-follow","d924a0b4-f457-47d0-8d5f-020dee480125_20261226T105914.713Z+0000_000001"]],"tasks":[["task_1e99c62d-38ea-4cd1-a2ce-663347604dcc","task_1e99c62d-38ea-4cd1-a2ce-663347604dcc","worker_1"]]}
+# Subtest: D05 | follow before
+ok 4 - D05 | follow before
+  ---
+  duration_ms: 119.50775
+  type: 'test'
+  ...
+# D05 {"target":"follow","loss":"accepted","stage":"settled","ops":[["read","task_32d46b0b-bc95-4310-ab3c-44df10e2da91",null],["follow","task_32d46b0b-bc95-4310-ab3c-44df10e2da91",null],["read","task_32d46b0b-bc95-4310-ab3c-44df10e2da91",null],["read","task_32d46b0b-bc95-4310-ab3c-44df10e2da91",null],["receipt","task_32d46b0b-bc95-4310-ab3c-44df10e2da91","corebot-result:pc:task_32d46b0b-bc95-4310-ab3c-44df10e2da91:41288d28-7c97-478d-b3b3-09d85d4fcb09"]],"dropped":1,"sessions":1,"follow":1,"originSessions":0,"visible":[["9edbe8c3-fb50-41dc-a9c1-7fec4ec31ed5_20261226T105914.833Z+0000_000001","user","answered","QA-start",null],["9edbe8c3-fb50-41dc-a9c1-7fec4ec31ed5_20261226T105914.872Z+0000_000002","bot",null,"first","9edbe8c3-fb50-41dc-a9c1-7fec4ec31ed5_20261226T105914.833Z+0000_000001"],["9edbe8c3-fb50-41dc-a9c1-7fec4ec31ed5_20261226T105914.907Z+0000_000003","user","answered","QA-follow","9edbe8c3-fb50-41dc-a9c1-7fec4ec31ed5_20261226T105914.833Z+0000_000001"],["9edbe8c3-fb50-41dc-a9c1-7fec4ec31ed5_20261226T105914.949Z+0000_000004","bot",null,"result-follow-accepted","9edbe8c3-fb50-41dc-a9c1-7fec4ec31ed5_20261226T105914.907Z+0000_000003"]],"tasks":[["task_32d46b0b-bc95-4310-ab3c-44df10e2da91","41288d28-7c97-478d-b3b3-09d85d4fcb09","worker_1"]]}
+# Subtest: D05 | follow accepted
+ok 5 - D05 | follow accepted
+  ---
+  duration_ms: 164.953541
+  type: 'test'
+  ...
+# D05 {"target":"follow","loss":"published","stage":"settled","ops":[["read","task_6277ea5b-436a-461e-96aa-5038cea0f6fa",null],["follow","task_6277ea5b-436a-461e-96aa-5038cea0f6fa",null],["read","task_6277ea5b-436a-461e-96aa-5038cea0f6fa",null],["read","task_6277ea5b-436a-461e-96aa-5038cea0f6fa",null],["receipt","task_6277ea5b-436a-461e-96aa-5038cea0f6fa","corebot-result:pc:task_6277ea5b-436a-461e-96aa-5038cea0f6fa:bbb7de06-9652-4597-822a-15dbd421f008"],["read","task_6277ea5b-436a-461e-96aa-5038cea0f6fa",null],["receipt","task_6277ea5b-436a-461e-96aa-5038cea0f6fa","corebot-result:pc:task_6277ea5b-436a-461e-96aa-5038cea0f6fa:bbb7de06-9652-4597-822a-15dbd421f008"]],"dropped":1,"sessions":1,"follow":1,"originSessions":0,"visible":[["e5c0e76f-c53d-4ed2-801d-a26fec65279c_20261226T105914.998Z+0000_000001","user","answered","QA-start",null],["e5c0e76f-c53d-4ed2-801d-a26fec65279c_20261226T105915.036Z+0000_000002","bot",null,"first","e5c0e76f-c53d-4ed2-801d-a26fec65279c_20261226T105914.998Z+0000_000001"],["e5c0e76f-c53d-4ed2-801d-a26fec65279c_20261226T105915.058Z+0000_000003","user","answered","QA-follow","e5c0e76f-c53d-4ed2-801d-a26fec65279c_20261226T105914.998Z+0000_000001"],["e5c0e76f-c53d-4ed2-801d-a26fec65279c_20261226T105915.096Z+0000_000004","bot",null,"result-follow-published","e5c0e76f-c53d-4ed2-801d-a26fec65279c_20261226T105915.058Z+0000_000003"]],"tasks":[["task_6277ea5b-436a-461e-96aa-5038cea0f6fa","bbb7de06-9652-4597-822a-15dbd421f008","worker_1"]]}
+# Subtest: D05 | follow published
+ok 6 - D05 | follow published
+  ---
+  duration_ms: 146.322334
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 864.589833

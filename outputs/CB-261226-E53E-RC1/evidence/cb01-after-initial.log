@@ -1,0 +1,245 @@
+TAP version 13
+# Subtest: V3-04 durable device clock, rollback, cut tail, clone and causal merge
+ok 1 - V3-04 durable device clock, rollback, cut tail, clone and causal merge
+  ---
+  duration_ms: 64.639917
+  type: 'test'
+  ...
+# Subtest: V3-05 old messages, links, edits and aliases survive restart without rewriting the source
+ok 2 - V3-05 old messages, links, edits and aliases survive restart without rewriting the source
+  ---
+  duration_ms: 51.583791
+  type: 'test'
+  ...
+# Subtest: V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall
+ok 3 - V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall
+  ---
+  duration_ms: 245.111792
+  type: 'test'
+  ...
+# Subtest: V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded
+ok 4 - V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded
+  ---
+  duration_ms: 37.049875
+  type: 'test'
+  ...
+# Subtest: V3-04/05 a migration mapping arriving before the legacy body still closes the gap
+ok 5 - V3-04/05 a migration mapping arriving before the legacy body still closes the gap
+  ---
+  duration_ms: 28.150916
+  type: 'test'
+  ...
+# [core-bot] chat export unavailable
+# [core-bot] chat export unavailable
+# [core-bot] chat export unavailable
+# Subtest: V3-04 publication retry reads the newest local revision and restarts without replay
+ok 6 - V3-04 publication retry reads the newest local revision and restarts without replay
+  ---
+  duration_ms: 41.8785
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+not ok 7 - CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 55.077541
+  type: 'test'
+  location: '<isolated>/src/tests/v3-identity-loss.test.mjs:38:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'f67dd99b-2500-42dc-be3f-7ed1b67ff02e_20261226T000000.000Z+0000_000001'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'f67dd99b-2500-42dc-be3f-7ed1b67ff02e_20261226T000000.000Z+0000_000001'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-identity-loss.test.mjs:61:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+not ok 8 - CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 36.927833
+  type: 'test'
+  location: '<isolated>/src/tests/v3-identity-loss.test.mjs:38:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'bf57d16b-d3d3-4afc-aa60-7b44b9f76ac2_20261226T000000.000Z+0000_000001'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'bf57d16b-d3d3-4afc-aa60-7b44b9f76ac2_20261226T000000.000Z+0000_000001'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-identity-loss.test.mjs:61:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+not ok 9 - CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 51.246125
+  type: 'test'
+  location: '<isolated>/src/tests/v3-identity-loss.test.mjs:38:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - '13a0b348-9252-4bb2-b8e8-546fce5876a9_20261226T000000.000Z+0000_000001'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '13a0b348-9252-4bb2-b8e8-546fce5876a9_20261226T000000.000Z+0000_000001'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-identity-loss.test.mjs:61:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+not ok 10 - CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 51.808292
+  type: 'test'
+  location: '<isolated>/src/tests/v3-identity-loss.test.mjs:38:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - '18e85c6d-2b50-4563-9c9c-91227b21fa4a_20261226T000000.000Z+0000_000001'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '18e85c6d-2b50-4563-9c9c-91227b21fa4a_20261226T000000.000Z+0000_000001'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-identity-loss.test.mjs:61:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+not ok 11 - CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 54.53425
+  type: 'test'
+  location: '<isolated>/src/tests/v3-identity-loss.test.mjs:38:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - '8a293632-8bca-45d2-8448-e6e1963f0eb3_20261226T000000.000Z+0000_000001'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '8a293632-8bca-45d2-8448-e6e1963f0eb3_20261226T000000.000Z+0000_000001'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-identity-loss.test.mjs:61:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+not ok 12 - CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 43.67825
+  type: 'test'
+  location: '<isolated>/src/tests/v3-identity-loss.test.mjs:38:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'd0275ebb-6875-4a4a-943d-ee0725627afa_20261226T000000.000Z+0000_000001'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'd0275ebb-6875-4a4a-943d-ee0725627afa_20261226T000000.000Z+0000_000001'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-identity-loss.test.mjs:61:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+not ok 13 - CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 45.594708
+  type: 'test'
+  location: '<isolated>/src/tests/v3-identity-loss.test.mjs:38:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'bdb1ec10-313c-4ea2-a7d6-51473b553db0_20261226T000000.000Z+0000_000001'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'bdb1ec10-313c-4ea2-a7d6-51473b553db0_20261226T000000.000Z+0000_000001'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-identity-loss.test.mjs:61:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+not ok 14 - CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 36.563
+  type: 'test'
+  location: '<isolated>/src/tests/v3-identity-loss.test.mjs:38:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'ab63a029-061c-40b7-b69e-4b6c6f1cba79_20261226T000000.000Z+0000_000001'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'ab63a029-061c-40b7-b69e-4b6c6f1cba79_20261226T000000.000Z+0000_000001'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-identity-loss.test.mjs:61:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 | private only, losing committed rows without a replica still stops allocation
+ok 15 - CB-01 | private only, losing committed rows without a replica still stops allocation
+  ---
+  duration_ms: 48.213583
+  type: 'test'
+  ...
+# Subtest: CB-01 | blank and legacy-only migration allocate exactly once without replay
+ok 16 - CB-01 | blank and legacy-only migration allocate exactly once without replay
+  ---
+  duration_ms: 34.917375
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 8
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 620.92475

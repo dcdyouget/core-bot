@@ -1,0 +1,158 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:35:54.231Z",
+  "tag": "priorWA",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_sxfRHHIE8PLg",
+    "at": "2026-12-26T15:35:43.374Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv_sxfRHHIE8PLg",
+      "at": "2026-12-26T15:35:43.384Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "9deecccb-7600-4f9b-903e-7f1a2265e8b2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_0077308c3d3df147",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_2d134960f9923051",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_7255285de330d108",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_f815ecad13b86949",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 36,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [
+      [
+        "mem_0aa4b2ee2981e6105c31a72c1f89bb09960e2c13b329b35fd5338aba858bca27",
+        "srv_sxfRHHIE8PLg:317f26bf-4745-43fc-a6a8-59dfa1c3b930",
+        "纸张颜色改为浅蓝 QAGAPWAW-f0d1b3c9"
+      ]
+    ],
+    "search": [
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T153538.931Z+0000_000185",
+        "QAGAPWAW-短问乙，请只回答小写 b"
+      ],
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T153538.918Z+0000_000184",
+        "QAGAPWAW-短问甲，请只回答小写 a"
+      ],
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T153538.023Z+0000_000182",
+        "保存一条个人偏好：纸张颜色选浅绿 QAGAPWAW-f0d1b3c9"
+      ]
+    ],
+    "messages": [
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T153538.023Z+0000_000182",
+        "保存一条个人偏好：纸张颜色选浅绿 QAGAPWAW-f0d1b3c9",
+        null,
+        "2026-12-26T15:35:38.023Z"
+      ],
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T153538.918Z+0000_000184",
+        "QAGAPWAW-短问甲，请只回答小写 a",
+        null,
+        "2026-12-26T15:35:38.918Z"
+      ],
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T153538.931Z+0000_000185",
+        "QAGAPWAW-短问乙，请只回答小写 b",
+        null,
+        "2026-12-26T15:35:38.931Z"
+      ]
+    ],
+    "noDups": true,
+    "metrics": {
+      "pid": 68684,
+      "at": 1798299343191,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "M": 6,
+          "A-in": 7
+        },
+        "files": {
+          "A": {
+            "poll": 25,
+            "added": 151,
+            "identical": 3599,
+            "conflict": 0,
+            "first": 1798298741596,
+            "last": 1798298770574
+          },
+          "M": {
+            "poll": 41,
+            "added": 389,
+            "identical": 10612,
+            "conflict": 0,
+            "first": 1798298742226,
+            "last": 1798299305754
+          }
+        },
+        "at": 1798298450002
+      }
+    },
+    "published": {
+      "WM": [
+        366,
+        "bb8c5825d59abe4c9e1869e4b6643574d3931bfcf153c1aebb7efece6c7688a1"
+      ],
+      "MW": [
+        389,
+        "8fa6dd98dc778164c18b10e444db60bd8cec1c9f0aa46fd49f92b4bdb41867cd"
+      ],
+      "WA": [
+        366,
+        "8a206e69e6fc9f1c5f24a454407dda2131f3c810efab5434aa8120ebbf500bb4"
+      ],
+      "AW": [
+        151,
+        "01aa661c8d1950731db0a13dd3f7eb276a28c9a9394faea2c551b25b757f19bb"
+      ]
+    },
+    "end": "2026-12-26T15:35:43.531Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:35:56.916Z"
+}

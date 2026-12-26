@@ -1,0 +1,46 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:10:04.196Z",
+  "tag": "trace21",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_6v2pejySoD7k",
+    "at": "2026-12-26T15:10:04.519Z",
+    "mode": "trace21",
+    "ok": true,
+    "details": [
+      [
+        "v3-inbox",
+        "0f8e9c5d7335ff69f652ce386b97f24d552d0a880894d35d027e349d3bcde944",
+        [
+          "not ok 6 - V3-09 real temporary Git worktrees, plan quota and approval release",
+          "  ---",
+          "  duration_ms: 45.686166",
+          "  type: 'test'",
+          "  location: '<QA>/offline-extra/core-bot/tests/v3-inbox.test.mjs:195:1'",
+          "  failureType: 'testCodeFailure'",
+          "  error: |-",
+          "    Command failed: git -c core.hooksPath=/dev/null -C <QA>/offline-extra/temp/core-bot-orch-rIWzzT/Repo worktree add --orphan -q -b check <QA>/offline-extra/temp/c",
+          "    error: unknown option `orphan'",
+          "    usage: git worktree add [-f] [--detach] [--checkout] [--lock [--reason <string>]]",
+          "                            [-b <new-branch>] <path> [<commit-ish>]",
+          "    ",
+          "        -f, --force           checkout <branch> even if already checked out in other worktree",
+          "        -b <branch>           create a new branch",
+          "        -B <branch>           create or reset a branch",
+          "        -d, --detach          detach HEAD at named commit",
+          "        --checkout            populate the new working tree",
+          "        --lock                keep the new working tree locked",
+          "        --reason <string>     reason for locking",
+          "        -q, --quiet           suppress progress reporting",
+          "        --track               set up tracking mode (see git-branch(1))",
+          "        --guess-remote        try to match the new branch name with a remote-tracking branch"
+        ]
+      ]
+    ],
+    "end": "2026-12-26T15:10:04.521Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:10:04.655Z"
+}

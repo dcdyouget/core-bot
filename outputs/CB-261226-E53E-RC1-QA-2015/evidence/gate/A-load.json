@@ -1,0 +1,101 @@
+{
+  "d": "A",
+  "id": "srv_oj9wenQO_lYT",
+  "version": "0.22.4",
+  "startedAt": "2026-12-26T12:20:16.291Z",
+  "path": "/private/tmp/CB-RC1-2015-A-P6SIKVmz/core-bot",
+  "status": "running",
+  "enabled": true,
+  "logs": 2,
+  "errors": [],
+  "runtime": {
+    "items": 61,
+    "bad": [],
+    "manifest": "5a0d6098c863ee0473838938af73ca3b2936291307e1b5f33456964fc35c09b5"
+  },
+  "before": {
+    "agents": {
+      "requestId": "string",
+      "entries": 0,
+      "pageInfo": [
+        "nextCursor",
+        "prevCursor",
+        "hasMore",
+        "totalCount"
+      ]
+    },
+    "workspaces": {
+      "requestId": "string",
+      "entries": 0,
+      "emptyProjects": 0,
+      "pageInfo": [
+        "nextCursor",
+        "prevCursor",
+        "hasMore",
+        "totalCount"
+      ]
+    },
+    "projects": {
+      "requestId": "string",
+      "projects": 0
+    },
+    "hosts": 0,
+    "coreBot": 0,
+    "private": 0
+  },
+  "at": "2026-12-26T12:21:00.264Z",
+  "blank": {
+    "parallelInput": "boolean",
+    "historyReadOnly": "boolean",
+    "selfServerId": "string",
+    "selfHostLabel": "string",
+    "botAgentId": "object",
+    "botWorkspaceId": "object",
+    "botProvider": "object",
+    "botStatus": "object",
+    "archiveCandidates": 0,
+    "botWorking": "boolean",
+    "botInitError": "object",
+    "hosts": 1,
+    "coverage": [
+      "searched",
+      "unavailable"
+    ],
+    "projects": 0,
+    "availableProviders": 8,
+    "agentProfiles": 0,
+    "activity": [
+      "sessions",
+      "decisions",
+      "recoveries",
+      "primary",
+      "questions"
+    ],
+    "tasks": 0,
+    "decisions": 0,
+    "memories": 0,
+    "digests": 0,
+    "messageRevision": "string",
+    "messages": 0,
+    "hasEarlierMessages": "boolean",
+    "syncInfo": [
+      "dataDir",
+      "botWorkspacePath",
+      "eventFiles",
+      "totalEvents",
+      "lastMergedAt",
+      "memoryVersion",
+      "memoryPeers"
+    ]
+  },
+  "roots": {
+    "bot": true,
+    "private": true,
+    "data": true,
+    "dirs": [
+      "data",
+      "messages"
+    ],
+    "personalSideNewIdentity": false
+  }
+}

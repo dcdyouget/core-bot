@@ -1,0 +1,39 @@
+{
+  "rid": "P02-01",
+  "code": "P02",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "含糊的修改先问清楚",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "W 本机有两个可补充的 V3 会话。清除引用，选自动选择。",
+  "action": "发「刚才那个再改一下」，先不选，观察两边，再选第二个。另起一条歧义请求，在选择前结束或替换其目标轮次后再选。",
+  "expected": "不猜项目，不自行执行。需要我关注能区分候选，确认后仅选中的任务收到一次。失效选择不能操作另一轮。",
+  "required": "选择前后日志、过期处理截图",
+  "basis": "V3-07",
+  "module": "并发调度与目录锁",
+  "fact": "无项目发送写诗、修改配置文件及歧义补充。没有新增任务或 Worker，写诗提示使用原生输入。未完成确认后换轮或原生回答。",
+  "paths": [
+    "evidence/links/W-proof-edge.json",
+    "evidence/links/W-proof-edgeend.json",
+    "evidence/ui/W24-native-draft.jpg",
+    "evidence/ui/W24-native-draft.txt"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/P02-01.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:49:45.403Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:49:45 +08",
+  "channel": "共存实测，Web 与 API 分列",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "W 本机有两个可补充的 V3 会话。清除引用，选自动选择。 发「刚才那个再改一下」，先不选，观察两边，再选第二个。另起一条歧义请求，在选择前结束或替换其目标轮次后再选。"
+}

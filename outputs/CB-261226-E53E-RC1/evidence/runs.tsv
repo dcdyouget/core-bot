@@ -1,0 +1,113 @@
+log	startedUTC	finishedUTC	exit	command
+qa-identity-before	2026-12-26T11:37:10Z	2026-12-26T11:37:11Z	1	node --experimental-strip-types --test --test-reporter=tap identity.mjs
+cb01-before	2026-12-26T11:37:38Z	2026-12-26T11:37:38Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-identity-loss.test.mjs
+cb01-after-initial	2026-12-26T11:38:17Z	2026-12-26T11:38:18Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-identity-loss.test.mjs tests/v3-history.test.mjs
+qa-identity-after	2026-12-26T11:38:18Z	2026-12-26T11:38:18Z	0	node --experimental-strip-types --test --test-reporter=tap identity.mjs
+type01	2026-12-26T11:38:18Z	2026-12-26T11:38:21Z	0	npm run typecheck
+cb01-after	2026-12-26T11:38:34Z	2026-12-26T11:38:35Z	0	node --experimental-strip-types --test --test-reporter=tap tests/v3-identity-loss.test.mjs tests/v3-history.test.mjs
+cb01-red-final-test	2026-12-26T11:38:47Z	2026-12-26T11:38:48Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-identity-loss.test.mjs
+qa-cards-before	2026-12-26T11:38:48Z	2026-12-26T11:38:48Z	1	node --experimental-strip-types --test --test-reporter=tap cards3.mjs
+cb04-before	2026-12-26T11:39:10Z	2026-12-26T11:39:10Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-card-delivery.test.mjs
+cb04-after	2026-12-26T11:39:40Z	2026-12-26T11:39:42Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-card-delivery.test.mjs tests/qa2-source.test.mjs tests/qa2-decisions.test.mjs tests/core-bot.test.mjs
+qa-cards-after	2026-12-26T11:39:42Z	2026-12-26T11:39:42Z	0	node --experimental-strip-types --test --test-reporter=tap cards3.mjs
+type04	2026-12-26T11:39:42Z	2026-12-26T11:39:45Z	0	npm run typecheck
+cb04-verified	2026-12-26T11:40:01Z	2026-12-26T11:40:03Z	0	node --experimental-strip-types --test --test-reporter=tap tests/v3-card-delivery.test.mjs tests/qa2-source.test.mjs tests/qa2-decisions.test.mjs tests/core-bot.test.mjs tests/v3-identity-loss.test.mjs
+qa-03-before	2026-12-26T11:40:19Z	2026-12-26T11:40:20Z	1	node --experimental-strip-types --test --test-reporter=tap reviewTool.mjs recovery2.mjs
+isolated-cli	2026-12-26T11:40:33Z	2026-12-26T11:40:33Z	0	bash <isolated>/probe/probe.sh
+cb03-before	2026-12-26T11:41:10Z	2026-12-26T11:41:10Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-read-only-boundary.test.mjs
+cb03-after	2026-12-26T11:41:48Z	2026-12-26T11:41:49Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-read-only-boundary.test.mjs tests/qa2-snapshot.test.mjs
+qa-03-after	2026-12-26T11:41:49Z	2026-12-26T11:41:49Z	0	node --experimental-strip-types --test --test-reporter=tap reviewTool.mjs recovery2.mjs
+type03	2026-12-26T11:41:49Z	2026-12-26T11:41:51Z	0	npm run typecheck
+cb03-cross	2026-12-26T11:41:51Z	2026-12-26T11:41:53Z	1	node --experimental-strip-types --test --test-reporter=tap tests/orchestration.test.mjs tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/core-bot.test.mjs
+cb03-red-final-test	2026-12-26T11:42:20Z	2026-12-26T11:42:20Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-read-only-boundary.test.mjs
+cb03-verified	2026-12-26T11:42:20Z	2026-12-26T11:42:23Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-read-only-boundary.test.mjs tests/v3-inbox.test.mjs tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/core-bot.test.mjs tests/orchestration.test.mjs
+cb03-verified2	2026-12-26T11:42:42Z	2026-12-26T11:42:44Z	0	node --experimental-strip-types --test --test-reporter=tap tests/v3-read-only-boundary.test.mjs tests/v3-inbox.test.mjs tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/core-bot.test.mjs tests/orchestration.test.mjs
+pre02-suite	2026-12-26T11:42:44Z	2026-12-26T11:42:49Z	0	npm test
+cb02-before	2026-12-26T11:43:52Z	2026-12-26T11:43:53Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-archive-entry.test.mjs
+cb02-after	2026-12-26T11:44:41Z	2026-12-26T11:44:42Z	0	node --experimental-strip-types --test --test-reporter=tap tests/v3-archive-entry.test.mjs tests/qa2-archived.test.mjs tests/memory-panel.test.mjs tests/qa2-links.test.mjs
+type02	2026-12-26T11:44:42Z	2026-12-26T11:44:44Z	2	npm run typecheck
+qa-05	2026-12-26T11:45:26Z	2026-12-26T11:45:26Z	0	node --experimental-strip-types --test --test-reporter=tap cadence.mjs
+type02-verified	2026-12-26T11:45:26Z	2026-12-26T11:45:28Z	0	npm run typecheck
+edge-before	2026-12-26T11:46:32Z	2026-12-26T11:46:33Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-identity-loss.test.mjs tests/v3-card-delivery.test.mjs
+edge-verified	2026-12-26T11:46:53Z	2026-12-26T11:46:54Z	0	node --experimental-strip-types --test --test-reporter=tap tests/v3-identity-loss.test.mjs tests/v3-card-delivery.test.mjs tests/v3-read-only-boundary.test.mjs
+type-edge	2026-12-26T11:46:54Z	2026-12-26T11:46:56Z	0	npm run typecheck
+boundary-extra-before	2026-12-26T11:47:52Z	2026-12-26T11:47:53Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-archive-entry.test.mjs tests/v3-identity-loss.test.mjs
+boundary-extra-after	2026-12-26T11:48:19Z	2026-12-26T11:48:20Z	0	node --experimental-strip-types --test --test-reporter=tap tests/v3-archive-entry.test.mjs tests/v3-identity-loss.test.mjs tests/qa2-archived.test.mjs tests/memory-panel.test.mjs tests/surface.test.mjs
+type-extra	2026-12-26T11:48:20Z	2026-12-26T11:48:22Z	0	npm run typecheck
+last-types	2026-12-26T11:49:13Z	2026-12-26T11:49:15Z	2	npm run typecheck
+last-all	2026-12-26T11:49:15Z	2026-12-26T11:49:20Z	0	npm test
+verified-types	2026-12-26T11:49:33Z	2026-12-26T11:49:35Z	0	npm run typecheck
+dev-diff	2026-12-26T11:49:35Z	2026-12-26T11:49:35Z	0	git diff --check
+red-01	2026-12-26T11:49:35Z	2026-12-26T11:49:36Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-identity-loss.test.mjs
+red-04	2026-12-26T11:49:36Z	2026-12-26T11:49:36Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-card-delivery.test.mjs
+red-03	2026-12-26T11:49:36Z	2026-12-26T11:49:36Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-read-only-boundary.test.mjs
+red-02	2026-12-26T11:49:36Z	2026-12-26T11:49:37Z	1	node --experimental-strip-types --test --test-reporter=tap tests/v3-archive-entry.test.mjs
+archive-check	2026-12-26T11:50:13Z	2026-12-26T11:50:13Z	0	shasum -a 256 -c core-bot-CB-261226-E53E-RC1-6dbbf724f92c.zip.sha256
+files-check	2026-12-26T11:50:13Z	2026-12-26T11:50:13Z	0	shasum -a 256 -c <isolated>/delivery/files.sha256
+internal-check	2026-12-26T11:50:13Z	2026-12-26T11:50:13Z	0	shasum -a 256 -c SHA256SUMS.txt
+runtime-check	2026-12-26T11:50:13Z	2026-12-26T11:50:13Z	0	shasum -a 256 -c runtime.sha256
+source-check	2026-12-26T11:50:13Z	2026-12-26T11:50:13Z	0	shasum -a 256 -c source.sha256
+z01-ci	2026-12-26T11:50:26Z	2026-12-26T11:50:28Z	0	npm ci --offline --no-fund --no-audit --cache <npm-cache>
+z01-typecheck	2026-12-26T11:50:28Z	2026-12-26T11:50:32Z	0	npm run typecheck
+z02-full	2026-12-26T11:50:32Z	2026-12-26T11:50:37Z	0	npm test
+z01-diff	2026-12-26T11:50:37Z	2026-12-26T11:50:37Z	0	git diff --check
+z03-v3	2026-12-26T11:50:37Z	2026-12-26T11:50:40Z	0	node --experimental-strip-types --test tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs
+z03-serial	2026-12-26T11:50:40Z	2026-12-26T11:50:44Z	0	node --experimental-strip-types --test --test-concurrency=1 tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/orchestration.test.mjs
+z03-boundaries	2026-12-26T11:50:44Z	2026-12-26T11:50:47Z	0	node --experimental-strip-types --test tests/boundaries.test.mjs tests/memory.test.mjs
+source-after-tests	2026-12-26T11:50:47Z	2026-12-26T11:50:47Z	0	shasum -a 256 -c <isolated>/delivery/files.sha256
+files/boundaries	2026-12-26T11:50:51Z	2026-12-26T11:50:51Z	0	node --experimental-strip-types --test tests/boundaries.test.mjs
+files/core-bot	2026-12-26T11:50:51Z	2026-12-26T11:50:51Z	0	node --experimental-strip-types --test tests/core-bot.test.mjs
+files/memory-panel	2026-12-26T11:50:51Z	2026-12-26T11:50:51Z	0	node --experimental-strip-types --test tests/memory-panel.test.mjs
+files/interaction	2026-12-26T11:50:51Z	2026-12-26T11:50:53Z	0	node --experimental-strip-types --test tests/interaction.test.mjs
+files/orchestration	2026-12-26T11:50:51Z	2026-12-26T11:50:53Z	0	node --experimental-strip-types --test tests/orchestration.test.mjs
+files/qa2-archived	2026-12-26T11:50:53Z	2026-12-26T11:50:53Z	0	node --experimental-strip-types --test tests/qa2-archived.test.mjs
+files/qa2-decisions	2026-12-26T11:50:53Z	2026-12-26T11:50:53Z	0	node --experimental-strip-types --test tests/qa2-decisions.test.mjs
+files/qa2-idle	2026-12-26T11:50:53Z	2026-12-26T11:50:53Z	0	node --experimental-strip-types --test tests/qa2-idle.test.mjs
+files/qa2-delivery	2026-12-26T11:50:53Z	2026-12-26T11:50:53Z	0	node --experimental-strip-types --test tests/qa2-delivery.test.mjs
+files/qa2-links	2026-12-26T11:50:53Z	2026-12-26T11:50:53Z	0	node --experimental-strip-types --test tests/qa2-links.test.mjs
+files/qa2-primary-status	2026-12-26T11:50:53Z	2026-12-26T11:50:54Z	0	node --experimental-strip-types --test tests/qa2-primary-status.test.mjs
+files/qa2-pause-write	2026-12-26T11:50:53Z	2026-12-26T11:50:54Z	0	node --experimental-strip-types --test tests/qa2-pause-write.test.mjs
+files/memory	2026-12-26T11:50:51Z	2026-12-26T11:50:54Z	0	node --experimental-strip-types --test tests/memory.test.mjs
+files/qa2-quota	2026-12-26T11:50:54Z	2026-12-26T11:50:54Z	0	node --experimental-strip-types --test tests/qa2-quota.test.mjs
+files/qa2-snapshot	2026-12-26T11:50:54Z	2026-12-26T11:50:54Z	0	node --experimental-strip-types --test tests/qa2-snapshot.test.mjs
+files/surface	2026-12-26T11:50:54Z	2026-12-26T11:50:54Z	0	node --experimental-strip-types --test tests/surface.test.mjs
+files/v3-card-delivery	2026-12-26T11:50:54Z	2026-12-26T11:50:54Z	0	node --experimental-strip-types --test tests/v3-card-delivery.test.mjs
+files/v3-archive-entry	2026-12-26T11:50:54Z	2026-12-26T11:50:55Z	0	node --experimental-strip-types --test tests/v3-archive-entry.test.mjs
+files/v3-history	2026-12-26T11:50:55Z	2026-12-26T11:50:56Z	0	node --experimental-strip-types --test tests/v3-history.test.mjs
+files/qa2-source	2026-12-26T11:50:54Z	2026-12-26T11:50:56Z	0	node --experimental-strip-types --test tests/qa2-source.test.mjs
+files/v3-execution	2026-12-26T11:50:54Z	2026-12-26T11:50:57Z	0	node --experimental-strip-types --test tests/v3-execution.test.mjs
+files/v3-observer	2026-12-26T11:50:57Z	2026-12-26T11:50:57Z	0	node --experimental-strip-types --test tests/v3-observer.test.mjs
+files/v3-identity-loss	2026-12-26T11:50:56Z	2026-12-26T11:50:57Z	0	node --experimental-strip-types --test tests/v3-identity-loss.test.mjs
+files/v3-read-only-boundary	2026-12-26T11:50:57Z	2026-12-26T11:50:57Z	0	node --experimental-strip-types --test tests/v3-read-only-boundary.test.mjs
+files/v3-inbox	2026-12-26T11:50:56Z	2026-12-26T11:50:57Z	0	node --experimental-strip-types --test tests/v3-inbox.test.mjs
+z02-audit	2026-12-26T11:50:50Z	2026-12-26T11:50:57Z	0	python3 <isolated>/perfile.py
+green-01	2026-12-26T11:51:16Z	2026-12-26T11:51:17Z	0	node --experimental-strip-types --test --test-reporter=tap tests/v3-identity-loss.test.mjs
+green-04	2026-12-26T11:51:17Z	2026-12-26T11:51:17Z	0	node --experimental-strip-types --test --test-reporter=tap tests/v3-card-delivery.test.mjs
+green-03	2026-12-26T11:51:17Z	2026-12-26T11:51:17Z	0	node --experimental-strip-types --test --test-reporter=tap tests/v3-read-only-boundary.test.mjs
+green-02	2026-12-26T11:51:17Z	2026-12-26T11:51:18Z	0	node --experimental-strip-types --test --test-reporter=tap tests/v3-archive-entry.test.mjs
+verify-identity	2026-12-26T11:51:18Z	2026-12-26T11:51:19Z	0	node --experimental-strip-types --test --test-reporter=tap identity.mjs
+verify-cards3	2026-12-26T11:51:19Z	2026-12-26T11:51:19Z	0	node --experimental-strip-types --test --test-reporter=tap cards3.mjs
+verify-reviewTool	2026-12-26T11:51:19Z	2026-12-26T11:51:19Z	0	node --experimental-strip-types --test --test-reporter=tap reviewTool.mjs
+verify-recovery2	2026-12-26T11:51:19Z	2026-12-26T11:51:20Z	0	node --experimental-strip-types --test --test-reporter=tap recovery2.mjs
+verify-cadence	2026-12-26T11:51:20Z	2026-12-26T11:51:20Z	0	node --experimental-strip-types --test --test-reporter=tap cadence.mjs
+final-content	2026-12-26T11:51:20Z	2026-12-26T11:51:20Z	0	shasum -a 256 -c <isolated>/delivery/files.sha256
+runtime-ci	2026-12-26T11:51:20Z	2026-12-26T11:51:21Z	0	npm ci --omit=dev --offline --no-fund --no-audit --cache <npm-cache>
+runtime-deps	2026-12-26T11:51:21Z	2026-12-26T11:51:21Z	0	npm ls --omit=dev --depth=0
+runtime-after-ci	2026-12-26T11:51:21Z	2026-12-26T11:51:21Z	0	shasum -a 256 -c runtime.sha256
+runtime-imports	2026-12-26T11:51:21Z	2026-12-26T11:51:21Z	1	node -e for (const pkg of ["@getpaseo/client","@getpaseo/protocol","zod"]) console.log(pkg,import.meta.resolve(pkg))
+runtime-imports-verified	2026-12-26T11:51:34Z	2026-12-26T11:51:35Z	0	node --input-type=module -e for (const pkg of ["@getpaseo/client","@getpaseo/client/node","@getpaseo/client/node/lean","@getpaseo/protocol/provider-manifest","zod"]) { await import(pkg); console.log(pkg,"loaded") }
+original-before-return	2026-12-26T11:51:35Z	2026-12-26T11:51:35Z	0	shasum -a 256 -c <workspace>/outputs/e53e670c-5e76-4c06-a88f-4eefe1c931c4/evidence/baseline/source.sha256
+qa-preserved	2026-12-26T11:51:35Z	2026-12-26T11:51:35Z	0	shasum -a 256 -c SHA256SUMS.txt
+qa-zip-preserved	2026-12-26T11:51:35Z	2026-12-26T11:51:35Z	0	shasum -a 256 -c Core-Bot-QA-CB-261226-E53E.zip.sha256
+rollback-test	2026-12-26T11:51:35Z	2026-12-26T11:51:35Z	0	git apply -R --check <isolated>/dev-changes.patch
+added-audit	2026-12-26T11:51:46Z	2026-12-26T11:51:46Z	0	python3 <isolated>/audit.py
+worktree-patch-check	2026-12-26T11:51:46Z	2026-12-26T11:51:46Z	0	git apply --check <isolated>/dev-changes.patch
+workspace-source-check	2026-12-26T11:51:52Z	2026-12-26T11:51:52Z	0	shasum -a 256 -c <isolated>/delivery/source.sha256
+workspace-runtime-check	2026-12-26T11:51:52Z	2026-12-26T11:51:52Z	0	shasum -a 256 -c <isolated>/delivery/runtime.sha256
+workspace-diff	2026-12-26T11:51:52Z	2026-12-26T11:51:52Z	0	git diff --check
+workspace-reverse-check	2026-12-26T11:51:52Z	2026-12-26T11:51:52Z	0	git apply --reverse --check <isolated>/dev-changes.patch
+q08-creation-trace	2026-12-26T11:52:11Z	2026-12-26T11:52:11Z	0	node --experimental-strip-types --test --test-reporter=tap snapshot-proof.mjs
+rollback-content-check	2026-12-26T11:52:25Z	2026-12-26T11:52:25Z	0	shasum -a 256 -c <isolated>/delivery/files.sha256
+rollback-rehearsal	2026-12-26T11:52:25Z	2026-12-26T11:52:25Z	0	git apply -R <isolated>/dev-changes.patch
+rollback-baseline	2026-12-26T11:52:25Z	2026-12-26T11:52:25Z	0	shasum -a 256 -c <workspace>/outputs/e53e670c-5e76-4c06-a88f-4eefe1c931c4/evidence/baseline/source.sha256
+source-locked	2026-12-26T11:52:25Z	2026-12-26T11:52:25Z	0	shasum -a 256 -c <isolated>/delivery/files.sha256

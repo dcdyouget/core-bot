@@ -1,0 +1,73 @@
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=true (92.972625ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=false (61.985542ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=true (68.356875ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=false (64.462084ms)
+✔ V3-11 two callers race one real pending id, stale or elevated bindings fail (58.697709ms)
+✔ V3-10 revoke publish permission while executor finishes (37.229792ms)
+✖ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (127.36675ms)
+✔ V3-05/11 shared task edits never authorize a private execution and registrations survive reopen (35.751291ms)
+✔ V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker (337.390917ms)
+✔ V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker (79.189709ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///private$DEV/core-bot/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///private$DEV/core-bot/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///private$DEV/core-bot/tests/v3-execution.test.mjs:473:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ V3-11 only deny and stop remain available on mode drift with the same live bindings (73.023292ms)
+✔ V3-10 lost request before acceptance pauses with a read-only recheck (56.119792ms)
+✔ V3-01/10 unavailable shared event directory preserves local registration and settlement (49.408583ms)
+✔ V3-09/11 an independent caller queues on the same directory and can stop only its pending run (107.390375ms)
+✔ V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full (54.571625ms)
+✔ V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial (62.016916ms)
+✔ RC1-03 remote mode unknown never opens a worker or directs the user to a missing session (25.432875ms)
+✔ RC2 executor checks cold named policy on start and follow, keeping read and stop (42.758417ms)
+✔ RC2 remote authenticated stop can reach creating before a worker is allocated (39.741875ms)
+✔ RC2.1 cross-host stop honors a committed cancellation without duplicate delivery (38.702583ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///private$DEV/core-bot/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///private$DEV/core-bot/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///private$DEV/core-bot/tests/v3-execution.test.mjs:792:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ RC2.1 cross-host lost stop receipt does not repeat the operation or dismiss a live approval (49.436042ms)
+✔ RC2.1 origin only confirms a dropped stop ACK against matching execution true (237.028875ms)
+✔ RC2.1 origin only confirms a dropped stop ACK against matching execution false (223.87775ms)
+✔ RC2.1 peer busy before stop is distinct from an unknown ACK (34.633708ms)
+UX02 {"fault":"read-offline","reads":8,"receipts":0,"cycles":3,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery read-offline (177.115ms)
+UX02 {"fault":"receipt-lost","reads":8,"receipts":8,"cycles":3,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery receipt-lost (267.360333ms)
+UX02 {"fault":"receipt-offline","reads":8,"receipts":8,"cycles":3,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery receipt-offline (322.429333ms)
+UX02 {"fault":"reconnect","reads":8,"receipts":0,"cycles":1,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery reconnect (161.307333ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 27
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3149.450959
+
+✖ failing tests:
+
+test at tests/v3-execution.test.mjs:207:1
+✖ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (127.36675ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'processing'
+  - 'answered'
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/v3-execution.test.mjs:263:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'processing',
+    expected: 'answered',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

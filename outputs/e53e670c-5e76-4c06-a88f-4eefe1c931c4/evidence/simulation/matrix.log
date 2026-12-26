@@ -1,0 +1,183 @@
+TAP version 13
+# O11 {"variant":"manual","op":"inspect","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"manual","op":"steps","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"manual","op":"handoff","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"manual","op":"follow","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"manual","op":"advisor","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"manual","op":"subscribe","success":false,"error":"","calls":[],"subscribed":false}
+# O11 {"variant":"manual","op":"approve","success":false,"error":"回传到目标主机失败：Cannot read properties of undefined (reading 'getState')","calls":[],"subscribed":false}
+# O11 {"variant":"manual","op":"archive","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"foreign","op":"inspect","success":false,"error":"未找到当前主会话所属任务","calls":[],"subscribed":false}
+# O11 {"variant":"foreign","op":"steps","success":false,"error":"无法确认来源任务归属","calls":[],"subscribed":false}
+# O11 {"variant":"foreign","op":"handoff","success":false,"error":"未找到可交接的本机 Core Bot 子任务 task","calls":[],"subscribed":false}
+# O11 {"variant":"foreign","op":"follow","success":false,"error":"当前主会话无权操作该任务","calls":[],"subscribed":false}
+# O11 {"variant":"foreign","op":"advisor","success":false,"error":"未找到待审查的子任务 task","calls":[],"subscribed":false}
+# O11 {"variant":"foreign","op":"subscribe","success":false,"error":"","calls":[],"subscribed":false}
+# O11 {"variant":"foreign","op":"approve","success":false,"error":"回传到目标主机失败：Cannot read properties of undefined (reading 'getState')","calls":[],"subscribed":false}
+# O11 {"variant":"foreign","op":"archive","success":false,"error":"当前主会话无权操作该任务","calls":[],"subscribed":false}
+# O11 {"variant":"parent","op":"inspect","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"parent","op":"steps","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"parent","op":"handoff","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"parent","op":"follow","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"parent","op":"advisor","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"parent","op":"subscribe","success":false,"error":"","calls":[],"subscribed":false}
+# O11 {"variant":"parent","op":"approve","success":false,"error":"回传到目标主机失败：Cannot read properties of undefined (reading 'getState')","calls":[],"subscribed":false}
+# O11 {"variant":"parent","op":"archive","success":false,"error":"无法确认子会话归属，已停止操作","calls":[],"subscribed":false}
+# O11 {"variant":"archived","op":"inspect","success":false,"error":"子会话已归档","calls":[],"subscribed":false}
+# O11 {"variant":"archived","op":"steps","success":false,"error":"子会话已归档","calls":[],"subscribed":false}
+# O11 {"variant":"archived","op":"handoff","success":false,"error":"子会话已归档","calls":[],"subscribed":false}
+# O11 {"variant":"archived","op":"follow","success":false,"error":"子会话已归档","calls":[],"subscribed":false}
+# O11 {"variant":"archived","op":"advisor","success":false,"error":"子会话已归档","calls":[],"subscribed":false}
+# O11 {"variant":"archived","op":"subscribe","success":false,"error":"","calls":[],"subscribed":false}
+# O11 {"variant":"archived","op":"approve","success":false,"error":"回传到目标主机失败：Cannot read properties of undefined (reading 'getState')","calls":[],"subscribed":false}
+# O11 {"variant":"archived","op":"archive","success":false,"error":"子会话已归档","calls":[],"subscribed":false}
+# O11 {"variant":"host","op":"inspect","success":false,"error":"目标主机身份不符","calls":[],"subscribed":false}
+# O11 {"variant":"host","op":"steps","success":false,"error":"目标主机身份不符","calls":[],"subscribed":false}
+# O11 {"variant":"host","op":"handoff","success":false,"error":"目标主机身份不符","calls":[],"subscribed":false}
+# O11 {"variant":"host","op":"follow","success":false,"error":"目标主机身份不符","calls":[],"subscribed":false}
+# O11 {"variant":"host","op":"advisor","success":false,"error":"目标主机身份不符","calls":[],"subscribed":false}
+# O11 {"variant":"host","op":"subscribe","success":false,"error":"","calls":[],"subscribed":false}
+# O11 {"variant":"host","op":"approve","success":false,"error":"回传到目标主机失败：Cannot read properties of undefined (reading 'getState')","calls":[],"subscribed":false}
+# O11 {"variant":"host","op":"archive","success":false,"error":"目标主机身份不符","calls":[],"subscribed":false}
+# O11 {"variant":"V3","op":"inspect","success":false,"error":"执行权限已变化","calls":[],"subscribed":false}
+# O11 {"variant":"V3","op":"steps","success":false,"error":"未找到任务 task","calls":[],"subscribed":false}
+# O11 {"variant":"V3","op":"handoff","success":false,"error":"未找到可交接的本机 Core Bot 子任务 task","calls":[],"subscribed":false}
+# O11 {"variant":"V3","op":"follow","success":false,"error":"执行授权已变更","calls":[],"subscribed":false}
+# O11 {"variant":"V3","op":"advisor","success":false,"error":"未找到待审查的子任务 task","calls":[],"subscribed":false}
+# O11 {"variant":"V3","op":"subscribe","success":false,"error":"","calls":[],"subscribed":false}
+# O11 {"variant":"V3","op":"approve","success":false,"error":"回传到目标主机失败：该任务授权已变化","calls":[],"subscribed":false}
+# O11 {"variant":"V3","op":"archive","success":false,"error":"执行授权已变更","calls":[],"subscribed":false}
+# O11 {"variant":"valid","op":"inspect","success":true,"error":"","calls":["read"],"subscribed":false}
+# O11 {"variant":"valid","op":"steps","success":true,"error":"","calls":["step"],"subscribed":false}
+# O11 {"variant":"valid","op":"subscribe","success":true,"error":"","calls":[],"subscribed":true}
+# Subtest: O11 | manual
+not ok 1 - O11 | manual
+  ---
+  duration_ms: 13.75275
+  type: 'test'
+  location: '<isolated>/qa/matrix.mjs:123:84'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /is not a function|Cannot read/. Input:
+    
+    "回传到目标主机失败：Cannot read properties of undefined (reading 'getState')"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: "回传到目标主机失败：Cannot read properties of undefined (reading 'getState')"
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/matrix.mjs:154:163)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: O11 | foreign
+not ok 2 - O11 | foreign
+  ---
+  duration_ms: 6.889833
+  type: 'test'
+  location: '<isolated>/qa/matrix.mjs:123:84'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /is not a function|Cannot read/. Input:
+    
+    "回传到目标主机失败：Cannot read properties of undefined (reading 'getState')"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: "回传到目标主机失败：Cannot read properties of undefined (reading 'getState')"
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/matrix.mjs:154:163)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: O11 | parent
+not ok 3 - O11 | parent
+  ---
+  duration_ms: 8.259333
+  type: 'test'
+  location: '<isolated>/qa/matrix.mjs:123:84'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /is not a function|Cannot read/. Input:
+    
+    "回传到目标主机失败：Cannot read properties of undefined (reading 'getState')"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: "回传到目标主机失败：Cannot read properties of undefined (reading 'getState')"
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/matrix.mjs:154:163)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: O11 | archived
+not ok 4 - O11 | archived
+  ---
+  duration_ms: 5.007667
+  type: 'test'
+  location: '<isolated>/qa/matrix.mjs:123:84'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /is not a function|Cannot read/. Input:
+    
+    "回传到目标主机失败：Cannot read properties of undefined (reading 'getState')"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: "回传到目标主机失败：Cannot read properties of undefined (reading 'getState')"
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/matrix.mjs:154:163)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: O11 | host
+not ok 5 - O11 | host
+  ---
+  duration_ms: 7.475416
+  type: 'test'
+  location: '<isolated>/qa/matrix.mjs:123:84'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /is not a function|Cannot read/. Input:
+    
+    "回传到目标主机失败：Cannot read properties of undefined (reading 'getState')"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: "回传到目标主机失败：Cannot read properties of undefined (reading 'getState')"
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/matrix.mjs:154:163)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: O11 | V3
+ok 6 - O11 | V3
+  ---
+  duration_ms: 7.966667
+  type: 'test'
+  ...
+# Subtest: O11 | valid
+ok 7 - O11 | valid
+  ---
+  duration_ms: 4.849334
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 2
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 189.091041

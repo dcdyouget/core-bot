@@ -1,0 +1,185 @@
+{
+  "d": "W",
+  "id": "srv_F_2LjA89xLVt",
+  "tag": "beforeClean",
+  "at": "2026-12-26T16:04:37.875Z",
+  "script": "audit",
+  "digest": "af8458ea3e060005e2247ba6ad74de0b726ce450444eb54def35354fbef7d94b",
+  "terminal": "CB-live-beforeClean-W",
+  "data": {
+    "d": "W",
+    "id": "srv_F_2LjA89xLVt",
+    "mode": "check",
+    "at": "2026-12-26T16:04:27.468Z",
+    "ok": true,
+    "mark": "CBL96EBB68CW",
+    "origin": "http://127.0.0.1:6767",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "idMatched": true,
+    "path": "~\\PaseoPlugins\\CB-live-25c40410e4b8\\core-bot",
+    "loaded": true,
+    "runtime": 66,
+    "runtimeManifest": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+    "status": "running",
+    "links": [
+      {
+        "to": "M",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      },
+      {
+        "to": "A",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      }
+    ],
+    "before": {
+      "primary": true,
+      "provider": "codex/gpt-6.3-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 52,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "history": {
+      "known": 13,
+      "present": 13,
+      "unique": 13,
+      "replies": 13,
+      "orphaned": 0,
+      "extra": 0,
+      "rows": [
+        [
+          "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155816.489Z+0000_000153",
+          null,
+          [
+            "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155826.729Z+0000_000157"
+          ]
+        ],
+        [
+          "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155816.590Z+0000_000154",
+          null,
+          [
+            "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155823.795Z+0000_000156"
+          ]
+        ],
+        [
+          "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155816.691Z+0000_000155",
+          null,
+          [
+            "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155829.480Z+0000_000158"
+          ]
+        ],
+        [
+          "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155816.691Z+0001_000005",
+          "answered",
+          [
+            "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155817.852Z+0001_000008"
+          ]
+        ],
+        [
+          "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155816.691Z+0002_000006",
+          "answered",
+          [
+            "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155817.852Z+0002_000009"
+          ]
+        ],
+        [
+          "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155816.691Z+0003_000007",
+          "answered",
+          [
+            "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155817.852Z+0003_000010"
+          ]
+        ],
+        [
+          "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155817.609Z+0000_000007",
+          null,
+          [
+            "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155820.376Z+0000_000011"
+          ]
+        ],
+        [
+          "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155817.708Z+0000_000008",
+          null,
+          [
+            "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155819.904Z+0000_000010"
+          ]
+        ],
+        [
+          "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155817.852Z+0000_000009",
+          null,
+          [
+            "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T155821.797Z+0000_000012"
+          ]
+        ],
+        [
+          "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T160041.907Z+0000_000159",
+          null,
+          [
+            "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T160041.928Z+0000_000160"
+          ]
+        ],
+        [
+          "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T160041.928Z+0001_000011",
+          "answered",
+          [
+            "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T160056.079Z+0001_000012"
+          ]
+        ],
+        [
+          "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T160042.566Z+0000_000013",
+          null,
+          [
+            "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T160056.079Z+0000_000014"
+          ]
+        ],
+        [
+          "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T160311.763Z+0000_000013",
+          "answered",
+          [
+            "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T160311.809Z+0000_000014"
+          ]
+        ]
+      ]
+    },
+    "requests": 0,
+    "activeTasks": 0,
+    "approvals": 0,
+    "tracked": [
+      {
+        "id": "task_0f51d30b-b7ff-4c66-bea4-c1aebe94fe79",
+        "worker": "77e1997c-2197-40b0-b67c-1e8ae8cde1ff",
+        "run": "task_0f51d30b-b7ff-4c66-bea4-c1aebe94fe79",
+        "status": "completed"
+      }
+    ],
+    "monitor": 0,
+    "grants": 0,
+    "remaining": 0,
+    "directoryExists": true,
+    "projectExists": true,
+    "localWebStatus": 404,
+    "workerMatched": true,
+    "workerState": "idle",
+    "workerArchived": false,
+    "executionEvents": [
+      {
+        "turn": "codex-turn-0f7ea83c-cd6d-434e-8e8f-f2b4a05769f9-0",
+        "at": "2026-12-26T16:00:47.622Z",
+        "script": true,
+        "sentinel": true
+      }
+    ],
+    "end": "2026-12-26T16:04:28.078Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T16:04:41.791Z"
+}

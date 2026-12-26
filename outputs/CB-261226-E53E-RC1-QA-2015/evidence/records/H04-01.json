@@ -1,0 +1,40 @@
+{
+  "rid": "H04-01",
+  "code": "H04",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "设备内全局递增且重启不撞号",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "临时目录和可控时钟，两个会话共用一个设备。",
+  "action": "同毫秒交错写用户消息和答复。回拨模拟时钟，新消息本地持久化但尚未发布时中止，重启并写下一条，再并入另一设备的同刻消息。",
+  "expected": "每条新消息由 deviceId、timeId、deviceSeq 唯一定位。同机跨会话序号严格递增，逻辑时间不倒退。各端先按时间，再按设备和数值序号排序。",
+  "required": "重启前后身份记录、三元组与排序结果",
+  "basis": "V3-04",
+  "module": "历史与消息身份",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "跨会话同刻、回拨及发布前重启后设备序号 1 至 4 递增。双设备同刻按时间、设备、数值序号排序。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/cases01.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    300,
+    335
+  ],
+  "ts": "2026-12-26T12:22:25.262Z",
+  "ref": "evidence/records/H04-01.json",
+  "assigned": "历史与消息身份 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:25 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "临时目录和可控时钟，两个会话共用一个设备。 同毫秒交错写用户消息和答复。回拨模拟时钟，新消息本地持久化但尚未发布时中止，重启并写下一条，再并入另一设备的同刻消息。"
+}

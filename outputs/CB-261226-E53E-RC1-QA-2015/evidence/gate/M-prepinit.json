@@ -1,0 +1,197 @@
+{
+  "d": "M",
+  "id": "srv_OQcrMyraKYne",
+  "step": "init",
+  "at0": "2026-12-26T12:31:21.967Z",
+  "at": "2026-12-26T12:31:22.314Z",
+  "before": {
+    "at": "2026-12-26T12:31:21.966Z",
+    "peers": [
+      [
+        "W",
+        "online"
+      ],
+      [
+        "A",
+        "online"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 0,
+    "unavailable": [],
+    "settings": false,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 2
+  },
+  "projects": [
+    {
+      "path": "/private/tmp/CB-RC1-2015-M-P6SIKVmz/projects/qa-shop",
+      "id": "prj_78aede0e3758e46a"
+    },
+    {
+      "path": "/private/tmp/CB-RC1-2015-M-P6SIKVmz/projects/qa-blue",
+      "id": "prj_f3c64ed803a7a260"
+    },
+    {
+      "path": "/private/tmp/CB-RC1-2015-M-P6SIKVmz/projects/qa-green",
+      "id": "prj_210cb14c6a9a4cee"
+    },
+    {
+      "path": "/private/tmp/CB-RC1-2015-M-P6SIKVmz/projects/qa-four",
+      "id": "prj_adb5df3ae0c519d8"
+    }
+  ],
+  "opened": [
+    {
+      "folder": "/private/tmp/CB-RC1-2015-M-P6SIKVmz/projects/qa-shop",
+      "marker": "MINI-shop-RC1-2015",
+      "script": "550d76b58c87d5737e6a79c505899e74224ceef1fbf61e140c21c18fe27c1df2",
+      "sentinel": "23fa70312a0928fa1ff6c8f1d622927e5c5f28860c8e522282548c0609098d16",
+      "check": [
+        {
+          "host": "MINI-shop-RC1-2015",
+          "id": "CHECK",
+          "event": "START",
+          "at": "2026-12-26T12:31:21.994Z",
+          "pid": 89130
+        },
+        {
+          "host": "MINI-shop-RC1-2015",
+          "id": "CHECK",
+          "event": "END",
+          "at": "2026-12-26T12:31:21.998Z",
+          "pid": 89130
+        }
+      ],
+      "error": null
+    },
+    {
+      "folder": "/private/tmp/CB-RC1-2015-M-P6SIKVmz/projects/qa-blue",
+      "marker": "MINI-blue-RC1-2015",
+      "script": "550d76b58c87d5737e6a79c505899e74224ceef1fbf61e140c21c18fe27c1df2",
+      "sentinel": "6aad7f9ebba0f7436dd04847e45f9a4c961cd56b1db5c82945404c67531cb07e",
+      "check": [
+        {
+          "host": "MINI-blue-RC1-2015",
+          "id": "CHECK",
+          "event": "START",
+          "at": "2026-12-26T12:31:22.054Z",
+          "pid": 89140
+        },
+        {
+          "host": "MINI-blue-RC1-2015",
+          "id": "CHECK",
+          "event": "END",
+          "at": "2026-12-26T12:31:22.063Z",
+          "pid": 89140
+        }
+      ],
+      "error": null
+    },
+    {
+      "folder": "/private/tmp/CB-RC1-2015-M-P6SIKVmz/projects/qa-green",
+      "marker": "MINI-green-RC1-2015",
+      "script": "550d76b58c87d5737e6a79c505899e74224ceef1fbf61e140c21c18fe27c1df2",
+      "sentinel": "117fed5ab5da271d5d02e1358f02bf2dcf7ac90d37f7c02850bd2e7c60af9faa",
+      "check": [
+        {
+          "host": "MINI-green-RC1-2015",
+          "id": "CHECK",
+          "event": "START",
+          "at": "2026-12-26T12:31:22.139Z",
+          "pid": 89170
+        },
+        {
+          "host": "MINI-green-RC1-2015",
+          "id": "CHECK",
+          "event": "END",
+          "at": "2026-12-26T12:31:22.145Z",
+          "pid": 89170
+        }
+      ],
+      "error": null
+    },
+    {
+      "folder": "/private/tmp/CB-RC1-2015-M-P6SIKVmz/projects/qa-four",
+      "marker": "MINI-four-RC1-2015",
+      "script": "550d76b58c87d5737e6a79c505899e74224ceef1fbf61e140c21c18fe27c1df2",
+      "sentinel": "31ad08c459d6f89cd2fdc9a67673457fada4ec8a91559c57e875626ad08d1c85",
+      "check": [
+        {
+          "host": "MINI-four-RC1-2015",
+          "id": "CHECK",
+          "event": "START",
+          "at": "2026-12-26T12:31:22.231Z",
+          "pid": 89180
+        },
+        {
+          "host": "MINI-four-RC1-2015",
+          "id": "CHECK",
+          "event": "END",
+          "at": "2026-12-26T12:31:22.240Z",
+          "pid": 89180
+        }
+      ],
+      "error": null
+    }
+  ],
+  "after": {
+    "at": "2026-12-26T12:31:22.319Z",
+    "peers": [
+      [
+        "W",
+        "online"
+      ],
+      [
+        "A",
+        "online"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 4,
+    "unavailable": [],
+    "settings": false,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 2
+  }
+}

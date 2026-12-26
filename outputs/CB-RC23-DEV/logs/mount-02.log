@@ -1,0 +1,46 @@
+✔ RC2 no host composer, layout observer, hidden fallback, or send switch (1.181917ms)
+✔ RC2 actual RN input web clears synchronously, retains focus and freezes requests (66.243542ms)
+✔ RC2 actual RN input ios clears synchronously, retains focus and freezes requests (36.508417ms)
+✔ RC2 actual RN input android clears synchronously, retains focus and freezes requests (26.791ms)
+✔ RC2 UI tools are explicit and consumed on exactly one send (34.161041ms)
+✔ RC2 no project write still permits personal memory, review drafts are preserved before submission (21.544458ms)
+✔ RC2 memory lookup stays reachable, private revisions are never displayed (17.771833ms)
+✔ RC2.1 explicit peer-only model applies just to the unsent bubble, same ID even after ACK loss (0.34825ms)
+✔ RC2.1 confirm dictation independently, retain drafts on unsupported platforms or scoped sends (39.181667ms)
+✔ RC2.1 private ACK loss uses only a read by original ID and unknown drafts are recoverable (26.87325ms)
+✔ RC2.1 attachment refusal restores the real composer draft, never invokes ordinary send (17.65775ms)
+✔ RC2.1 remote model action from the rendered bubble keeps frozen destination and original key (31.265042ms)
+✔ UX04 visible quote conflict A to B preserves draft, same target sends once (16.361375ms)
+✔ UX04 visible quote conflict B to A preserves draft, same target sends once (14.732416ms)
+✔ UX04 wrapped RPC project refusal, newer draft true (21.102208ms)
+✔ UX04 wrapped RPC project refusal, newer draft false (22.025333ms)
+✔ UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings (15.815125ms)
+✔ Escape reaches a focused input in capture phase but leaves modal and composition keys alone (0.397542ms)
+✔ panel is opt-in, remembers width and expansion per host, and resets independently (0.103583ms)
+✔ composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone (0.218625ms)
+✔ RC2 binary paste is intercepted on the custom field without eating text paste (0.113041ms)
+✔ RC2.1 missing suffix and oversized normalized PNG refuse without replacing the draft (1.22ms)
+✔ CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project (127.203875ms)
+✔ CB-02 A05 | task snapshot refuses workspace conflict before timeline (74.933916ms)
+✔ CB-02 A05 | task snapshot refuses host conflict before timeline (53.179125ms)
+✔ CB-02 A05 | task snapshot refuses missing conflict before timeline (47.39225ms)
+✔ CB-02 A05 | task snapshot refuses same name conflict before timeline (47.240542ms)
+✔ CB-02 A05 | replica → message action → archived worker uses verified renamed project (40.129958ms)
+✔ CB-02 A05 | replica refuses workspace conflict before timeline (29.465333ms)
+✔ CB-02 A05 | replica refuses host conflict before timeline (33.589125ms)
+✔ CB-02 A05 | replica refuses missing conflict before timeline (26.869792ms)
+✔ CB-02 A05 | replica refuses same name conflict before timeline (26.062791ms)
+✔ CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name (32.494625ms)
+✔ CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck (24.309667ms)
+✔ CB-02 | message and authoritative snapshot cannot silently override one another (30.324708ms)
+✔ CB-02 | workspace changes during fetch discard the reply (27.315584ms)
+✔ CB-02 | archive agent changes workspace during fetch, no old body survives (27.524625ms)
+✔ CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID (31.328667ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 956.545125

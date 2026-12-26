@@ -1,0 +1,110 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:17:10.804Z",
+  "tag": "auditmodel",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:17:00.362Z",
+    "mode": "models",
+    "ok": true,
+    "status": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:17:00.367Z",
+      "peers": [
+        [
+          "M",
+          "online",
+          true,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ],
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ]
+      ],
+      "messages": 32,
+      "tasks": 1,
+      "approvals": 0,
+      "chat": true
+    },
+    "choices": [
+      "codex/gpt-6.3-astra",
+      "codex/gpt-6.2-sol",
+      "codex/gpt-6.2-astra",
+      "codex/gpt-6.1-terra",
+      "codex/gpt-6.1-sol",
+      "codex/gpt-6-astra",
+      "codex/gpt-6-sol",
+      "codex/gpt-6-luna",
+      "codex/gpt-5.6-sol",
+      "codex/gpt-5.6-terra",
+      "codex/gpt-5.6-luna",
+      "codex/gpt-5.5"
+    ],
+    "self": "codex/gpt-6.3-astra",
+    "pauses": [],
+    "live": [
+      [
+        "task_a9b6b226-9c1a-4644-8787-a869e921c075",
+        "running",
+        "cf253b7f-0a9f-4698-9290-93f41b1bf40c",
+        "请只运行 node qa-hold.mjs RC2S03MW 8 ，返回 HOST 与 MA"
+      ]
+    ],
+    "end": "2026-12-26T14:17:00.367Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:17:12.819Z"
+}

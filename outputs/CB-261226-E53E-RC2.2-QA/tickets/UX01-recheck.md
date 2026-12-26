@@ -1,0 +1,4 @@
+# UX01 · Windows 向 Mac mini 显式换模
+CB-261226-E53E-RC2.2-d251c03346c7，P1 体验项。首试 UX21WMS 与连发并行，截图 run/ui/W-ux22-4.jpg 的视口为连发气泡，未见模型按钮。脚本仅记录候选项存在和点击动作。两端全历史、搜索和任务均未找到该标记，当时双向在线，qa-shop 有控制授权。参见 run/logs/W-ux22.json、两端 uxOrigin、uxLookup、uxHosts 和 grantwm。不能证明首试成功，尚不能归责网络或插件。
+复验 UX22WMS 在 W 官方 Web 选同名目标 M / qa-shop，保持默认 gpt-6.3-astra。提交「请只运行 node qa-hold.mjs UX22WMS 12 ，返回 HOST 和 DONE-UX22WMS，范围限该测试目录。」。出现尚未派发提示，滚动选项到视口中央，点用 codex/gpt-6.2-sol 发送原文。界面右栏显示 M 的 qa-shop 运行 1 项，本机默认未变。W 请求键 1efeaa3e-b0a6-4f9c-bdc9-0bb8393956e3，消息 9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152308.388Z+0000_000033 与 M source 一致，任务 task_0eceb9c0-35ce-4733-ab2d-24985f5c3aad，轮次 task_0eceb9c0-35ce-4733-ab2d-24985f5c3aad，Worker 1fe3d6d9-0b8b-4ac5-abed-6ec211439e47，turn codex-turn-abaf01d4-6643-4cb3-80ca-ade69369cc9a-0。只见 M 单次建单，清理时取消。未取得选模前的持久化 ID、真实 START 或模型业务终答。
+建议前端验收以新增气泡 / 原文、同键和执行机单个 Worker 交叉验证；脚本 click 成功不可直接记派发。完整对账 run/checks/UX01.json。

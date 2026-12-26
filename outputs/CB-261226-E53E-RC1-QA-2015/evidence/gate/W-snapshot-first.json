@@ -1,0 +1,109 @@
+{
+  "d": "W",
+  "id": "srv_Yr01tZpbUj6d",
+  "at": "2026-12-26T12:30:57.883Z",
+  "snapshot": {
+    "at": "2026-12-26T12:30:57.878Z",
+    "peers": [
+      [
+        "M",
+        "online"
+      ],
+      [
+        "A",
+        "online"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "4d05c8aa-d395-423b-a32f-68b503fdd728",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 0,
+    "unavailable": [],
+    "settings": false,
+    "memory": [
+      [
+        "M",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 1
+  },
+  "sessions": [],
+  "current": {
+    "provider": "codex/gpt-6.2-sol",
+    "bot": "4d05c8aa-d395-423b-a32f-68b503fdd728",
+    "workspace": "wks_7c33d913b952a8c7",
+    "status": "idle",
+    "init": null,
+    "working": false,
+    "readOnly": false,
+    "localProjects": [],
+    "available": [],
+    "memory": [
+      {
+        "serverId": "srv_OQcrMyraKYne",
+        "lastExchange": "2026-12-26T12:30:56.643Z"
+      },
+      {
+        "serverId": "srv_oj9wenQO_lYT",
+        "lastExchange": "2026-12-26T12:30:57.245Z"
+      }
+    ],
+    "permissions": ""
+  },
+  "messages": [
+    {
+      "id": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T123000.992Z+0000_000001",
+      "messageId": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T123000.992Z+0000_000001",
+      "role": "user",
+      "text": "原样回复 LOCAL-M-CB-RC1-2015",
+      "createdAt": "2026-12-26T12:30:00.992Z",
+      "identity": {
+        "deviceId": "dee64ca9-4fd6-44d3-a608-a2b38c664a48",
+        "timeId": "20261226T123000.992Z+0000",
+        "deviceSeq": 1
+      }
+    }
+  ],
+  "tasks": [],
+  "logCounts": 6,
+  "errors": [],
+  "files": {
+    "daemon": {
+      "M": 10,
+      "A": 11
+    },
+    "files": {
+      "M": {
+        "poll": 169,
+        "added": 1,
+        "identical": 53,
+        "conflict": 0,
+        "first": 1798288052906,
+        "last": 1798288255501
+      },
+      "A": {
+        "poll": 168,
+        "added": 0,
+        "identical": 0,
+        "conflict": 0,
+        "first": 1798288052954,
+        "last": 1798288255527
+      }
+    },
+    "at": 1798288052863
+  }
+}

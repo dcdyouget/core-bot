@@ -1,0 +1,139 @@
+{
+  "id": "srv_BRhrIlCdyIQs",
+  "port": 18972,
+  "scope": "offline synthetic loopback",
+  "tag": "files3",
+  "build": "CB-261226-E53E-RC2.1-6df05f15992e",
+  "start": "2026-12-26T15:10:39.628Z",
+  "steps": [
+    {
+      "at": "2026-12-26T15:10:44.227Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T15:10:46.168Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T15:10:46.442Z",
+      "type": "click",
+      "s": "添加本机问答附件"
+    },
+    {
+      "at": "2026-12-26T15:10:47.522Z",
+      "type": "submit",
+      "k": "QASLOW_94",
+      "name": "test.txt"
+    },
+    {
+      "at": "2026-12-26T15:10:54.529Z",
+      "type": "cutQA",
+      "socks": 2,
+      "prior": 8,
+      "before": 9
+    },
+    {
+      "at": "2026-12-26T15:11:06.593Z",
+      "type": "lost",
+      "n": 90,
+      "historyHits": 0,
+      "tasks": 13,
+      "answer": [
+        "SYNTH-QASHORT_64-18",
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QAFAST_32-7",
+        "SYNTH-QASLOW_31-8",
+        "SYNTH-QAFOLLOW_33-9",
+        "SYNTH-QAWEAK_42-10"
+      ],
+      "draft": "",
+      "receipt": true
+    },
+    {
+      "at": "2026-12-26T15:11:17.048Z",
+      "type": "restored",
+      "n": 90,
+      "historyHits": 0,
+      "tasks": 13,
+      "answer": [
+        "SYNTH-QASHORT_64-18",
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QAFAST_32-7",
+        "SYNTH-QASLOW_31-8",
+        "SYNTH-QAFOLLOW_33-9",
+        "SYNTH-QAWEAK_42-10"
+      ],
+      "draft": "",
+      "receipt": true
+    },
+    {
+      "at": "2026-12-26T15:11:17.059Z",
+      "type": "click",
+      "s": "只查回执"
+    },
+    {
+      "at": "2026-12-26T15:11:21.192Z",
+      "type": "receipt",
+      "n": 90,
+      "historyHits": 0,
+      "tasks": 13,
+      "answer": [
+        "SYNTH-QASHORT_64-18",
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QAFAST_32-7",
+        "SYNTH-QASLOW_31-8",
+        "SYNTH-QAFOLLOW_33-9",
+        "SYNTH-QAWEAK_42-10"
+      ],
+      "draft": "",
+      "receipt": true
+    },
+    {
+      "at": "2026-12-26T15:11:24.389Z",
+      "type": "reload"
+    },
+    {
+      "at": "2026-12-26T15:11:24.641Z",
+      "type": "reopened",
+      "n": 90,
+      "historyHits": 0,
+      "tasks": 13,
+      "answer": [
+        "SYNTH-QASHORT_64-18",
+        "SYNTH-QACAPNEXT_12-16",
+        "SYNTH-QAFAST_32-7",
+        "SYNTH-QASLOW_31-8",
+        "SYNTH-QAFOLLOW_33-9",
+        "SYNTH-QAWEAK_42-10"
+      ],
+      "draft": "",
+      "receipt": false
+    },
+    {
+      "at": "2026-12-26T15:11:24.643Z",
+      "type": "postflight",
+      "logsAvailable": true,
+      "logHits": [],
+      "historyN": 90,
+      "starts": 5
+    }
+  ],
+  "screens": [
+    "open",
+    "previewQASLOW_94",
+    "lost",
+    "restored",
+    "receipt",
+    "reopened"
+  ],
+  "first": {
+    "agent": "47209042-409e-444c-ac7f-a37582f1cb33",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 90,
+    "projects": 4
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T15:11:24.643Z"
+}

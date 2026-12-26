@@ -1,0 +1,153 @@
+{
+  "d": "M",
+  "tag": "obs21",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:10:06.522Z",
+    "mode": "observe21",
+    "ok": true,
+    "local": [
+      [
+        "task_698e87cc-b3c5-4316-a6bc-2025fc399ecf",
+        "running",
+        "core-bot-a423c18d-4675-4abf-853b-dd9a8d471fcb",
+        "standard",
+        "5862daab-3052-4e20-9dc4-c5a871dabbcc",
+        "origin",
+        "运行 node qa-hold.mjs QADC04AM 120，结束后原样回复"
+      ],
+      [
+        "task_ebe1d612-26f2-40e9-9656-3fcd4b75f056",
+        "canceled",
+        "core-bot-a423c18d-4675-4abf-853b-dd9a8d471fcb",
+        "standard",
+        "a14431c9-fc95-47b7-8ac2-1cedd9ca74a6",
+        "origin",
+        "运行 node qa-hold.mjs QADC03AM 120，结束后原样回复"
+      ],
+      [
+        "task_52829ef0-1e04-4e68-8894-f24558a84be9",
+        "canceled",
+        "core-bot-a423c18d-4675-4abf-853b-dd9a8d471fcb",
+        "standard",
+        "b3dc6a74-d840-4759-a229-6edb6bc6f9e6",
+        "executor",
+        "运行 node qa-hold.mjs QADC02AM 120，结束后原样回复"
+      ],
+      [
+        "task_9fe7290b-d777-4758-a4bd-a5cdc3ef06cd",
+        "canceled",
+        "core-bot-a423c18d-4675-4abf-853b-dd9a8d471fcb",
+        "standard",
+        "26d19019-cd25-46f8-a52b-e0fe1b4cdfdc",
+        "executor",
+        "运行 node qa-hold.mjs QADC01AM 120，结束后原样回复"
+      ]
+    ],
+    "totals": [
+      34,
+      34
+    ],
+    "state": {
+      "self": "srv__fcE_WBan4tg",
+      "at": "2026-12-26T15:10:06.531Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_6f39d66fa053d74f",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_e8bdfb270a5b658d",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_6f5960b3fae03170",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_d833fbc6bccd8721",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 56,
+      "approvals": 0,
+      "chat": false
+    },
+    "observed": [
+      [
+        "task_698e87cc-b3c5-4316-a6bc-2025fc399ecf",
+        null,
+        null,
+        null,
+        null,
+        "prj_d833fbc6bccd8721"
+      ],
+      [
+        "acf9345e-e1f1-4efc-9461-ac5cd6149ce9",
+        null,
+        null,
+        null,
+        null,
+        "prj_3b85ac4ca5d8b154"
+      ]
+    ],
+    "buttons": [
+      "sessions",
+      "decisions",
+      "recoveries",
+      "primary",
+      "questions"
+    ],
+    "count": 0,
+    "recheck": {
+      "error": "Request failed: 仅可操作本机任务 requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "end": "2026-12-26T15:10:06.533Z"
+  }
+}

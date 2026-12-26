@@ -1,0 +1,54 @@
+const dat=join(parent,'qa-tools','loop21.root');
+const owner='CB-261226-E53E-RC2.1-QA';
+assert.equal(read(join(parent,'.qa-marker')),owner+'\n'+device);assert(['W','A'].includes(device));
+const write=(f,x)=>fs.writeFileSync(f,x,{flag:'wx',mode:0o600});
+if(mode==='init'){
+ assert(!fs.existsSync(dat));assert.equal(disk(join(parent,'candidate.zip')),'a2b647da3731e81f51ca7212d5e91aa536a5ac3e7d4db1aa06cc8b1ac2f824cf');
+ const available=port=>new Promise((res,rej)=>{let s=net.createServer();s.once('error',rej);s.listen(port,'127.0.0.1',()=>s.close(res))});
+ await available(port);await available(18975);
+ fs.mkdirSync(root,{mode:0o700});assert.equal(fs.realpathSync(root),root);
+ for(let f of [tools,ph,ch,tmp,cwd,projects])fs.mkdirSync(f,{recursive:true,mode:0o700});
+ write(dat,root);write(join(root,'.qa-marker'),owner+'\n'+device+'\n');write(join(root,'synthetic-only'),'loop21'+device);
+ fs.copyFileSync(join(parent,'candidate.zip'),join(root,'candidate.zip'),fs.constants.COPYFILE_EXCL);
+ write(join(ph,'config.json'),JSON.stringify({version:1,pluginsEnabled:true,features:{webUi:{enabled:true}},daemon:{listen:addr,relay:{enabled:false}}}));
+ write(join(ch,'config.toml'),'cli_auth_credentials_store="file"\nopenai_base_url="http://127.0.0.1:18975/v1"\n');
+ write(join(ch,'auth.json'),JSON.stringify({OPENAI_API_KEY:'synthetic-loopback-only'}));
+}
+assert.equal(fs.realpathSync(root),root);assert.equal(read(dat),root);assert.equal(read(join(root,'synthetic-only')),'loop21'+device);assert.equal(json(join(ph,'config.json')).daemon.listen,addr);
+assert.equal(exec(process.execPath,['-p','require("os").homedir()']).text,home);
+const cli=lookup('paseo');
+if(mode==='init'||mode==='boot'){
+ let go=exec(cli,['--home',ph,'daemon','start','--timeout','20'],cwd,31000);
+ return {at:out.at,device,port,rc:go.rc,code:go.code,root,id:fs.existsSync(join(ph,'server-id'))?read(join(ph,'server-id')):null,ok:go.rc===0}
+}
+let code=read(join(ph,'server-id'));assert(code!==mainId&&code===params[0]);
+if(mode==='standby'){
+ const v=exec(cli,['--home',ph,'daemon','stop','--timeout','15','--json'],cwd,24000);
+ return {ok:v.rc===0,device,port,code:v.code,rc:v.rc,id:code,at:out.at}
+}
+if(mode==='load'){
+ return await require(join(parent,'qa-tools','wa-install.cjs'))({root,d:device,id:code,args:['install',parent]})
+}
+const pkg=join(root,'core-bot');
+const {DaemonClient}=await import(require('url').pathToFileURL(join(pkg,'node_modules/@getpaseo/client/dist/daemon-client.js')).href);
+const client=new DaemonClient({url:'ws://'+addr+'/ws',clientId:crypto.randomUUID(),clientType:'cli',capabilities:{projectless_workspaces:true},connectTimeoutMs:5500,reconnect:{enabled:false}});
+let child;
+try{
+ await client.connect();assert.equal((await client.listHosts()).self.serverId,code);assert.equal((await client.listHosts()).hosts.length,0);
+ const plugin=(await client.listPlugins()).find(x=>x.id==='core-bot');assert(plugin.status==='running'&&fs.realpathSync(plugin.path)===pkg);
+ const boot=()=>client.invokePluginRpc('core-bot','core-bot.bootstrap',{ensureBot:false});
+ const report={device,port,id:code,root,at:out.at,mode,ok:false};
+ const ev=join(root,'events-18975.jsonl');
+ if(['greet','ten'].includes(mode)){
+ const server=join(parent,'qa-tools','sse.cjs');child=cp.spawn(process.execPath,[server,root,'18975'],{env,cwd:root,windowsHide:true,stdio:['ignore','pipe','ignore']});
+ await new Promise((res,rej)=>{let timer=setTimeout(()=>rej(Error('SSE timeout')),5000);child.once('exit',()=>rej(Error('listener exited')));child.stdout.once('data',x=>{clearTimeout(timer);assert(x.toString().includes('Synthetic-only'));res()})});
+ const web=await require(join(parent,'qa-tools','wa-web.cjs'))({root,d:device,id:code,args:[mode]});
+ report.browser=web.browser;report.actions=web.actions;report.screens=web.screens;report.quote=web.quote;report.stop=web.stop;report.webOK=web.ok;report.visible=web.reopened?.slice(-172);report.error=web.error;
+ }
+ const x=await boot();report.summary=[x.messages.length,x.tasks.length,x.botAgentId];
+ report.records=x.messages.filter(v=>v.role==='user'&&(mode!=='ten'||v.text.startsWith('QACAP')||v.text==='停止')).map(v=>[v.id,v.text.slice(0,26),v.createdAt,v.delivery,v.replyToMessageId,x.messages.filter(z=>z.replyToMessageId===v.id&&z.role==='bot').map(z=>[z.id,z.text.slice(0,54),z.createdAt])]);
+ report.events=fs.existsSync(ev)?read(ev).split('\n').map(x=>JSON.parse(x)).filter(x=>mode!=='ten'||x.marker.startsWith('QACAP')).map(a=>[a.time,a.marker,a.event,a.active,a.nTools]):[];
+ report.ok=report.webOK!==false;
+ return report
+}finally{if(child)child.kill();await client.close()}
+}

@@ -1,0 +1,56 @@
+✖ RC2.1 private ACK loss uses only a read by original ID and unknown drafts are recoverable (62.212333ms)
+✖ RC2.1 busy binding before stop says not submitted, no delayed cancellation (171.056208ms)
+✔ B02 upgrade reads a legacy-only misfiled RC2 plan without adopting or rewriting it (171.1825ms)
+✖ RC2.1 peer busy before stop is distinct from an unknown ACK (117.986209ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 377.811334
+
+✖ failing tests:
+
+test at tests/rc2-composer.test.mjs:267:1
+✖ RC2.1 private ACK loss uses only a read by original ID and unknown drafts are recoverable (62.212333ms)
+  TypeError: Cannot read properties of undefined (reading 'props')
+      at Object.press (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-composer.test.mjs:95:7)
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-composer.test.mjs:280:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/rc2-inbox.test.mjs:814:1
+✖ RC2.1 busy binding before stop says not submitted, no delayed cancellation (171.056208ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /未提交停止.*稍后重试/. Input:
+  
+  '尚未确认本轮是否停止，请核对原任务进度。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:827:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '尚未确认本轮是否停止，请核对原任务进度。',
+    expected: /未提交停止.*稍后重试/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/v3-execution.test.mjs:836:1
+✖ RC2.1 peer busy before stop is distinct from an unknown ACK (117.986209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'unknown' !== 'busy'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/v3-execution.test.mjs:845:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unknown',
+    expected: 'busy',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

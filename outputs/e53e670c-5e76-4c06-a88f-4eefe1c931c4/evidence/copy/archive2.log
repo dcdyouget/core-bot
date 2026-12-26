@@ -1,0 +1,74 @@
+TAP version 13
+# A05 {"remote":false,"snapshot":"905f5bd82163a84672234abb7b5d08fd6fcc326f63d0151f8a3ce1069e3a0ab3","outcomes":[{"key":"control","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","main","mini",false,"2026-12-26T07:17:43Z"],"delta":1,"answer":true,"showsBlue":false,"input":false},{"key":"parent","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","wrong","mini",false,"2026-12-26T07:17:43Z"],"delta":0,"answer":false,"showsBlue":false,"input":false,"error":"无法确认子会话归属"},{"key":"origin","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","main","wrong",false,"2026-12-26T07:17:43Z"],"delta":0,"answer":false,"showsBlue":false,"input":false,"error":"无法确认子会话归属"},{"key":"worker","queryKey":["core-bot","mini","worker","wrong","shared","task","core-bot-main","main","mini",false,null],"delta":0,"answer":false,"showsBlue":false,"input":false,"error":"无法确认子会话归属"},{"key":"workspace","queryKey":["core-bot","mini","worker","child","wrong","task","core-bot-main","main","mini",false,"2026-12-26T07:17:43Z"],"delta":0,"answer":false,"showsBlue":false,"input":false,"error":"无法确认子会话归属"},{"key":"projectId","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","main","mini",false,"2026-12-26T07:17:43Z"],"delta":1,"answer":true,"showsBlue":false,"input":false},{"key":"projectName","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","main","mini",false,"2026-12-26T07:17:43Z"],"delta":1,"answer":true,"showsBlue":true,"input":false},{"key":"project","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","main","mini",false,"2026-12-26T07:17:43Z"],"delta":1,"answer":true,"showsBlue":true,"input":false}],"wake":0}
+# Subtest: A05 | saved worker link vs actual project, remote=false
+not ok 1 - A05 | saved worker link vs actual project, remote=false
+  ---
+  duration_ms: 11.645208
+  type: 'test'
+  location: '<isolated>/qa/archive2.mjs:58:34'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'projectId',
+    +   'projectName',
+    +   'project'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'projectId'
+    1: 'projectName'
+    2: 'project'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/archive2.mjs:78:99)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# A05 {"remote":true,"snapshot":"905f5bd82163a84672234abb7b5d08fd6fcc326f63d0151f8a3ce1069e3a0ab3","outcomes":[{"key":"control","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","main","mini",true,"2026-12-26T07:17:43Z"],"delta":1,"answer":true,"showsBlue":false,"input":false},{"key":"parent","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","wrong","mini",true,"2026-12-26T07:17:43Z"],"delta":0,"answer":false,"showsBlue":false,"input":false,"error":"无法确认子会话归属"},{"key":"origin","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","main","wrong",true,"2026-12-26T07:17:43Z"],"delta":0,"answer":false,"showsBlue":false,"input":false,"error":"无法确认子会话归属"},{"key":"worker","queryKey":["core-bot","mini","worker","wrong","shared","task","core-bot-main","main","mini",true,null],"delta":0,"answer":false,"showsBlue":false,"input":false,"error":"无法确认子会话归属"},{"key":"workspace","queryKey":["core-bot","mini","worker","child","wrong","task","core-bot-main","main","mini",true,"2026-12-26T07:17:43Z"],"delta":0,"answer":false,"showsBlue":false,"input":false,"error":"无法确认子会话归属"},{"key":"projectId","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","main","mini",true,"2026-12-26T07:17:43Z"],"delta":1,"answer":true,"showsBlue":false,"input":false},{"key":"projectName","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","main","mini",true,"2026-12-26T07:17:43Z"],"delta":1,"answer":true,"showsBlue":true,"input":false},{"key":"project","queryKey":["core-bot","mini","worker","child","shared","task","core-bot-main","main","mini",true,"2026-12-26T07:17:43Z"],"delta":1,"answer":true,"showsBlue":true,"input":false}],"wake":0}
+# Subtest: A05 | saved worker link vs actual project, remote=true
+not ok 2 - A05 | saved worker link vs actual project, remote=true
+  ---
+  duration_ms: 3.592333
+  type: 'test'
+  location: '<isolated>/qa/archive2.mjs:58:34'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'projectId',
+    +   'projectName',
+    +   'project'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'projectId'
+    1: 'projectName'
+    2: 'project'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/archive2.mjs:78:99)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 210.07725

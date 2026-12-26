@@ -1,0 +1,171 @@
+{
+  "d": "A",
+  "id": "srv_JTc5OrjKLTwQ",
+  "tag": "worker",
+  "at": "2026-12-26T16:00:41.780Z",
+  "script": "worker",
+  "digest": "18580fea6c0740a7a042d98e263dbc9b15a23c8a33cf198b82a9f91ab5a5333b",
+  "terminal": "CB-live-worker-A",
+  "data": {
+    "d": "A",
+    "id": "srv_JTc5OrjKLTwQ",
+    "mode": "run",
+    "at": "2026-12-26T16:00:42.376Z",
+    "ok": true,
+    "mark": "CBL96EBB68CA",
+    "origin": "http://127.0.0.1:6767",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "idMatched": true,
+    "path": "~/PaseoPlugins/CB-live-25c40410e4b8/core-bot",
+    "loaded": true,
+    "runtime": 66,
+    "runtimeManifest": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+    "status": "running",
+    "links": [
+      {
+        "to": "W",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      },
+      {
+        "to": "M",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      }
+    ],
+    "before": {
+      "primary": true,
+      "provider": "codex/gpt-6-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 46,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "project": "prj_ee12653fb479c76f",
+    "pre": "18a51292f8ccca9a0945d73a0c92de8dcb70169251a67cc5c7d92fbd85a57beb",
+    "providerType": "qualified",
+    "requestModel": "codex/gpt-6-astra",
+    "state": {
+      "primary": true,
+      "provider": "codex/gpt-6-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 46,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "mainCodex": true,
+    "restrictedMode": "auto",
+    "trial": {
+      "marker": "CBL96EBB68CA",
+      "at": "2026-12-26T16:00:42.564Z",
+      "clientMessageId": "b60e43b2-8f5a-409a-b025-d0477ed932d9",
+      "input": "【CB实测】CBL96EBB68CA 仅在本次空白测试项目执行一次 node cb-live.cjs。只回复它输出的一行。禁止委派、写入、联网、使用 MCP 或查看其他文件。",
+      "provider": "codex/gpt-6-astra",
+      "mode": "auto",
+      "messageId": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T160042.566Z+0000_000013",
+      "accepted": "2026-12-26T16:00:42.579Z"
+    },
+    "samples": [
+      {
+        "at": "2026-12-26T16:00:42.945Z",
+        "key": "processing/0/5a8f02b5-c1ed-4786-9f7c-d0be6b905e1a//running/0/0"
+      },
+      {
+        "at": "2026-12-26T16:00:43.677Z",
+        "key": "processing/0/5a8f02b5-c1ed-4786-9f7c-d0be6b905e1a//running/1/0"
+      },
+      {
+        "at": "2026-12-26T16:00:56.499Z",
+        "key": "answered/1/5a8f02b5-c1ed-4786-9f7c-d0be6b905e1a//completed/0/0"
+      }
+    ],
+    "final": {
+      "at": "2026-12-26T16:00:57.061Z",
+      "q": {
+        "userCount": 1,
+        "state": "answered",
+        "at": "2026-12-26T16:00:42.566Z",
+        "task": "task_baf47cc0-270d-4561-a852-e40389860486",
+        "replyCount": 1,
+        "replies": [
+          {
+            "id": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T160056.079Z+0000_000014",
+            "reply": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T160042.566Z+0000_000013",
+            "at": "2026-12-26T16:00:56.079Z",
+            "hasMarker": true,
+            "hasSentinel": true,
+            "exact": true,
+            "category": "sentinel"
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "task": "task_baf47cc0-270d-4561-a852-e40389860486",
+          "run": "task_baf47cc0-270d-4561-a852-e40389860486",
+          "source": "a3716665-bc07-4c40-a2ad-0abae225e1c2_20261226T160042.566Z+0000_000013",
+          "origin": "srv_JTc5OrjKLTwQ",
+          "target": "srv_JTc5OrjKLTwQ",
+          "project": "prj_ee12653fb479c76f",
+          "job": "baf47cc0-270d-4561-a852-e40389860486",
+          "worker": "5a8f02b5-c1ed-4786-9f7c-d0be6b905e1a",
+          "status": "completed",
+          "workerState": "idle",
+          "created": "2026-12-26T16:00:42.581Z",
+          "updated": "2026-12-26T16:00:56.095Z",
+          "agentVerified": true,
+          "matchDir": true,
+          "restricted": true,
+          "events": [
+            [
+              "2026-12-26T16:00:49.067Z",
+              "codex-turn-e5d445af-5ead-4dec-8478-6d0af31e51a6-0",
+              "tool_call",
+              "agent_message"
+            ],
+            [
+              "2026-12-26T16:00:53.433Z",
+              "codex-turn-e5d445af-5ead-4dec-8478-6d0af31e51a6-0",
+              "assistant_message",
+              null
+            ],
+            [
+              "2026-12-26T16:00:53.700Z",
+              "codex-turn-e5d445af-5ead-4dec-8478-6d0af31e51a6-0",
+              "tool_call",
+              "shell"
+            ],
+            [
+              "2026-12-26T16:00:56.021Z",
+              "codex-turn-e5d445af-5ead-4dec-8478-6d0af31e51a6-0",
+              "assistant_message",
+              null
+            ]
+          ],
+          "scriptTool": 2,
+          "toolSentinel": true
+        }
+      ],
+      "visible": 0,
+      "pending": 0
+    },
+    "post": "18a51292f8ccca9a0945d73a0c92de8dcb70169251a67cc5c7d92fbd85a57beb",
+    "end": "2026-12-26T16:00:57.074Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T16:00:57.261Z"
+}

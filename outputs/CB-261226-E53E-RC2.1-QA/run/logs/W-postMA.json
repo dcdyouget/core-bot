@@ -1,0 +1,139 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:11:51.519Z",
+  "tag": "postMA",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_J_3ogSqrrCTB",
+    "at": "2026-12-26T15:11:40.743Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv_J_3ogSqrrCTB",
+      "at": "2026-12-26T15:11:40.755Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "38b6ba24-81d4-4272-a3ea-5f4dd6ccf962",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_03f691160092d973",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_b58432ba3828fc3a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e47f195a078e3489",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_186e4281c79cb549",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 42,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [],
+    "search": [],
+    "messages": [
+      [
+        "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T151020.199Z+0000_000215",
+        "RCFORESTW 离线短句",
+        null,
+        "2026-12-26T15:10:20.199Z"
+      ],
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151030.882Z+0000_000267",
+        "RCFORESTM 离线短句",
+        null,
+        "2026-12-26T15:10:30.882Z"
+      ],
+      [
+        "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151031.131Z+0000_000216",
+        "RCFORESTA 离线短句",
+        null,
+        "2026-12-26T15:10:31.131Z"
+      ]
+    ],
+    "noDups": true,
+    "metrics": {
+      "pid": 44592,
+      "at": 1798297899889,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "M": 4,
+          "A-in": 5
+        },
+        "files": {
+          "A": {
+            "poll": 30,
+            "added": 355,
+            "identical": 9922,
+            "conflict": 0,
+            "first": 1798297826954,
+            "last": 1798297862634
+          },
+          "M": {
+            "poll": 38,
+            "added": 430,
+            "identical": 15344,
+            "conflict": 0,
+            "first": 1798297827614,
+            "last": 1798297884934
+          }
+        },
+        "at": 1798297124552
+      }
+    },
+    "published": {
+      "WM": [
+        360,
+        "b12ab70fa0e070caef3b1ceac282f938e55de6fc6c511db65b8633456aaf8e66"
+      ],
+      "MW": [
+        430,
+        "d7c4614ab0fffdbc0ba166117773698b71e4cff0eaa6b2e0dd2b34ea0da66cf4"
+      ],
+      "WA": [
+        360,
+        "dc85caff935accfcecea90a9e5999f1d25813427fb1f8f9de25b3e7a3c3d9265"
+      ],
+      "AW": [
+        355,
+        "286cb81cf3985ad1549a9c74840d5e14a60de79bffd2409eb41e74f730f60746"
+      ]
+    },
+    "end": "2026-12-26T15:11:40.903Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:11:53.718Z"
+}

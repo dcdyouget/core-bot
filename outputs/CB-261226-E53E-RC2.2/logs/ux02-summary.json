@@ -1,0 +1,116 @@
+{
+  "before": [
+    {
+      "fault": "read-offline",
+      "reads": 20,
+      "receipts": 0,
+      "cycles": 1,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    },
+    {
+      "fault": "receipt-lost",
+      "reads": 20,
+      "receipts": 20,
+      "cycles": 1,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    },
+    {
+      "fault": "receipt-offline",
+      "reads": 20,
+      "receipts": 20,
+      "cycles": 1,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    },
+    {
+      "fault": "reconnect",
+      "reads": 20,
+      "receipts": 0,
+      "cycles": 1,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    }
+  ],
+  "after": [
+    {
+      "fault": "read-offline",
+      "reads": 8,
+      "receipts": 0,
+      "cycles": 3,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    },
+    {
+      "fault": "receipt-lost",
+      "reads": 8,
+      "receipts": 8,
+      "cycles": 3,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    },
+    {
+      "fault": "receipt-offline",
+      "reads": 8,
+      "receipts": 8,
+      "cycles": 3,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    },
+    {
+      "fault": "reconnect",
+      "reads": 8,
+      "receipts": 0,
+      "cycles": 1,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    }
+  ],
+  "unpacked": [
+    {
+      "fault": "read-offline",
+      "reads": 8,
+      "receipts": 0,
+      "cycles": 3,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    },
+    {
+      "fault": "receipt-lost",
+      "reads": 8,
+      "receipts": 8,
+      "cycles": 3,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    },
+    {
+      "fault": "receipt-offline",
+      "reads": 8,
+      "receipts": 8,
+      "cycles": 3,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    },
+    {
+      "fault": "reconnect",
+      "reads": 8,
+      "receipts": 0,
+      "cycles": 1,
+      "starts": 2,
+      "finals": 1,
+      "other": 1
+    }
+  ]
+}

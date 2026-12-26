@@ -1,0 +1,83 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:24:06.775Z",
+  "tag": "noAccess",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:24:07.085Z",
+    "mode": "boundary",
+    "ok": true,
+    "a": [
+      {
+        "at": "2026-12-26T14:24:07.094Z",
+        "text": "请只运行 node qa-hold.mjs RC2BADACCESS 3 ，返回 HOST 与 MARKER 和 DONE-RC2BADACCESS，范围限该测试目录。",
+        "uuid": "959c1774-45a7-413c-8add-5fa6af15b01e",
+        "error": "Request failed: 所选目标已不可用，请刷新并重新选择 requestType=plugin.rpc.invoke.request code=handler_error"
+      },
+      {
+        "at": "2026-12-26T14:24:07.095Z",
+        "text": "请只运行 node qa-hold.mjs RC2BADACCESS 3 ，返回 HOST 与 MARKER 和 DONE-RC2BADACCESS，范围限该测试目录。",
+        "uuid": "bca396b7-40c3-4d71-b0d9-0bf539f4fe8f",
+        "error": "Request failed: 所选目标已不可用，请刷新并重新选择 requestType=plugin.rpc.invoke.request code=handler_error"
+      },
+      {
+        "at": "2026-12-26T14:24:07.096Z",
+        "text": "请只运行 node qa-hold.mjs RC2BADACCESS 3 ，返回 HOST 与 MARKER 和 DONE-RC2BADACCESS，范围限该测试目录。",
+        "uuid": "7618c10f-67bc-4c3e-937c-568beb0317df",
+        "error": "Request failed: 请取消引用并确认本次工具权限 requestType=plugin.rpc.invoke.request code=handler_error"
+      },
+      {
+        "at": "2026-12-26T14:24:07.097Z",
+        "text": "请只运行 node qa-hold.mjs RC2BADACCESS 3 ，返回 HOST 与 MARKER 和 DONE-RC2BADACCESS，范围限该测试目录。",
+        "uuid": "68c36f6b-e1ce-4684-825c-d5d22a496638",
+        "error": "Request failed: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"chat\",\n      \"auto\",\n      \"auto-review\"\n    ],\n    \"path\": [\n      \"mode\"\n    ],\n    \"message\": \"Invalid option: expected one of \\\"chat\\\"|\\\"auto\\\"|\\\"auto-review\\\"\"\n  }\n] requestType=plugin.rpc.invoke.request code=handler_error"
+      },
+      {
+        "at": "2026-12-26T14:24:07.099Z",
+        "text": "请只运行 node qa-hold.mjs RC2BADACCESS 3 ，返回 HOST 与 MARKER 和 DONE-RC2BADACCESS，范围限该测试目录。",
+        "uuid": "031fd542-e358-45bb-ab4e-3b19cab43fbe",
+        "error": "Request failed: 请取消引用并确认本次工具权限 requestType=plugin.rpc.invoke.request code=handler_error"
+      },
+      {
+        "at": "2026-12-26T14:24:07.099Z",
+        "text": "请只运行 node qa-hold.mjs RC2BADACCESS 3 ，返回 HOST 与 MARKER 和 DONE-RC2BADACCESS，范围限该测试目录。",
+        "uuid": "4f28e5f0-50fe-470e-a822-e75cd99dd550",
+        "error": "Request failed: 所选目标已不可用，请刷新并重新选择 requestType=plugin.rpc.invoke.request code=handler_error"
+      }
+    ],
+    "check": {
+      "at": "2026-12-26T14:24:07.927Z",
+      "messages": [],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "1c5ad465b935e87f18a65cff1969212064647fb55281c75f69d320ef79114b37",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "a2face7c8f543c3c67244dac2677d5ca96fc2c4e9ae99b98f82914ca76c90195",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "234ba8c2e3ffbb72d985ccaffa0d9d1d22e712db9d7dea982ab47c170ac2aade",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "af7c706c443083a9802d037daa83bd15d3c2de86037123c76d8e7879d800ef37",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 11
+    },
+    "end": "2026-12-26T14:24:07.927Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:24:08.173Z"
+}

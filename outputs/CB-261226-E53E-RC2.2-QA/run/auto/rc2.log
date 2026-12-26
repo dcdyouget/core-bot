@@ -1,0 +1,293 @@
+✔ RC2 Windows executable selection skips .cmd, relative paths, UNC and shell wrappers (1.007042ms)
+✔ RC2 simulated app-server transport valid (31.08175ms)
+✔ RC2 simulated app-server transport no account (4.508416ms)
+✔ RC2 simulated app-server transport account error (5.838917ms)
+✔ RC2 simulated app-server transport malformed account (2.243792ms)
+✔ RC2 simulated app-server transport anonymous provider (2.297166ms)
+✔ RC2 simulated app-server transport early (1.880833ms)
+✔ RC2 simulated app-server transport item only (1.919ms)
+✔ RC2 simulated app-server transport other thread (3.175375ms)
+✔ RC2 simulated app-server transport proxy (3.408625ms)
+✔ RC2 simulated app-server transport sandbox (5.269334ms)
+✔ RC2 simulated app-server transport network (27.80525ms)
+✔ RC2 simulated app-server transport approval (8.199125ms)
+✔ RC2 simulated app-server transport environment (12.477125ms)
+✔ RC2 simulated app-server transport instructions (2.314625ms)
+✔ RC2 simulated app-server transport model (2.605334ms)
+✔ RC2 simulated app-server transport provider (1.2875ms)
+✔ RC2 simulated app-server transport MCP (1.321458ms)
+✔ RC2 simulated app-server transport approval event (1.585791ms)
+✔ RC2 simulated app-server transport tool (5.948583ms)
+✔ RC2 simulated app-server transport wrong turn (2.602583ms)
+✔ RC2 simulated app-server transport no final (1.639875ms)
+✔ RC2 simulated app-server transport stop (2.73525ms)
+✔ RC2 system paths and unauthenticated proxies only, no credential passthrough or error echo (0.503291ms)
+✔ RC2 no host composer, layout observer, hidden fallback, or send switch (1.502542ms)
+✔ RC2 actual RN input web clears synchronously, retains focus and freezes requests (84.281667ms)
+✔ RC2 actual RN input ios clears synchronously, retains focus and freezes requests (39.817083ms)
+✔ RC2 actual RN input android clears synchronously, retains focus and freezes requests (26.961167ms)
+✔ RC2 UI tools are explicit and consumed on exactly one send (20.418167ms)
+✔ RC2 no project write still permits personal memory, review drafts are preserved before submission (19.583292ms)
+✔ RC2 memory lookup stays reachable, private revisions are never displayed (23.613208ms)
+✔ RC2.1 explicit peer-only model applies just to the unsent bubble, same ID even after ACK loss (0.440042ms)
+✔ RC2.1 confirm dictation independently, retain drafts on unsupported platforms or scoped sends (32.957541ms)
+✔ RC2.1 private ACK loss uses only a read by original ID and unknown drafts are recoverable (20.497666ms)
+✔ RC2.1 attachment refusal restores the real composer draft, never invokes ordinary send (20.826583ms)
+✔ RC2.1 remote model action from the rendered bubble keeps frozen destination and original key (31.259458ms)
+✔ UX04 visible quote conflict A to B preserves draft, same target sends once (20.589791ms)
+✔ UX04 visible quote conflict B to A preserves draft, same target sends once (14.755834ms)
+✔ UX04 wrapped RPC project refusal, newer draft true (23.168792ms)
+✔ UX04 wrapped RPC project refusal, newer draft false (14.287416ms)
+✔ UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings (14.358375ms)
+✔ RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once (1565.148667ms)
+✔ RC2 long question allows a short answer and project to start, with scoped memory and frozen model (553.154041ms)
+✔ RC2 stop and status of one model call never stop another or launch a worker (471.473625ms)
+✔ RC1-05 dispose waits for pending async work and releases all jobs (228.667125ms)
+✔ RC2 retained project does not turn greetings, questions or a chat quote into writes (3266.54425ms)
+✔ RC2 quote from project A never writes to project B or a renamed root (89.600833ms)
+✔ RC2 unavailable chat model doesn't consume the next request or inherit write access (265.366834ms)
+✔ RC2 W answers locally in M project scope including quoted chat, no remote dispatch (268.266208ms)
+✔ RC2 explicit tools save one preference, run a restricted two-step plan, refuse unsafe review (1004.262625ms)
+✔ RC2 lost ACK, process reload and repeated receipt keep one question and one reply (231.963542ms)
+✔ RC2 fourth message quotes the first of three concurrent project workers (378.970167ms)
+✔ RC2 host disabled tools are rejected without mutating memory or creating workers (28.351083ms)
+✔ RC2 waiting question stopped before slot release never runs or answers twice (901.111708ms)
+✔ RC2 default intent keeps conceptual, historical and ambiguous noun phrases in chat (1217.926666ms)
+✔ RC2 cold policy: no hook, disabled, revoked, malformed, unrelated and restored direct actions (299.897583ms)
+✔ RC2 plan progress and stop bind only the source plan including pending children (387.899792ms)
+✔ RC2 memory search, confirm, revision conflict, scope, update and forget (36.249417ms)
+✔ RC2 durable cancel during worker creation before (134.189875ms)
+✔ RC2 durable cancel during worker creation in-flight (162.479958ms)
+✔ RC2.1 remote new project preflight keeps the same request, without affecting chat or accepted jobs (202.026708ms)
+✔ RC2.1 missing remote catalog does not assert incompatibility or dispatch (14.9655ms)
+✔ RC2.1 stop acknowledgement tracks the same run: canceled first (187.81125ms)
+✔ RC2.1 stop acknowledgement tracks the same run: cancel then lost ACK (167.57875ms)
+✔ RC2.1 stop acknowledgement tracks the same run: completed (172.405709ms)
+✔ RC2.1 stop acknowledgement tracks the same run: failed (155.134834ms)
+✔ RC2.1 stop acknowledgement tracks the same run: run (137.096291ms)
+✔ RC2.1 stop acknowledgement tracks the same run: attempt (118.270667ms)
+✔ RC2.1 stop acknowledgement tracks the same run: worker (85.03525ms)
+✔ RC2.1 stop acknowledgement tracks the same run: permission (74.545791ms)
+✔ RC2.1 stop acknowledgement tracks the same run: unconfirmed (74.194167ms)
+✔ RC2.1 stop acknowledgement tracks the same run: transport (77.917584ms)
+✔ RC2.1 stop acknowledgement tracks the same run: ownership (71.659708ms)
+✔ RC2.1 private question reaches only one local model, no history or disk content, same key after restart (23.043709ms)
+✔ RC2.1 busy binding before stop says not submitted, no delayed cancellation (74.23725ms)
+✔ RC1-01 during timeline.refetch cancel (113.019917ms)
+✔ RC1-01 during timeline.refetch failed (202.328291ms)
+✔ RC1-01 during timeline.refetch stale (201.95725ms)
+✔ RC1-01 during timeline.refetch next (164.496417ms)
+✔ RC1-01 empty (130.461125ms)
+✔ RC1-01 instructions only (146.070625ms)
+✔ RC1-01 commentary (145.121125ms)
+✔ RC1-01 answer (147.684833ms)
+✔ RC1-02 model catalog must be ready, complete and selectable (924.99225ms)
+✔ RC1-03 reject without a worker does not reveal internals or suggest opening it (0.218875ms)
+{"priv":false,"mode":"auto","inLegacy":true,"privatePlan":0,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=false mode=auto (365.586041ms)
+{"priv":true,"mode":"full-access","inLegacy":false,"privatePlan":1,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=true mode=full-access (412.1755ms)
+{"priv":true,"mode":"auto","inLegacy":false,"privatePlan":1,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=true mode=auto (349.507708ms)
+✔ B02 1/2/12 rows with concurrent retries, 13 refused, independent of remote lookup (1044.794959ms)
+[core-bot] plan 登记 TypeError
+✔ B02 before registration fault never re-registers or leaks exception text (264.140042ms)
+[core-bot] plan 登记 TypeError
+✔ B02 after registration fault never re-registers or leaks exception text (244.492875ms)
+[core-bot] plan 启动 TypeError
+✔ B02 launch registration fault never re-registers or leaks exception text (284.482333ms)
+✔ B02 parallel plans: group control while running, terminal on reload (982.730667ms)
+✔ B02 parallel plans: group control while creating, terminal on reload (714.14775ms)
+✔ B02 identical source and mixed registration denied atomically; legacy plan body never adopted (270.237417ms)
+✔ B02 same registered directory releases step two only after verified completion (371.886542ms)
+✔ B02 upgrade reads a legacy-only misfiled RC2 plan without adopting or rewriting it (262.451042ms)
+OBS {"phase":"late","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #1 (466.190042ms)
+OBS {"phase":"late","trial":2,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #2 (494.0655ms)
+OBS {"phase":"late","trial":3,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #3 (417.859083ms)
+OBS {"phase":"late","trial":4,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #4 (458.702083ms)
+OBS {"phase":"late","trial":5,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #5 (319.8015ms)
+OBS {"phase":"late","trial":6,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #6 (358.610584ms)
+OBS {"phase":"late","trial":7,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #7 (325.886ms)
+OBS {"phase":"late","trial":8,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #8 (453.765166ms)
+OBS {"phase":"late","trial":9,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #9 (445.285542ms)
+OBS {"phase":"late","trial":10,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #10 (382.268958ms)
+OBS {"phase":"late","trial":11,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #11 (356.299333ms)
+OBS {"phase":"late","trial":12,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #12 (317.331959ms)
+OBS {"phase":"consume-first","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","create returned","followup cancel","SDK cancel"],"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","strippedMatches":true,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 consume-first #1 (305.963375ms)
+OBS {"phase":"bound-first","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 bound-first #1 (292.742584ms)
+OBS {"phase":"run","trial":1,"changed":["run"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 run #1 (222.307958ms)
+OBS {"phase":"attempt","trial":1,"changed":["attempt"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 attempt #1 (173.836ms)
+OBS {"phase":"worker","trial":1,"changed":["worker"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 worker #1 (140.762667ms)
+OBS {"phase":"workspace","trial":1,"changed":["workspace"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 workspace #1 (158.291875ms)
+OBS {"phase":"late-run","trial":1,"changed":["run","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-run #1 (161.180125ms)
+OBS {"phase":"late-attempt","trial":1,"changed":["attempt","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-attempt #1 (203.320125ms)
+OBS {"phase":"late-worker","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-worker #1 (171.542875ms)
+OBS {"phase":"late-workspace","trial":1,"changed":["worker","workspace"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-workspace #1 (181.805416ms)
+OBS {"phase":"during-update","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","stop processing","create returned","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-update #1 (291.482083ms)
+OBS {"phase":"during-authorization","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","registration checked","create returned","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-authorization #1 (276.280583ms)
+OBS {"phase":"during-claim","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","claim in flight","create returned","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-claim #1 (250.729167ms)
+OBS {"phase":"during-connect-run","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-run #1 (181.568792ms)
+OBS {"phase":"during-connect-permission","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-permission #1 (165.344709ms)
+OBS {"phase":"during-connect-workspace","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-workspace #1 (223.98375ms)
+OBS {"phase":"during-connect-attempt","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-attempt #1 (183.4395ms)
+OBS {"phase":"during-connect-archived","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-archived #1 (233.99725ms)
+OBS {"phase":"during-connect-completed","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"本轮已完成，停止请求未改变结果。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"completed","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-completed #1 (259.563375ms)
+OBS {"phase":"late-launch","trial":1,"changed":["launch","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-launch #1 (143.972417ms)
+OBS {"phase":"late-request","trial":1,"changed":["request","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-request #1 (135.199542ms)
+OBS {"phase":"late-pause","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"paused_model","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-pause #1 (141.995125ms)
+OBS {"phase":"late-unknown","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"尚未确认本轮是否停止，请核对原任务进度。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-unknown #1 (126.638208ms)
+OBS {"phase":"late-idle","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel"],"ack":"尚未确认本轮是否停止，请核对原任务进度。","strippedMatches":true,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"idle","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-idle #1 (133.656917ms)
+OBS {"phase":"late-contradiction","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-contradiction #1 (121.83325ms)
+OBS {"phase":"during-connect-turn","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn #1 (152.137125ms)
+OBS {"phase":"during-connect-first-turn","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-first-turn #1 (194.59175ms)
+OBS {"phase":"during-connect-turn-replaced","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn-replaced #1 (165.540875ms)
+OBS {"phase":"during-connect-turn-disagrees","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn-disagrees #1 (149.319583ms)
+OBS {"phase":"during-connect-turn-unseen","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn-unseen #1 (125.232958ms)
+OBS {"phase":"during-connect-launch","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-launch #1 (134.219583ms)
+OBS {"phase":"during-connect-pause","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-pause #1 (167.546ms)
+OBS {"phase":"before-cleanup","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","followup cancel","SDK cancel"],"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","strippedMatches":false,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 before-cleanup #1 (182.519833ms)
+OBS {"phase":"consume-unknown","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","create returned","followup cancel","SDK cancel"],"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","strippedMatches":true,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 consume-unknown #1 (148.140166ms)
+OBS {"phase":"restart","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 restart #1 (101.321417ms)
+OBS {"phase":"late-restart","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-restart #1 (121.1245ms)
+EARLY {"phase":"before-register","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace before-register (184.789083ms)
+EARLY {"phase":"registered-queued","queued":true,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace registered-queued (185.586958ms)
+EARLY {"phase":"wait-register","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace wait-register (205.673417ms)
+EARLY {"phase":"early-claim","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace early-claim (162.13725ms)
+EARLY {"phase":"creating-write","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace creating-write (152.825125ms)
+EARLY {"phase":"non-start-creating","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace non-start-creating (153.33925ms)
+EARLY {"phase":"non-start-sdk","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace non-start-sdk (156.618292ms)
+EARLY {"phase":"unproven","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace unproven (1580.490792ms)
+EARLY {"phase":"different-source","queued":false,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✔ B03 original message before workspace different-source (62.017583ms)
+EARLY {"phase":"different-job","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace different-job (60.797208ms)
+EARLY {"phase":"non-start","queued":true,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace non-start (80.872625ms)
+EARLY {"phase":"new-attempt","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace new-attempt (75.717583ms)
+EARLY {"phase":"switched-project","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace switched-project (61.463292ms)
+EARLY {"phase":"reopened","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace reopened (60.523ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=true (392.428416ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=false (386.973417ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=true (295.980584ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=false (403.147667ms)
+✔ V3-11 two callers race one real pending id, stale or elevated bindings fail (251.81575ms)
+✔ V3-10 revoke publish permission while executor finishes (216.453625ms)
+✔ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (540.195083ms)
+✔ V3-05/11 shared task edits never authorize a private execution and registrations survive reopen (205.208166ms)
+✔ V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker (1005.347959ms)
+✔ V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker (214.256583ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///Users/gongshaojie/Project/core-bot/outputs/CB-261226-E53E-RC2.2-QA/run/auto-src/core-bot/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///Users/gongshaojie/Project/core-bot/outputs/CB-261226-E53E-RC2.2-QA/run/auto-src/core-bot/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/outputs/CB-261226-E53E-RC2.2-QA/run/auto-src/core-bot/tests/v3-execution.test.mjs:473:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ V3-11 only deny and stop remain available on mode drift with the same live bindings (314.829167ms)
+✔ V3-10 lost request before acceptance pauses with a read-only recheck (214.29225ms)
+✔ V3-01/10 unavailable shared event directory preserves local registration and settlement (282.613625ms)
+✔ V3-09/11 an independent caller queues on the same directory and can stop only its pending run (361.665792ms)
+✔ V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full (212.039333ms)
+✔ V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial (183.366792ms)
+✔ RC1-03 remote mode unknown never opens a worker or directs the user to a missing session (114.202584ms)
+✔ RC2 executor checks cold named policy on start and follow, keeping read and stop (148.728375ms)
+✔ RC2 remote authenticated stop can reach creating before a worker is allocated (105.711917ms)
+✔ RC2.1 cross-host stop honors a committed cancellation without duplicate delivery (100.627375ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///Users/gongshaojie/Project/core-bot/outputs/CB-261226-E53E-RC2.2-QA/run/auto-src/core-bot/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///Users/gongshaojie/Project/core-bot/outputs/CB-261226-E53E-RC2.2-QA/run/auto-src/core-bot/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/outputs/CB-261226-E53E-RC2.2-QA/run/auto-src/core-bot/tests/v3-execution.test.mjs:792:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ RC2.1 cross-host lost stop receipt does not repeat the operation or dismiss a live approval (137.595834ms)
+✔ RC2.1 origin only confirms a dropped stop ACK against matching execution true (360.828166ms)
+✔ RC2.1 origin only confirms a dropped stop ACK against matching execution false (397.402583ms)
+✔ RC2.1 peer busy before stop is distinct from an unknown ACK (154.891042ms)
+UX02 {"fault":"read-offline","reads":8,"receipts":0,"cycles":3,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery read-offline (488.761125ms)
+UX02 {"fault":"receipt-lost","reads":8,"receipts":8,"cycles":3,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery receipt-lost (384.092666ms)
+UX02 {"fault":"receipt-offline","reads":8,"receipts":8,"cycles":3,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery receipt-offline (409.344833ms)
+UX02 {"fault":"reconnect","reads":8,"receipts":0,"cycles":1,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery reconnect (433.010709ms)
+✔ V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer (987.043875ms)
+✔ V3-09 real temporary directories, symlink and concurrent reservations (51.105958ms)
+✔ V3-12 subscription before ACK reconciles the client alias to one canonical bubble (0.894709ms)
+✔ V3-07/09 three live workers overlap, fourth waits, independent data query unaffected (747.920041ms)
+✔ V3-07 selection consumes an ambiguous request once and rechecks the local registration (160.371125ms)
+✔ V3-09 real temporary Git worktrees, plan quota and approval release (264.201042ms)
+✔ V3-11 the mode name alone cannot authorize automated work (27.673792ms)
+✔ V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier (1.617625ms)
+✔ V3-12 legacy receipt compatibility matches the canonical ACK and the early subscription on retries (109.424041ms)
+✔ V3-07/11 explicitly read-only requests cannot start a project writer (116.059ms)
+✔ V3-09 a removed workspace cannot block healthy directories or give up its compute slot (32.044667ms)
+✔ V3-07/11 an earlier waiting follow-up cannot block status and stop (546.7265ms)
+✔ V3-07 a transient worker lock leaves the follow-up queued with its original id (449.094417ms)
+✔ RC2 receipted is distinct from waiting and a recheck keeps the last verified reason (37.971291ms)
+ℹ tests 201
+ℹ suites 0
+ℹ pass 201
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14862.441334

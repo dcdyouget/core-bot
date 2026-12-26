@@ -1,0 +1,26 @@
+✔ RC2 remote authenticated stop can reach creating before a worker is allocated (46.314666ms)
+✖ RC2 receipted is distinct from waiting and a recheck keeps the last verified reason (8.428084ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.29525
+
+✖ failing tests:
+
+test at tests/v3-inbox.test.mjs:390:1
+✖ RC2 receipted is distinct from waiting and a recheck keeps the last verified reason (8.428084ms)
+  AssertionError [ERR_ASSERTION]: The "string" argument must be of type string. Received type undefined (undefined)
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-inbox.test.mjs:403:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /目录/,
+    operator: 'match',
+    diff: 'simple'
+  }

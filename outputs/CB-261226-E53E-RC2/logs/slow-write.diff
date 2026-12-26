@@ -1,0 +1,14 @@
+--- /tmp/opencode/cb-rc2.bhzEA6Jo/orig-oro	2026-12-26 21:54:53
++++ /tmp/opencode/cb-rc2.bhzEA6Jo/delay-test.mjs	2026-12-26 21:54:54
+@@ -114,6 +114,11 @@
+   assert.equal(d1.subscription?.recommended, true);
+   assert.deepEqual(d1.subscription?.args, { agentId: d1.task.workerAgentId });
+ 
++  const originalUpdate=h.eventStore.updateTask.bind(h.eventStore);
++  h.eventStore.updateTask=async (...args)=>{
++    if(args[1].nativeSubscribed===true) await new Promise(r=>setTimeout(r,80));
++    return originalUpdate(...args);
++  };
+   // Simulate main bot calling Paseo's subscribe_agent tool on its timeline
+   h.emitBotTimeline({
+     agentId: "bot-main",

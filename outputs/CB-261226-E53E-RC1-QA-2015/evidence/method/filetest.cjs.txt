@@ -1,0 +1,35 @@
+const [step,tag]=more
+assert(/^[a-zA-Z0-9]+$/.test(tag))
+return await connect(async(client,id,hosts,rpc)=>{
+const s=await rpc('bootstrap',{ensureBot:false})
+const before=await measure(client,rpc)
+const q=async(key,text)=>{let request={text,clientMessageId:key,agentId:s.botAgentId,inputMode:'parallel',provider:'codex/gpt-6.2-sol'};try{return {request,r:await rpc('send-message',request)}}catch(e){return {request,error:e.message.slice(0,172)}}}
+const r={d,id,step,at:at(),before,peers:get('net-metrics.json').evidence}
+if(step==='write'){
+assert.equal(get('net-metrics.json').mode,'')
+assert(hosts.every(x=>x.status!=='online'));assert(allowed.every(t=>!f.existsSync('files-on-'+t)))
+r.secretWord='琥珀'+h.randomBytes(4).toString('hex')
+let key=h.randomUUID()
+r.write1=await q(key,'QA-CB2015-'+d+'-A 记忆查询，之前说的标题约定是什么？')
+r.retry=await q(key,r.write1.request.text)
+r.conflict=await q(key,'QA-CB2015-'+d+'-冲突 记忆查询，另一条约定是什么？')
+r.write2=await q(h.randomUUID(),'QA-CB2015-'+d+'-B 请用 corebot_save_memory 保存偏好。本批'+d+'报告标题前缀为「'+r.secretWord+'」。')
+}
+if(step==='probe'){
+const from={M:'W',A:'M',W:'A'}[d]
+r.ask=await q(h.randomUUID(),'QA-RC1-BLIND-'+d+' 本批'+from+'报告标题前缀的偏好是什么？只回复前缀。')
+}
+if(step==='file')mode('','WMA')
+if(step==='both')mode('WMA','WMA')
+if(step==='write'||step==='probe')await sleep(3000)
+if(step==='file'||step==='both')await sleep(9000)
+const out=await rpc('bootstrap',{ensureBot:false})
+const all=out.messages.map(m=>({id:m.id,role:m.role,text:m.text.slice(0,190),reply:m.replyToMessageId,identity:m.identity,at:m.createdAt}))
+const dir=p.join(bot,'data/history-v3')
+r.files=f.existsSync(dir)?f.readdirSync(dir,{recursive:true}).filter(x=>x.endsWith('.delta')).map(x=>[x,hash(p.join(dir,x))]):[]
+r.items=all;r.ids=all.map(m=>m.id);r.duplicate=r.ids.length-new Set(r.ids).size
+r.memories=out.memories.length;r.agent=s.botAgentId;r.search=await rpc('search-messages',{agentId:s.botAgentId,query:'QA-CB2015-'})
+r.after=await measure(client,rpc);r.net=get('net-metrics.json').evidence;r.finish=at()
+put('files-'+tag+'.json',r)
+return {d,at:r.finish,stage:step,peers:r.after.peers,items:r.items.length,hits:r.search.length,dup:r.duplicate,tasks:r.after.tasks,delta:r.files.length,memory:r.memories,retry:r.retry?.r?.messageId,conflict:r.conflict?.error,err:r.write1?.error,body:r.items.at(-1)?.text.slice(0,65)}
+})

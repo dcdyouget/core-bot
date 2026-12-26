@@ -1,0 +1,140 @@
+{
+  "base": "CB-261226-E53E-RC2.1-6df05f15992e",
+  "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+  "before": {
+    "focus": {
+      "tests": 71,
+      "pass": 25,
+      "fail": 46,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "lateCancelCalls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "after": {
+    "freeze-all": {
+      "tests": 515,
+      "pass": 515,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "freeze-serial": {
+      "tests": 515,
+      "pass": 515,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "freeze-core": {
+      "tests": 206,
+      "pass": 206,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "freeze-focus": {
+      "tests": 71,
+      "pass": 71,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "freeze-v3": {
+      "tests": 96,
+      "pass": 96,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "freeze-qa2": {
+      "tests": 145,
+      "pass": 145,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "freeze-boundaries": {
+      "tests": 27,
+      "pass": 27,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "freeze-qa-ux02": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "focus-repeat": {
+      "tests": 62,
+      "pass": 62,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "zip-all": {
+      "tests": 515,
+      "pass": 515,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "zip-core": {
+      "tests": 206,
+      "pass": 206,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "zip-focus": {
+      "tests": 71,
+      "pass": 71,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "scope": "Local synthetic SDK and isolated journals, real local CLI with synthetic loopback transport only",
+  "verified": {
+    "rootAndSource": 111,
+    "zipFiles": 117,
+    "testFiles": 31,
+    "testNamesAndMultiplicity": true,
+    "indexUnchangedAtSync": true,
+    "olderDeliveries": [
+      "RC1",
+      "RC2",
+      "RC2.1"
+    ],
+    "qaInputFingerprints": 10
+  }
+}

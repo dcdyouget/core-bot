@@ -9,8 +9,9 @@ import {
   recoveryRpc,
   previousMessagesRpc,
   searchMessagesRpc,
-  nativeComposerRpc,
   sendMessageRpc,
+  manageMemoryRpc,
+  clarifyMessageRpc,
   listSessionsRpc,
   selectSessionRpc,
   getBootstrapRpc,
@@ -29,14 +30,26 @@ import { BotSessionManager } from "./server/bot-session";
 import { createCoreBotTools } from "./server/bot-tools";
 import { DecisionRouter } from "./server/decision-router";
 import { CoreBotEventStore, resolveHomePath } from "./server/event-store";
+import { SessionObserver } from "./server/session-observer";
 import { HostRegistry } from "./server/host-registry";
 import { MemoryLinks, memoryExchangeRpc } from "./server/memory-sync";
 import { matchesWorker, verifiedWorker } from "./server/worker-ownership";
+import { ExecutionRegistry, executionRpc } from "./server/execution-registry";
+import { manageMemory } from "./server/memory-tools";
+import { privateQuestionRpc } from "./shared/attachments";
+import { registerDictation } from "./server/dictation";
+import { modelProblem, primaryProblem, RecentChatUsage } from "./server/composer-options";
+import { ChatUnavailable, restrictedChat } from "./server/restricted-chat";
+import { ParallelScheduler } from "./server/parallel-scheduler";
+import { MessageInbox } from "./server/message-inbox";
+import { MessageIdentityLog } from "./server/message-identity";
 import { MessageChannel } from "./server/message-channel";
 import { classifyFailure, errorText, executionQuota } from "./server/execution";
 import { WorkerManager } from "./server/worker-manager";
 
 interface CoreBotRuntime {
+  inbox: MessageInbox;
+  executions: ExecutionRegistry;
   messages: MessageChannel;
   links: MemoryLinks;
   hostRegistry: HostRegistry;
@@ -90,6 +103,7 @@ export default function contribute(server: PluginServerContext) {
 
       const eventStore = new CoreBotEventStore({
         dataDir,
+        privateDir: resolveHomePath("", [".paseo", "core-bot", "messages", self.serverId]),
         botWorkspacePath,
         serverId: self.serverId,
       });
@@ -98,7 +112,7 @@ export default function contribute(server: PluginServerContext) {
       const chat = await ChatReplica.open(resolveHomePath("", [".paseo", "core-bot"]), self, () => {
         links.request();
         broadcast();
-      }).catch(() => {
+      }, true).catch(() => {
         console.warn("[core-bot] chat replication unavailable");
         return undefined;
       });
@@ -109,6 +123,7 @@ export default function contribute(server: PluginServerContext) {
         },
         chat,
         (id) => eventStore.getTask(id),
+        await MessageIdentityLog.open(resolveHomePath("", [".paseo", "core-bot", "messages", self.serverId]), self.serverId),
       );
       messages.setCallbackHost(self.serverId, (id) => hostRegistry.getClient(id));
       messages.setWorkerVerifier(async (task) => {
@@ -136,6 +151,7 @@ export default function contribute(server: PluginServerContext) {
       });
 
       const workerManager = new WorkerManager({
+        scheduler: new ParallelScheduler(self.serverId, () => eventStore.getProjection().tasks),
         localPaseo: paseo,
         hostRegistry,
         eventStore,
@@ -144,15 +160,60 @@ export default function contribute(server: PluginServerContext) {
         notifications: server.notifications,
         getSettings: () => currentSettings,
       });
+      const usage = new RecentChatUsage();
+      const inbox = new MessageInbox(botSession, eventStore, workerManager, self.serverId, async (input) => {
+        const agent = botSession.getState().agentId;
+        const problem = await modelProblem(botSession.paseo, input.provider, input.composer);
+        if (problem) throw new ChatUnavailable(problem);
+        if (!agent || botSession.getState().agentId !== agent || messages.readOnly || input.signal.aborted)
+          throw Error("已暂停");
+        if (input.attachment) return restrictedChat(input);
+        const turn = usage.begin(agent, input.provider);
+        const question = { ...input, onUsage: turn.onUsage };
+        const result = await restrictedChat(question);
+        if (result.trim()) turn.complete(botSession.getState().agentId, input.signal);
+        // The inbox publishes the final reply and broadcasts a fresh snapshot.
+        return result;
+      });
+      inbox.hosts = hostRegistry;
       botSession.setNativeSubscriptionHandler((...args) =>
         workerManager.setNativeSubscribedByWorker(...args),
       );
 
+      const observer = new SessionObserver(hostRegistry, () => broadcast());
       const buildSnapshot = (): MonitorSnapshot => {
         const selfInfo = hostRegistry.getSelf();
         const botState = botSession.getState();
+        const page = messages.page(botState.agentId);
+        if (botState.agentId)
+          for (const message of page.messages) {
+            if (message.role !== "user" || !["queued", "processing"].includes(message.delivery ?? ""))
+              continue;
+            message.waitReason =
+              inbox.waitReason(botState.agentId, message.id) ?? executions.waitReason(message.id);
+          }
         const projection = eventStore.getProjection();
+        const tasks = projection.tasks.map(({ pendingDispatch, ...task }) => ({
+          ...task,
+          legacyRecovery: !task.runId && task.status === "failed" && !!task.workerAgentId &&
+            classifyFailure(task.lastError || "") === "model",
+        }));
+        const decisions = projection.decisions.filter(d => d.taskId || d.workerAgentId === botState.agentId);
+        observer.setPrimary(decisions.some(d => d.workerAgentId === botState.agentId && d.status === "pending")
+          ? botState.agentId : null, botSession.paseo);
+        const activity = observer.summary(tasks, decisions, botState.agentId, !!botState.pause);
+        activity.questions = [...inbox.attention(botState.agentId), ...executions.recoveries()];
+        for (const card of executions.pending()) {
+          decisions.push(card);
+          activity.decisions.push(card.id);
+          activity.sessions = activity.sessions.filter(s =>
+            s.targetServerId !== card.targetServerId || s.workerAgentId !== card.workerAgentId);
+        }
         return {
+          projectMode: botState.mode === "auto-review" ? "auto-review" : "auto",
+          projectBlockedReason: primaryProblem(botState.provider, botState.mode),
+          lastChatUsage: usage.read(botState.agentId),
+          historyReadOnly: messages.readOnly,
           selfServerId: selfInfo.serverId,
           selfHostLabel: selfInfo.label,
           botAgentId: botState.agentId,
@@ -178,19 +239,12 @@ export default function contribute(server: PluginServerContext) {
           projects: hostRegistry.getProjects(),
           availableProviders: hostRegistry.getAvailableProviders(),
           agentProfiles: hostRegistry.getAgentProfiles(),
-          tasks: projection.tasks.map(({ pendingDispatch, ...task }) => ({
-            ...task,
-            legacyRecovery:
-              !task.runId &&
-              task.status === "failed" &&
-              !!task.workerAgentId &&
-              classifyFailure(task.lastError || "") === "model",
-          })),
-          decisions: projection.decisions.filter((d) => d.taskId || d.workerAgentId === botState.agentId),
+          activity, tasks,
+          decisions: decisions.filter(d => d.status !== "pending" || activity.decisions.includes(d.id)),
           memories: projection.memories.slice(0, 100),
           digests: projection.digests.slice(0, 30),
           messageRevision: messages.revision(botState.agentId),
-          ...messages.page(botState.agentId),
+          ...page,
           syncInfo: {
             ...eventStore.getSyncInfo(),
             memoryVersion: eventStore.memory.version,
@@ -201,6 +255,7 @@ export default function contribute(server: PluginServerContext) {
       };
 
       const broadcast = () => {
+        usage.read(botSession.getState().agentId);
         if (subscribers.size === 0) return;
         const snapshot = buildSnapshot();
         for (const push of subscribers) {
@@ -209,7 +264,18 @@ export default function contribute(server: PluginServerContext) {
       };
 
       const links = new MemoryLinks(self.serverId, () => eventStore.memory, broadcast, chat);
+      const executions = new ExecutionRegistry({ hosts: hostRegistry, workers: workerManager, store: eventStore,
+        bot: botSession, decisions: decisionRouter, links, settings: () => currentSettings });
+      inbox.remote = executions.route;
+      inbox.inspectRemote = (target, project, task, source) => executions.inspect(target, project, task, source);
+      inbox.resolveScope = (serverId, projectId) => {
+        const host = hostRegistry.getHosts().find(h => h.serverId === serverId && h.status === "online");
+        const project = hostRegistry.getProjects().find(p => p.serverId === serverId && p.projectId === projectId);
+        if (host && project) return { serverId, projectId, hostLabel: host.label,
+          projectName: project.projectName, projectPath: project.rootPath };
+      };
       await links.start().catch(() => console.warn("[core-bot] memory pairing unavailable"));
+      void links.useFiles(dataDir);
       links.setOnlineHosts(hostRegistry.getHosts());
       const unsubStore = eventStore.onChange(() => {
         void messages.refreshWorkerLinks();
@@ -218,6 +284,7 @@ export default function contribute(server: PluginServerContext) {
       });
       const unsubHosts = hostRegistry.onChange((changed) => {
         links.setOnlineHosts(hostRegistry.getHosts());
+        observer.refresh();
         if (changed.size) void messages.refreshWorkerLinks();
         if (changed.size) void workerManager.recoverActiveWatchers(changed);
         broadcast();
@@ -260,13 +327,18 @@ export default function contribute(server: PluginServerContext) {
       // Recover any previously active worker watchers after daemon/plugin reload
       await workerManager.recoverActiveWatchers();
 
+      observer.start();
+      inbox.start();
       const maintenance = setInterval(() => {
+        void messages.flushPublications().catch(() => {});
         void workerManager
           .maintain()
           .then(broadcast)
           .catch((err) => console.warn("[core-bot] maintenance", err));
       }, 30000);
       const instance: CoreBotRuntime = {
+        inbox,
+        executions,
         links,
         messages,
         hostRegistry,
@@ -284,12 +356,17 @@ export default function contribute(server: PluginServerContext) {
           };
         },
         async dispose() {
-          links.dispose();
+          const executing = executions.dispose();
+          const pending = inbox.dispose();
+          observer.dispose();
+          const closing = links.dispose();
           unsubStore();
           unsubHosts();
           clearInterval(maintenance);
+          await Promise.all([pending, closing, executing]);
           await workerManager.dispose();
           await botSession.dispose();
+          await messages.drain();
           unsubProjects?.();
           unsubWorkspaces?.();
           eventStore.dispose();
@@ -306,6 +383,14 @@ export default function contribute(server: PluginServerContext) {
 
     return runtimeInitPromise;
   };
+
+  // Paseo snapshots the RPC manifest during contribution. Audio never starts
+  // a runtime: an uninitialized or unloaded screen cannot bind a host.
+  const disposeDictation = registerDictation(server, () => runtime?.hostRegistry.getSelf().serverId);
+  server.handle(executionRpc, async (input, { paseo }) => {
+    const rt = await ensureRuntime(paseo);
+    return rt.links.receiveExecution(input, (peer, body) => rt.executions.handle(peer, body));
+  });
 
   server.handle(memoryExchangeRpc, async (input, { paseo }) =>
     (await ensureRuntime(paseo)).links.receive(input),
@@ -331,6 +416,7 @@ export default function contribute(server: PluginServerContext) {
         ]),
         serverId: self.serverId,
       });
+      void runtime.links.useFiles(resolveHomePath(currentSettings.dataDir, [".paseo", "core-bot", "data"]));
       await runtime.workerManager.recoverActiveWatchers(true);
       runtime.broadcast();
     }
@@ -383,6 +469,7 @@ export default function contribute(server: PluginServerContext) {
     const available = request.capabilities.tools
       ? tools.filter((tool) => !request.capabilities.disabledTools.includes(tool.name))
       : [];
+    rt.botSession.observeToolPolicy(request.agentId, request.capabilities.disabledTools);
     const instructions = available.some((t) => t.name === "corebot_send_message")
       ? systemPrompt
       : "请直接简洁回答，只有最终答复会发给用户。任务工具不可用时告知用户，禁止自行查找磁盘目录、创建项目或通过其他方式派发任务。";
@@ -545,7 +632,7 @@ export default function contribute(server: PluginServerContext) {
       return;
     if (task.pause?.pending) await rt.workerManager.reconcileResume(task);
     if (outcome.kind === "completed") {
-      await rt.workerManager.handleWorkerTurnSettled(task.id, paseo, agent.id);
+      await rt.workerManager.handleWorkerTurnSettled(task.id, paseo, agent.id, turnId);
     } else if (outcome.kind === "failed") {
       await rt.workerManager.handleWorkerFailed(
         task.id,
@@ -553,7 +640,7 @@ export default function contribute(server: PluginServerContext) {
         turnId,
       );
     } else {
-      await rt.workerManager.handleWorkerCanceled(task.id);
+      await rt.workerManager.handleWorkerCanceled(task.id, turnId);
     }
   });
 
@@ -578,20 +665,28 @@ export default function contribute(server: PluginServerContext) {
     return rt.messages.page(input.agentId, input.before);
   });
 
-  server.handle(nativeComposerRpc, async ({ agentId }, { paseo }) => {
+  server.handle(clarifyMessageRpc, async (input, { paseo }) => {
     const rt = await ensureRuntime(paseo);
-    try {
-      await rt.botSession.assertSendable(agentId);
-      rt.messages.enableNativeInput(agentId);
-      return { agentId };
-    } catch (err) {
-      rt.broadcast();
-      throw err;
-    }
+    if (input.agentId !== rt.botSession.getState().agentId) throw Error("会话已切换");
+    if (input.id.startsWith("resume:")) return rt.executions.resume(input.id, input.taskId);
+    return rt.inbox.clarify(input.agentId, input.id, input.taskId);
   });
 
+  server.handle(manageMemoryRpc, async (input, { paseo }) => {
+    const rt = await ensureRuntime(paseo);
+    await rt.botSession.assertSendable(input.agentId);
+    const rows = await manageMemory(rt.botSession, rt.eventStore, rt.hostRegistry, input);
+    if (input.op !== "search") rt.broadcast();
+    return rows;
+  });
+  server.handle(privateQuestionRpc, async (input, { paseo }) => {
+    const rt = await ensureRuntime(paseo);
+    await rt.botSession.assertSendable(input.agentId);
+    return rt.inbox.privateQuestion(input);
+  });
   server.handle(sendMessageRpc, async (input, { paseo }) => {
     const rt = await ensureRuntime(paseo);
+    if (rt.messages.readOnly) throw Error("本机身份待核对，暂时只能查看历史");
     if (input.agentId !== rt.botSession.getState().agentId) {
       throw new Error("当前会话已切换，请重新确认后再发送");
     }
@@ -602,15 +697,17 @@ export default function contribute(server: PluginServerContext) {
     const project = rt.hostRegistry
       .getProjects()
       .find((p) => p.serverId === input.serverId && p.projectId === input.projectId);
-    if ((input.serverId && !host) || (input.projectId && !project)) {
+    if ((input.serverId && !host) || (input.projectId && !project) ||
+        (input.expectedRoot && input.expectedRoot !== project?.rootPath)) {
       rt.broadcast();
       throw new Error("所选目标已不可用，请刷新并重新选择");
     }
-    if (rt.botSession.getState().pause) throw new Error("请先恢复主会话");
-    return rt.messages.send(
-      rt.botSession.paseo,
-      input.agentId,
-      input.text,
+    // Authorize the current session, then durably acknowledge the request.
+    // No model turn or project side effect is awaited by this RPC.
+    if (!input.clientMessageId) throw Error("缺少请求编号");
+    await rt.botSession.assertSendable(input.agentId);
+    return rt.inbox.submit(
+      input,
       host && {
         serverId: host.serverId,
         hostLabel: host.label,
@@ -618,34 +715,6 @@ export default function contribute(server: PluginServerContext) {
         projectName: project?.projectName,
         projectPath: project?.rootPath,
       },
-      input,
-      async () => {
-        try {
-          // Refresh inside the per-agent acceptance queue. Concurrent refreshes
-          // must not reorder two messages sent to different targets.
-          if (project) {
-            if (project.isLocal) await rt.hostRegistry.refreshLocalProjects();
-            else await rt.hostRegistry.refreshProjects();
-            if (
-              !rt.hostRegistry
-                .getProjects()
-                .some(
-                  (p) =>
-                    p.serverId === project.serverId &&
-                    p.projectId === project.projectId &&
-                    p.rootPath === project.rootPath,
-                )
-            ) {
-              throw new Error("所选项目已移除或路径已变更，请重新选择");
-            }
-          }
-          await rt.botSession.assertSendable(input.agentId);
-        } catch (err) {
-          rt.broadcast();
-          throw err;
-        }
-      },
-      (reason, id) => rt.botSession.failure(reason, null, id),
     );
   });
 
@@ -665,7 +734,6 @@ export default function contribute(server: PluginServerContext) {
     const rt = await ensureRuntime(paseo);
     if (input.ensureBot !== false) {
       const state = await rt.botSession.ensureMainSession(currentSettings);
-      if (state.agentId && !state.initError) rt.messages.enableNativeInput(state.agentId);
     } else {
       await rt.botSession.reconcileClosedPrimary();
     }
@@ -684,6 +752,11 @@ export default function contribute(server: PluginServerContext) {
 
   server.handle(resolveDecisionRpc, async (input, { paseo }) => {
     const rt = await ensureRuntime(paseo);
+    if (input.decisionId.startsWith("peer:")) {
+      const result = await rt.executions.decide(input);
+      rt.broadcast();
+      return result;
+    }
     const result = await rt.decisionRouter.resolveDecision(input);
     if (result.ok && result.decision?.taskId) await rt.workerManager.recoverActiveWatchers();
     return result;
@@ -691,6 +764,7 @@ export default function contribute(server: PluginServerContext) {
 
   server.handle(workerFollowupRpc, async (input, { paseo }) => {
     const rt = await ensureRuntime(paseo);
+    if (rt.eventStore.getTask(input.taskId)?.jobId) throw Error("请引用原消息进行操作");
     return await rt.workerManager.followupWorker(input);
   });
 
@@ -725,7 +799,6 @@ export default function contribute(server: PluginServerContext) {
     const rt = await ensureRuntime(paseo);
     if (!_input.passive) {
       const state = await rt.botSession.ensureMainSession(currentSettings);
-      if (state.agentId && !state.initError) rt.messages.enableNativeInput(state.agentId);
     }
 
     if (signal.aborted) return () => {};
@@ -746,6 +819,7 @@ export default function contribute(server: PluginServerContext) {
   });
 
   return async () => {
+    disposeDictation();
     unsubSettings();
     unsubOpenBefore();
     unsubPermBefore();

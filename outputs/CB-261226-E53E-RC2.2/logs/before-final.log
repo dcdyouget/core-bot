@@ -1,0 +1,1052 @@
+✖ UX04 visible quote conflict A to B preserves draft, same target sends once (64.926833ms)
+✖ UX04 visible quote conflict B to A preserves draft, same target sends once (28.626167ms)
+✖ UX04 wrapped RPC project refusal, newer draft true (27.117584ms)
+✖ UX04 wrapped RPC project refusal, newer draft false (23.471875ms)
+✖ UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings (19.228958ms)
+OBS {"phase":"late","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #1 (133.74325ms)
+OBS {"phase":"late","trial":2,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #2 (132.161542ms)
+OBS {"phase":"late","trial":3,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #3 (111.073458ms)
+OBS {"phase":"late","trial":4,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #4 (127.006917ms)
+OBS {"phase":"late","trial":5,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #5 (122.599333ms)
+OBS {"phase":"late","trial":6,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #6 (99.202709ms)
+OBS {"phase":"late","trial":7,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #7 (123.89375ms)
+OBS {"phase":"late","trial":8,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #8 (102.872667ms)
+OBS {"phase":"late","trial":9,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #9 (95.179291ms)
+OBS {"phase":"late","trial":10,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #10 (120.764292ms)
+OBS {"phase":"late","trial":11,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #11 (88.67725ms)
+OBS {"phase":"late","trial":12,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late #12 (53.847792ms)
+OBS {"phase":"consume-first","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","create returned","followup cancel","SDK cancel"],"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","strippedMatches":true,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 consume-first #1 (89.814666ms)
+OBS {"phase":"bound-first","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 bound-first #1 (106.413375ms)
+OBS {"phase":"run","trial":1,"changed":["run"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 run #1 (62.609667ms)
+OBS {"phase":"attempt","trial":1,"changed":["attempt"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 attempt #1 (59.958625ms)
+OBS {"phase":"worker","trial":1,"changed":["worker"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 worker #1 (62.916625ms)
+OBS {"phase":"workspace","trial":1,"changed":["workspace"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 workspace #1 (60.15025ms)
+OBS {"phase":"late-run","trial":1,"changed":["run","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-run #1 (61.6785ms)
+OBS {"phase":"late-attempt","trial":1,"changed":["attempt","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-attempt #1 (58.076583ms)
+OBS {"phase":"late-worker","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-worker #1 (54.785875ms)
+OBS {"phase":"late-workspace","trial":1,"changed":["worker","workspace"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-workspace #1 (57.43675ms)
+OBS {"phase":"during-update","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","stop processing","create returned","followup cancel"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 during-update #1 (70.347875ms)
+OBS {"phase":"during-authorization","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","registration checked","create returned"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 during-authorization #1 (63.560791ms)
+OBS {"phase":"during-claim","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","claim in flight","create returned","followup cancel","SDK cancel"],"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","strippedMatches":true,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-claim #1 (95.799959ms)
+OBS {"phase":"during-connect-run","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-run #1 (92.884125ms)
+OBS {"phase":"during-connect-permission","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-permission #1 (72.942417ms)
+OBS {"phase":"during-connect-workspace","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-workspace #1 (96.367ms)
+OBS {"phase":"during-connect-attempt","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-attempt #1 (95.464792ms)
+OBS {"phase":"during-connect-archived","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-archived #1 (90.205541ms)
+OBS {"phase":"during-connect-completed","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"本轮已完成，停止请求未改变结果。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"completed","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-completed #1 (99.712458ms)
+OBS {"phase":"late-launch","trial":1,"changed":["launch","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-launch #1 (64.1605ms)
+OBS {"phase":"late-request","trial":1,"changed":["request","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-request #1 (65.671208ms)
+OBS {"phase":"late-pause","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"paused_model","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-pause #1 (72.117916ms)
+OBS {"phase":"late-unknown","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 late-unknown #1 (65.701916ms)
+OBS {"phase":"late-idle","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"idle","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-idle #1 (71.096416ms)
+OBS {"phase":"late-contradiction","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-contradiction #1 (63.35975ms)
+OBS {"phase":"during-connect-turn","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-turn #1 (98.411125ms)
+OBS {"phase":"during-connect-first-turn","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-first-turn #1 (94.151375ms)
+OBS {"phase":"during-connect-turn-replaced","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-turn-replaced #1 (112.058625ms)
+OBS {"phase":"during-connect-turn-disagrees","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-turn-disagrees #1 (99.015417ms)
+OBS {"phase":"during-connect-turn-unseen","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-turn-unseen #1 (93.026125ms)
+OBS {"phase":"during-connect-launch","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-launch #1 (106.1945ms)
+OBS {"phase":"during-connect-pause","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-pause #1 (95.817708ms)
+✖ B03 before-cleanup #1 (67.62ms)
+✖ B03 consume-unknown #1 (72.647542ms)
+OBS {"phase":"restart","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 restart #1 (94.988125ms)
+OBS {"phase":"late-restart","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-restart #1 (61.004542ms)
+EARLY {"phase":"before-register","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace before-register (99.018334ms)
+EARLY {"phase":"registered-queued","queued":true,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✖ B03 original message before workspace registered-queued (66.646208ms)
+EARLY {"phase":"wait-register","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace wait-register (143.282792ms)
+EARLY {"phase":"early-claim","queued":false,"calls":1,"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","state":"canceled"}
+✖ B03 original message before workspace early-claim (95.0705ms)
+EARLY {"phase":"creating-write","queued":false,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✖ B03 original message before workspace creating-write (56.897959ms)
+EARLY {"phase":"non-start-creating","queued":false,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✔ B03 original message before workspace non-start-creating (74.372167ms)
+EARLY {"phase":"non-start-sdk","queued":false,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✔ B03 original message before workspace non-start-sdk (80.635958ms)
+✖ B03 original message before workspace unproven (46.772791ms)
+EARLY {"phase":"different-source","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✖ B03 original message before workspace different-source (71.215833ms)
+EARLY {"phase":"different-job","queued":false,"calls":0,"ack":"请确认原会话和项目，未执行操作。","state":"running"}
+✔ B03 original message before workspace different-job (55.657041ms)
+EARLY {"phase":"non-start","queued":true,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✔ B03 original message before workspace non-start (79.036834ms)
+EARLY {"phase":"new-attempt","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✖ B03 original message before workspace new-attempt (87.538416ms)
+EARLY {"phase":"switched-project","queued":false,"calls":0,"ack":"请确认原会话和项目，未执行操作。","state":"running"}
+✔ B03 original message before workspace switched-project (57.413875ms)
+EARLY {"phase":"reopened","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✖ B03 original message before workspace reopened (88.887958ms)
+UX02 {"fault":"read-offline","reads":20,"receipts":0,"cycles":1,"starts":2,"finals":1,"other":1}
+✖ UX02 per-request retry bound, independent delivery and recovery read-offline (343.701416ms)
+UX02 {"fault":"receipt-lost","reads":20,"receipts":20,"cycles":1,"starts":2,"finals":1,"other":1}
+✖ UX02 per-request retry bound, independent delivery and recovery receipt-lost (304.287417ms)
+UX02 {"fault":"receipt-offline","reads":20,"receipts":20,"cycles":1,"starts":2,"finals":1,"other":1}
+✖ UX02 per-request retry bound, independent delivery and recovery receipt-offline (303.142208ms)
+UX02 {"fault":"reconnect","reads":20,"receipts":0,"cycles":1,"starts":2,"finals":1,"other":1}
+✖ UX02 per-request retry bound, independent delivery and recovery reconnect (267.252833ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 25
+ℹ fail 46
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5450.868417
+
+✖ failing tests:
+
+test at tests/rc2-composer.test.mjs:407:3
+✖ UX04 visible quote conflict A to B preserves draft, same target sends once (64.926833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc2-composer.test.mjs:437:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-composer.test.mjs:407:3
+✖ UX04 visible quote conflict B to A preserves draft, same target sends once (28.626167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc2-composer.test.mjs:437:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-composer.test.mjs:453:3
+✖ UX04 wrapped RPC project refusal, newer draft true (27.117584ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /handler_error|requestType|Request failed/. Input:
+  
+  '[[{"provider":"codex/first","message":{"role":"user","id":"88649ab5-75df-43e9-b189-6ec684953669","text":"补充原文","createdAt":"2026-12-26T15:12:19.377Z","replyToMessageId":"older-page","quotedText":"原始任务","quotedRole":"user"},"target":{"label":"自动选择"},"status":"failed","error":"Request failed: 引用和当前项目不一致，请确认目标 requestType=plugin.rpc.invoke.request code=handler_error"}],[]]'
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc2-composer.test.mjs:469:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '[[{"provider":"codex/first","message":{"role":"user","id":"88649ab5-75df-43e9-b189-6ec684953669","text":"补充原文","createdAt":"2026-12-26T15:12:19.377Z","replyToMessageId":"older-page","quotedText":"原始任务","quotedRole":"user"},"target":{"label":"自动选择"},"status":"failed","error":"Request failed: 引用和当前项目不一致，请确认目标 requestType=plugin.rpc.invoke.request code=handler_error"}],[]]',
+    expected: /handler_error|requestType|Request failed/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests/rc2-composer.test.mjs:453:3
+✖ UX04 wrapped RPC project refusal, newer draft false (23.471875ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /handler_error|requestType|Request failed/. Input:
+  
+  '[[{"provider":"codex/first","message":{"role":"user","id":"df25469c-83d6-437e-95fb-c2c8a3176b6f","text":"补充原文","createdAt":"2026-12-26T15:12:19.402Z","replyToMessageId":"older-page","quotedText":"原始任务","quotedRole":"user"},"target":{"label":"自动选择"},"status":"failed","error":"Request failed: 引用和当前项目不一致，请确认目标 requestType=plugin.rpc.invoke.request code=handler_error"}],[]]'
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc2-composer.test.mjs:469:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '[[{"provider":"codex/first","message":{"role":"user","id":"df25469c-83d6-437e-95fb-c2c8a3176b6f","text":"补充原文","createdAt":"2026-12-26T15:12:19.402Z","replyToMessageId":"older-page","quotedText":"原始任务","quotedRole":"user"},"target":{"label":"自动选择"},"status":"failed","error":"Request failed: 引用和当前项目不一致，请确认目标 requestType=plugin.rpc.invoke.request code=handler_error"}],[]]',
+    expected: /handler_error|requestType|Request failed/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests/rc2-composer.test.mjs:490:1
+✖ UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings (19.228958ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /opaque|handler_error|requestType|原项目|未派发/. Input:
+  
+  'Request failed: opaque requestType=plugin.rpc.invoke.request code=handler_error'
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc2-composer.test.mjs:502:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Request failed: opaque requestType=plugin.rpc.invoke.request code=handler_error',
+    expected: /opaque|handler_error|requestType|原项目|未派发/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #1 (133.74325ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #2 (132.161542ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #3 (111.073458ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #4 (127.006917ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #5 (122.599333ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #6 (99.202709ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #7 (123.89375ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #8 (102.872667ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #9 (95.179291ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #10 (120.764292ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #11 (88.67725ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late #12 (53.847792ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-update #1 (70.347875ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-authorization #1 (63.560791ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:498:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-run #1 (92.884125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-permission #1 (72.942417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-workspace #1 (96.367ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-attempt #1 (95.464792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-archived #1 (90.205541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-completed #1 (99.712458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 late-unknown #1 (65.701916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:474:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-turn #1 (98.411125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-turn-replaced #1 (112.058625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-turn-disagrees #1 (99.015417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-turn-unseen #1 (93.026125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-launch #1 (106.1945ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-pause #1 (95.817708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 before-cleanup #1 (67.62ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:373:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 consume-unknown #1 (72.647542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 3
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:428:20)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 restart #1 (94.988125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:484:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:546:3
+✖ B03 original message before workspace registered-queued (66.646208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:726:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:546:3
+✖ B03 original message before workspace early-claim (95.0705ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /本轮已停止/. Input:
+  
+  '已记录停止请求，创建结果仍待核对。请勿重复启动。'
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:727:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '已记录停止请求，创建结果仍待核对。请勿重复启动。',
+    expected: /本轮已停止/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:546:3
+✖ B03 original message before workspace creating-write (56.897959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:726:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:546:3
+✖ B03 original message before workspace unproven (46.772791ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /原任务.*重试/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:680:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /原任务.*重试/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:546:3
+✖ B03 original message before workspace different-source (71.215833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:731:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:546:3
+✖ B03 original message before workspace new-attempt (87.538416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:731:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:546:3
+✖ B03 original message before workspace reopened (88.887958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'worker_1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/rc22-stop.test.mjs:731:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'worker_1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/v3-execution.test.mjs:895:3
+✖ UX02 per-request retry bound, independent delivery and recovery read-offline (343.701416ms)
+  AssertionError [ERR_ASSERTION]: 20 pumps should not continually read or resend receipts
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/v3-execution.test.mjs:1007:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/v3-execution.test.mjs:895:3
+✖ UX02 per-request retry bound, independent delivery and recovery receipt-lost (304.287417ms)
+  AssertionError [ERR_ASSERTION]: 20 pumps should not continually read or resend receipts
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/v3-execution.test.mjs:1007:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/v3-execution.test.mjs:895:3
+✖ UX02 per-request retry bound, independent delivery and recovery receipt-offline (303.142208ms)
+  AssertionError [ERR_ASSERTION]: 20 pumps should not continually read or resend receipts
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/v3-execution.test.mjs:1007:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/v3-execution.test.mjs:895:3
+✖ UX02 per-request retry bound, independent delivery and recovery reconnect (267.252833ms)
+  AssertionError [ERR_ASSERTION]: 20 pumps should not continually read or resend receipts
+      at TestContext.<anonymous> (file:///private$DEV/comparison/tests/v3-execution.test.mjs:1007:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

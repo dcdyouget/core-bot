@@ -1,0 +1,43 @@
+{
+  "rid": "F04-01",
+  "code": "F04",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "三机联测",
+  "title": "无指导完成一次多任务工作",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "测试员未看操作路径，环境已准备好。",
+  "action": "只告知目标「给两机发不同任务，找出正在做什么，切到另一台追问，拒绝一个申请」。记录误点、寻找耗时、是否需打开原生会话或查看文件。",
+  "expected": "能理解任务所属设备和项目，无需维护同步或猜测目标。阻断任务记缺陷或未达要求，能完成但费力的环节记录具体优化及复测方法。",
+  "required": "完成率、耗时、误点及原话",
+  "basis": "体验",
+  "module": "可靠性与体验",
+  "fact": "当前操作人为熟悉脚本的 QA，缺独立无指导用户。未执行「无指导完成一次多任务工作」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/W-verify.json",
+    "evidence/gate/M-verify.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-03",
+  "depth": "前置阻塞",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/F04-01.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "测试员未看操作路径，环境已准备好。 只告知目标「给两机发不同任务，找出正在做什么，切到另一台追问，拒绝一个申请」。记录误点、寻找耗时、是否需打开原生会话或查看文件。"
+}

@@ -1,0 +1,4 @@
+import {screen,wait} from './screen.mjs'
+await screen(async({js,call,pick,key,click,mouse,shot,type,size,reset,save})=>{
+await reset('synthetic');await click('input');await type('QA附件参数');await click('思考程度');await click('high');await click('加速');await click('快速');await js("paste('text')");await wait(100);await click('发送');await js("done(0,'rejected',projection.reasons.effort)");await wait(100);await click(await js("'选择模型（'+first.model+'）'"));await click(await js('second.label'));await click('取回草稿');await mouse(1,1,false);await wait(90);await shot('before-resubmit');let before=await js('profile()');await click('发送');await wait(115);let log=await js('requests');await shot('after-resubmit');if(log.length===2)await js("done(1,'rejected',projection.reasons.effort)");await wait(90);return {before,log,after:await js('profile()')}
+},process.argv[2])

@@ -1,0 +1,39 @@
+{
+  "rid": "G01-01",
+  "code": "G01",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "确认测试边界和停止旧任务",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "三台专用测试系统或独立用户已获准操作。",
+  "action": "逐台记录系统、测试账户、守护进程 home、serverId、插件来源、数据根和共享根。停止接收旧测试请求，核对运行、排队、待审批和未领取结果。",
+  "expected": "业务与测试完全隔离，三台身份不同。旧任务已经收尾或移交，待处理事项清零。范围不明的主机不得清理。",
+  "required": "三机清单、来源、在途核对结果",
+  "basis": "准备",
+  "module": "安装和运行环境",
+  "fact": "确认主机、日常路径与独立实例 ID。共用系统用户，旧任务和个人审批不在授权清场范围，未动。",
+  "paths": [
+    "evidence/gate/W-probe.json",
+    "evidence/gate/W-observed.json",
+    "evidence/gate/W-stage.json",
+    "evidence/gate/W-load.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-01",
+  "depth": "部分实测",
+  "next": "提供三机专用系统账号或快照、旧测试范围及可回退备份，重做全部 G 门槛。",
+  "ref": "evidence/records/G01-01.json",
+  "assigned": "测试环境与主机管理员",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:18:28.223Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:18:28 +08",
+  "channel": "共存环境核对",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "三台专用测试系统或独立用户已获准操作。 逐台记录系统、测试账户、守护进程 home、serverId、插件来源、数据根和共享根。停止接收旧测试请求，核对运行、排队、待审批和未领取结果。"
+}

@@ -1,0 +1,163 @@
+{
+  "d": "M",
+  "tag": "life",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:15:11.564Z",
+    "mode": "local21",
+    "ok": true,
+    "send": {
+      "at": "2026-12-26T15:15:11.579Z",
+      "text": "请只运行 node qa-hold.mjs QALIFEMR 17 ，返回 HOST 与 MARKER 和 DONE-QALIFEMR，范围限该测试目录。",
+      "uuid": "0993cdb1-d9a7-4b65-a59a-9f3d05c16a5a",
+      "message": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151511.569Z+0000_000361",
+      "state": "queued"
+    },
+    "active": [
+      "task_b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+      "running",
+      "standard",
+      "b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+      "core-bot-a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "599c55a7-0b1a-46be-af37-4c156c539e0c",
+      "task_b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+      "codex-turn-e61939ee-4eee-4471-9d89-5a8112b47b9e-0",
+      "qa-four · 请只运行 node qa-hold.mjs QALIFEMR 17 ，返回 HOST 与"
+    ],
+    "cannot": {
+      "error": "Request failed: 受保护的任务 requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "control": {
+      "at": "2026-12-26T15:15:14.118Z",
+      "text": "停止",
+      "uuid": "d6eb78aa-7b59-43dc-a283-59abd50b736d",
+      "message": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151514.094Z+0000_000362",
+      "state": "queued"
+    },
+    "after": [
+      "task_b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+      "canceled",
+      "standard",
+      "b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+      "core-bot-a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "599c55a7-0b1a-46be-af37-4c156c539e0c",
+      "task_b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+      "codex-turn-e61939ee-4eee-4471-9d89-5a8112b47b9e-0",
+      "qa-four · 请只运行 node qa-hold.mjs QALIFEMR 17 ，返回 HOST 与"
+    ],
+    "final": {
+      "at": "2026-12-26T15:15:15.837Z",
+      "messages": [
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151511.569Z+0000_000361",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs QALIFEMR 17 ，返回 HOST 与 MARKER 和 DONE-QALIFEMR，范围限该测试目录。",
+          "key": "0993cdb1-d9a7-4b65-a59a-9f3d05c16a5a",
+          "state": "answered",
+          "task": "task_b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+          "at": "2026-12-26T15:15:11.569Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151514.094Z+0000_000362",
+          "r": "user",
+          "t": "停止",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151511.569Z+0000_000361",
+          "key": "d6eb78aa-7b59-43dc-a283-59abd50b736d",
+          "state": "answered",
+          "task": "task_b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+          "at": "2026-12-26T15:15:14.094Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151514.182Z+0000_000363",
+          "r": "bot",
+          "t": "已提交停止请求，等待执行端确认。",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151514.094Z+0000_000362",
+          "at": "2026-12-26T15:15:14.182Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151514.207Z+0000_000364",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151511.569Z+0000_000361",
+          "task": "task_b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+          "at": "2026-12-26T15:15:14.207Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+          "t": "请只运行 node qa-hold.mjs QALIFEMR 17 ，返回 HOST 与 MARKER 和 DONE-QALIFEMR，范围限该测试目录。",
+          "source": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151511.569Z+0000_000361",
+          "roundSource": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151511.569Z+0000_000361",
+          "job": "b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+          "origin": "srv__fcE_WBan4tg",
+          "target": "srv__fcE_WBan4tg",
+          "run": "task_b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+          "turn": "codex-turn-e61939ee-4eee-4471-9d89-5a8112b47b9e-0",
+          "worker": "599c55a7-0b1a-46be-af37-4c156c539e0c",
+          "project": "prj_e8bdfb270a5b658d",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_b615d8c0-f6ef-4900-aa5c-a69c759e0da1",
+              "canceled",
+              "codex-turn-e61939ee-4eee-4471-9d89-5a8112b47b9e-0",
+              "2026-12-26T15:15:14.258Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T15:15:11.579Z",
+          "updated": "2026-12-26T15:15:14.258Z",
+          "agent": {
+            "id": "599c55a7-0b1a-46be-af37-4c156c539e0c",
+            "name": "qa-four · 请只运行 node qa-hold.mjs QALIFEMR 17 ，返回 HOST 与",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "8cb70bc946dc9b02e4beedd0556f8602d68f5c21f7d96e0b38e5805411fb9411"
+          },
+          "events": [
+            [
+              "2026-12-26T15:15:14.158Z",
+              "codex-turn-e61939ee-4eee-4471-9d89-5a8112b47b9e-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "53d5d5230bd267275f59ed6f80a2995694b258e4f84388bb62cf7ec5bffbc471",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "92d005a7a9eedfc433b8ebd783f5846c263761ad68825b3f526224f9c605118e",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "5bb4e3a38ef4dea1d8c8de5d87ccd206651c69b51c6ef9059c79bfffcf79efa4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "a1cb6519c563f3539bec16c132d5074556c5435ee3c95fe52ea52d3c0a277aae",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 66
+    },
+    "available": [],
+    "end": "2026-12-26T15:15:15.837Z"
+  }
+}

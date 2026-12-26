@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: V3-02/03 only current sessions and pending attention, compact=true
+ok 1 - V3-02/03 only current sessions and pending attention, compact=true
+  ---
+  duration_ms: 1.549459
+  type: 'test'
+  ...
+# Subtest: V3-02/03 only current sessions and pending attention, compact=false
+ok 2 - V3-02/03 only current sessions and pending attention, compact=false
+  ---
+  duration_ms: 0.686125
+  type: 'test'
+  ...
+# Subtest: opening a worker checks the exact remote child in a shared workspace and shows a back action
+ok 3 - opening a worker checks the exact remote child in a shared workspace and shows a back action
+  ---
+  duration_ms: 1.007667
+  type: 'test'
+  ...
+# Subtest: a host with no projects can open synced work and return to its mounted draft, compact=false
+ok 4 - a host with no projects can open synced work and return to its mounted draft, compact=false
+  ---
+  duration_ms: 0.537291
+  type: 'test'
+  ...
+# Subtest: a host with no projects can open synced work and return to its mounted draft, compact=true
+ok 5 - a host with no projects can open synced work and return to its mounted draft, compact=true
+  ---
+  duration_ms: 0.236291
+  type: 'test'
+  ...
+# Subtest: BUG-03 validates the exact archived child before reading assistant replies
+ok 6 - BUG-03 validates the exact archived child before reading assistant replies
+  ---
+  duration_ms: 2.769792
+  type: 'test'
+  ...
+# Subtest: late worker binding survives relays, restart and removal
+ok 7 - late worker binding survives relays, restart and removal
+  ---
+  duration_ms: 82.976834
+  type: 'test'
+  ...
+# Subtest: slow modern Worker verification leaves startup and delivery available
+ok 8 - slow modern Worker verification leaves startup and delivery available
+  ---
+  duration_ms: 8.4405
+  type: 'test'
+  ...
+# Subtest: task verification survives first removal, missing rows and explicit detach
+ok 9 - task verification survives first removal, missing rows and explicit detach
+  ---
+  duration_ms: 11.282291
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project
+ok 10 - CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project
+  ---
+  duration_ms: 106.084
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses workspace conflict before timeline
+ok 11 - CB-02 A05 | task snapshot refuses workspace conflict before timeline
+  ---
+  duration_ms: 52.678042
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses host conflict before timeline
+ok 12 - CB-02 A05 | task snapshot refuses host conflict before timeline
+  ---
+  duration_ms: 55.223209
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses missing conflict before timeline
+ok 13 - CB-02 A05 | task snapshot refuses missing conflict before timeline
+  ---
+  duration_ms: 31.670709
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses same name conflict before timeline
+ok 14 - CB-02 A05 | task snapshot refuses same name conflict before timeline
+  ---
+  duration_ms: 26.969166
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica → message action → archived worker uses verified renamed project
+ok 15 - CB-02 A05 | replica → message action → archived worker uses verified renamed project
+  ---
+  duration_ms: 25.665625
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses workspace conflict before timeline
+ok 16 - CB-02 A05 | replica refuses workspace conflict before timeline
+  ---
+  duration_ms: 28.219666
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses host conflict before timeline
+ok 17 - CB-02 A05 | replica refuses host conflict before timeline
+  ---
+  duration_ms: 24.468083
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses missing conflict before timeline
+ok 18 - CB-02 A05 | replica refuses missing conflict before timeline
+  ---
+  duration_ms: 24.122625
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses same name conflict before timeline
+ok 19 - CB-02 A05 | replica refuses same name conflict before timeline
+  ---
+  duration_ms: 25.782584
+  type: 'test'
+  ...
+# Subtest: CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name
+ok 20 - CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name
+  ---
+  duration_ms: 21.850791
+  type: 'test'
+  ...
+# Subtest: CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck
+ok 21 - CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck
+  ---
+  duration_ms: 22.583667
+  type: 'test'
+  ...
+# Subtest: CB-02 | message and authoritative snapshot cannot silently override one another
+ok 22 - CB-02 | message and authoritative snapshot cannot silently override one another
+  ---
+  duration_ms: 27.200916
+  type: 'test'
+  ...
+# Subtest: CB-02 | workspace changes during fetch discard the reply
+ok 23 - CB-02 | workspace changes during fetch discard the reply
+  ---
+  duration_ms: 27.059083
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 790.722291

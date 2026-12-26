@@ -68,9 +68,13 @@ function isLaterOrEqual(a: string, b: string): boolean {
 export class CoreBotEventStore {
   memory: MemoryJournal;
   private dataDir: string;
+  private readonly privateDir?: string;
   private botWorkspacePath: string;
   private serverId: string;
   private localSeq = 0;
+  // Retain the last readable legacy files across a temporary mount failure.
+  // Re-parse with current private task IDs so an old view cannot override them.
+  private legacyFiles = new Map<string, string>();
   private watcher: fs.FSWatcher | null = null;
   private watchDebounce: ReturnType<typeof setTimeout> | null = null;
   private watchPoll?: ReturnType<typeof setInterval>;
@@ -87,7 +91,8 @@ export class CoreBotEventStore {
     lastMergedAt: new Date().toISOString(),
   };
 
-  constructor(options: { dataDir: string; botWorkspacePath: string; serverId: string }) {
+  constructor(options: { dataDir: string; botWorkspacePath: string; serverId: string; privateDir?: string }) {
+    this.privateDir = options.privateDir;
     this.dataDir = options.dataDir;
     this.botWorkspacePath = options.botWorkspacePath;
     this.serverId = options.serverId;
@@ -170,15 +175,43 @@ export class CoreBotEventStore {
   }
 
   private getCacheDir(): string {
-    return path.join(this.dataDir, "local-cache");
+    return path.join(this.privateDir ?? this.dataDir, "local-cache");
   }
 
   private getOwnEventFilePath(): string {
     return path.join(this.getEventsDir(), `${sanitizeFileSegment(this.serverId)}.jsonl`);
   }
 
+  private privateFile() {
+    return this.privateDir && path.join(this.privateDir, "execution-v3.log");
+  }
+
+  private privateEvent(event: CoreBotEvent) {
+    const p = event.payload;
+    // A staged plan is one atomic event. Its children are not yet in the
+    // projection, so classification must inspect the batch itself.
+    if (event.kind === "plan.created" && Array.isArray(p.tasks)) return p.tasks.some((t) => !!t.jobId);
+    const decision =
+      (p.decision as DecisionRecord | undefined) ??
+      (p.decisionId ? this.getDecision(String(p.decisionId)) : undefined);
+    const task = (p.task as TaskRecord | undefined) ?? this.getTask(String(decision?.taskId ?? p.taskId));
+    return !!task?.jobId;
+  }
+
   async init(): Promise<void> {
-    await fsp.mkdir(this.getEventsDir(), { recursive: true });
+    if (this.privateDir) {
+      await fsp.mkdir(this.privateDir, { recursive: true, mode: 0o700 });
+      const file = this.privateFile()!;
+      const raw = await fsp.readFile(file, "utf8").catch((err) => {
+        if (err.code !== "ENOENT") throw err;
+        return "";
+      });
+      if (raw && !raw.endsWith("\n"))
+        await fsp.truncate(file, Buffer.byteLength(raw.slice(0, raw.lastIndexOf("\n") + 1)));
+    }
+    await fsp.mkdir(this.getEventsDir(), { recursive: true }).catch((err) => {
+      if (!this.privateDir) throw err;
+    });
     await fsp.mkdir(this.getCacheDir(), { recursive: true });
     this.startWatching();
     try {
@@ -200,6 +233,7 @@ export class CoreBotEventStore {
     this.serverId = options.serverId;
     if (!changed) return;
     this.stopWatching();
+    if (switched) this.legacyFiles.clear();
     if (switched)
       this.memory = new MemoryJournal(this.getEventsDir(), this.serverId, () => this.emitChange());
     await this.init();
@@ -289,7 +323,44 @@ export class CoreBotEventStore {
   }
 
   async createPlan(tasks: TaskRecord[]) {
-    await this.appendEvent("plan.created", { tasks });
+    if (!tasks.some((t) => t.jobId)) {
+      await this.appendEvent("plan.created", { tasks });
+      return;
+    }
+    const [first] = tasks;
+    if (
+      !first.sourceMessageId ||
+      !first.orchestrationGroupId ||
+      new Set(tasks.map((t) => t.id)).size !== tasks.length ||
+      tasks.some(
+        (t) =>
+          !t.jobId ||
+          t.id !== "task_" + t.jobId ||
+          t.originServerId !== this.serverId ||
+          t.targetServerId !== this.serverId ||
+          t.botAgentId !== first.botAgentId ||
+          t.sourceMessageId !== first.sourceMessageId ||
+          t.orchestrationGroupId !== first.orchestrationGroupId,
+      )
+    )
+      throw Error("无效的本机计划");
+    const event = await this.appendEvent(
+      "plan.created",
+      { tasks },
+      () =>
+        !tasks.some((t) => this.getTask(t.id)) &&
+        !this.projection.tasks.some(
+          (t) =>
+            t.jobId &&
+            t.originServerId === this.serverId &&
+            t.botAgentId === first.botAgentId &&
+            t.sourceMessageId === first.sourceMessageId,
+        ),
+      true,
+    );
+    if (!event) throw Error("计划来源已使用");
+    if (tasks.some((t) => this.getTask(t.id)?.orchestrationGroupId !== first.orchestrationGroupId))
+      throw Error("未确认计划登记");
   }
 
   async appendEvent(
@@ -300,7 +371,6 @@ export class CoreBotEventStore {
   ): Promise<CoreBotEvent | undefined> {
     let createdEvent: CoreBotEvent | undefined;
     const write = this.writeQueue.then(async () => {
-      await fsp.mkdir(this.getEventsDir(), { recursive: true });
       // A recovery patch may have waited behind another writer or a watcher merge.
       // Finish all reads before checking its precondition and submitting the append.
       if (refreshBeforeWrite) await this.mergeAll();
@@ -318,7 +388,21 @@ export class CoreBotEventStore {
         payload,
       };
       createdEvent = event;
-      await fsp.appendFile(this.getOwnEventFilePath(), `${JSON.stringify(event)}\n`, "utf8");
+      const privateFile = this.privateFile();
+      if (privateFile && this.privateEvent(event)) {
+        // The legacy counter may be unavailable during an offline restart.
+        event.id = this.serverId + ":v3:" + event.seq;
+        const fd = await fsp.open(privateFile, "a", 0o600);
+        try {
+          await fd.writeFile(JSON.stringify(event) + "\n");
+          await fd.sync();
+        } finally {
+          await fd.close();
+        }
+      } else {
+        await fsp.mkdir(this.getEventsDir(), { recursive: true });
+        await fsp.appendFile(this.getOwnEventFilePath(), `${JSON.stringify(event)}\n`, "utf8");
+      }
       await this.mergeAll();
       this.emitChange();
     });
@@ -450,26 +534,40 @@ export class CoreBotEventStore {
   private async readEvents(): Promise<StoreProjection> {
     const journal = this.memory;
     const eventsDir = this.getEventsDir();
+    let sharedOnline = true;
     let fileNames: string[] = [];
     try {
       const entries = await fsp.readdir(eventsDir);
       fileNames = entries.filter((name) => name.endsWith(".jsonl") && !name.endsWith(".memory.jsonl")).sort();
     } catch {
-      // Preserve the last good snapshot if a shared mount is unavailable.
-      return this.projection;
+      if (!this.privateDir) return this.projection;
+      sharedOnline = false;
+      fileNames = [...this.legacyFiles.keys()].map((file) => path.basename(file));
     }
 
     const dedup = new Map<string, CoreBotEvent>();
     let maxLocalSeq = this.localSeq;
 
-    for (const fileName of fileNames) {
-      const fullPath = path.join(eventsDir, fileName);
+    const privateFile = this.privateFile();
+    const nextLegacy = new Map<string, string>();
+    const files = fileNames.map((name) => path.join(eventsDir, name));
+    if (privateFile) files.unshift(privateFile);
+    const privateTasks = new Set<string>();
+    const privateDecisions = new Set<string>();
+    for (const fullPath of files) {
       let raw = "";
       try {
-        raw = await fsp.readFile(fullPath, "utf8");
-      } catch {
-        continue;
+        raw =
+          sharedOnline || fullPath === privateFile
+            ? await fsp.readFile(fullPath, "utf8")
+            : (this.legacyFiles.get(fullPath) ?? "");
+      } catch (err) {
+        if (fullPath === privateFile && (err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+        const cached = this.legacyFiles.get(fullPath);
+        if (cached === undefined) continue;
+        raw = cached;
       }
+      if (privateFile && fullPath !== privateFile) nextLegacy.set(fullPath, raw);
       const lines = raw.split(/\r?\n/);
       for (const line of lines) {
         const trimmed = line.trim();
@@ -488,7 +586,26 @@ export class CoreBotEventStore {
             continue;
           }
           const event = parsed as CoreBotEvent;
-          if (event.originServerId === this.serverId && fullPath !== this.getOwnEventFilePath()) continue;
+          const p = event.payload;
+          const task = p.task as TaskRecord | undefined;
+          const decision = p.decision as DecisionRecord | undefined;
+          if (fullPath === privateFile) {
+            if (event.originServerId !== this.serverId) continue;
+            if (task) privateTasks.add(task.id);
+            if (event.kind === "plan.created" && Array.isArray(p.tasks))
+              for (const child of p.tasks) privateTasks.add(child.id);
+            if (decision) privateDecisions.add(decision.id);
+          } else {
+            if (event.originServerId === this.serverId && fullPath !== this.getOwnEventFilePath()) continue;
+            if (
+              privateFile &&
+              (task?.jobId ||
+                privateTasks.has(String(task?.id ?? p.taskId ?? decision?.taskId)) ||
+                privateDecisions.has(String(decision?.id ?? p.decisionId)) ||
+                (Array.isArray(p.tasks) && p.tasks.some((t) => t.jobId || privateTasks.has(t.id))))
+            )
+              continue;
+          }
           if (!dedup.has(event.id)) {
             dedup.set(event.id, event);
           }
@@ -520,8 +637,21 @@ export class CoreBotEventStore {
       this.applyEvent(event, tasks, decisions, memories, digests);
     }
 
-    await journal.refresh([...memories.values()], [...digests.values()]);
+    if (sharedOnline) {
+      try {
+        await journal.refresh([...memories.values()], [...digests.values()]);
+      } catch (error) {
+        if (
+          !privateFile ||
+          !["EACCES", "EIO", "ENOENT", "ENOTDIR", "ESTALE", "ENETDOWN", "ETIMEDOUT"].includes(
+            (error as NodeJS.ErrnoException).code ?? "",
+          )
+        )
+          throw error;
+      }
+    }
     if (journal !== this.memory) return this.projection;
+    this.legacyFiles = nextLegacy;
     const projection: StoreProjection = {
       tasks: Array.from(tasks.values()).sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1)),
       decisions: Array.from(decisions.values()).sort((a, b) => {
@@ -598,6 +728,8 @@ export class CoreBotEventStore {
           for (const key of [
             "runId",
             "runSourceMessageId",
+            "runOrigins",
+            "workspaceDirectory",
             "attempt",
             "requestId",
             "turnId",

@@ -1,0 +1,104 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:36:58.215Z",
+  "tag": "webFinal",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_sxfRHHIE8PLg",
+    "at": "2026-12-26T15:36:47.281Z",
+    "mode": "status",
+    "ok": true,
+    "before": [
+      "preview",
+      24,
+      "directory",
+      "implement",
+      true,
+      true,
+      0
+    ],
+    "base": [
+      "9deecccb-7600-4f9b-903e-7f1a2265e8b2",
+      0,
+      36,
+      0,
+      100,
+      "prj_0077308c3d3df147|prj_2d134960f9923051|prj_7255285de330d108|prj_f815ecad13b86949"
+    ],
+    "state": {
+      "self": "srv_sxfRHHIE8PLg",
+      "at": "2026-12-26T15:36:47.301Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "9deecccb-7600-4f9b-903e-7f1a2265e8b2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_0077308c3d3df147",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_2d134960f9923051",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_7255285de330d108",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_f815ecad13b86949",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 36,
+      "approvals": 0,
+      "chat": true
+    },
+    "tests": [],
+    "after": [
+      "preview",
+      24,
+      "directory",
+      "implement",
+      true,
+      true,
+      0
+    ],
+    "last": [
+      "9deecccb-7600-4f9b-903e-7f1a2265e8b2",
+      0,
+      36,
+      0,
+      100,
+      "prj_0077308c3d3df147|prj_2d134960f9923051|prj_7255285de330d108|prj_f815ecad13b86949"
+    ],
+    "actual": "running",
+    "url": "http://127.0.0.1:19871",
+    "http": 200,
+    "html": true
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:37:00.600Z"
+}

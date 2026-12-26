@@ -1,0 +1,66 @@
+return connect(async(client,id,hosts,rpc)=>{
+const [op]=more
+const init=await rpc('bootstrap',{ensureBot:false}),who=(await client.fetchAgent(init.botAgentId)).agent
+assert(who.provider==='codex'&&who.currentModeId==='auto')
+const to={W:'M',M:'A',A:'W'}[d],now=at(),targets=(await rpc('list-targets')).projects
+const record={op,d,id,to,now,session:who.id,steps:[],req:[]}
+const shot=async(label)=>{
+const a=await rpc('bootstrap',{ensureBot:false})
+const tasks=a.tasks.filter(x=>/CBX/.test(x.mandate)).map(x=>({task:x.id,origin:x.originServerId,run:x.runId,text:x.mandate,source:x.sourceMessageId,worker:x.workerAgentId,status:x.status,created:x.createdAt,updated:x.updatedAt,err:x.lastError,project:x.projectId,turn:x.turnId}))
+const msgs=a.messages.filter(x=>x.text.includes('CBX')||record.req.some(y=>y.message===x.replyToMessageId)).map(x=>[x.id,x.replyToMessageId,x.role,x.text.slice(0,108)])
+const files=get('projects.json').map(x=>[x.id,hash(p.join(x.path,'sentinel.txt')),f.readFileSync(p.join(x.path,'qa-runs.ndjson'),'utf8').split('\n').filter(x=>x.includes('CBX'))])
+record.steps.push({label,at:at(),pending:a.decisions.length,tasks,msgs,files,totalTasks:a.tasks.length,agents:(await client.fetchAgents()).entries.length})
+}
+const send=async(text,t='',name='',ref,key=h.randomUUID())=>{
+const r={text,t,name,when:at(),key,ref:ref?.message}
+let opts={text,agentId:init.botAgentId,inputMode:'parallel',provider:'codex/gpt-6.2-sol',clientMessageId:key}
+if(t){
+ const a=targets.find(x=>x.serverId===other(t).id&&x.projectName==='qa-'+name)
+ if(!a){r.error='target not found';record.req.push(r);return r}
+ assert(a.rootPath.includes('CB-RC1-2015-'+t+'-P6SIKVmz'));Object.assign(opts,{projectId:a.projectId,serverId:a.serverId,expectedRoot:a.rootPath});r.project=a.projectId
+}
+if(ref)Object.assign(opts,{quotedText:ref.text,replyToMessageId:ref.message})
+try{let sent=await rpc('send-message',opts);r.message=sent.messageId}catch(e){r.error=e.message.slice(0,163)}
+r.done=at();record.req.push(r);return r
+}
+const stop=async a=>{if(a?.message)await send('停止',a.t,a.name,a)}
+const request=(n,t,proj)=>send('仅在当前测试项目运行 node qa-hold.mjs CBX'+d+n+' 5，回复输出的机器标记和编号。',t,proj)
+await shot('baseline')
+if(op==='busy'){
+const work=[]
+for(const [n,proj] of ['shop','blue','green'].entries())work.push(await request('Q'+n,to,proj))
+await sleep(4000)
+const four=await request('Q4',to,'four')
+await sleep(2100);await shot('four')
+await send('CBX'+d+' 查记忆 本批标题约定是什么？')
+await stop(four)
+await sleep(3000);await shot('stopped-four')
+const second=await request('Q5',to,'four')
+await sleep(2600);await stop(work[0])
+await sleep(5000);await shot('released')
+await stop(second);await stop(work[1]);await stop(work[2])
+await sleep(4800)
+}
+if(op==='mutex'){
+const x=await request('MX',to,'shop');await sleep(3600)
+const y=await request('MY',d,'shop');await sleep(2800);await shot('same-dir')
+await stop(y);await sleep(2600);await stop(x);await sleep(4700)
+}
+if(op==='long'){
+for(let i=1;i<=20;i++)await send('CBX'+d+'LOOKUP'+String(i).padStart(2,'0')+' 查询记忆 本批约定是什么？')
+await sleep(3000)
+}
+if(op==='reload'){
+const plugin=async action=>{const val=action==='begin'?(await client.listPlugins()).find(x=>x.id==='core-bot'):await client[action]('core-bot')
+assert(val.path===dst);record.stages.push({action,at:at(),status:val.status,enabled:val.enabled,path:val.path,count:(await client.listPlugins()).filter(x=>x.id==='core-bot').length});await sleep(1450)}
+record.stages=[]
+assert(init.tasks.every(t=>!['running','queued','waiting','pending'].includes(t.status)))
+for(let action of ['begin','reloadPlugin','reloadPlugin','disablePlugin','enablePlugin'])await plugin(action)
+for(let i=0;i<5;i++){const o=await rpc('bootstrap',{ensureBot:true});record.stages.push({at:at(),main:o.botAgentId,ws:o.botWorkspaceId,msg:o.messages.length,err:o.botInitError})}
+}
+await shot('end')
+const logs=await client.getPluginLogs('core-bot')
+record.logs=logs.map(x=>[x.timestamp||x.at,x.message?.slice(0,320)]).filter(y=>/subscription|cleanup|^.*(?:[Ee]rror:|[Ff]ailed|Plugin ready|Loading plugin|Stopping plugin|Plugin stopped|timeout|断开)/i.test(y[1]))
+put('extra-'+op+'.json',record)
+return {d,op,sizes:record.steps.map(x=>[x.label,x.tasks.map(y=>y.status).join(','),x.pending,x.agents]),requests:record.req.length,errors:record.req.filter(x=>x.error).length,cleanup:record.logs.filter(y=>y[1].includes('cleanup failed')).length}
+})

@@ -1,0 +1,100 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:34:57.429Z",
+  "tag": "shareWM",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv__FxDDArynWEt",
+    "at": "2026-12-26T15:34:57.657Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv__FxDDArynWEt",
+      "at": "2026-12-26T15:35:00.286Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "224e3f7b-d93c-4961-a7a8-d19df535b004",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_15f695a26866923a",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_9e4196bf9179dd0d",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f587492307f22394",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_bb0ce129c806f1ec",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 35,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 58912,
+      "at": 1798299299796,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "W-out": 7,
+          "W": 5,
+          "M": 5,
+          "M-out": 5
+        },
+        "files": {
+          "M": {
+            "poll": 26,
+            "added": 192,
+            "identical": 4775,
+            "conflict": 0,
+            "first": 1798298752469,
+            "last": 1798298782454
+          },
+          "W": {
+            "poll": 25,
+            "added": 157,
+            "identical": 3743,
+            "conflict": 0,
+            "first": 1798298752773,
+            "last": 1798298781877
+          }
+        },
+        "at": 1798298460997
+      }
+    },
+    "end": "2026-12-26T15:35:00.286Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:35:00.486Z"
+}

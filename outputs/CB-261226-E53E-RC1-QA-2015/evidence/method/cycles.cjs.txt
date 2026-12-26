@@ -1,0 +1,26 @@
+return await connect(async(client,id,hosts,rpc)=>{
+ const [op,direct='',file='',times='0',delay='3100']=more
+ const initial=await measure(client,rpc),before=get('net-metrics.json'),actions=[]
+ assert(!hosts.find(x=>!group.includes(x.serverId)))
+ if(op==='start'){
+ assert.equal(hosts.length,0)
+ const config=await settings(client)
+ if(!f.existsSync('start-point')){f.cpSync(bot,'start-point',{recursive:true});put('defaults.json',config)
+ const files=f.readdirSync(bot,{recursive:true}).filter(x=>f.lstatSync(p.join(bot,x)).isFile())
+ put('restore.json',{valid:files.every(x=>hash(p.join(bot,x))===hash(p.join('start-point',x))),files:files.length,scope:'pristine generated test files only'})}
+ put(p.join(bot,'chat-peers.json'),group)
+ put(p.join(bot,'memory-peers.json'),{serverId:id,peers:allowed.map(t=>({serverId:other(t).id,secret:cfg.secrets[t],address:'127.0.0.1:'+other(t).port}))})
+ actions.push([op,at(),get('restore.json')])
+ }
+ mode(direct,file);await sleep(1800)
+ if(op==='add'){
+ for(const t of allowed)if(!hosts.some(x=>x.serverId===other(t).id)){
+ try{const link=await client.addHost({connection:'127.0.0.1:'+other(t).port,label:'RC1-'+t,metadata:{os:t==='W'?'windows':'macos'}});actions.push([t,link.serverId,link.status])}catch(e){actions.push([t,e.message.slice(0,140)])}
+ }
+ }
+ if(['start','reload','add'].includes(op)){const loaded=await client.reloadPlugin('core-bot');actions.push(['reload',at(),loaded.status]);await sleep(1250)}
+ const c=[await measure(client,rpc)]
+ for(let i=0;i<Number(times);i++){await sleep(Number(delay));c.push(await measure(client,rpc))}
+ const after=get('net-metrics.json')
+ return {d,id,initial,op,actions,c,mode:after.mode,net:{before:before.evidence,after:after.evidence,errors:after.errors.slice(-2)},status:(await client.listPlugins()).find(x=>x.id==='core-bot').status}
+})

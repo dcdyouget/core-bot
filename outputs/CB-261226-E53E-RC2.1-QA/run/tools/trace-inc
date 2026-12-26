@@ -1,0 +1,18 @@
+ if(mode==='replay21'){
+ let b=s,rows=[...s.messages];for(let j=0;j<50&&rows.length;j++){let extra=await rpc('previous-messages',{agentId:s.botAgentId,before:rows[0].id});if(!extra.messages.length)break;rows=[...extra.messages,...rows];if(!extra.hasEarlierMessages)break}
+ let prefix=rows.find(x=>x.clientMessageId&&x.text.includes('RC2'+device+'CAP01'))?.id.split('_')[0]||rows.find(x=>x.text.includes('RC2'+device+'CAP01'))?.id.split('_')[0];assert(prefix);
+ result.n=rows.length;result.prefix=prefix;result.records=rows.filter(x=>x.id.startsWith(prefix)&&x.role==='user'&&(/^(hi|你好|糯米好)$/.test(x.text)||x.text.startsWith('RC2'+device+'CAP')||/^(QAOFF|QASLASH|QAUNREAD|QATEMP|RCRECALL|请只运行 node qa-hold.mjs UX21)/.test(x.text))).map(x=>[x.id,x.text.slice(0,33),x.createdAt,x.delivery,x.clientMessageId,rows.filter(r=>r.role==='bot'&&r.replyToMessageId===x.id).map(r=>[r.id,r.createdAt,r.text.slice(0,42)])]);
+ if(tag==='part2'){result.records=result.records.filter(x=>!x[1].startsWith('RC2')&&!/^(hi|你好|糯米好)$/.test(x[1]))}
+ else result.records=result.records.filter(x=>x[1].startsWith('RC2')||/^(hi|你好|糯米好)$/.test(x[1]));
+ result.replies=rows.filter(x=>x.id.startsWith(prefix)&&x.text==='停止'&&x.replyToMessageId&&rows.find(k=>k.id===x.replyToMessageId&&k.text.includes('CAP11'))).map(x=>[x.id,x.replyToMessageId,rows.filter(r=>r.role==='bot'&&r.replyToMessageId===x.id).map(r=>r.text.slice(0,57))])
+ }else if(mode==='local21'){
+ const action=await target(device,'qa-four'),key=crypto.randomUUID(),mark='QALIFE'+device+'R';
+ let r=await req(work(mark,17),{...action,tool:'corebot_dispatch_worker'},key);result.send=r;await sleep(2500);
+ const task=async()=>(await boot(rpc)).tasks.find(x=>x.sourceMessageId===r.message);
+ const fmt=x=>[x?.id,x?.status,x?.lifetime,x?.jobId,x?.ownerGroup,x?.workerAgentId,x?.runId,x?.turnId,x?.title];let active=await task();result.active=fmt(active);
+ const rec=async a=>protect(async()=>{let v=await rpc('recovery',{agentId:s.botAgentId,taskId:active.id,action:a});return v?.notice||'allowed'});
+ if(active?.jobId&&active?.status==='running')result.cannot=await rec('temporary');
+ result.control=await ctl(r.message);await sleep(1700);
+ result.after=fmt(await task());result.final=await check(mark,1);
+ result.available=s.tasks.filter(x=>x.originServerId===id&&x.targetServerId===id&&x.workerAgentId&&x.ownerGroup&&!x.jobId&&!x.workerArchivedAt).map(fmt).slice(-4);
+ }else

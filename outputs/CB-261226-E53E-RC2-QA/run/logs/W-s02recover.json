@@ -1,0 +1,108 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:16:58.256Z",
+  "tag": "s02recover",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:16:47.689Z",
+    "mode": "check",
+    "ok": true,
+    "check": {
+      "at": "2026-12-26T14:16:47.706Z",
+      "messages": [
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141535.852Z+0000_000007",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RC2S02WM2 12 ，返回 HOST 和 DONE-RC2S02WM2，范围限该测试目录。",
+          "key": "df211dcc-13d8-4e05-baca-9843d74c1e9d",
+          "state": "processing",
+          "task": "task_d4c00544-df98-4434-950c-cc10ae60161e",
+          "at": "2026-12-26T14:15:35.852Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141559.110Z+0000_000007",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RC2S03MW 8 ，返回 HOST 与 MARKER 和 DONE-RC2S03MW，范围限该测试目录。",
+          "ref": "a9b6b226-9c1a-4644-8787-a869e921c075",
+          "at": "2026-12-26T14:15:59.110Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_a9b6b226-9c1a-4644-8787-a869e921c075",
+          "t": "请只运行 node qa-hold.mjs RC2S03MW 8 ，返回 HOST 与 MARKER 和 DONE-RC2S03MW，范围限该测试目录。",
+          "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141559.110Z+0000_000007",
+          "roundSource": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141559.110Z+0000_000007",
+          "job": "a9b6b226-9c1a-4644-8787-a869e921c075",
+          "origin": "srv_MQbnvZmnUxNl",
+          "target": "srv_JPlZYKpVnbi2",
+          "publisher": "executor",
+          "run": "task_a9b6b226-9c1a-4644-8787-a869e921c075",
+          "turn": "codex-turn-b490c932-a567-4ba8-97a5-6d43f387f412-0",
+          "worker": "cf253b7f-0a9f-4698-9290-93f41b1bf40c",
+          "project": "prj_5f83e281b84ae21c",
+          "status": "running",
+          "workerState": "running",
+          "err": "",
+          "summary": "",
+          "created": "2026-12-26T14:15:48.354Z",
+          "updated": "2026-12-26T14:15:48.999Z",
+          "agent": {
+            "id": "cf253b7f-0a9f-4698-9290-93f41b1bf40c",
+            "name": "qa-shop · 请只运行 node qa-hold.mjs RC2S03MW 8 ，返回 HOST 与",
+            "state": "running",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "f30e541a1776ee0787677c3f1c05d6df9d1b31480f114ed5ed121ea493e9e159"
+          },
+          "events": [
+            [
+              "2026-12-26T14:16:03.913Z",
+              "codex-turn-b490c932-a567-4ba8-97a5-6d43f387f412-0",
+              "tool_call",
+              "agent_message",
+              null
+            ],
+            [
+              "2026-12-26T14:16:34.172Z",
+              "codex-turn-b490c932-a567-4ba8-97a5-6d43f387f412-0",
+              "tool_call",
+              "codex_retry",
+              "RETRY"
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "b45b5f69164c2172010d187cb512241cb0867abd4fce4192bb81c54ee64b2f6e",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "18919bebe5a9b8c05290ee5776edef5596253daf6f70aac4bd8a245eaf4de2db",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "348362f34b0a4ffc874822eda735c86912d3a5a013ce48f2dfeca64cd313fe4b",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "ca61674bd4e06ecd6d6652412a5768a18b7d0c9653bbc742f2f82cf07c1feee7",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 1
+    },
+    "end": "2026-12-26T14:16:47.706Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:17:00.177Z"
+}

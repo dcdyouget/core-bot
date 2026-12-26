@@ -1,0 +1,120 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:10:06.515Z",
+  "tag": "obs21",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_J_3ogSqrrCTB",
+    "at": "2026-12-26T15:09:55.714Z",
+    "mode": "observe21",
+    "ok": true,
+    "local": [
+      [
+        "task_57bfbd79-f441-4657-a338-be2b975d7982",
+        "canceled",
+        "core-bot-38b6ba24-81d4-4272-a3ea-5f4dd6ccf962",
+        "standard",
+        "9b61b561-3f8d-4266-a1e4-c098124f753a",
+        "origin",
+        "运行 node qa-hold.mjs QADC04AW 120，结束后原样回复"
+      ],
+      [
+        "task_f69c20cc-a823-4ea9-9b5a-82eaa4e74a22",
+        "canceled",
+        "core-bot-38b6ba24-81d4-4272-a3ea-5f4dd6ccf962",
+        "standard",
+        "8748d68e-8b8a-43c0-83b6-a656d0ccf1cf",
+        "origin",
+        "运行 node qa-hold.mjs QADC03AW 120，结束后原样回复"
+      ],
+      [
+        "task_d153ef3b-a2ab-44f7-953b-9400593b72fb",
+        "canceled",
+        "core-bot-38b6ba24-81d4-4272-a3ea-5f4dd6ccf962",
+        "standard",
+        "22d5d425-9a05-41f6-b08a-d74ee6b07ecb",
+        "executor",
+        "运行 node qa-hold.mjs QADC02AW 120，结束后原样回复"
+      ],
+      [
+        "task_ce374e9b-8125-44fe-8a31-ecf478a38088",
+        "canceled",
+        "core-bot-38b6ba24-81d4-4272-a3ea-5f4dd6ccf962",
+        "standard",
+        "8981a2c8-fd95-4f65-80f7-5811720fa287",
+        "executor",
+        "运行 node qa-hold.mjs QADC01AW 120，结束后原样回复"
+      ]
+    ],
+    "totals": [
+      25,
+      25
+    ],
+    "state": {
+      "self": "srv_J_3ogSqrrCTB",
+      "at": "2026-12-26T15:09:55.727Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "38b6ba24-81d4-4272-a3ea-5f4dd6ccf962",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_03f691160092d973",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_b58432ba3828fc3a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e47f195a078e3489",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_186e4281c79cb549",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 42,
+      "approvals": 0,
+      "chat": false
+    },
+    "observed": [],
+    "buttons": [
+      "sessions",
+      "decisions",
+      "recoveries",
+      "primary",
+      "questions"
+    ],
+    "count": 0,
+    "recheck": {
+      "error": "Request failed: 仅可操作本机任务 requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "end": "2026-12-26T15:09:55.730Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:10:08.700Z"
+}

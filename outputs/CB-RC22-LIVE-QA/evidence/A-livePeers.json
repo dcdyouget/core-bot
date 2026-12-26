@@ -1,0 +1,68 @@
+{
+  "d": "A",
+  "id": "srv_JTc5OrjKLTwQ",
+  "tag": "livePeers",
+  "at": "2026-12-26T16:00:41.745Z",
+  "script": "project",
+  "digest": "6dc88650c6dace23ac95eedba00ce69a01ebb7a0ba925f6f65c12b800f377daa",
+  "terminal": "CB-live-livePeers-A",
+  "data": {
+    "d": "A",
+    "id": "srv_JTc5OrjKLTwQ",
+    "mode": "peers",
+    "at": "2026-12-26T16:00:42.375Z",
+    "ok": true,
+    "mark": "CBL96EBB68CA",
+    "origin": "http://127.0.0.1:6767",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "idMatched": true,
+    "path": "~/PaseoPlugins/CB-live-25c40410e4b8/core-bot",
+    "loaded": true,
+    "runtime": 66,
+    "runtimeManifest": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+    "status": "running",
+    "links": [
+      {
+        "to": "W",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      },
+      {
+        "to": "M",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      }
+    ],
+    "before": {
+      "primary": true,
+      "provider": "codex/gpt-6-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 46,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "remote": [
+      {
+        "device": "W",
+        "connection": "unregistered",
+        "exactProjects": []
+      },
+      {
+        "device": "M",
+        "connection": "unregistered",
+        "exactProjects": []
+      }
+    ],
+    "end": "2026-12-26T16:00:42.564Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T16:00:42.749Z"
+}

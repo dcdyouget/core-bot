@@ -1,0 +1,36 @@
+
+ if(output.focusCount===1&&mode==='chain'){
+  const hit=async text=>click([text],'button,[role=button],span,div');
+  const step=async(action,r)=>{output.actions.push({action,r,at:new Date().toISOString()});await wait(470)};
+  await step('target',await hit('选择目标主机或项目，当前自动选择'));
+  const search=await click(['搜索主机或项目'],'input,textarea');await step('find',search);
+  if(search){await call('Input.insertText',{text:'srv_MQbnvZmnUxNl'});await wait(580)}
+  output.picker=await get('document.body.innerText.slice(-540)');output.screens.push(await snap('t'));
+  const available=await get('[...document.querySelectorAll("span,div")].filter(x=>x.innerText==="qa-shop"&&x.getBoundingClientRect().width>1).length');
+  if(search&&available>0){await step('qa-shop',await hit('qa-shop'));output.selected=await items();
+  const name=output.selected.find(x=>x.includes('当前')&&x.includes('qa-shop'));
+  if(name&&name.includes('RC2-QA-M')){
+    await step('tools',await hit('工具'));await step('execute',await hit('执行项目任务'));
+    if(output.actions.at(-1).r){
+    const text='请只运行 node qa-hold.mjs RC2S02WM 12 ，返回 HOST 和 DONE-RC2S02WM，不改其他文件。';
+    await click(['给 Core Bot 发消息'],'textarea,input');await call('Input.insertText',{text});await wait(220);
+    if(await get('document.querySelector('+JSON.stringify(field)+').value')===text){output.input=text;await step('submit',await hit('发送'));await wait(4500);output.screens.push(await snap('s'));await step('panel',await hit('显示任务栏'));await wait(1000);output.screens.push(await snap('p'))}
+    }
+  }}
+ }
+ if(output.focusCount===1&&mode==='ten'){
+   const result=async()=>await get('document.body.innerText.slice(-520)');
+   for(let i=1;i<=11;i++){
+    const text='RC2'+device+'CAP'+String(i).padStart(2,'0')+' 请回答序号';
+    await click(['给 Core Bot 发消息'],'textarea,input');await call('Input.insertText',{text});await wait(90);
+    const before=await get('document.querySelector('+JSON.stringify(field)+').value');
+    if(before!==text)break;
+    const sent=await click(['发送']);await wait(110);
+    output.actions.push({at:new Date().toISOString(),text,sent,clear:await get('document.querySelector('+JSON.stringify(field)+').value===""'),focus:await get('document.activeElement===document.querySelector('+JSON.stringify(field)+')')});
+   }
+   await wait(800);output.cap=await result();output.screens.push(await snap('k'));
+   const r=await get('(()=>{let b=[...document.querySelectorAll("span,div")].reverse().find(x=>x.innerText==="'+('RC2'+device+'CAP11 请回答序号')+'");if(b){let r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}}})()');
+   if(r){await call('Input.dispatchMouseEvent',{type:'mouseMoved',...r});await wait(390);output.quote=await click(['回复整条消息']);await wait(410)}
+   if(output.quote){await click(['给 Core Bot 发消息'],'textarea,input');await call('Input.insertText',{text:'停止'});await wait(160);output.stop=await click(['发送']);await wait(1300)}
+   output.screens.push(await snap('l'));
+ }

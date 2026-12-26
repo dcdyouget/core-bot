@@ -1,0 +1,189 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/message-inbox.ts:426
+      if (remote && remote !== this.self) return reply("问答仅在本机运行，请切回本机。未向其他机器派发。");
+      if (!this.answer || !/^codex\\/[a-zA-Z0-9._-]+$/.test(provider))
+                                                  ^
+        return reply("当前模型无法核验只读问答，请选择本机 Codex 模型。");
+
+SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected ')', got ']'
+    at parseTypeScript (node:internal/modules/typescript:72:36)
+    at processTypeScriptCode (node:internal/modules/typescript:146:42)
+    at stripTypeScriptModuleTypes (node:internal/modules/typescript:209:22)
+    at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:645:29)
+    at #translate (node:internal/modules/esm/loader:435:20)
+    at afterLoad (node:internal/modules/esm/loader:491:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:496:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:549:36)
+    at afterResolve (node:internal/modules/esm/loader:597:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:12) {
+  code: 'ERR_INVALID_TYPESCRIPT_SYNTAX'
+}
+
+Node.js v24.17.0
+✖ tests/rc2-inbox.test.mjs (195.747041ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=true (129.320792ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=false (123.963125ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=true (105.471041ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=false (101.205083ms)
+✔ V3-11 two callers race one real pending id, stale or elevated bindings fail (65.552667ms)
+✔ V3-10 revoke publish permission while executor finishes (34.030542ms)
+✖ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (12.686125ms)
+✔ V3-05/11 shared task edits never authorize a private execution and registrations survive reopen (35.599834ms)
+✖ V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker (12.72175ms)
+✔ V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker (35.842667ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-execution.test.mjs:474:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ V3-11 only deny and stop remain available on mode drift with the same live bindings (50.878042ms)
+✖ V3-10 lost request before acceptance pauses with a read-only recheck (11.722791ms)
+✔ V3-01/10 unavailable shared event directory preserves local registration and settlement (43.733041ms)
+✖ V3-09/11 an independent caller queues on the same directory and can stop only its pending run (1.504375ms)
+✔ V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full (49.027167ms)
+✔ V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial (45.80625ms)
+✔ V3-04 durable device clock, rollback, cut tail, clone and causal merge (52.379583ms)
+✔ V3-05 old messages, links, edits and aliases survive restart without rewriting the source (66.3365ms)
+✔ V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall (262.713917ms)
+✔ V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded (39.853583ms)
+✔ V3-04/05 a migration mapping arriving before the legacy body still closes the gap (42.840542ms)
+[core-bot] chat export unavailable
+[core-bot] chat export unavailable
+[core-bot] chat export unavailable
+✔ V3-04 publication retry reads the newest local revision and restarts without replay (44.800292ms)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/message-inbox.ts:426
+      if (remote && remote !== this.self) return reply("问答仅在本机运行，请切回本机。未向其他机器派发。");
+      if (!this.answer || !/^codex\\/[a-zA-Z0-9._-]+$/.test(provider))
+                                                  ^
+        return reply("当前模型无法核验只读问答，请选择本机 Codex 模型。");
+
+SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected ')', got ']'
+    at parseTypeScript (node:internal/modules/typescript:72:36)
+    at processTypeScriptCode (node:internal/modules/typescript:146:42)
+    at stripTypeScriptModuleTypes (node:internal/modules/typescript:209:22)
+    at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:645:29)
+    at #translate (node:internal/modules/esm/loader:435:20)
+    at afterLoad (node:internal/modules/esm/loader:491:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:496:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:549:36)
+    at afterResolve (node:internal/modules/esm/loader:597:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:12) {
+  code: 'ERR_INVALID_TYPESCRIPT_SYNTAX'
+}
+
+Node.js v24.17.0
+✖ tests/v3-inbox.test.mjs (192.545667ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 18
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1078.931
+
+✖ failing tests:
+
+test at tests/rc2-inbox.test.mjs:1:1
+✖ tests/rc2-inbox.test.mjs (195.747041ms)
+  'test failed'
+
+test at tests/v3-execution.test.mjs:208:1
+✖ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (12.686125ms)
+  file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/message-inbox.ts:426
+        if (remote && remote !== this.self) return reply("问答仅在本机运行，请切回本机。未向其他机器派发。");
+        if (!this.answer || !/^codex\\/[a-zA-Z0-9._-]+$/.test(provider))
+                                                    ^
+          return reply("当前模型无法核验只读问答，请选择本机 Codex 模型。");
+  
+  SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected ')', got ']'
+      at parseTypeScript (node:internal/modules/typescript:72:36)
+      at processTypeScriptCode (node:internal/modules/typescript:146:42)
+      at stripTypeScriptModuleTypes (node:internal/modules/typescript:209:22)
+      at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:645:29)
+      at #translate (node:internal/modules/esm/loader:435:20)
+      at afterLoad (node:internal/modules/esm/loader:491:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:496:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:549:36)
+      at afterResolve (node:internal/modules/esm/loader:597:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:12) {
+    code: 'ERR_INVALID_TYPESCRIPT_SYNTAX'
+  }
+
+test at tests/v3-execution.test.mjs:337:1
+✖ V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker (12.72175ms)
+  file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/message-inbox.ts:426
+        if (remote && remote !== this.self) return reply("问答仅在本机运行，请切回本机。未向其他机器派发。");
+        if (!this.answer || !/^codex\\/[a-zA-Z0-9._-]+$/.test(provider))
+                                                    ^
+          return reply("当前模型无法核验只读问答，请选择本机 Codex 模型。");
+  
+  SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected ')', got ']'
+      at parseTypeScript (node:internal/modules/typescript:72:36)
+      at processTypeScriptCode (node:internal/modules/typescript:146:42)
+      at stripTypeScriptModuleTypes (node:internal/modules/typescript:209:22)
+      at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:645:29)
+      at #translate (node:internal/modules/esm/loader:435:20)
+      at afterLoad (node:internal/modules/esm/loader:491:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:496:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:549:36)
+      at afterResolve (node:internal/modules/esm/loader:597:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:12) {
+    code: 'ERR_INVALID_TYPESCRIPT_SYNTAX'
+  }
+
+test at tests/v3-execution.test.mjs:511:1
+✖ V3-10 lost request before acceptance pauses with a read-only recheck (11.722791ms)
+  file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/message-inbox.ts:426
+        if (remote && remote !== this.self) return reply("问答仅在本机运行，请切回本机。未向其他机器派发。");
+        if (!this.answer || !/^codex\\/[a-zA-Z0-9._-]+$/.test(provider))
+                                                    ^
+          return reply("当前模型无法核验只读问答，请选择本机 Codex 模型。");
+  
+  SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected ')', got ']'
+      at parseTypeScript (node:internal/modules/typescript:72:36)
+      at processTypeScriptCode (node:internal/modules/typescript:146:42)
+      at stripTypeScriptModuleTypes (node:internal/modules/typescript:209:22)
+      at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:645:29)
+      at #translate (node:internal/modules/esm/loader:435:20)
+      at afterLoad (node:internal/modules/esm/loader:491:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:496:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:549:36)
+      at afterResolve (node:internal/modules/esm/loader:597:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:12) {
+    code: 'ERR_INVALID_TYPESCRIPT_SYNTAX'
+  }
+
+test at tests/v3-execution.test.mjs:594:1
+✖ V3-09/11 an independent caller queues on the same directory and can stop only its pending run (1.504375ms)
+  file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/message-inbox.ts:426
+        if (remote && remote !== this.self) return reply("问答仅在本机运行，请切回本机。未向其他机器派发。");
+        if (!this.answer || !/^codex\\/[a-zA-Z0-9._-]+$/.test(provider))
+                                                    ^
+          return reply("当前模型无法核验只读问答，请选择本机 Codex 模型。");
+  
+  SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected ')', got ']'
+      at parseTypeScript (node:internal/modules/typescript:72:36)
+      at processTypeScriptCode (node:internal/modules/typescript:146:42)
+      at stripTypeScriptModuleTypes (node:internal/modules/typescript:209:22)
+      at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:645:29)
+      at #translate (node:internal/modules/esm/loader:435:20)
+      at afterLoad (node:internal/modules/esm/loader:491:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:496:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:549:36)
+      at afterResolve (node:internal/modules/esm/loader:597:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:12) {
+    code: 'ERR_INVALID_TYPESCRIPT_SYNTAX'
+  }
+
+test at tests/v3-inbox.test.mjs:1:1
+✖ tests/v3-inbox.test.mjs (192.545667ms)
+  'test failed'

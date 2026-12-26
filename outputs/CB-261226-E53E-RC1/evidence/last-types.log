@@ -1,0 +1,5 @@
+
+> core-bot@0.0.0 typecheck
+> tsc --noEmit
+
+client/worker-chat.tsx(150,93): error TS2339: Property 'agent' does not exist on type 'PaseoAgentRefetchResult | null'.

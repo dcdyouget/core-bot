@@ -1,0 +1,43 @@
+{
+  "rid": "L09-01",
+  "code": "L09",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "主会话丢失和旧工作区",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "保存旧会话、被归档主会话和一份确认过的历史。",
+  "action": "切换旧工作区，分别调用 listSessions、selectSession、reset、getBootstrap 和 refresh。模拟删除工作区、端口不匹配、初始化超时，再点重试。",
+  "expected": "只允许当前合法主会话接收提交。旧历史可查询，重建不重发旧任务，错误可恢复且绝不连接身份错误的守护进程。",
+  "required": "会话变化、错误原因、派发次数",
+  "basis": "会话",
+  "module": "生命周期与设置",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "旧会话及归档会话不能选中，五种 RPC 未派发。多主绑定不明时停用，唯一有效主会话恢复三段历史。端口、身份、超时及重试按预期。 首次基于唯一绑定假设，按实际拒绝分支复验。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/sessions2.log",
+    "evidence/simulation/cases07.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    6,
+    7,
+    39,
+    49
+  ],
+  "ts": "2026-12-26T12:22:58.174Z",
+  "ref": "evidence/records/L09-01.json",
+  "assigned": "生命周期与设置 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:58 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "保存旧会话、被归档主会话和一份确认过的历史。 切换旧工作区，分别调用 listSessions、selectSession、reset、getBootstrap 和 refresh。模拟删除工作区、端口不匹配、初始化超时，再点重试。"
+}

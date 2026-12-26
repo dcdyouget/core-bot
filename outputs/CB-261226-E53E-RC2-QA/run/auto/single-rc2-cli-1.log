@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: RC2 Windows executable selection skips .cmd, relative paths, UNC and shell wrappers
+ok 1 - RC2 Windows executable selection skips .cmd, relative paths, UNC and shell wrappers
+  ---
+  duration_ms: 0.826917
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport valid
+ok 2 - RC2 simulated app-server transport valid
+  ---
+  duration_ms: 6.096333
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport early
+ok 3 - RC2 simulated app-server transport early
+  ---
+  duration_ms: 1.050792
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport item only
+ok 4 - RC2 simulated app-server transport item only
+  ---
+  duration_ms: 0.774541
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport other thread
+ok 5 - RC2 simulated app-server transport other thread
+  ---
+  duration_ms: 0.718916
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport proxy
+ok 6 - RC2 simulated app-server transport proxy
+  ---
+  duration_ms: 0.648875
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport sandbox
+ok 7 - RC2 simulated app-server transport sandbox
+  ---
+  duration_ms: 0.701667
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport network
+ok 8 - RC2 simulated app-server transport network
+  ---
+  duration_ms: 0.454
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport approval
+ok 9 - RC2 simulated app-server transport approval
+  ---
+  duration_ms: 0.598167
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport environment
+ok 10 - RC2 simulated app-server transport environment
+  ---
+  duration_ms: 1.511291
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport instructions
+ok 11 - RC2 simulated app-server transport instructions
+  ---
+  duration_ms: 0.723333
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport model
+ok 12 - RC2 simulated app-server transport model
+  ---
+  duration_ms: 1.243792
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport provider
+ok 13 - RC2 simulated app-server transport provider
+  ---
+  duration_ms: 0.690834
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport MCP
+ok 14 - RC2 simulated app-server transport MCP
+  ---
+  duration_ms: 0.463834
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport approval event
+ok 15 - RC2 simulated app-server transport approval event
+  ---
+  duration_ms: 0.454417
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport tool
+ok 16 - RC2 simulated app-server transport tool
+  ---
+  duration_ms: 0.504125
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport wrong turn
+ok 17 - RC2 simulated app-server transport wrong turn
+  ---
+  duration_ms: 0.363458
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport no final
+ok 18 - RC2 simulated app-server transport no final
+  ---
+  duration_ms: 0.434875
+  type: 'test'
+  ...
+# Subtest: RC2 simulated app-server transport stop
+ok 19 - RC2 simulated app-server transport stop
+  ---
+  duration_ms: 0.498541
+  type: 'test'
+  ...
+# Subtest: RC2 system paths and unauthenticated proxies only, no credential passthrough or error echo
+ok 20 - RC2 system paths and unauthenticated proxies only, no credential passthrough or error echo
+  ---
+  duration_ms: 0.203542
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.020083

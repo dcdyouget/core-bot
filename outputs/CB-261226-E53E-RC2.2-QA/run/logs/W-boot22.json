@@ -1,0 +1,146 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:18:12.510Z",
+  "tag": "boot22",
+  "op": "run",
+  "data": {
+    "d": "W",
+    "at": "2026-12-26T15:18:01.485Z",
+    "root": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2.2-QA-W.eUfiHt",
+    "login": "not_logged_in",
+    "stages": [
+      [
+        "boot",
+        true,
+        null,
+        200,
+        0
+      ],
+      [
+        "projects",
+        true,
+        null,
+        200,
+        0
+      ],
+      [
+        "register",
+        true,
+        null,
+        200,
+        0
+      ]
+    ],
+    "ok": true,
+    "daemon": {
+      "serverId": "srv_sxfRHHIE8PLg",
+      "pid": 36392,
+      "workerPid": 61952,
+      "startedAt": "2026-12-26T15:18:02.847Z",
+      "version": "0.22.4",
+      "listen": "127.0.0.1:19871",
+      "relayEnabled": false,
+      "reachable": "reachable",
+      "desktopManaged": false,
+      "codexProvider": true
+    },
+    "fixtures": [
+      {
+        "project": "qa-shop",
+        "invocation": "f1378698-2c1a-40c0-b16d-2cf1123348b3",
+        "setup": true,
+        "hostHash": "c21c8cfaf5ebb9c032fc1b8a152ebe42fa1c30853c5532ef19d2f384561e12d4",
+        "dirHash": "03c829cc276d96c8c1eb25e6a1e67af690b39f25dbd7ada05e7e93df83716ce6",
+        "start": "2026-12-26T15:18:09.337Z",
+        "end": "2026-12-26T15:18:09.356Z",
+        "nonceMatched": true,
+        "sentinelUnchanged": true
+      },
+      {
+        "project": "qa-blue",
+        "invocation": "8856ee1f-2e42-4828-88ba-ac34fc23d9d4",
+        "setup": true,
+        "hostHash": "ff2be1559d5a12eb1afcea949c33f3a30eb1755ebf5cfe1d5abf0aed04870a6a",
+        "dirHash": "988099714ce852c1aadbb53a9d0c8a315ba3c9e275a446cd56eaaf926707f15b",
+        "start": "2026-12-26T15:18:09.423Z",
+        "end": "2026-12-26T15:18:09.436Z",
+        "nonceMatched": true,
+        "sentinelUnchanged": true
+      },
+      {
+        "project": "qa-green",
+        "invocation": "00f4040b-f5fc-42d0-9aa9-35bfd48594ad",
+        "setup": true,
+        "hostHash": "77dbef5afa4907788aa6059160d32d4adfd98ae256bfce39a6ae30c9c96e0217",
+        "dirHash": "8b39b60832b1cd0482a6617cd578604f408126fee34c3a95dfb535a8be83f07f",
+        "start": "2026-12-26T15:18:09.507Z",
+        "end": "2026-12-26T15:18:09.526Z",
+        "nonceMatched": true,
+        "sentinelUnchanged": true
+      },
+      {
+        "project": "qa-four",
+        "invocation": "d25fb909-e500-429e-b8c5-4de30638331d",
+        "setup": true,
+        "hostHash": "caaf79a68c452ae09593005c704cbdf65bf78b799940604b38854bb157350fde",
+        "dirHash": "1916e21a6ef4ff7f8ce4272320ee770ad14e57b1439ebb7e5d24b005edfea300",
+        "start": "2026-12-26T15:18:09.596Z",
+        "end": "2026-12-26T15:18:09.603Z",
+        "nonceMatched": true,
+        "sentinelUnchanged": true
+      }
+    ],
+    "created": [
+      {
+        "name": "qa-shop",
+        "status": 0,
+        "code": "",
+        "fields": [
+          "projectId",
+          "name",
+          "kind",
+          "path"
+        ],
+        "id": "prj_f815ecad13b86949"
+      },
+      {
+        "name": "qa-blue",
+        "status": 0,
+        "code": "",
+        "fields": [
+          "projectId",
+          "name",
+          "kind",
+          "path"
+        ],
+        "id": "prj_0077308c3d3df147"
+      },
+      {
+        "name": "qa-green",
+        "status": 0,
+        "code": "",
+        "fields": [
+          "projectId",
+          "name",
+          "kind",
+          "path"
+        ],
+        "id": "prj_7255285de330d108"
+      },
+      {
+        "name": "qa-four",
+        "status": 0,
+        "code": "",
+        "fields": [
+          "projectId",
+          "name",
+          "kind",
+          "path"
+        ],
+        "id": "prj_2d134960f9923051"
+      }
+    ]
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:18:24.713Z"
+}

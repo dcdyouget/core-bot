@@ -1,0 +1,28 @@
+set -eu
+cd "$R"
+for n in {1..112};do [[ -f A-duoendgroup.json && -f W-duoendgroup.json && -f M-duoendgroup.json ]] && break; sleep 3;done
+test -f A-duoendgroup.json
+export LEN=200 POLL=155
+TAG=final node batch.mjs filetest check final
+node grab.mjs files-final.json
+for d in W M A;do TAG=$d node batch.mjs prefs $d; done
+doEdge(){
+  TAG=$1 node batch.mjs edges "$1"
+  node grab.mjs "proof-$1.json"
+}
+doEdge safe
+for g in no view;do
+ TAG=$g node batch.mjs scope "$g"
+ sleep 2
+ doEdge "$g"
+ node -e 'for(let d of "WMA"){let o=require("./"+d+"-proof-"+process.argv[1]+".json");if(o.before.agents!==o.after.agents)throw Error(d+" new agent")}' "$g"
+done
+TAG=restore node batch.mjs scope all
+doEdge disconnect
+doEdge f05
+doEdge resume
+sleep 8
+doEdge f05end
+doEdge edge
+sleep 5
+doEdge edgeend

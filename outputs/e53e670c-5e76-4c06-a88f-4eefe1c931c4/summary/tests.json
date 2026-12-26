@@ -1,0 +1,1497 @@
+[
+  {
+    "name": "the receiving entry loads without a local node_modules or the optional dialer",
+    "file": "tests/boundaries.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "native client modules contain no HTML, DOM access or node imports",
+    "file": "tests/boundaries.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "visible messages are scoped to the caller, editable in place and durable",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "failed sends restore the composer path without leaving phantom messages",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "only a final answer can be delivered as fallback, scoped to the finished turn",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a new primary never consumes legacy results without explicit adoption",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "explicit targets win over the default and private bot paths are excluded",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "working indicator stops in the same update as a reply, before the provider finishes",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "waiting state is cleared on cancellation, error and normal completion without a message tool",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "the main policy only trusts this plugin's exact Paseo chat and query identities",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a new router cannot register its private directory as a project",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "new workers use full access even when a profile would ask for every command",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "automatic remote dispatch resolves full access on the destination before starting work",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "only equivalent unattended modes qualify and Pi receives no mode ID",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "an unavailable full access mode stops dispatch before creating a worktree",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "E CONTROL resolves through the registry and reuses a matching root workspace on a later page",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "missing, ambiguous, removed or contradictory targets never open a workspace or start work",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a new directory or worktree always has a registered owner and an authoritative path",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "failed workspace listing or inconsistent ownership does not start a worker",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "concurrent tasks share workspace creation and a mid-lookup project removal stops creation",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "the installed permission hook skips cards only after a matching request succeeds",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "Windows paths match the registered root only and the host's original spelling wins",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "host reconnect replaces the prior remote watch and only one failure is reported",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a worker losing its binding closes only its own cards, with no permission response",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "idle between queued turns cannot trigger a premature result, even through the hook",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a completed fast worker can be recovered without observing the initial running transition",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "failed project lists are distinct from an empty project registry and can recover",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "losing access to the host directory cannot silently dispatch using stale targets",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a named search cannot reuse a local-only cache after a Windows host connects",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "remote project updates refresh the panel automatically and disconnect releases the subscription",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "the primary open hook actually exposes all-host search, preserves tool restrictions and checks native input",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a stalled desktop cannot delay startup or refreshing the local project list",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "single-machine mode works without terminal, project creation, or a remote connection",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "cold passive bootstrap, sessions and sidebar restore the persisted address without opening it",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "native dispatch records its originating request before the worker reports in a different turn",
+    "file": "tests/core-bot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "Enter consumes one draft synchronously, Shift, repeated and composing keys never submit",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "RPC failure, retry and late ACK leave newer input and quote untouched",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "live subscription before RPC ACK cannot recreate an optimistic bubble",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "five active opens, leave/return and a host switch isolate target, position and draft",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "scroll-up freezes follow mode, unread counts bot only, history and reduced motion never animate",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "quote whole message or selection, cancel, forward snapshot to model, retain original link after recall",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "three sends, duplicate retries, a worker turn and two prompts in a single provider turn",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "explicit reply IDs can reverse the order within a batch and cannot escape this turn",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "workspace removal leaves read-only history, a stale agent can never submit",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "two mounted decision consumers share a synchronous lock, failure unlocks without losing custom text",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "decision race 1 delivers only one result, including identical retry and conflicting replay",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "decision race 2 delivers only one result, including identical retry and conflicting replay",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "decision race 3 delivers only one result, including identical retry and conflicting replay",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "decision delivery retry after transport and journal errors never double-sends a receipt",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a lost daemon ACK with a visible queue item cannot enqueue a duplicate",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a late timeline event still links the correct prompt before the reply is published",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "history and sidebar previews strip formatting, collapse lines and keep emoji intact",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "simulated permission.after racing custom denial preserves the same refusal on retry",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a single main thread searches, pages and quotes legacy messages without editing their source",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "project groups keep same-named remote projects and legacy paths separate",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a synced journal shares memory but cannot transfer ownership or reassign a worker",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "replying in a native draft retains the exact draft and rejects a forged, ambiguous or missing quote",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a native user prompt and a steer share the selected project and bind to separate replies",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "image-only native prompts remain attributable without copying attachments to history",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "Paseo's slash command keeps the originating agent separate and preserves Core Bot's unfinished draft",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "an invalid native destination restores only the originating empty composer",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "native sends bind exactly once to the live primary turn, without replaying worker reports or history",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "event files merge in the background without opening a panel or calling refresh",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "header selection reuses the agent's existing target across auto, host and project choices",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "target picker nests projects under each host, expands on toggle or search, and caches snapshots",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "atomic snapshot merges with only a temporary-name event or no notification at all",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "project lookup errors stay distinct from empty hosts and 本机 matches local targets",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "preview truncation counts grapheme clusters and respects identifiers and arithmetic",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "blank message searches never enumerate history",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "multiple dispatch sources require a matching user ID and an unknown report never borrows another question",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "old acknowledgements repair mixed and report-only turns exactly once, without editing message bodies",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "completed question follows up once (custom=true)",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "completed question follows up once (custom=false)",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "completed review follows up once (custom=true)",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "completed review follows up once (custom=false)",
+    "file": "tests/interaction.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-02/03 only current sessions and pending attention, compact=true",
+    "file": "tests/memory-panel.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-02/03 only current sessions and pending attention, compact=false",
+    "file": "tests/memory-panel.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "opening a worker checks the exact remote child in a shared workspace and shows a back action",
+    "file": "tests/memory-panel.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a host with no projects can open synced work and return to its mounted draft, compact=false",
+    "file": "tests/memory-panel.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a host with no projects can open synced work and return to its mounted draft, compact=true",
+    "file": "tests/memory-panel.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "offline V1 additions rebase on V3, older edits and tombstones survive replay and restart",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "simultaneous V2 compaction and same-time conflicting writes converge regardless of merge order",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "32 nodes converge by neighbor exchanges with pagination and duplicate delivery",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a mixed or interrupted snapshot is never committed as a full checkpoint",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "history folding, torn tail repair, and refusal to overwrite a broken checkpoint",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "legacy logs stay readable, forgotten rows do not come back after a restart",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "encrypted, pinned links reject third parties, wrong keys and replayed responses",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "tools keep same-named projects separate across hosts and only inject relevant facts",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "tools deduplicate exact notes, suggest similar notes and check revisions on merge, edit and forget",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "interrupted multi-page push cannot publish a partial version, retry starts cleanly",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "old stage transcripts remain readable locally but are never paired automatically",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "Paseo availability pauses all dialing, reconnect exchanges local changes and closes the old link",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "launch selects the exact project before bounding memories and work results",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "memory guards reject embedded credentials in notes, topics, results and merges",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a write on every continuation still publishes one whole snapshot and catches up next pass",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "negotiated pull and push stay atomic on disconnect and keep encrypted packets bounded",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "new senders negotiate larger pushes but fall back safely with old receivers",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "retrieval handles inflections, paraphrases and multilingual developer vocabulary",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "rare terms and query coverage outrank boilerplate and short fragments",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "two identifier hops recover a bridge without crossing targets or leaking filtered kinds",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "memory tool filters by UTC date/time, kind, target and limit before ranking",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "near-duplicate results request review within the same scope and support distinct",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "encrypted pages honor the wire cap and report completion to passive monitors",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "three local chats can send concurrently, relay links and quote across devices without replay",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "chat sync is opt-in, resumes after a partial page and skips unaccepted prompts",
+    "file": "tests/memory.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "multi-model selector handles explicit choice, taskKind auto-selection, profile matching and provider contrast",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "native durable subscription suppresses duplicate plugin reports while fallback still notifies once",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "committee launches two contrasting read-only workers in parallel and supports cross-review exchange",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "bot tools expose all orchestration tools and system prompt documents sub-session-only orchestration",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 02/03/15 - alias diamond persists before launch and archive freezes A",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01 - both dependency policies wait for usageLimitExceeded: You have hit your usage limit",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01 - both dependency policies wait for model unavailable: provider offline",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01 - both dependency policies wait for subscription expired",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01 - both dependency policies wait for authentication_error",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 08/12 - top-level profile wins, invalid and detached sources cannot dispatch",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 04 - native nested receipt and unsubscribe",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 02 - plan schema is strict at both levels and dispatch has no side effects for invalid graphs",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01 - same-session resume, double click, stale failure, and exactly one downstream",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01 - unavailable explicit model pauses before opening worktree, retry creates exactly once",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01/04 - a paused primary holds dispatch and frozen reports, reload keeps pause until native ack",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01 - provider switch includes one continuation, same-provider config readback, rejected switch never sends",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01/11 - same-provider restricted mode, no elevation across providers or on followups",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 03/07/14 - old graph consumes frozen summary while a new followup retains its own quote and delivery id",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 09 - real profile notes mentioning Gemini or MiniMax cannot override fast model ranking",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 09/16 - deterministic fast and single-family model choice",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 05 - idle grace, preview, opt-in archive, protection for pending work and persistent agents",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 04/17 - foreign receipt, old sequence, failed unsubscribe and late fallback are safe",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01/02 - graph snapshot and paused model survive disk reload, obsolete attempts rejected",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01 - billing probe and notification failure cannot become a model pause",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 05 - six independent workers share one project directory and have unique native identities",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 04 - per-run report acknowledgement survives crash before receipt and a later recall",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01/02 - missing creation acknowledgement binds the existing worker with zero replays",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 06/10 - self replica fills missing old records, preserves tombstones and never executes them",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 14 - todo replaces template steps and unfinished work stays unverified",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA 01/12 - historical quota recovery requires explicit confirmation for the exact archived worker",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 recovery never resends a successful send without a visible receipt",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 primary legacy queue survives reload and incomplete history",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 worker legacy queue survives reload and incomplete history",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 provider switch persists before dispatch and blocks replay after lost response",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 provider switch persists before dispatch and blocks replay after queued",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 earlier timeline receipt wins over an empty queue and a stale pause",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 quota worker gates both policies completed",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 quota worker gates both policies failed",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 quota worker gates both policies error-only",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 primary quota through agent.turn.after",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 primary early turn acknowledgement survives projection refresh",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 worker early turn acknowledgement survives projection refresh",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 receipt lookup skips provider discovery and respects timestamp coverage",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 explicit send rejection restores model selection while a timeout stays uncertain",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 provider refusal permits choosing another model without losing a newer pause",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 worker state can be rebuilt during dispatch without losing host acceptance",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 stale worker receipt cannot erase a replacement at the same attempt",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 conditional receipt checks a same-attempt replacement inside the task write queue",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 primary receipt rechecks the saved pause while its read is in flight",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 late create receipt binds once after empty lookups and a racing replacement",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 a model error after allocation cannot rotate the launch key or duplicate a hidden worker",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 stale primary receipt leaves a newer persisted pause intact after refresh",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 native creation snapshots: refused",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 native creation snapshots: unknown",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 native creation snapshots: allocated",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 native creation snapshots: prompt",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 native creation snapshots: stale",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 native creation snapshots: foreign",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 native creation snapshots: wrong workspace",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 accepted main requires a fresh, single-use receipt check",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 withdrawn worker queue requires a fresh, single-use receipt check",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 lost launch receipt classifies recovered error: subscription expired",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 lost launch receipt classifies recovered error: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 lost launch receipt classifies recovered error: business API 401 unauthorized",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 lost launch receipt classifies recovered error: network error: connection timed out",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 lost launch receipt classifies recovered error: Worker subscription failed: subscription expired",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 lost launch receipt classifies recovered error: quota query failed: subscription expired",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 lost launch receipt classifies recovered error: no worker detail",
+    "file": "tests/orchestration.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG-03 validates the exact archived child before reading assistant replies",
+    "file": "tests/qa2-archived.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "completed review double click starts one same-worker run and preserves dependency and quote",
+    "file": "tests/qa2-decisions.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "unconfirmed delivery blocks replay",
+    "file": "tests/qa2-decisions.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "a new run wins while the router is checking ownership",
+    "file": "tests/qa2-decisions.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "follow-up settles before send acknowledges the pending review",
+    "file": "tests/qa2-decisions.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 committee keeps reviews private and settles both rounds",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 fallback upgrades once",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 concurrent member finals share a durable message and cannot replay a previous review",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 committee suppresses plugin wake for failed review",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 committee suppresses plugin wake for different source",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 committee suppresses plugin wake for different group",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 ten-minute synthesis reminder with native subscriptions A",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 ten-minute synthesis reminder with native subscriptions B",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 ten-minute synthesis reminder with native subscriptions AB",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 ten-minute synthesis reminder with native subscriptions none",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 committee failure is local and terminal: native",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 committee failure is local and terminal: plugin",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 committee failure is local and terminal: muted",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 formal upgrade clears the working indicator and repairs an interrupted replica on reload",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 canceled synthesis stays quiet until explicit consensus",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 fallback respects prior manual edit",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "QA2 fallback respects prior recall",
+    "file": "tests/qa2-delivery.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "N4 review overrides implementation and false",
+    "file": "tests/qa2-idle.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "N7 opened and busy transitions survive replay",
+    "file": "tests/qa2-idle.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "late worker binding survives relays, restart and removal",
+    "file": "tests/qa2-links.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "slow modern Worker verification leaves startup and delivery available",
+    "file": "tests/qa2-links.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "task verification survives first removal, missing rows and explicit detach",
+    "file": "tests/qa2-links.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 rejects a stale dispatch when disk changes during the temporary write",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 rejects a stale dispatch when memory changes during the temporary write",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 rejects a stale dispatch when cleared changes during the temporary write",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 a late timeline receipt cannot clear a newer disk pause during the temporary write",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 rename failure cleans the temporary file and leaves the save queue usable",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 a corrupt competing write is preserved and blocks dispatch",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 existing two-argument saves preserve null and legacy JSON contents",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 restoreExisting persists the native model pause and the first recovery sends once",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 ensureMainSession persists the native model pause and the first recovery sends once",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 competing disk pause wins while attach is staging the native error",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 a queued primary failure takes priority over a synthesized native pause",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 switching the active primary during attach cancels the obsolete write and binding",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 attach leaves closed / subscription expired without a synthesized pause",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 attach leaves idle / subscription expired without a synthesized pause",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 attach leaves error / network timeout without a synthesized pause",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 attach leaves error / business API 401 unauthorized without a synthesized pause",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 attach leaves error / worker subscription failed: subscription expired without a synthesized pause",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 an explicit clear while reattaching wins even when the old pause was null",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "BUG01 failed native pause persistence does not publish an unusable ID or poison the queue",
+    "file": "tests/qa2-pause-write.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "passive primary read corrects only stale closed status, once",
+    "file": "tests/qa2-primary-status.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "passive idle reads reflect a verified closed primary without waking it",
+    "file": "tests/qa2-primary-status.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "idle to closed rejects activity, permissions, conflicting identity and stale responses",
+    "file": "tests/qa2-primary-status.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "native running and error statuses are preserved without starting work",
+    "file": "tests/qa2-primary-status.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "closed, offline, unbound or unauthorized snapshots leave the primary untouched",
+    "file": "tests/qa2-primary-status.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "late idle cannot overwrite newer binding, permission, live update, invalidation or pause",
+    "file": "tests/qa2-primary-status.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "worker quota completed",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "worker quota failed",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "main channel checks the exact turn and local user source",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "quotes, echoes, tool output and diagnostics",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "original request recovery send",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "original request recovery completed",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "original request recovery failed",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "original request recovery canceled",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "coded failure alone requires trusted error context",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "trusted worker failure without turn",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "trusted worker failure offline",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "trusted worker failure provider_error without turn",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "trusted worker failure provider_error offline",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "trusted worker failure 429 without turn",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "trusted worker failure 429 offline",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "trusted worker failure provider_error: 429 without turn",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "trusted worker failure provider_error: 429 offline",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "execution fallback rejects quoted warnings and unrelated services",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "primary agent.turn.after handles exact host failures with offline timeline",
+    "file": "tests/qa2-quota.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "P1-12 snapshot validates the local result before dispatch",
+    "file": "tests/qa2-snapshot.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "N3 stopped request cannot authorize a subscription turn or a new native batch",
+    "file": "tests/qa2-source.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "Escape reaches a focused input in capture phase but leaves modal and composition keys alone",
+    "file": "tests/surface.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "panel is opt-in, remembers width and expansion per host, and resets independently",
+    "file": "tests/surface.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone",
+    "file": "tests/surface.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "native composer layout follows multiline prompts, queue and CLI switch banners without replacing the editor",
+    "file": "tests/surface.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "non-web or unsupported hosts keep the complete native chat",
+    "file": "tests/surface.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "observeComposer reports the embedded composer column width on wide screens and resizes",
+    "file": "tests/surface.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "target changes focus only the embedded native editor and never navigate to an agent",
+    "file": "tests/surface.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-01/10 authenticated execution and one publisher, share=true offline=true",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-01/10 authenticated execution and one publisher, share=true offline=false",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-01/10 authenticated execution and one publisher, share=false offline=true",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-01/10 authenticated execution and one publisher, share=false offline=false",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-11 two callers race one real pending id, stale or elevated bindings fail",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-10 revoke publish permission while executor finishes",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-05/11 shared task edits never authorize a private execution and registrations survive reopen",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-11 only deny and stop remain available on mode drift with the same live bindings",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-10 lost request before acceptance pauses with a read-only recheck",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-01/10 unavailable shared event directory preserves local registration and settlement",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-09/11 an independent caller queues on the same directory and can stop only its pending run",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial",
+    "file": "tests/v3-execution.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-04 durable device clock, rollback, cut tail, clone and causal merge",
+    "file": "tests/v3-history.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-05 old messages, links, edits and aliases survive restart without rewriting the source",
+    "file": "tests/v3-history.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall",
+    "file": "tests/v3-history.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded",
+    "file": "tests/v3-history.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-04/05 a migration mapping arriving before the legacy body still closes the gap",
+    "file": "tests/v3-history.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-04 publication retry reads the newest local revision and restarts without replay",
+    "file": "tests/v3-history.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-09 real temporary directories, symlink and concurrent reservations",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-12 subscription before ACK reconciles the client alias to one canonical bubble",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-07/09 three live workers overlap, fourth waits, independent data query unaffected",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-07 selection consumes an ambiguous request once and rechecks the local registration",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-09 real temporary Git worktrees, plan quota and approval release",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-11 the mode name alone cannot authorize automated work",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-12 native fallback matches the canonical ACK and the early subscription on retries",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-07/11 explicitly read-only requests cannot start a project writer",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-09 a removed workspace cannot block healthy directories or give up its compute slot",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-07/11 an earlier waiting follow-up cannot block status and stop",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-07 a transient worker lock leaves the follow-up queued with its original id",
+    "file": "tests/v3-inbox.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-03 paged snapshots, slow host, same names, expiring approvals and offline",
+    "file": "tests/v3-observer.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-02/03 native subscribe changes state immediately and disconnect releases the stream",
+    "file": "tests/v3-observer.test.mjs",
+    "status": "passed"
+  },
+  {
+    "name": "V3-04 unread anchors follow the logical clock even after recall and physical clock rollback",
+    "file": "tests/v3-observer.test.mjs",
+    "status": "passed"
+  }
+]

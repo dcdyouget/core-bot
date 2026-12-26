@@ -1,0 +1,82 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:28:25.437Z",
+  "tag": "roFinal",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_sxfRHHIE8PLg",
+    "at": "2026-12-26T15:28:14.667Z",
+    "mode": "finishblocked",
+    "ok": true,
+    "pending": [
+      [
+        "task_3626dda7e277",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELW"
+      ]
+    ],
+    "control": [
+      {
+        "ok": true,
+        "stop": "canceled",
+        "pendingStop": false
+      }
+    ],
+    "left": [],
+    "status": {
+      "self": "srv_sxfRHHIE8PLg",
+      "at": "2026-12-26T15:28:15.607Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "9deecccb-7600-4f9b-903e-7f1a2265e8b2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_0077308c3d3df147",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_2d134960f9923051",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_7255285de330d108",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_f815ecad13b86949",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 10,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T15:28:15.607Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:28:28.631Z"
+}

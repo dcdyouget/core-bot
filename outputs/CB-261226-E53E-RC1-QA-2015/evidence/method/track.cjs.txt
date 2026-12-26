@@ -1,0 +1,15 @@
+return connect(async(client,id,hosts,rpc)=>{
+ const [tag,stop]=more;assert(/^[A-Za-z0-9_-]+$/.test(tag))
+ const s=await rpc('bootstrap',{ensureBot:false}),ids=[s.botAgentId,...s.tasks.map(t=>t.workerAgentId)].filter(Boolean)
+ const out={d,id,at:at(),botAgentId:s.botAgentId,working:s.botWorking,provider:s.botProvider,init:s.botInitError,messages:s.messages.map(m=>({messageId:m.id,role:m.role,text:m.text.slice(0,250),identity:m.identity,taskId:m.taskId,executionRef:m.executionRef,workerLink:m.workerLink})),tasks:s.tasks,settings:await settings(client),targets:s.projects,activity:s.activity.sessions,approvals:s.decisions.length,files:get('projects.json').map(x=>({id:x.id,host:f.readFileSync(p.join(x.path,'QA_HOST.txt'),'utf8').trim(),runs:f.readFileSync(p.join(x.path,'qa-runs.ndjson'),'utf8').trim().split('\n').map(line=>JSON.parse(line)),sentinel:hash(p.join(x.path,'sentinel.txt')),files:f.readdirSync(x.path)})),sessions:[],sync:s.syncInfo}
+ for(const agentId of new Set(ids)){
+ try{
+ const a=await client.fetchAgent(agentId),agent=a?.agent||a,tl=await client.fetchAgentTimeline(agentId,{limit:100})
+ out.sessions.push({agentId,workspace:agent?.workspaceId,status:agent?.status,model:agent?.model,mode:agent?.modeId,turn:agent?.activeTurnId??agent?.lastTurnId,timeline:tl.entries??tl.items??tl})
+ }catch(e){out.sessions.push({agentId,error:e.message.slice(0,165)})}
+ }
+ if(stop==='stop'&&s.botWorking&&s.botAgentId){await client.cancelAgent(s.botAgentId);out.cancelled=s.botAgentId}
+ put(tag+'.json',out)
+ const session=out.sessions.at(-1),t=session?.timeline
+ return {d,at:out.at,bot:out.botAgentId,working:out.working,mode:session?.mode,session:session?.status,turn:session?.turn,err:session?.error,tasks:s.tasks.length,messages:out.messages.slice(-1),last:t?(JSON.stringify(Array.isArray(t)?t.at(-1):Object.keys(t))||"").slice(0,285):null,cancelled:out.cancelled}
+})

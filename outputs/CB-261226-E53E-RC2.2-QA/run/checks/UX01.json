@@ -1,0 +1,65 @@
+{
+  "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+  "first": "UX21WMS",
+  "firstConfirmed": false,
+  "retry": "UX22WMS",
+  "sender": {
+    "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152308.388Z+0000_000033",
+    "r": "user",
+    "t": "请只运行 node qa-hold.mjs UX22WMS 12 ，返回 HOST 和 DONE-UX22WMS，范围限该测试目录。",
+    "key": "1efeaa3e-b0a6-4f9c-bdc9-0bb8393956e3",
+    "state": "processing",
+    "task": "task_0eceb9c0-35ce-4733-ab2d-24985f5c3aad",
+    "at": "2026-12-26T15:23:08.388Z"
+  },
+  "receiver": {
+    "id": "task_0eceb9c0-35ce-4733-ab2d-24985f5c3aad",
+    "t": "请只运行 node qa-hold.mjs UX22WMS 12 ，返回 HOST 和 DONE-UX22WMS，范围限该测试目录。",
+    "source": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152308.388Z+0000_000033",
+    "roundSource": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152308.388Z+0000_000033",
+    "job": "0eceb9c0-35ce-4733-ab2d-24985f5c3aad",
+    "origin": "srv_sxfRHHIE8PLg",
+    "target": "srv_R3JFOLOzPJot",
+    "publisher": "executor",
+    "run": "task_0eceb9c0-35ce-4733-ab2d-24985f5c3aad",
+    "turn": "codex-turn-abaf01d4-6643-4cb3-80ca-ade69369cc9a-0",
+    "worker": "1fe3d6d9-0b8b-4ac5-abed-6ec211439e47",
+    "project": "prj_3fb653447e7dee03",
+    "status": "running",
+    "workerState": "running",
+    "err": "",
+    "summary": "",
+    "created": "2026-12-26T15:23:19.785Z",
+    "updated": "2026-12-26T15:23:20.108Z",
+    "agent": {
+      "id": "1fe3d6d9-0b8b-4ac5-abed-6ec211439e47",
+      "name": "qa-shop · 请只运行 node qa-hold.mjs UX22WMS 12 ，返回 HOST 和",
+      "state": "running",
+      "mode": "auto",
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "cwd": "cf49faf1c23dcff268e24c1d9fbb18f113d18b298ea57aec55dbec73f24bfe33"
+    },
+    "events": [
+      [
+        "2026-12-26T15:23:20.084Z",
+        "codex-turn-abaf01d4-6643-4cb3-80ca-ade69369cc9a-0",
+        "tool_call",
+        "agent_message",
+        null
+      ]
+    ]
+  },
+  "model": "gpt-6.2-sol",
+  "senderModel": "gpt-6.3-astra",
+  "sourceMatches": true,
+  "scriptEvents": [],
+  "evidence": [
+    "run/logs/W-ux22.json",
+    "run/ui/W-ux22-4.jpg",
+    "run/logs/W-uxRetry.json",
+    "run/logs/W-uxRead.json",
+    "run/logs/M-uxRead.json",
+    "run/logs/M-uxEnd.json"
+  ]
+}

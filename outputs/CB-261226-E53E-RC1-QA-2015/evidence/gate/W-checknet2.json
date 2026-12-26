@@ -1,0 +1,64 @@
+{
+  "d": "W",
+  "at": "2026-12-26T12:28:05.220Z",
+  "ageMs": 980,
+  "pid": 30904,
+  "sockets": 16,
+  "errors": [
+    {
+      "code": "ECONNREFUSED",
+      "time": 1798288061198
+    },
+    {
+      "code": "ECONNREFUSED",
+      "time": 1798288062306
+    },
+    {
+      "code": "ECONNREFUSED",
+      "time": 1798288062733
+    }
+  ],
+  "direct": "WMA",
+  "peers": {
+    "daemon": {
+      "M": 6,
+      "A": 8
+    },
+    "files": {
+      "M": {
+        "poll": 26,
+        "added": 0,
+        "identical": 0,
+        "conflict": 0,
+        "first": 1798288052906,
+        "last": 1798288083043
+      },
+      "A": {
+        "poll": 26,
+        "added": 0,
+        "identical": 0,
+        "conflict": 0,
+        "first": 1798288052954,
+        "last": 1798288083086
+      }
+    },
+    "at": 1798288052863
+  },
+  "log": "",
+  "alive": true,
+  "st": {
+    "peers": [
+      [
+        "RC1-M",
+        "online",
+        null
+      ],
+      [
+        "RC1-A",
+        "online",
+        null
+      ]
+    ],
+    "bot": null
+  }
+}

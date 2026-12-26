@@ -1,0 +1,15 @@
+✖ the primary open hook actually exposes all-host search, preserves tool restrictions and checks independent inbox input (62.561541ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.320542
+
+✖ failing tests:
+
+test at tests/core-bot.test.mjs:1147:1
+✖ the primary open hook actually exposes all-host search, preserves tool restrictions and checks independent inbox input (62.561541ms)
+  [Error: ENOTEMPTY: directory not empty, rmdir '/tmp/opencode/cb-rc2.bhzEA6Jo/tmp/core-bot-test-kZcRCe/.paseo/core-bot/messages/mini'] { errno: -66, code: 'ENOTEMPTY', syscall: 'rmdir', path: '/tmp/opencode/cb-rc2.bhzEA6Jo/tmp/core-bot-test-kZcRCe/.paseo/core-bot/messages/mini' }

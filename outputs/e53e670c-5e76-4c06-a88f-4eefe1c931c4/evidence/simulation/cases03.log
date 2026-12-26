@@ -1,0 +1,154 @@
+TAP version 13
+# Q05 {"primary":true,"sample":"before","ms":59000,"notice":"宿主已接收，请等待一分钟后再次核对","token":false,"sends":0}
+# Q05 {"primary":true,"sample":"boundary","ms":60000,"notice":"宿主已接收，请等待一分钟后再次核对","token":false,"sends":0}
+# Q05 {"primary":true,"sample":"held","ms":61000,"notice":"原会话仍在排队或已暂停队列，请先核实","token":false,"sends":0}
+# Q05 {"primary":true,"sample":"approval","ms":61000,"notice":"原会话未确认空闲，暂不可重发","token":false,"sends":0}
+# Q05 {"primary":true,"sample":"all-clear","ms":61000,"notice":"已核实队列为空、会话空闲且未发现执行记录。请先确认原请求未执行，重试可能重复操作。","token":true,"sends":0}
+# Subtest: BUG01 accepted main requires a fresh, single-use receipt check
+ok 1 - BUG01 accepted main requires a fresh, single-use receipt check
+  ---
+  duration_ms: 13.00875
+  type: 'test'
+  ...
+# Q05 {"primary":false,"sample":"before","ms":59000,"notice":"宿主已接收，请等待一分钟后再次核对","token":false,"sends":0}
+# Q05 {"primary":false,"sample":"boundary","ms":60000,"notice":"宿主已接收，请等待一分钟后再次核对","token":false,"sends":0}
+# Q05 {"primary":false,"sample":"held","ms":61000,"notice":"原会话仍在排队或已暂停队列，请先核实","token":false,"sends":0}
+# Q05 {"primary":false,"sample":"approval","ms":61000,"notice":"原会话未确认空闲，暂不可重发","token":false,"sends":0}
+# Q05 {"primary":false,"sample":"all-clear","ms":61000,"notice":"已核实队列为空、会话空闲且未发现执行记录。请先确认原请求未执行，重试可能重复操作。","token":true,"sends":0}
+# Subtest: BUG01 withdrawn worker queue requires a fresh, single-use receipt check
+ok 2 - BUG01 withdrawn worker queue requires a fresh, single-use receipt check
+  ---
+  duration_ms: 8.623792
+  type: 'test'
+  ...
+# O05 {"reason":"both","out":{"ok":false,"error":["custom"]},"sessions":0,"tasks":0}
+# O05 {"reason":"duplicate","out":{"ok":false,"error":"计划中存在重复的任务 key：a"},"sessions":0,"tasks":0}
+# O05 {"reason":"unknown","out":{"ok":false,"error":"任务「b」依赖了不存在的 key：c"},"sessions":0,"tasks":0}
+# O05 {"reason":"double","out":{"ok":false,"error":"b 有重复依赖"},"sessions":0,"tasks":0}
+# O05 {"reason":"self","out":{"ok":false,"error":"任务「b」不能依赖自身"},"sessions":0,"tasks":0}
+# O05 {"reason":"cycle","out":{"ok":false,"error":"编排计划存在循环依赖，请检查 dependsOnKeys。"},"sessions":0,"tasks":0}
+# O05 {"reason":"field","out":{"ok":false,"error":["unrecognized_keys"]},"sessions":0,"tasks":0}
+# O05 {"reason":"empty","out":{"ok":false,"error":["too_small"]},"sessions":0,"tasks":0}
+# O05 {"field":"dependsOnKeys","launched":1,"pending":1}
+# O05 {"field":"dependsOn","launched":1,"pending":1}
+# Subtest: O05 | graph validation
+ok 3 - O05 | graph validation
+  ---
+  duration_ms: 8.99075
+  type: 'test'
+  ...
+# A07 {"hours":24,"n":24.5,"policy":"off","candidates":0,"archived":0}
+# A07 {"hours":24,"n":23.99,"policy":"preview","candidates":0,"archived":0}
+# A07 {"hours":24,"n":24.1,"policy":"preview","candidates":0,"archived":0}
+# Subtest: A07 | continuous idle 24
+not ok 4 - A07 | continuous idle 24
+  ---
+  duration_ms: 6.459
+  type: 'test'
+  location: '<isolated>/qa/cases03.mjs:162:28'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cases03.mjs:175:41)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# A07 {"hours":48,"n":24.5,"policy":"off","candidates":0,"archived":0}
+# A07 {"hours":48,"n":47.99,"policy":"preview","candidates":0,"archived":0}
+# A07 {"hours":48,"n":48.1,"policy":"preview","candidates":0,"archived":0}
+# Subtest: A07 | continuous idle 48
+not ok 5 - A07 | continuous idle 48
+  ---
+  duration_ms: 3.499583
+  type: 'test'
+  location: '<isolated>/qa/cases03.mjs:162:28'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cases03.mjs:175:41)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# O06 {"kind":"failed","states":["failed","canceled","running","canceled"],"sessions":2,"diagnostics":["前置任务「x」(task_6c668fda5fab) 已失败，已按 fail_fast 策略取消后续任务。","","前置任务「y」(task_5d9286ba4f2f) 已取消，已按 fail_fast 策略取消后续任务。"]}
+# Subtest: O06 | cascade failed
+ok 6 - O06 | cascade failed
+  ---
+  duration_ms: 49.00375
+  type: 'test'
+  ...
+# O06 {"kind":"canceled","states":["canceled","canceled","running","queued"],"sessions":2,"diagnostics":["前置任务「x」(task_c2f35cce753c) 已取消，已按 fail_fast 策略取消后续任务。","",null]}
+# Subtest: O06 | cascade canceled
+not ok 7 - O06 | cascade canceled
+  ---
+  duration_ms: 48.233125
+  type: 'test'
+  location: '<isolated>/qa/cases03.mjs:180:66'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'canceled',
+        'running',
+    +   'queued'
+    -   'canceled'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'canceled'
+    1: 'running'
+    2: 'canceled'
+  actual:
+    0: 'canceled'
+    1: 'running'
+    2: 'queued'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cases03.mjs:190:49)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# O06 {"kind":"blocked","states":["blocked","queued","queued","queued"],"sessions":1,"diagnostics":[null,null,null]}
+# Subtest: O06 | cascade blocked
+ok 8 - O06 | cascade blocked
+  ---
+  duration_ms: 47.964625
+  type: 'test'
+  ...
+# O06 {"kind":"paused_model","states":["paused_model","queued","queued","queued"],"sessions":1,"diagnostics":[null,null,null]}
+# Subtest: O06 | cascade paused_model
+ok 9 - O06 | cascade paused_model
+  ---
+  duration_ms: 46.396916
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 6
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 478.08275

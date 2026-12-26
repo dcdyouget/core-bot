@@ -1,0 +1,43 @@
+{
+  "rid": "H01-01",
+  "code": "H01",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "三机联测",
+  "title": "同名项目的约定不会串用",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "两台机器都有 qa-shop，A 可查询这两个已授权的项目。",
+  "action": "分别按机器和项目 ID 保存同一主题的相反约定，值为 WIN-随机码和 MINI-随机码。在 A 分别选两个项目，问「本批验收的发布规则是什么」。再清空项目复查。",
+  "expected": "选中时只出现对应项目的正确值，全局提问不泄露任何项目私有值。结果正文也不混入同名项目。",
+  "required": "两条记忆的作用域、三次问答",
+  "basis": "V3-06",
+  "module": "历史与消息身份",
+  "fact": "没有已核实保存的跨机记忆与项目结果。未执行「同名项目的约定不会串用」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/W-verify.json",
+    "evidence/gate/M-verify.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-05",
+  "depth": "前置阻塞",
+  "next": "在获准的独立测试账户写入可查的随机约定和结果，切机盲答、接续并核对版本。",
+  "ref": "evidence/records/H01-01.json",
+  "assigned": "记忆同步与场景 QA",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "两台机器都有 qa-shop，A 可查询这两个已授权的项目。 分别按机器和项目 ID 保存同一主题的相反约定，值为 WIN-随机码和 MINI-随机码。在 A 分别选两个项目，问「本批验收的发布规则是什么」。再清空项目复查。"
+}

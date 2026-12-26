@@ -4,6 +4,7 @@ import { z } from "zod";
 export const CoreBotSettingsSchema = z.object({
   /** 共享事件日志与记忆同步目录；留空时默认使用 ~/.paseo/core-bot/data */
   dataDir: z.string().default(""),
+  executionGrants: z.string().default(""),
   archivePolicy: z.enum(["off", "preview", "auto"]).default("preview"),
   archiveHours: z.number().int().min(24).max(8760).default(24),
   /** 兼容旧版主会话路径。新会话自动使用本机独立的后台工作区。 */

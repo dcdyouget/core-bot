@@ -1,0 +1,77 @@
+{
+  "d": "M",
+  "tag": "rpcOff",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:25:40.390Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv_R3JFOLOzPJot",
+      "at": "2026-12-26T15:25:43.005Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 8,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 5939,
+      "at": 1798298742731,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "W": 2,
+          "A-in": 2
+        },
+        "files": {},
+        "at": 1798298460397
+      }
+    },
+    "end": "2026-12-26T15:25:43.005Z"
+  }
+}

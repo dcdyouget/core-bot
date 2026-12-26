@@ -1,0 +1,25 @@
+
+ if(output.focusCount===1&&mode==='features'){
+ const ui=async()=>get('document.body.innerText.slice(-510)'),query=async()=>get('document.querySelector('+JSON.stringify(field)+')?.value');
+ const hit=async text=>click([text])||click([text],'span,div');
+ const step=async(action)=>{await wait(450);output.actions.push({action,at:new Date().toISOString(),draft:await query(),text:await ui()})};
+ const key=async k=>{for(let type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,type,modifiers:k,text:type==='keyDown'?'\r':''})};
+ await click(['给 Core Bot 发消息'],'textarea,input');await call('Input.insertText',{text:'桌面'+device+'行1'});await wait(200);await key(8);await call('Input.insertText',{text:'第二行合成草稿'});await step('newline');
+ await hit('图片、附件与听写说明');await step('attachment');output.screens.push(await snap('f'));
+ await hit('工具');await step('actions');output.screens.push(await snap('g'));await hit('工具');await wait(300);
+ const model=output.initial.find(k=>k.startsWith('gpt-'));if(model){await hit(model);await step('models');output.screens.push(await snap('m'));await hit(model)}
+ await hit('显示任务栏');await step('panel');output.screens.push(await snap('p'));
+ await hit('Close plugin');await wait(650);
+ let row=await get('[...document.querySelectorAll("[aria-label]")].map(x=>x.getAttribute("aria-label")).find(x=>x.startsWith("qa-blue,"))');
+ if(row&&await hit(row)){
+ await wait(1800);
+ let native=await get('[...document.querySelectorAll("textarea")].find(x=>x.getAttribute("aria-label")==="给智能体发消息..."&&x.getBoundingClientRect().width>100)?.value');
+ if(native===''&&!(await items()).includes('创建')){
+ await click(['给智能体发消息...'],'textarea');await call('Input.insertText',{text:'/corebot'});await wait(800);
+ const opt='发给本机 Core Bot，可使用 Paseo 听写';output.slashOption=(await ui()).includes(opt);output.screens.push(await snap('h'));
+ if(output.slashOption&&await hit(opt)){await wait(570);const v=await get('[...document.querySelectorAll("textarea")].find(x=>x.getAttribute("aria-label")==="给智能体发消息..."&&x.getBoundingClientRect().width>100)?.value');
+ if(v?.trim()==='/corebot'){await call('Input.insertText',{text:' QASLASH'+device+'_99 合成短问'});await wait(370);await key(0);await wait(1700);output.slashSent=true}}
+ }}
+ if(!await get('!!document.querySelector('+JSON.stringify(field)+')')){await click(['Core Bot']);await wait(2200)}
+ await step('draftAfter');output.screens.push(await snap('n'))
+ }

@@ -1,0 +1,600 @@
+{
+  "at": "2026-12-26T13:26:36.345257+00:00",
+  "archive": "CB-261226-E53E-RC1-QA-2015",
+  "manifestEntriesVerified": 969,
+  "purpose": "历史复核，严禁折算 RC2",
+  "hosts": {
+    "W": {
+      "server": "srv_Yr01tZpbUj6d",
+      "initialCode": 1,
+      "notLoggedIn": true,
+      "precloseLogin": false,
+      "loginFileAtStop": false,
+      "inheritedCLIRead": true,
+      "checkStarts": 4,
+      "otherStarts": 0,
+      "stop": 0,
+      "reachable": false,
+      "transportClosed": true,
+      "removed": true
+    },
+    "M": {
+      "server": "srv_OQcrMyraKYne",
+      "initialCode": 1,
+      "notLoggedIn": true,
+      "precloseLogin": false,
+      "loginFileAtStop": false,
+      "inheritedCLIRead": true,
+      "checkStarts": 4,
+      "otherStarts": 0,
+      "stop": 0,
+      "reachable": false,
+      "transportClosed": true,
+      "removed": true
+    },
+    "A": {
+      "server": "srv_oj9wenQO_lYT",
+      "initialCode": 1,
+      "notLoggedIn": true,
+      "precloseLogin": false,
+      "loginFileAtStop": false,
+      "inheritedCLIRead": true,
+      "checkStarts": 4,
+      "otherStarts": 0,
+      "stop": 0,
+      "reachable": false,
+      "transportClosed": true,
+      "removed": true
+    }
+  },
+  "directions": [
+    {
+      "case": "D01",
+      "direction": "W→M",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T123912.316Z+0001_000031",
+      "task": "task_1e2e8be1-be33-4611-8b11-0f9992d4e4b3",
+      "run": "task_1e2e8be1-be33-4611-8b11-0f9992d4e4b3",
+      "worker": "972e820c-cec6-4b78-b128-3e04c1d7f1a3",
+      "turn": "codex-turn-578fdbc6-bcf8-4838-8837-b0953a4f7579-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.338,
+      "source": [
+        "evidence/links/W-direction-D01-WM.json",
+        "evidence/links/M-direction-D01-WM.json"
+      ]
+    },
+    {
+      "case": "D02",
+      "direction": "W→M",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T123952.456Z+0001_000035",
+      "task": "task_74a26028-114b-499e-8184-22f2920c891e",
+      "run": "task_74a26028-114b-499e-8184-22f2920c891e",
+      "worker": "5a5e0d51-da68-466b-b804-2c2897d98e59",
+      "turn": "codex-turn-fd2dbb6c-a080-4cd6-931a-61aa65d77ca4-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.337,
+      "source": [
+        "evidence/links/W-direction-D02-WM.json",
+        "evidence/links/M-direction-D02-WM.json"
+      ]
+    },
+    {
+      "case": "D03",
+      "direction": "W→M",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124033.504Z+0000_000038",
+      "task": "task_8aa26267-4d3c-4fa2-9656-501fb85b0483",
+      "run": "task_8aa26267-4d3c-4fa2-9656-501fb85b0483",
+      "worker": "9f5b5fb0-4e60-457a-817f-8286aac46d32",
+      "turn": "codex-turn-54d8c213-1f2a-4fd2-b3a0-7115c00b0e9b-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.173,
+      "source": [
+        "evidence/links/W-direction-D03-WM.json",
+        "evidence/links/M-direction-D03-WM.json"
+      ]
+    },
+    {
+      "case": "D04",
+      "direction": "W→M",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124113.878Z+0000_000042",
+      "task": "task_aa972c25-d4c8-4252-9268-b71c113705ac",
+      "run": "task_aa972c25-d4c8-4252-9268-b71c113705ac",
+      "worker": "0f44533b-fabd-487d-8b50-7b603365d6ff",
+      "turn": "codex-turn-00cafd45-deab-408b-b078-3f22a263f3c2-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.331,
+      "source": [
+        "evidence/links/W-direction-D04-WM.json",
+        "evidence/links/M-direction-D04-WM.json"
+      ]
+    },
+    {
+      "case": "D01",
+      "direction": "M→W",
+      "message": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T123912.316Z+0000_000017",
+      "task": "task_497da2c1-0097-4972-9e40-841549c68bd5",
+      "run": "task_497da2c1-0097-4972-9e40-841549c68bd5",
+      "worker": "951cd6d9-854d-412a-8a88-d91284042794",
+      "turn": "codex-turn-203b95bf-5561-4f7b-b278-f8748563183f-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.417,
+      "source": [
+        "evidence/links/M-direction-D01-WM.json",
+        "evidence/links/W-direction-D01-WM.json"
+      ]
+    },
+    {
+      "case": "D02",
+      "direction": "M→W",
+      "message": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T123952.456Z+0000_000020",
+      "task": "task_22a94f76-6ca5-444e-aa42-90790847c095",
+      "run": "task_22a94f76-6ca5-444e-aa42-90790847c095",
+      "worker": "1c7b6285-79ab-42f9-af13-1aad41cc6e74",
+      "turn": "codex-turn-1d3ad718-1984-45f2-a3c4-0f13d1b7a723-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.472,
+      "source": [
+        "evidence/links/M-direction-D02-WM.json",
+        "evidence/links/W-direction-D02-WM.json"
+      ]
+    },
+    {
+      "case": "D03",
+      "direction": "M→W",
+      "message": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124043.059Z+0000_000024",
+      "task": "task_bfd5770b-32db-406f-ba79-855516f4a37d",
+      "run": "task_bfd5770b-32db-406f-ba79-855516f4a37d",
+      "worker": "88a2225b-d388-473d-a3a9-af70a7d5ae29",
+      "turn": "codex-turn-2c911a83-413a-4d89-ad19-2cb70a962d69-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.455,
+      "source": [
+        "evidence/links/M-direction-D03-WM.json",
+        "evidence/links/W-direction-D03-WM.json"
+      ]
+    },
+    {
+      "case": "D04",
+      "direction": "M→W",
+      "message": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124123.139Z+0000_000028",
+      "task": "task_43429b3e-9cec-4101-9d5c-b57f5abeaff7",
+      "run": "task_43429b3e-9cec-4101-9d5c-b57f5abeaff7",
+      "worker": "1e39acd8-a3fc-4488-a087-ed9ef2b5083f",
+      "turn": "codex-turn-315c7542-8d33-4d2b-a6e6-0dd7301b8fa8-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.412,
+      "source": [
+        "evidence/links/M-direction-D04-WM.json",
+        "evidence/links/W-direction-D04-WM.json"
+      ]
+    },
+    {
+      "case": "D01",
+      "direction": "M→A",
+      "message": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124213.557Z+0000_000032",
+      "task": "task_6c35855c-0ada-402e-b045-87e3c727a0da",
+      "run": "task_6c35855c-0ada-402e-b045-87e3c727a0da",
+      "worker": "981f0720-bd82-4422-806a-77126dd2469e",
+      "turn": "codex-turn-e903500e-2cdd-495d-9194-bd51024ebfaa-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message",
+        "codex_retry",
+        "notification"
+      ],
+      "target401": true,
+      "targetStoppedAfterSec": 33.356,
+      "source": [
+        "evidence/links/M-direction-D01-MA.json",
+        "evidence/links/A-direction-D01-MA.json"
+      ]
+    },
+    {
+      "case": "D02",
+      "direction": "M→A",
+      "message": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124251.460Z+0000_000036",
+      "task": "task_4ee6ad3b-946b-46e6-baa7-e9dc6aef9939",
+      "run": "task_4ee6ad3b-946b-46e6-baa7-e9dc6aef9939",
+      "worker": "4097d802-d1db-4090-ae80-c673a19c81bc",
+      "turn": "codex-turn-eece9b82-0681-43e0-8db9-8e9e945ec645-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message",
+        "codex_retry",
+        "notification"
+      ],
+      "target401": true,
+      "targetStoppedAfterSec": 33.358,
+      "source": [
+        "evidence/links/M-direction-D02-MA.json",
+        "evidence/links/A-direction-D02-MA.json"
+      ]
+    },
+    {
+      "case": "D03",
+      "direction": "M→A",
+      "message": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124338.444Z+0000_000040",
+      "task": "task_77568a70-877d-4c85-9926-0a7aee3fc456",
+      "run": "task_77568a70-877d-4c85-9926-0a7aee3fc456",
+      "worker": "dd7e2fa0-2240-4ffd-8425-5f4e03da9ea0",
+      "turn": "codex-turn-ff65e9a7-24bb-400c-86fc-5cd719899ce6-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message",
+        "codex_retry",
+        "notification"
+      ],
+      "target401": true,
+      "targetStoppedAfterSec": 33.355,
+      "source": [
+        "evidence/links/M-direction-D03-MA.json",
+        "evidence/links/A-direction-D03-MA.json"
+      ]
+    },
+    {
+      "case": "D04",
+      "direction": "M→A",
+      "message": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124416.303Z+0000_000044",
+      "task": "task_59db070b-933f-458b-89e8-1f02bbbd5556",
+      "run": "task_59db070b-933f-458b-89e8-1f02bbbd5556",
+      "worker": "b7ab25e6-83b6-4205-8e0d-c367c07976cf",
+      "turn": "codex-turn-cd9dcc17-bbd0-41b4-8ee3-f06a00a5618e-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message",
+        "codex_retry",
+        "notification"
+      ],
+      "target401": true,
+      "targetStoppedAfterSec": 33.359,
+      "source": [
+        "evidence/links/M-direction-D04-MA.json",
+        "evidence/links/A-direction-D04-MA.json"
+      ]
+    },
+    {
+      "case": "D01",
+      "direction": "A→M",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124213.891Z+0000_000007",
+      "task": "task_dc1c0ee8-9dd1-45ea-9b4f-4a1226e0308b",
+      "run": "task_dc1c0ee8-9dd1-45ea-9b4f-4a1226e0308b",
+      "worker": "49caa0a6-416b-4632-b38f-b0914551c118",
+      "turn": "codex-turn-ebfe76f2-ab61-41ce-8b53-b0dbe8613808-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.341,
+      "source": [
+        "evidence/links/A-direction-D01-MA.json",
+        "evidence/links/M-direction-D01-MA.json"
+      ]
+    },
+    {
+      "case": "D02",
+      "direction": "A→M",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124251.728Z+0000_000010",
+      "task": "task_80d02d40-d68a-4622-bee4-f2256eed05f7",
+      "run": "task_80d02d40-d68a-4622-bee4-f2256eed05f7",
+      "worker": "a52037e8-408e-4ebc-a883-841cb284988b",
+      "turn": "codex-turn-cea3dd38-d9ff-407c-af75-15febe22f4cd-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.335,
+      "source": [
+        "evidence/links/A-direction-D02-MA.json",
+        "evidence/links/M-direction-D02-MA.json"
+      ]
+    },
+    {
+      "case": "D03",
+      "direction": "A→M",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124338.773Z+0000_000014",
+      "task": "task_d89c1f54-95af-414e-a4e9-b37d6adafc04",
+      "run": "task_d89c1f54-95af-414e-a4e9-b37d6adafc04",
+      "worker": "893c4d6f-0dd5-481a-b349-0710712f1fa7",
+      "turn": "codex-turn-621efa01-a58b-43b2-ba16-1273c1fc6245-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.342,
+      "source": [
+        "evidence/links/A-direction-D03-MA.json",
+        "evidence/links/M-direction-D03-MA.json"
+      ]
+    },
+    {
+      "case": "D04",
+      "direction": "A→M",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124416.636Z+0000_000018",
+      "task": "task_851fdc7d-6bae-4f5a-b0ce-fc22150620db",
+      "run": "task_851fdc7d-6bae-4f5a-b0ce-fc22150620db",
+      "worker": "8f46096f-2a8f-4c9c-b32b-dfa5d6249222",
+      "turn": "codex-turn-b1b50d7d-49c7-4c0c-b8e2-38e808592eb0-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.338,
+      "source": [
+        "evidence/links/A-direction-D04-MA.json",
+        "evidence/links/M-direction-D04-MA.json"
+      ]
+    },
+    {
+      "case": "D01",
+      "direction": "A→W",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124505.398Z+0000_000022",
+      "task": "task_1b09b33f-f170-4818-b1a8-c3cf299cd0b9",
+      "run": "task_1b09b33f-f170-4818-b1a8-c3cf299cd0b9",
+      "worker": "2451c3c1-fd36-4c74-bbe2-05983669ca78",
+      "turn": "codex-turn-2803feea-cd68-4591-a579-396d0b53e68c-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.447,
+      "source": [
+        "evidence/links/A-direction-D01-AW.json",
+        "evidence/links/W-direction-D01-AW.json"
+      ]
+    },
+    {
+      "case": "D02",
+      "direction": "A→W",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124545.690Z+0000_000026",
+      "task": "task_036858d6-0729-4f78-b8f5-b6629906b78c",
+      "run": "task_036858d6-0729-4f78-b8f5-b6629906b78c",
+      "worker": "bcbb3709-9ead-4dbc-ba54-cedabc1e58d2",
+      "turn": "codex-turn-9a13dfa0-0cf0-49b3-8bc5-74e71395aca9-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.502,
+      "source": [
+        "evidence/links/A-direction-D02-AW.json",
+        "evidence/links/W-direction-D02-AW.json"
+      ]
+    },
+    {
+      "case": "D03",
+      "direction": "A→W",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124637.348Z+0000_000031",
+      "task": "task_704b1f59-589e-4265-841b-1815a2121429",
+      "run": "task_704b1f59-589e-4265-841b-1815a2121429",
+      "worker": "ed6a1f31-a840-49f6-9302-dbc971cbd29c",
+      "turn": "codex-turn-0b512707-34e8-43e6-a7ee-4deb26cbe55a-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.409,
+      "source": [
+        "evidence/links/A-direction-D03-AW.json",
+        "evidence/links/W-direction-D03-AW.json"
+      ]
+    },
+    {
+      "case": "D04",
+      "direction": "A→W",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124717.661Z+0000_000035",
+      "task": "task_e0f065a1-477b-4133-a6c5-5e3c12eb0e98",
+      "run": "task_e0f065a1-477b-4133-a6c5-5e3c12eb0e98",
+      "worker": "82249f83-25bb-450e-9e09-2436361dc604",
+      "turn": "codex-turn-25647347-f9c9-4730-baeb-050e852e2ebe-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message"
+      ],
+      "target401": false,
+      "targetStoppedAfterSec": 33.442,
+      "source": [
+        "evidence/links/A-direction-D04-AW.json",
+        "evidence/links/W-direction-D04-AW.json"
+      ]
+    },
+    {
+      "case": "D01",
+      "direction": "W→A",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124505.398Z+0001_000047",
+      "task": "task_494c0d39-3441-4c68-8c82-40c61380a7fe",
+      "run": "task_494c0d39-3441-4c68-8c82-40c61380a7fe",
+      "worker": "f82a7e7c-8b2e-48c5-9810-8368d7983b52",
+      "turn": "codex-turn-3db09bb2-0912-426f-814b-20f35c7cea79-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message",
+        "codex_retry",
+        "notification"
+      ],
+      "target401": true,
+      "targetStoppedAfterSec": 33.356,
+      "source": [
+        "evidence/links/W-direction-D01-AW.json",
+        "evidence/links/A-direction-D01-AW.json"
+      ]
+    },
+    {
+      "case": "D02",
+      "direction": "W→A",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124545.690Z+0001_000050",
+      "task": "task_de814e2a-59ed-43a3-9d56-f93f86ff862c",
+      "run": "task_de814e2a-59ed-43a3-9d56-f93f86ff862c",
+      "worker": "4a75b259-2b28-4bb0-a81f-a21d72d217e5",
+      "turn": "codex-turn-7d58e52f-66bb-4dbe-aa0d-440751522e3b-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message",
+        "codex_retry",
+        "notification"
+      ],
+      "target401": true,
+      "targetStoppedAfterSec": 33.36,
+      "source": [
+        "evidence/links/W-direction-D02-AW.json",
+        "evidence/links/A-direction-D02-AW.json"
+      ]
+    },
+    {
+      "case": "D03",
+      "direction": "W→A",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124627.771Z+0000_000054",
+      "task": "task_8215d8d8-9795-48be-b741-0e29279238fb",
+      "run": "task_8215d8d8-9795-48be-b741-0e29279238fb",
+      "worker": "639c9fb1-6935-43a9-a450-fc752e433edb",
+      "turn": "codex-turn-1b02c8a1-fb74-43ce-a251-89fa2cbdbcbd-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message",
+        "codex_retry",
+        "notification"
+      ],
+      "target401": true,
+      "targetStoppedAfterSec": 33.371,
+      "source": [
+        "evidence/links/W-direction-D03-AW.json",
+        "evidence/links/A-direction-D03-AW.json"
+      ]
+    },
+    {
+      "case": "D04",
+      "direction": "W→A",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124708.156Z+0000_000058",
+      "task": "task_8f5612dc-6d44-4b6f-a586-22c7ea06ee2d",
+      "run": "task_8f5612dc-6d44-4b6f-a586-22c7ea06ee2d",
+      "worker": "d9bbbd02-0b6d-4d8c-a807-a11b61757e09",
+      "turn": "codex-turn-a8bd3bda-cb8f-45d1-8cd7-79621ac87090-0",
+      "started": false,
+      "status": "canceled",
+      "targetSnapshot": [
+        "agent_message",
+        "codex_retry",
+        "notification"
+      ],
+      "target401": true,
+      "targetStoppedAfterSec": 33.369,
+      "source": [
+        "evidence/links/W-direction-D04-AW.json",
+        "evidence/links/A-direction-D04-AW.json"
+      ]
+    }
+  ],
+  "mainM": [
+    {
+      "at": "2026-12-26T12:30:00.992Z",
+      "event": "user_message",
+      "missingAuth401": false,
+      "fallback": false
+    },
+    {
+      "at": "2026-12-26T12:31:51.966Z",
+      "event": "notification",
+      "missingAuth401": false,
+      "fallback": true
+    },
+    {
+      "at": "2026-12-26T12:31:57.199Z",
+      "event": "codex_retry",
+      "missingAuth401": true,
+      "fallback": false
+    }
+  ],
+  "firstS02": {
+    "task": "task_70e9a5e7-6384-4dd7-9c4a-7c7e3196106e",
+    "reason": "无法核验受限权限，请使用原生输入",
+    "hasWorker": false,
+    "source": "evidence/api/M-s02.json"
+  },
+  "RC1-01": {
+    "task": "task_365ec2e0-fe14-415a-9a5c-c720b6e049d2",
+    "run": "task_365ec2e0-fe14-415a-9a5c-c720b6e049d2",
+    "status": "completed",
+    "events": [
+      "agent_message"
+    ],
+    "source": [
+      "evidence/api/M-diagnose.json",
+      "tickets/RC1-01.md"
+    ]
+  },
+  "methods": [
+    "evidence/method/base.cjs.txt:8",
+    "evidence/method/verify.cjs.txt:7",
+    "evidence/method/native.cjs.txt:7",
+    "evidence/method/contrast.cjs.txt:10",
+    "evidence/method/duo.cjs.txt:43-53"
+  ],
+  "rollup": {
+    "n": 24,
+    "start": 0,
+    "401": 8,
+    "dispatchOnly": 16,
+    "manualStop": 24
+  }
+}

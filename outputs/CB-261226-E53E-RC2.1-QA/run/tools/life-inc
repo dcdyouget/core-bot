@@ -1,0 +1,14 @@
+ if(output.focusCount===1&&mode==='life'){
+ const mark='QALIFE'+device+'R', list=async()=>get('Array.from(document.querySelectorAll("[aria-label]")).filter(x=>x.getBoundingClientRect().width>0).map(x=>x.getAttribute("aria-label")).filter(x=>x.includes("QALIFE")||/返回 Core Bot|临时会话|保留会话|审批|原始会话|允许执行|自动追问/.test(x))');
+ let labels=await list();output.matches=labels;
+ const hit=labels.filter(x=>x.startsWith('qa-four')&&x.includes(mark)).at(-1);
+ if(hit&&await click([hit])){await wait(2250);output.screens.push(await snap('x'));output.task=await list();output.openDetail=output.task.includes('返回 Core Bot');output.detail=(await get('document.body.innerText')).slice(-200);output.temporary=output.task.some(x=>x.includes('临时会话')||x.includes('保留会话'));output.back=await click(['返回 Core Bot']);await wait(480)}
+ const reset=async v=>{await click(['给 Core Bot 发消息'],'textarea,input');await get('(()=>{const f=document.querySelector('+JSON.stringify(field)+');f.focus();f.select()})()');if(v)await call('Input.insertText',{text:v});await wait(180)};
+ const inspect=async s=>{await wait(400);output.actions.push({s,n:await get('document.querySelector('+JSON.stringify(field)+')?.value?.length'),note:await get('document.body.innerText.slice(-110)')})};
+ if(await get('!!document.querySelector('+JSON.stringify(field)+')')){
+ await reset('   ');await click(['发送']);await inspect('blank');
+ await reset('QAUPPER'+'x'.repeat(31994));await click(['发送']);await inspect('limit');
+ await reset('QADRAFT'+device);let name=await get('[...document.querySelectorAll("[aria-label]")].map(x=>x.getAttribute("aria-label")).find(x=>x.startsWith("选择目标主机或项目，当前"))')
+ if(name&&await click([name])){await wait(520);let search=await click(['搜索主机或项目'],'input,textarea');if(search)await call('Input.insertText',{text:'qa-four'});await wait(510);output.picker=await click(['qa-four'],'[role=dialog] span,[role=dialog] div,[aria-modal=true] div')||await click(['qa-four'],'span,div');await wait(460);output.target=await get('[...document.querySelectorAll("[aria-label]")].map(x=>x.getAttribute("aria-label")).find(x=>x.startsWith("选择目标主机或项目，当前"))');await inspect('target');output.screens.push(await snap('q'))}
+ }
+ }

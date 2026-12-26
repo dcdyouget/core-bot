@@ -1,0 +1,69 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:28:25.438Z",
+  "tag": "roFinal",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv__FxDDArynWEt",
+    "at": "2026-12-26T15:28:25.737Z",
+    "mode": "finishblocked",
+    "ok": true,
+    "pending": [],
+    "control": [],
+    "left": [],
+    "status": {
+      "self": "srv__FxDDArynWEt",
+      "at": "2026-12-26T15:28:26.664Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "224e3f7b-d93c-4961-a7a8-d19df535b004",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_15f695a26866923a",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_9e4196bf9179dd0d",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f587492307f22394",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_bb0ce129c806f1ec",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 9,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T15:28:26.665Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:28:26.736Z"
+}

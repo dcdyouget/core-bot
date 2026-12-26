@@ -1,0 +1,81 @@
+{
+  "id": "srv_uLSSbVQxfc_u",
+  "port": 17972,
+  "scope": "offline synthetic loopback",
+  "tag": "command3",
+  "build": "CB-261226-E53E-RC2-f1723382de3e",
+  "start": "2026-12-26T14:30:56.335Z",
+  "steps": [
+    {
+      "at": "2026-12-26T14:31:00.451Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T14:31:02.393Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T14:31:02.660Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:31:02.851Z",
+      "type": "click",
+      "s": "保存共同记忆"
+    },
+    {
+      "at": "2026-12-26T14:31:03.321Z",
+      "type": "click",
+      "s": "Close plugin"
+    },
+    {
+      "at": "2026-12-26T14:31:06.258Z",
+      "type": "selected",
+      "labels": [
+        "添加附件",
+        "选择模型（GPT-6.2-Sol）",
+        "选择思考选项（Low）",
+        "选择智能体模式（Default permissions）",
+        "Speed: Normal",
+        "Toggle plan mode",
+        "上下文窗口：暂无上下文数据",
+        "上下文窗口：暂无上下文数据",
+        "开始听写",
+        "启用语音模式",
+        "工作区脚本",
+        "复制路径"
+      ]
+    },
+    {
+      "at": "2026-12-26T14:31:07.266Z",
+      "type": "suggestion",
+      "s": "发给本机 Core Bot，可使用 Paseo 听写"
+    },
+    {
+      "at": "2026-12-26T14:31:09.887Z",
+      "type": "draftAfter",
+      "text": "测试草稿 NATIVE_TEST_KEEP_86"
+    }
+  ],
+  "screens": [
+    "open",
+    "held",
+    "selected",
+    "slash",
+    "choose",
+    "submitted",
+    "after",
+    "reply"
+  ],
+  "first": {
+    "agent": "b17f2fb6-0314-4029-8fe3-ded78485613a",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 100,
+    "projects": 4
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T14:31:17.155Z"
+}

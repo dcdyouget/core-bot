@@ -1,0 +1,83 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:17:07.750Z",
+  "tag": "dup",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:17:08.021Z",
+    "mode": "same",
+    "ok": true,
+    "first": [
+      {
+        "at": "2026-12-26T14:17:08.033Z",
+        "text": "RC2MEM01 本轮显示名使用青玉色",
+        "uuid": "6a0aebd2-e44d-4a04-90b8-724414eb34b7",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141708.023Z+0000_000007",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:17:08.033Z",
+        "text": "RC2MEM01 本轮显示名使用青玉色",
+        "uuid": "6a0aebd2-e44d-4a04-90b8-724414eb34b7",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141708.023Z+0000_000007",
+        "state": "queued"
+      }
+    ],
+    "second": {
+      "at": "2026-12-26T14:17:08.034Z",
+      "text": "RC2MEM01 本轮显示名使用青玉色冲突",
+      "uuid": "6a0aebd2-e44d-4a04-90b8-724414eb34b7",
+      "error": "Request failed: 请求编号与原消息不一致 requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "idx": {
+      "at": "2026-12-26T14:17:08.766Z",
+      "messages": [
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141708.023Z+0000_000007",
+          "r": "user",
+          "t": "RC2MEM01 本轮显示名使用青玉色",
+          "key": "6a0aebd2-e44d-4a04-90b8-724414eb34b7",
+          "state": "answered",
+          "at": "2026-12-26T14:17:08.023Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141708.046Z+0000_000008",
+          "r": "bot",
+          "t": "已保存共同记忆。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141708.023Z+0000_000007",
+          "at": "2026-12-26T14:17:08.046Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "1c5ad465b935e87f18a65cff1969212064647fb55281c75f69d320ef79114b37",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "a2face7c8f543c3c67244dac2677d5ca96fc2c4e9ae99b98f82914ca76c90195",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "234ba8c2e3ffbb72d985ccaffa0d9d1d22e712db9d7dea982ab47c170ac2aade",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "af7c706c443083a9802d037daa83bd15d3c2de86037123c76d8e7879d800ef37",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 0
+    },
+    "end": "2026-12-26T14:17:08.766Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:17:08.765Z"
+}

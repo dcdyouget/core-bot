@@ -1,0 +1,47 @@
+{
+  "rid": "P03-01",
+  "code": "P03",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "重复提交与回执乱序",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "使用 v3-inbox、surface 和 v3-execution 的隔离桩。",
+  "action": "用同一 clientMessageId 同载荷提交两次，让订阅先于发送确认到达。重启后再试，并分别替换正文和目标重用原 ID。",
+  "expected": "同载荷只有一个气泡、一个任务和一次执行。不同载荷被拒，不覆盖原记录。用户主动再发同文且使用新 ID 时能独立入账。",
+  "required": "请求键、任务数、气泡数、冲突响应",
+  "basis": "V3-07",
+  "module": "并发调度与目录锁",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "同键同载荷只出现 1 条、1 任务、1 Worker。替换载荷被拒，新键独立执行。 原始退出异常保留，等待释放后再跑通过。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/cases01.log",
+    "evidence/simulation/p03.log",
+    "evidence/simulation/p03-drain.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv",
+    "evidence/simulation/retest.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    43,
+    320,
+    322,
+    328
+  ],
+  "ts": "2026-12-26T12:22:25.262Z",
+  "ref": "evidence/records/P03-01.json",
+  "assigned": "并发调度与目录锁 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:25 +08",
+  "channel": "模拟",
+  "affected": [
+    "RC1-05"
+  ],
+  "ids": [],
+  "steps": "使用 v3-inbox、surface 和 v3-execution 的隔离桩。 用同一 clientMessageId 同载荷提交两次，让订阅先于发送确认到达。重启后再试，并分别替换正文和目标重用原 ID。"
+}

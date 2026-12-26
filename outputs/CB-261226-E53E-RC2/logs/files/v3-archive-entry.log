@@ -1,0 +1,24 @@
+✔ CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project (215.490333ms)
+✔ CB-02 A05 | task snapshot refuses workspace conflict before timeline (154.811709ms)
+✔ CB-02 A05 | task snapshot refuses host conflict before timeline (133.557375ms)
+✔ CB-02 A05 | task snapshot refuses missing conflict before timeline (149.432667ms)
+✔ CB-02 A05 | task snapshot refuses same name conflict before timeline (121.192583ms)
+✔ CB-02 A05 | replica → message action → archived worker uses verified renamed project (159.174917ms)
+✔ CB-02 A05 | replica refuses workspace conflict before timeline (145.72275ms)
+✔ CB-02 A05 | replica refuses host conflict before timeline (176.202125ms)
+✔ CB-02 A05 | replica refuses missing conflict before timeline (137.438042ms)
+✔ CB-02 A05 | replica refuses same name conflict before timeline (179.657542ms)
+✔ CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name (154.796541ms)
+✔ CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck (117.610334ms)
+✔ CB-02 | message and authoritative snapshot cannot silently override one another (128.767083ms)
+✔ CB-02 | workspace changes during fetch discard the reply (122.242459ms)
+✔ CB-02 | archive agent changes workspace during fetch, no old body survives (135.662167ms)
+✔ CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID (93.891083ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2616.557584

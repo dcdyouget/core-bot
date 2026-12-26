@@ -1,0 +1,38 @@
+{
+  "rid": "F01-01",
+  "code": "F01",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "W",
+  "title": "三机连续使用和资源释放",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "专用环境，确认资源预算。",
+  "action": "每台本机连续执行 20 次无工具查询、5 次切换会话和 3 次断线重连。三端保持打开至少 30 分钟，观察连接、内存、队列和重复提示。",
+  "expected": "可继续输入，计数能回落。无漏项、重复派发或反复累积的监听。持续增长与长尾延迟附数据交接。",
+  "required": "基线、最高、结束资源与消息核对",
+  "basis": "稳定性",
+  "module": "可靠性与体验",
+  "fact": "本机 20 条查询均已受理，重连、重载与释放有记录。未连续采集 30 分钟同一界面内存及五次切换。",
+  "paths": [
+    "evidence/api/W-extra-long.json",
+    "evidence/api/W-extra-reload.json",
+    "evidence/gate/W-preclose.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-03",
+  "depth": "部分实测",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/F01-01.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:52:37.002Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:52:37 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "专用环境，确认资源预算。 每台本机连续执行 20 次无工具查询、5 次切换会话和 3 次断线重连。三端保持打开至少 30 分钟，观察连接、内存、队列和重复提示。"
+}

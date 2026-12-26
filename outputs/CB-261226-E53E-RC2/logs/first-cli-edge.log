@@ -1,0 +1,105 @@
+✔ RC2 Windows executable selection skips .cmd, relative paths, UNC and shell wrappers (0.872041ms)
+✔ RC2 simulated app-server transport valid (6.780791ms)
+✖ RC2 simulated app-server transport early (1.803625ms)
+✖ RC2 simulated app-server transport item only (2.462709ms)
+✔ RC2 simulated app-server transport other thread (2.842ms)
+✖ RC2 simulated app-server transport proxy (1.914875ms)
+✔ RC2 simulated app-server transport sandbox (2.931167ms)
+✔ RC2 simulated app-server transport network (1.766666ms)
+✔ RC2 simulated app-server transport approval (1.680125ms)
+✔ RC2 simulated app-server transport environment (3.614292ms)
+✔ RC2 simulated app-server transport instructions (2.480042ms)
+✔ RC2 simulated app-server transport model (0.80175ms)
+✔ RC2 simulated app-server transport provider (1.20375ms)
+✔ RC2 simulated app-server transport MCP (1.282375ms)
+✔ RC2 simulated app-server transport approval event (1.194666ms)
+✔ RC2 simulated app-server transport tool (1.100042ms)
+✔ RC2 simulated app-server transport wrong turn (1.038167ms)
+✔ RC2 simulated app-server transport no final (1.033167ms)
+✔ RC2 simulated app-server transport stop (1.106542ms)
+✔ RC2 no host composer, layout observer, hidden fallback, or send switch (2.580166ms)
+✔ RC2 actual RN input web clears synchronously, retains focus and freezes requests (56.96475ms)
+✔ RC2 actual RN input ios clears synchronously, retains focus and freezes requests (16.159042ms)
+✔ RC2 actual RN input android clears synchronously, retains focus and freezes requests (19.109ms)
+✔ RC2 UI tools are explicit and consumed on exactly one send (28.862667ms)
+✖ RC2 no project write still permits personal memory, review drafts are preserved before submission (28.736ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 21
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 433.489625
+
+✖ failing tests:
+
+test at tests/rc2-cli.test.mjs:58:3
+✖ RC2 simulated app-server transport early (1.803625ms)
+  Error: 本机 Codex 问答未能取得终答，请检查模型、登录状态和网络后重试。
+      at finish (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/restricted-chat.ts:154:23)
+      at EventEmitter.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/restricted-chat.ts:160:31)
+      at EventEmitter.emit (node:events:521:24)
+      at file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-cli.test.mjs:81:35
+      at node:internal/process/task_queues:151:7
+      at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+      at AsyncResource.runMicrotask (node:internal/process/task_queues:148:8)
+
+test at tests/rc2-cli.test.mjs:58:3
+✖ RC2 simulated app-server transport item only (2.462709ms)
+  Error: 本机 Codex 问答未能取得终答，请检查模型、登录状态和网络后重试。
+      at finish (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/restricted-chat.ts:154:23)
+      at Interface.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/restricted-chat.ts:244:13)
+      at Interface.emit (node:events:509:28)
+      at [_onLine] [as _onLine] (node:internal/readline/interface:465:12)
+      at [_normalWrite] [as _normalWrite] (node:internal/readline/interface:647:22)
+      at PassThrough.ondata (node:internal/readline/interface:263:23)
+      at PassThrough.emit (node:events:509:28)
+      at addChunk (node:internal/streams/readable:563:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+      at Readable.push (node:internal/streams/readable:394:5)
+
+test at tests/rc2-cli.test.mjs:58:3
+✖ RC2 simulated app-server transport proxy (1.914875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'http://127.0.0.1:8000'
+  
+      at file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-cli.test.mjs:68:16
+      at Object.apply (node:internal/test_runner/mock/mock:756:20)
+      at restrictedChat (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/restricted-chat.ts:125:17)
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-cli.test.mjs:174:78)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'http://127.0.0.1:8000',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-composer.test.mjs:173:1
+✖ RC2 no project write still permits personal memory, review drafts are preserved before submission (28.736ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'corebot_save_memory'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-composer.test.mjs:177:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'corebot_save_memory',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

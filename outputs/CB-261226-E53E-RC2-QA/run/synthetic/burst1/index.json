@@ -1,0 +1,35 @@
+{
+  "id": "srv_uLSSbVQxfc_u",
+  "port": 17972,
+  "scope": "offline synthetic loopback",
+  "tag": "burst1",
+  "build": "CB-261226-E53E-RC2-f1723382de3e",
+  "start": "2026-12-26T14:07:12.204Z",
+  "steps": [
+    {
+      "at": "2026-12-26T14:07:16.081Z",
+      "type": "click",
+      "s": "跳过设置"
+    },
+    {
+      "at": "2026-12-26T14:07:16.802Z",
+      "type": "click",
+      "s": "允许"
+    }
+  ],
+  "screens": [],
+  "first": {
+    "agent": null,
+    "model": null,
+    "messages": 0,
+    "projects": 0
+  },
+  "ok": false,
+  "reason": "locator.click: Timeout 4800ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Core Bot', { exact: true }).last()\u001b[22m\n\u001b[2m    - locator resolved to <div dir=\"auto\" class=\"css-146c3p1 unistyles_2g6927phzy9 \">Core Bot</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[2",
+  "line": [
+    "browser.cjs:39",
+    "browser.cjs:45"
+  ],
+  "visible": "Core Bot\n工作区\n添加项目\n打开文件夹或仓库\n导入会话\n继续过去的智能体会话\n使用情况\n新建工作区\n无项目\n巩少杰的Mac mini\n聊天\n⌘L 聚焦\n选择模型\n导入会话\n将文件拖到此处",
+  "end": "2026-12-26T14:07:22.805Z"
+}

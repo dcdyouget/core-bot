@@ -1,0 +1,40 @@
+{
+  "rid": "O01-03",
+  "code": "O01",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A→W",
+  "title": "原生订阅与重载后汇报",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "开启原生编排，测试任务足够长。",
+  "action": "从原生输入用 corebot_dispatch_worker 派发，核对 subscribe_agent 成功回执。启动后重载插件一次，完成时用 corebot_inspect_worker 核对并汇报。",
+  "expected": "只订阅真实目标，恢复后结果一次且引用原请求。系统唤醒与订阅文本不混入用户消息，终态释放跟踪。",
+  "required": "订阅回执、唤醒及终答分开记录",
+  "basis": "TC-ORCH-01",
+  "module": "任务编排与回执",
+  "fact": "缺可安全触发的真实审批、工具、模型恢复或已交付会话。未执行「原生订阅与重载后汇报」完整步骤。",
+  "paths": [
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/A-verify.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/O01-03.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "开启原生编排，测试任务足够长。 从原生输入用 corebot_dispatch_worker 派发，核对 subscribe_agent 成功回执。启动后重载插件一次，完成时用 corebot_inspect_worker 核对并汇报。"
+}

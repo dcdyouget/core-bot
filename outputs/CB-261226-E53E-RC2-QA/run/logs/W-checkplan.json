@@ -1,0 +1,224 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:34:39.021Z",
+  "tag": "checkplan",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:34:28.679Z",
+    "mode": "audit",
+    "ok": true,
+    "stats": {
+      "when": "2026-12-26T14:34:28.738Z",
+      "tasks": {
+        "canceled": 39
+      },
+      "decisions": 0,
+      "jobs": [
+        [
+          "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143349.494Z+0000_000305",
+          "processing",
+          "QASLASHW_99 合成短问"
+        ]
+      ],
+      "total": 977
+    },
+    "matched": [
+      [
+        "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142741.783Z+0000_000173",
+        "answered",
+        "请只运行 node qa-hold.mjs RCPW01 14 ，返回 HOST 与 MARKER 和 ",
+        null,
+        [
+          [
+            "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142741.853Z+0000_000175",
+            "未能核实工具操作结果，请检查目标和权限。"
+          ]
+        ],
+        [
+          "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142743.462Z+0000_000179"
+        ]
+      ],
+      [
+        "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142741.802Z+0000_000174",
+        "answered",
+        "请只运行 node qa-hold.mjs RCPW11 14 ，返回 HOST 与 MARKER 和 ",
+        null,
+        [
+          [
+            "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142741.880Z+0000_000176",
+            "未能核实工具操作结果，请检查目标和权限。"
+          ]
+        ],
+        [
+          "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142745.200Z+0000_000181"
+        ]
+      ],
+      [
+        "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142752.377Z+0000_000225",
+        null,
+        "请只运行 node qa-hold.mjs RCPM01 14 ，返回 HOST 与 MARKER 和 ",
+        null,
+        [
+          [
+            "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142752.424Z+0000_000227",
+            "未能核实工具操作结果，请检查目标和权限。"
+          ]
+        ],
+        [
+          "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142754.030Z+0000_000231"
+        ]
+      ],
+      [
+        "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142752.389Z+0000_000226",
+        null,
+        "请只运行 node qa-hold.mjs RCPM11 14 ，返回 HOST 与 MARKER 和 ",
+        null,
+        [
+          [
+            "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142752.456Z+0000_000228",
+            "未能核实工具操作结果，请检查目标和权限。"
+          ]
+        ],
+        [
+          "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142755.752Z+0000_000233"
+        ]
+      ],
+      [
+        "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.623Z+0000_000167",
+        null,
+        "请只运行 node qa-hold.mjs RCPA01 14 ，返回 HOST 与 MARKER 和 ",
+        null,
+        [
+          [
+            "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.663Z+0000_000169",
+            "未能核实工具操作结果，请检查目标和权限。"
+          ]
+        ],
+        [
+          "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142754.284Z+0000_000173"
+        ]
+      ],
+      [
+        "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.633Z+0000_000168",
+        null,
+        "请只运行 node qa-hold.mjs RCPA11 14 ，返回 HOST 与 MARKER 和 ",
+        null,
+        [
+          [
+            "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.686Z+0000_000170",
+            "未能核实工具操作结果，请检查目标和权限。"
+          ]
+        ],
+        [
+          "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142756.026Z+0000_000175"
+        ]
+      ],
+      [
+        "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142827.209Z+0000_000263",
+        null,
+        "运行 node qa-hold.mjs BLPREAL1A 10\n运行 node qa-hold.mjs",
+        null,
+        [
+          [
+            "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142827.362Z+0000_000264",
+            "未能核实工具操作结果，请检查目标和权限。"
+          ]
+        ],
+        []
+      ],
+      [
+        "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142831.308Z+0000_000265",
+        null,
+        "运行 node qa-hold.mjs BLPREAL2A 10\n运行 node qa-hold.mjs",
+        null,
+        [
+          [
+            "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142831.436Z+0000_000266",
+            "未能核实工具操作结果，请检查目标和权限。"
+          ]
+        ],
+        [
+          "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142840.796Z+0000_000272"
+        ]
+      ]
+    ],
+    "events": [
+      [
+        "qa-blue",
+        "b45b5f69164c2172010d187cb512241cb0867abd4fce4192bb81c54ee64b2f6e",
+        []
+      ],
+      [
+        "qa-four",
+        "18919bebe5a9b8c05290ee5776edef5596253daf6f70aac4bd8a245eaf4de2db",
+        []
+      ],
+      [
+        "qa-green",
+        "348362f34b0a4ffc874822eda735c86912d3a5a013ce48f2dfeca64cd313fe4b",
+        []
+      ],
+      [
+        "qa-shop",
+        "ca61674bd4e06ecd6d6652412a5768a18b7d0c9653bbc742f2f82cf07c1feee7",
+        []
+      ]
+    ],
+    "active": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:34:28.811Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 39,
+      "approvals": 0,
+      "chat": true
+    },
+    "grants": "",
+    "end": "2026-12-26T14:34:28.813Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:34:41.552Z"
+}

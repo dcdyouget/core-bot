@@ -1,0 +1,40 @@
+{
+  "rid": "C04-03",
+  "code": "C04",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A",
+  "title": "只读诉求和高权限防护",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "在隔离项目中开启连续输入。只测试已有模式，不授予新增权限。",
+  "action": "选项目发「只读检查 QA_HOST.txt」。使用已准备的不支持的权限配置发普通测试指令。最后换回已核验的受限配置，在本机测试项目运行编号 CHECKMODE 的样例。",
+  "expected": "只读诉求明确引导使用隔离环境。没有可核验受限模式时拒绝执行，Worker 不以危险或无人值守模式运行。受限配置正例可工作，未自动切换完全访问。",
+  "required": "界面提示、模式快照、执行次数",
+  "basis": "V3-11",
+  "module": "权限与绑定",
+  "fact": "只读请求明确提示未启动。任务、Agent、哨兵、运行日志均无增量。独立 CLI 单列，缺真实 Worker 工具拒写与 CHECKMODE 正例。",
+  "paths": [
+    "evidence/links/A-proof-safe.json",
+    "evidence/cli/A-contrast.json",
+    "evidence/gate/A-preclose.json"
+  ],
+  "result": "阻塞",
+  "tid": "RC1-04",
+  "depth": "部分实测",
+  "next": "只在可证明禁写的 Worker 获取工具拒写及受限普通对照。否则保持零启动。",
+  "ref": "evidence/records/C04-03.json",
+  "assigned": "宿主权限与安全评审负责人",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:48:32.647Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:48:32 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [
+    "RC1-04"
+  ],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "在隔离项目中开启连续输入。只测试已有模式，不授予新增权限。 选项目发「只读检查 QA_HOST.txt」。使用已准备的不支持的权限配置发普通测试指令。最后换回已核验的受限配置，在本机测试项目运行编号 CHECKMODE 的样例。"
+}

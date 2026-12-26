@@ -1,0 +1,560 @@
+✔ the receiving entry loads without a local node_modules or the optional dialer (435.971291ms)
+✔ native client modules contain no HTML, DOM access or node imports (46.132334ms)
+✔ visible messages are scoped to the caller, editable in place and durable (154.051167ms)
+✔ failed sends restore the composer path without leaving phantom messages (12.132041ms)
+✔ only a final answer can be delivered as fallback, scoped to the finished turn (29.2115ms)
+✔ concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace (11.509291ms)
+✔ a new primary never consumes legacy results without explicit adoption (4.005042ms)
+✔ explicit targets win over the default and private bot paths are excluded (1.151291ms)
+✔ working indicator stops in the same update as a reply, before the provider finishes (27.821292ms)
+✔ waiting state is cleared on cancellation, error and normal completion without a message tool (10.809417ms)
+✔ the main policy only trusts this plugin's exact Paseo chat and query identities (0.588875ms)
+✔ a new router cannot register its private directory as a project (6.537ms)
+✔ new workers use full access even when a profile would ask for every command (2.077208ms)
+✔ automatic remote dispatch resolves full access on the destination before starting work (2.237583ms)
+✔ only equivalent unattended modes qualify and Pi receives no mode ID (1.315833ms)
+✔ an unavailable full access mode stops dispatch before creating a worktree (3.819959ms)
+✔ E CONTROL resolves through the registry and reuses a matching root workspace on a later page (0.959542ms)
+✔ missing, ambiguous, removed or contradictory targets never open a workspace or start work (1.179917ms)
+✔ a new directory or worktree always has a registered owner and an authoritative path (0.645708ms)
+✔ failed workspace listing or inconsistent ownership does not start a worker (0.448083ms)
+✔ concurrent tasks share workspace creation and a mid-lookup project removal stops creation (3.052167ms)
+✔ the installed permission hook skips cards only after a matching request succeeds (87.606375ms)
+✔ Windows paths match the registered root only and the host's original spelling wins (0.813708ms)
+✔ manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved (2.012708ms)
+✔ remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion (3.022667ms)
+✔ host reconnect replaces the prior remote watch and only one failure is reported (1.060875ms)
+✔ a worker losing its binding closes only its own cards, with no permission response (0.379667ms)
+✔ idle between queued turns cannot trigger a premature result, even through the hook (0.336417ms)
+✔ a completed fast worker can be recovered without observing the initial running transition (0.150083ms)
+✔ cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host (2.119583ms)
+✔ duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route (1.08025ms)
+✔ failed project lists are distinct from an empty project registry and can recover (0.932542ms)
+✔ losing access to the host directory cannot silently dispatch using stale targets (2.133125ms)
+✔ a named search cannot reuse a local-only cache after a Windows host connects (1.052458ms)
+✔ remote project updates refresh the panel automatically and disconnect releases the subscription (1.342416ms)
+✔ the primary open hook actually exposes all-host search, preserves tool restrictions and checks independent inbox input (165.468042ms)
+✔ a stalled desktop cannot delay startup or refreshing the local project list (1.251ms)
+✔ single-machine mode works without terminal, project creation, or a remote connection (1.308208ms)
+✔ cold passive bootstrap, sessions and sidebar restore the persisted address without opening it (196.516042ms)
+✔ native dispatch records its originating request before the worker reports in a different turn (41.596833ms)
+✔ Enter consumes one draft synchronously, Shift, repeated and composing keys never submit (1.513625ms)
+✔ RPC failure, retry and late ACK leave newer input and quote untouched (0.505292ms)
+✔ live subscription before RPC ACK cannot recreate an optimistic bubble (0.08175ms)
+✔ five active opens, leave/return and a host switch isolate target, position and draft (0.105625ms)
+✔ scroll-up freezes follow mode, unread counts bot only, history and reduced motion never animate (0.081416ms)
+✔ quote whole message or selection, cancel, forward snapshot to model, retain original link after recall (55.064875ms)
+✔ three sends, duplicate retries, a worker turn and two prompts in a single provider turn (354.710459ms)
+✔ explicit reply IDs can reverse the order within a batch and cannot escape this turn (41.73525ms)
+✔ workspace removal leaves read-only history, a stale agent can never submit (27.993875ms)
+✔ two mounted decision consumers share a synchronous lock, failure unlocks without losing custom text (0.44975ms)
+✔ decision race 1 delivers only one result, including identical retry and conflicting replay (66.528458ms)
+✔ decision race 2 delivers only one result, including identical retry and conflicting replay (56.183541ms)
+✔ decision race 3 delivers only one result, including identical retry and conflicting replay (63.2005ms)
+✔ decision delivery retry after transport and journal errors never double-sends a receipt (33.303625ms)
+✔ a lost daemon ACK with a visible queue item cannot enqueue a duplicate (18.862416ms)
+✔ a late timeline event still links the correct prompt before the reply is published (153.320125ms)
+✔ history and sidebar previews strip formatting, collapse lines and keep emoji intact (0.479042ms)
+✔ simulated permission.after racing custom denial preserves the same refusal on retry (30.824958ms)
+✔ a single main thread searches, pages and quotes legacy messages without editing their source (33.28025ms)
+✔ project groups keep same-named remote projects and legacy paths separate (0.458042ms)
+✔ a synced journal shares memory but cannot transfer ownership or reassign a worker (50.905208ms)
+✔ replying in a native draft retains the exact draft and rejects a forged, ambiguous or missing quote (0.823084ms)
+✔ a native user prompt and a steer share the selected project and bind to separate replies (24.353416ms)
+✔ image-only native prompts remain attributable without copying attachments to history (22.296542ms)
+✔ Paseo's slash command keeps the originating agent separate and preserves Core Bot's unfinished draft (1.3555ms)
+✔ an invalid native destination restores only the originating empty composer (0.122542ms)
+✔ native sends bind exactly once to the live primary turn, without replaying worker reports or history (11.045291ms)
+✔ event files merge in the background without opening a panel or calling refresh (227.821375ms)
+✔ header selection reuses the agent's existing target across auto, host and project choices (1.430167ms)
+✔ target picker nests projects under each host, expands on toggle or search, and caches snapshots (0.350291ms)
+✔ atomic snapshot merges with only a temporary-name event or no notification at all (1013.663458ms)
+✔ project lookup errors stay distinct from empty hosts and 本机 matches local targets (0.2495ms)
+✔ preview truncation counts grapheme clusters and respects identifiers and arithmetic (0.138208ms)
+✔ blank message searches never enumerate history (7.379209ms)
+✔ multiple dispatch sources require a matching user ID and an unknown report never borrows another question (11.51625ms)
+✔ old acknowledgements repair mixed and report-only turns exactly once, without editing message bodies (7.528208ms)
+✔ completed question follows up once (custom=true) (2.659625ms)
+✔ completed question follows up once (custom=false) (6.349583ms)
+✔ completed review follows up once (custom=true) (16.141208ms)
+✔ completed review follows up once (custom=false) (12.818958ms)
+✔ V3-02/03 only current sessions and pending attention, compact=true (1.434459ms)
+✔ V3-02/03 only current sessions and pending attention, compact=false (1.188375ms)
+✔ opening a worker checks the exact remote child in a shared workspace and shows a back action (1.173875ms)
+✔ a host with no projects can open synced work and return to its mounted draft, compact=false (0.532084ms)
+✔ a host with no projects can open synced work and return to its mounted draft, compact=true (0.228042ms)
+✔ offline V1 additions rebase on V3, older edits and tombstones survive replay and restart (91.751208ms)
+✔ simultaneous V2 compaction and same-time conflicting writes converge regardless of merge order (84.667917ms)
+✔ 32 nodes converge by neighbor exchanges with pagination and duplicate delivery (537.78975ms)
+✔ a mixed or interrupted snapshot is never committed as a full checkpoint (57.889417ms)
+✔ history folding, torn tail repair, and refusal to overwrite a broken checkpoint (454.813125ms)
+✔ legacy logs stay readable, forgotten rows do not come back after a restart (27.689375ms)
+✔ encrypted, pinned links reject third parties, wrong keys and replayed responses (78.618042ms)
+✔ tools keep same-named projects separate across hosts and only inject relevant facts (44.887417ms)
+✔ tools deduplicate exact notes, suggest similar notes and check revisions on merge, edit and forget (84.834417ms)
+✔ interrupted multi-page push cannot publish a partial version, retry starts cleanly (205.995083ms)
+✔ old stage transcripts remain readable locally but are never paired automatically (40.731166ms)
+✔ Paseo availability pauses all dialing, reconnect exchanges local changes and closes the old link (1161.742125ms)
+✔ launch selects the exact project before bounding memories and work results (156.855583ms)
+✔ memory guards reject embedded credentials in notes, topics, results and merges (40.259625ms)
+✔ a write on every continuation still publishes one whole snapshot and catches up next pass (132.933417ms)
+✔ negotiated pull and push stay atomic on disconnect and keep encrypted packets bounded (152.157459ms)
+✔ new senders negotiate larger pushes but fall back safely with old receivers (60.057875ms)
+✔ retrieval handles inflections, paraphrases and multilingual developer vocabulary (59.018708ms)
+✔ rare terms and query coverage outrank boilerplate and short fragments (59.757458ms)
+✔ two identifier hops recover a bridge without crossing targets or leaking filtered kinds (85.723667ms)
+✔ memory tool filters by UTC date/time, kind, target and limit before ranking (33.722917ms)
+✔ near-duplicate results request review within the same scope and support distinct (84.527125ms)
+✔ encrypted pages honor the wire cap and report completion to passive monitors (164.500541ms)
+✔ three local chats can send concurrently, relay links and quote across devices without replay (201.737291ms)
+✔ chat sync is opt-in, resumes after a partial page and skips unaccepted prompts (125.494291ms)
+✔ multi-model selector handles explicit choice, taskKind auto-selection, profile matching and provider contrast (2.435583ms)
+✔ native durable subscription suppresses duplicate plugin reports while fallback still notifies once (136.693ms)
+✔ serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue (203.087708ms)
+✔ worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator (105.751125ms)
+✔ committee launches two contrasting read-only workers in parallel and supports cross-review exchange (169.564792ms)
+✔ advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context (82.896916ms)
+✔ bot tools expose all orchestration tools and system prompt documents sub-session-only orchestration (14.080333ms)
+✔ QA 02/03/15 - alias diamond persists before launch and archive freezes A (93.197875ms)
+✔ QA 01 - both dependency policies wait for usageLimitExceeded: You have hit your usage limit (36.7395ms)
+✔ QA 01 - both dependency policies wait for model unavailable: provider offline (40.952458ms)
+✔ QA 01 - both dependency policies wait for subscription expired (35.035709ms)
+✔ QA 01 - both dependency policies wait for authentication_error (17.896209ms)
+✔ QA 08/12 - top-level profile wins, invalid and detached sources cannot dispatch (28.700583ms)
+✔ QA 04 - native nested receipt and unsubscribe (52.275333ms)
+✔ QA 02 - plan schema is strict at both levels and dispatch has no side effects for invalid graphs (23.743667ms)
+✔ QA 01 - same-session resume, double click, stale failure, and exactly one downstream (72.318166ms)
+✔ QA 01 - unavailable explicit model pauses before opening worktree, retry creates exactly once (31.972833ms)
+✔ QA 01/04 - a paused primary holds dispatch and frozen reports, reload keeps pause until native ack (93.378ms)
+✔ QA 01 - provider switch includes one continuation, same-provider config readback, rejected switch never sends (0.439625ms)
+✔ QA 01/11 - same-provider restricted mode, no elevation across providers or on followups (42.915459ms)
+✔ QA 03/07/14 - old graph consumes frozen summary while a new followup retains its own quote and delivery id (140.647416ms)
+✔ QA 09 - real profile notes mentioning Gemini or MiniMax cannot override fast model ranking (0.32525ms)
+✔ QA 09/16 - deterministic fast and single-family model choice (36.106334ms)
+✔ QA 05 - idle grace, preview, opt-in archive, protection for pending work and persistent agents (213.753375ms)
+✔ QA 04/17 - foreign receipt, old sequence, failed unsubscribe and late fallback are safe (31.908708ms)
+✔ QA 01/02 - graph snapshot and paused model survive disk reload, obsolete attempts rejected (16.772208ms)
+✔ QA 01 - billing probe and notification failure cannot become a model pause (44.6485ms)
+✔ QA 05 - six independent workers share one project directory and have unique native identities (85.407167ms)
+✔ QA 04 - per-run report acknowledgement survives crash before receipt and a later recall (43.159459ms)
+✔ QA 01/02 - missing creation acknowledgement binds the existing worker with zero replays (21.6615ms)
+✔ QA 06/10 - self replica fills missing old records, preserves tombstones and never executes them (10.561041ms)
+✔ QA 14 - todo replaces template steps and unfinished work stays unverified (25.171959ms)
+✔ QA 01/12 - historical quota recovery requires explicit confirmation for the exact archived worker (24.005667ms)
+✔ QA2 recovery never resends a successful send without a visible receipt (36.096209ms)
+✔ QA2 primary legacy queue survives reload and incomplete history (40.785625ms)
+✔ QA2 worker legacy queue survives reload and incomplete history (44.338584ms)
+✔ QA2 provider switch persists before dispatch and blocks replay after lost response (27.560167ms)
+✔ QA2 provider switch persists before dispatch and blocks replay after queued (48.49325ms)
+✔ QA2 earlier timeline receipt wins over an empty queue and a stale pause (11.58525ms)
+✔ QA2 quota worker gates both policies completed (20.977583ms)
+✔ QA2 quota worker gates both policies failed (17.055042ms)
+✔ QA2 quota worker gates both policies error-only (3.458ms)
+✔ QA2 primary quota through agent.turn.after (54.536709ms)
+✔ QA2 primary early turn acknowledgement survives projection refresh (3.30275ms)
+✔ QA2 worker early turn acknowledgement survives projection refresh (17.978209ms)
+✔ QA2 receipt lookup skips provider discovery and respects timestamp coverage (8.47675ms)
+✔ QA2 explicit send rejection restores model selection while a timeout stays uncertain (18.93275ms)
+✔ QA2 provider refusal permits choosing another model without losing a newer pause (3.962917ms)
+✔ QA2 worker state can be rebuilt during dispatch without losing host acceptance (18.84025ms)
+✔ QA2 stale worker receipt cannot erase a replacement at the same attempt (28.073583ms)
+✔ BUG01 conditional receipt checks a same-attempt replacement inside the task write queue (6.708334ms)
+✔ BUG01 primary receipt rechecks the saved pause while its read is in flight (18.092584ms)
+✔ BUG01 late create receipt binds once after empty lookups and a racing replacement (16.798625ms)
+✔ BUG01 a model error after allocation cannot rotate the launch key or duplicate a hidden worker (6.532167ms)
+✔ BUG01 stale primary receipt leaves a newer persisted pause intact after refresh (2.329375ms)
+✔ BUG01 native creation snapshots: refused (27.264292ms)
+✔ BUG01 native creation snapshots: unknown (5.947916ms)
+✔ BUG01 native creation snapshots: allocated (12.243333ms)
+✔ BUG01 native creation snapshots: prompt (10.843292ms)
+✔ BUG01 native creation snapshots: stale (10.047041ms)
+✔ BUG01 native creation snapshots: foreign (18.250208ms)
+✔ BUG01 native creation snapshots: wrong workspace (11.47475ms)
+✔ BUG01 accepted main requires a fresh, single-use receipt check (21.545458ms)
+✔ BUG01 withdrawn worker queue requires a fresh, single-use receipt check (16.159167ms)
+✔ BUG01 lost launch receipt classifies recovered error: subscription expired (20.00175ms)
+✔ BUG01 lost launch receipt classifies recovered error: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s. (14.212417ms)
+✔ BUG01 lost launch receipt classifies recovered error: business API 401 unauthorized (19.603584ms)
+✔ BUG01 lost launch receipt classifies recovered error: network error: connection timed out (14.690583ms)
+✔ BUG01 lost launch receipt classifies recovered error: Worker subscription failed: subscription expired (15.43525ms)
+✔ BUG01 lost launch receipt classifies recovered error: quota query failed: subscription expired (21.177375ms)
+✔ BUG01 lost launch receipt classifies recovered error: no worker detail (11.550667ms)
+✔ BUG-03 validates the exact archived child before reading assistant replies (2.607583ms)
+✔ completed review double click starts one same-worker run and preserves dependency and quote (151.070542ms)
+✔ unconfirmed delivery blocks replay (30.614333ms)
+✔ a new run wins while the router is checking ownership (100.642959ms)
+✔ follow-up settles before send acknowledges the pending review (41.704958ms)
+✔ QA2 committee keeps reviews private and settles both rounds (258.727041ms)
+✔ QA2 fallback upgrades once (63.654458ms)
+✔ QA2 concurrent member finals share a durable message and cannot replay a previous review (140.058042ms)
+✔ QA2 committee suppresses plugin wake for failed review (144.277375ms)
+✔ QA2 committee suppresses plugin wake for different source (123.927834ms)
+✔ QA2 committee suppresses plugin wake for different group (111.722916ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions A (72.646333ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions B (71.588208ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions AB (87.897334ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions none (129.401334ms)
+✔ QA2 committee failure is local and terminal: native (101.102125ms)
+✔ QA2 committee failure is local and terminal: plugin (103.925125ms)
+✔ QA2 committee failure is local and terminal: muted (197.020667ms)
+✔ QA2 formal upgrade clears the working indicator and repairs an interrupted replica on reload (92.88ms)
+✔ QA2 canceled synthesis stays quiet until explicit consensus (101.703375ms)
+✔ QA2 fallback respects prior manual edit (57.808416ms)
+✔ QA2 fallback respects prior recall (43.249958ms)
+✔ N4 review overrides implementation and false (135.686042ms)
+✔ N7 opened and busy transitions survive replay (152.627458ms)
+✔ late worker binding survives relays, restart and removal (967.887416ms)
+✔ slow modern Worker verification leaves startup and delivery available (68.813917ms)
+✔ task verification survives first removal, missing rows and explicit detach (143.823292ms)
+✔ BUG01 rejects a stale dispatch when disk changes during the temporary write (31.907292ms)
+✔ BUG01 rejects a stale dispatch when memory changes during the temporary write (53.749875ms)
+✔ BUG01 rejects a stale dispatch when cleared changes during the temporary write (43.7995ms)
+✔ BUG01 a late timeline receipt cannot clear a newer disk pause during the temporary write (34.824791ms)
+✔ BUG01 rename failure cleans the temporary file and leaves the save queue usable (59.036917ms)
+✔ BUG01 a corrupt competing write is preserved and blocks dispatch (22.829708ms)
+✔ BUG01 existing two-argument saves preserve null and legacy JSON contents (44.866958ms)
+✔ BUG01 restoreExisting persists the native model pause and the first recovery sends once (56.245083ms)
+✔ BUG01 ensureMainSession persists the native model pause and the first recovery sends once (48.614875ms)
+✔ BUG01 competing disk pause wins while attach is staging the native error (34.986792ms)
+✔ BUG01 a queued primary failure takes priority over a synthesized native pause (43.84475ms)
+✔ BUG01 switching the active primary during attach cancels the obsolete write and binding (40.95375ms)
+✔ BUG01 attach leaves closed / subscription expired without a synthesized pause (14.902208ms)
+✔ BUG01 attach leaves idle / subscription expired without a synthesized pause (28.159917ms)
+✔ BUG01 attach leaves error / network timeout without a synthesized pause (31.466583ms)
+✔ BUG01 attach leaves error / business API 401 unauthorized without a synthesized pause (19.225459ms)
+✔ BUG01 attach leaves error / worker subscription failed: subscription expired without a synthesized pause (19.00175ms)
+✔ BUG01 an explicit clear while reattaching wins even when the old pause was null (59.97675ms)
+✔ BUG01 failed native pause persistence does not publish an unusable ID or poison the queue (41.064917ms)
+✔ passive primary read corrects only stale closed status, once (2.264167ms)
+✔ passive idle reads reflect a verified closed primary without waking it (1.270291ms)
+✔ idle to closed rejects activity, permissions, conflicting identity and stale responses (4.025833ms)
+✔ native running and error statuses are preserved without starting work (0.311625ms)
+✔ closed, offline, unbound or unauthorized snapshots leave the primary untouched (0.863167ms)
+✔ late idle cannot overwrite newer binding, permission, live update, invalidation or pause (0.381875ms)
+✔ worker quota completed (2.874709ms)
+✔ worker quota failed (1.278542ms)
+✔ main channel checks the exact turn and local user source (3.987583ms)
+✔ quotes, echoes, tool output and diagnostics (1.185708ms)
+✔ original request recovery send (24.969416ms)
+✔ original request recovery completed (20.19875ms)
+✔ original request recovery failed (3.955292ms)
+✔ original request recovery canceled (1.015167ms)
+✔ coded failure alone requires trusted error context (0.075416ms)
+✔ trusted worker failure without turn (19.877125ms)
+✔ trusted worker failure offline (28.793041ms)
+✔ trusted worker failure provider_error without turn (29.738ms)
+✔ trusted worker failure provider_error offline (33.795417ms)
+✔ trusted worker failure 429 without turn (15.434917ms)
+✔ trusted worker failure 429 offline (14.039917ms)
+✔ trusted worker failure provider_error: 429 without turn (29.852625ms)
+✔ trusted worker failure provider_error: 429 offline (31.761625ms)
+✔ execution fallback rejects quoted warnings and unrelated services (0.107ms)
+✔ primary agent.turn.after handles exact host failures with offline timeline (91.950583ms)
+✔ P1-12 snapshot validates the local result before dispatch (54.490958ms)
+✔ N3 stopped request cannot authorize a subscription turn or a new native batch (1528.112125ms)
+✔ RC2 Windows executable selection skips .cmd, relative paths, UNC and shell wrappers (2.195ms)
+✔ RC2 simulated app-server transport valid (16.80125ms)
+✔ RC2 simulated app-server transport sandbox (6.124208ms)
+✔ RC2 simulated app-server transport network (2.515209ms)
+✔ RC2 simulated app-server transport approval (7.888458ms)
+✔ RC2 simulated app-server transport environment (3.989708ms)
+✔ RC2 simulated app-server transport instructions (4.796875ms)
+✔ RC2 simulated app-server transport model (5.975041ms)
+✔ RC2 simulated app-server transport provider (5.237459ms)
+✔ RC2 simulated app-server transport MCP (3.314167ms)
+✔ RC2 simulated app-server transport approval event (11.549041ms)
+✔ RC2 simulated app-server transport tool (12.262ms)
+✔ RC2 simulated app-server transport wrong turn (8.062458ms)
+✔ RC2 simulated app-server transport no final (8.807959ms)
+✔ RC2 simulated app-server transport stop (8.90275ms)
+✔ RC2 no host composer, layout observer, hidden fallback, or send switch (1.888167ms)
+✔ RC2 actual RN input web clears synchronously, retains focus and freezes requests (82.793541ms)
+✔ RC2 actual RN input ios clears synchronously, retains focus and freezes requests (31.005083ms)
+✔ RC2 actual RN input android clears synchronously, retains focus and freezes requests (20.232334ms)
+✔ RC2 UI tools are explicit and consumed on exactly one send (13.785292ms)
+✔ RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once (839.216791ms)
+✔ RC2 long question allows a short answer and project to start, with scoped memory and frozen model (563.218209ms)
+✔ RC2 stop and status of one model call never stop another or launch a worker (562.275958ms)
+✔ RC1-05 dispose waits for pending async work and releases all jobs (201.1825ms)
+✔ RC2 retained project does not turn greetings, questions or a chat quote into writes (2590.834458ms)
+✔ RC2 quote from project A never writes to project B or a renamed root (71.425708ms)
+✔ RC2 unavailable chat model doesn't consume the next request or inherit write access (163.628834ms)
+✔ RC2 W answers locally in M project scope including quoted chat, no remote dispatch (179.219959ms)
+✔ RC2 explicit tools save one preference, run a restricted two-step plan, refuse unsafe review (519.494375ms)
+✖ RC2 lost ACK, process reload and repeated receipt keep one question and one reply (59.053709ms)
+✖ RC2 fourth message quotes the first of three concurrent project workers (0.697125ms)
+✔ RC2 host disabled tools are rejected without mutating memory or creating workers (17.735333ms)
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-terminal.test.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.17.0
+✖ tests/rc2-terminal.test.mjs (48.438583ms)
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/surface.test.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.17.0
+✖ tests/surface.test.mjs (39.009875ms)
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-archive-entry.test.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.17.0
+✖ tests/v3-archive-entry.test.mjs (59.680209ms)
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-card-delivery.test.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.17.0
+✖ tests/v3-card-delivery.test.mjs (47.789667ms)
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-execution.test.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.17.0
+✖ tests/v3-execution.test.mjs (49.716542ms)
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-history.test.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.17.0
+✖ tests/v3-history.test.mjs (42.900333ms)
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-identity-loss.test.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.17.0
+✖ tests/v3-identity-loss.test.mjs (50.7595ms)
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-inbox.test.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.17.0
+✖ tests/v3-inbox.test.mjs (45.028125ms)
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-observer.test.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.17.0
+✖ tests/v3-observer.test.mjs (41.003167ms)
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-read-only-boundary.test.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.17.0
+✖ tests/v3-read-only-boundary.test.mjs (50.107833ms)
+ℹ tests 296
+ℹ suites 0
+ℹ pass 284
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26959.024875
+
+✖ failing tests:
+
+test at tests/rc2-inbox.test.mjs:316:1
+✖ RC2 lost ACK, process reload and repeated receipt keep one question and one reply (59.053709ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/message-channel.ts' imported from /private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolve (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/orchestration-harness.mjs:11:12)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolveWithHooks (node:internal/modules/customization_hooks:417:10)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:730:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/message-channel.ts'
+  }
+
+test at tests/rc2-inbox.test.mjs:362:1
+✖ RC2 fourth message quotes the first of three concurrent project workers (0.697125ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/parallel-scheduler.ts' imported from /private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolve (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/orchestration-harness.mjs:11:12)
+      at nextStep (node:internal/modules/customization_hooks:189:26)
+      at resolveWithHooks (node:internal/modules/customization_hooks:417:10)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:730:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/parallel-scheduler.ts'
+  }
+
+test at tests/rc2-terminal.test.mjs:1:1
+✖ tests/rc2-terminal.test.mjs (48.438583ms)
+  'test failed'
+
+test at tests/surface.test.mjs:1:1
+✖ tests/surface.test.mjs (39.009875ms)
+  'test failed'
+
+test at tests/v3-archive-entry.test.mjs:1:1
+✖ tests/v3-archive-entry.test.mjs (59.680209ms)
+  'test failed'
+
+test at tests/v3-card-delivery.test.mjs:1:1
+✖ tests/v3-card-delivery.test.mjs (47.789667ms)
+  'test failed'
+
+test at tests/v3-execution.test.mjs:1:1
+✖ tests/v3-execution.test.mjs (49.716542ms)
+  'test failed'
+
+test at tests/v3-history.test.mjs:1:1
+✖ tests/v3-history.test.mjs (42.900333ms)
+  'test failed'
+
+test at tests/v3-identity-loss.test.mjs:1:1
+✖ tests/v3-identity-loss.test.mjs (50.7595ms)
+  'test failed'
+
+test at tests/v3-inbox.test.mjs:1:1
+✖ tests/v3-inbox.test.mjs (45.028125ms)
+  'test failed'
+
+test at tests/v3-observer.test.mjs:1:1
+✖ tests/v3-observer.test.mjs (41.003167ms)
+  'test failed'
+
+test at tests/v3-read-only-boundary.test.mjs:1:1
+✖ tests/v3-read-only-boundary.test.mjs (50.107833ms)
+  'test failed'

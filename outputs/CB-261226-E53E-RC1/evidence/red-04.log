@@ -1,0 +1,159 @@
+TAP version 13
+# Subtest: CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+not ok 1 - CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+  ---
+  duration_ms: 21.091042
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-card-delivery.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终 U08'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终 U08'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-card-delivery.test.mjs:92:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# [core-bot] failed to append decision timeline card: Error: offline
+#     at file://<isolated>/baseline/tests/v3-card-delivery.test.mjs:105:11
+#     at r.timeline.append (file://<isolated>/baseline/tests/v3-card-delivery.test.mjs:22:13)
+#     at DecisionRouter.publishDecisionCard (file://<isolated>/baseline/server/decision-router.ts:164:88)
+#     at DecisionRouter.createQuestionDecision (file://<isolated>/baseline/server/decision-router.ts:310:16)
+#     at async Object.execute (file://<isolated>/baseline/server/bot-tools.ts:691:24)
+#     at async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-card-delivery.test.mjs:107:18)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# Subtest: CB-04 U08 | completed tool transport cannot stand in for a failed card
+not ok 2 - CB-04 U08 | completed tool transport cannot stand in for a failed card
+  ---
+  duration_ms: 6.827041
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-card-delivery.test.mjs:103:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '最终 U08'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '最终 U08'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-card-delivery.test.mjs:117:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-04 U08 | finish during append cannot steal next turn or create fallback
+not ok 3 - CB-04 U08 | finish during append cannot steal next turn or create fallback
+  ---
+  duration_ms: 6.853542
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-card-delivery.test.mjs:121:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-card-delivery.test.mjs:135:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-04 | ordinary completion is single even with concurrent re-entry and reload
+not ok 4 - CB-04 | ordinary completion is single even with concurrent re-entry and reload
+  ---
+  duration_ms: 5.307666
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-card-delivery.test.mjs:141:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        '最终 U08',
+    +   '最终 U08',
+    +   '最终 U08'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '最终 U08'
+  actual:
+    0: '最终 U08'
+    1: '最终 U08'
+    2: '最终 U08'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-card-delivery.test.mjs:146:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-04 | a real plugin card alone survives reload even if the private receipt is lost
+not ok 5 - CB-04 | a real plugin card alone survives reload even if the private receipt is lost
+  ---
+  duration_ms: 4.894875
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-card-delivery.test.mjs:150:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终 U08'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终 U08'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-card-delivery.test.mjs:159:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-04 | a card for another task cannot suppress an ordinary answer after reload
+ok 6 - CB-04 | a card for another task cannot suppress an ordinary answer after reload
+  ---
+  duration_ms: 6.723
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 1
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 189.507709

@@ -1,0 +1,102 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:19:24.569Z",
+  "tag": "rostop",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:19:14.005Z",
+    "mode": "clear",
+    "ok": true,
+    "cleanup": [
+      {
+        "at": "2026-12-26T14:19:14.019Z",
+        "text": "停止",
+        "uuid": "053e712c-2254-42b9-98f5-9a892493e4e8",
+        "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141924.581Z+0001_000060",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:19:14.034Z",
+        "text": "停止",
+        "uuid": "40344a1d-ac7b-405e-a07a-efc63ee4af99",
+        "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141924.581Z+0002_000061",
+        "state": "queued"
+      }
+    ],
+    "after": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:19:15.548Z",
+      "peers": [
+        [
+          "M",
+          "online",
+          true,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ],
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 4,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T14:19:15.548Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:19:27.960Z"
+}

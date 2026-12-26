@@ -1,0 +1,74 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:10:04.196Z",
+  "tag": "trace21",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_J_3ogSqrrCTB",
+    "at": "2026-12-26T15:09:53.430Z",
+    "mode": "trace21",
+    "ok": true,
+    "details": [
+      [
+        "qa2-pause-write",
+        "ffacf671d59ac09ee335ffa14ca1b8403ae94a2b97c0b0a4516866773c3f22f0",
+        [
+          "not ok 5 - BUG01 rename failure cleans the temporary file and leaves the save queue usable",
+          "  ---",
+          "  duration_ms: 19.068",
+          "  type: 'test'",
+          "  location: 'C:\\\\Users\\\\13763\\\\AppData\\\\Local\\\\Temp\\\\CB-261226-E53E-RC2.1-QA-W.ILLMcy\\\\offline-extra\\\\core-bot\\\\tests\\\\qa2-pause-write.test.mjs:102:1'",
+          "  failureType: 'testCodeFailure'",
+          "  error: |-",
+          "    Expected values to be strictly equal:",
+          "    ",
+          "    438 !== 384",
+          "    ",
+          "  code: 'ERR_ASSERTION'",
+          "  name: 'AssertionError'",
+          "  expected: 384",
+          "  actual: 438",
+          "  operator: 'strictEqual'",
+          "  stack: |-",
+          "    TestContext.<anonymous> (file:///C:/Users/13763/AppData/Local/Temp/CB-261226-E53E-RC2.1-QA-W.ILLMcy/offline-extra/core-bot/tests/qa2-pause-write.test.mjs:113:10",
+          "    async Test.run (node:internal/test_runner/test:1125:7)",
+          "    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)",
+          "  ...",
+          "# Subtest: BUG01 a corrupt competing write is preserved and blocks dispatch"
+        ]
+      ],
+      [
+        "v3-inbox",
+        "eb55c805b98b9a942c8500c73600e80cf6beae81e094e8a1ffe30f792fb12107",
+        [
+          "not ok 2 - V3-09 real temporary directories, symlink and concurrent reservations",
+          "  ---",
+          "  duration_ms: 6.6876",
+          "  type: 'test'",
+          "  location: 'C:\\\\Users\\\\13763\\\\AppData\\\\Local\\\\Temp\\\\CB-261226-E53E-RC2.1-QA-W.ILLMcy\\\\offline-extra\\\\core-bot\\\\tests\\\\v3-inbox.test.mjs:85:1'",
+          "  failureType: 'testCodeFailure'",
+          "  error: \"EPERM: operation not permitted, symlink 'C:\\\\Users\\\\13763\\\\AppData\\\\Local\\\\Temp\\\\CB-261226-E53E-RC2.1-QA-W.ILLMcy\\\\offline-extra\\\\temp\\\\core-bot-orch-v867",
+          "  code: 'EPERM'",
+          "  stack: |-",
+          "    async symlink (node:internal/fs/promises:999:10)",
+          "    async TestContext.<anonymous> (file:///C:/Users/13763/AppData/Local/Temp/CB-261226-E53E-RC2.1-QA-W.ILLMcy/offline-extra/core-bot/tests/v3-inbox.test.mjs:92:3)",
+          "    async Test.run (node:internal/test_runner/test:1125:7)",
+          "    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)",
+          "  ...",
+          "# Subtest: V3-12 subscription before ACK reconciles the client alias to one canonical bubble",
+          "ok 3 - V3-12 subscription before ACK reconciles the client alias to one canonical bubble",
+          "  ---",
+          "  duration_ms: 2.0885",
+          "  type: 'test'",
+          "  ...",
+          "# Subtest: V3-07/09 three live workers overlap, fourth waits, independent data query unaffected",
+          "ok 4 - V3-07/09 three live workers overlap, fourth waits, independent data query unaffected"
+        ]
+      ]
+    ],
+    "end": "2026-12-26T15:09:53.433Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:10:06.354Z"
+}

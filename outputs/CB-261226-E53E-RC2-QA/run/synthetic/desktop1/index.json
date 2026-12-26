@@ -1,0 +1,287 @@
+{
+  "id": "srv_uLSSbVQxfc_u",
+  "port": 17972,
+  "scope": "offline synthetic loopback",
+  "tag": "desktop1",
+  "build": "CB-261226-E53E-RC2-f1723382de3e",
+  "start": "2026-12-26T14:12:33.893Z",
+  "steps": [
+    {
+      "at": "2026-12-26T14:12:37.534Z",
+      "type": "click",
+      "s": "跳过设置"
+    },
+    {
+      "at": "2026-12-26T14:12:38.242Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T14:12:40.105Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T14:12:40.361Z",
+      "type": "unique",
+      "textboxes": 1,
+      "custom": 1,
+      "native": 0
+    },
+    {
+      "at": "2026-12-26T14:12:40.787Z",
+      "type": "whitespace",
+      "value": "    ",
+      "size": 4,
+      "messages": 36
+    },
+    {
+      "at": "2026-12-26T14:12:40.809Z",
+      "type": "newline",
+      "value": "甲行\nbeta",
+      "size": 7,
+      "messages": 36
+    },
+    {
+      "at": "2026-12-26T14:12:40.825Z",
+      "type": "click",
+      "s": "显示任务栏"
+    },
+    {
+      "at": "2026-12-26T14:12:41.012Z",
+      "type": "afterPanel",
+      "value": "合成草稿 QADRAFT_41",
+      "size": 15,
+      "messages": 36
+    },
+    {
+      "at": "2026-12-26T14:12:41.012Z",
+      "type": "input",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:12:41.252Z",
+      "type": "limit",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size": 32001,
+      "messages": 36
+    },
+    {
+      "at": "2026-12-26T14:12:41.252Z",
+      "type": "limit",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:12:41.506Z",
+      "type": "click",
+      "s": "图片、附件与听写说明"
+    },
+    {
+      "at": "2026-12-26T14:12:41.693Z",
+      "type": "inputFiles",
+      "fileControls": 0,
+      "draft": {
+        "value": "合成草稿 QADRAFT_41",
+        "size": 15,
+        "messages": 36
+      }
+    },
+    {
+      "at": "2026-12-26T14:12:41.693Z",
+      "type": "attachment",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:12:41.934Z",
+      "type": "text/plain",
+      "prevented": true,
+      "after": {
+        "value": "合成草稿 QADRAFT_41",
+        "size": 15,
+        "messages": 36
+      }
+    },
+    {
+      "at": "2026-12-26T14:12:41.940Z",
+      "type": "image/png",
+      "prevented": true,
+      "after": {
+        "value": "合成草稿 QADRAFT_41",
+        "size": 15,
+        "messages": 36
+      }
+    },
+    {
+      "at": "2026-12-26T14:12:41.941Z",
+      "type": "paste",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:12:42.846Z",
+      "type": "smallWeb",
+      "value": "合成草稿 QADRAFT_41",
+      "size": 15,
+      "messages": 36
+    },
+    {
+      "at": "2026-12-26T14:12:42.846Z",
+      "type": "layout",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:12:43.735Z",
+      "type": "click",
+      "s": "Close plugin"
+    },
+    {
+      "at": "2026-12-26T14:12:45.365Z",
+      "type": "reopened",
+      "value": "合成草稿 QADRAFT_41",
+      "size": 15,
+      "messages": 36
+    },
+    {
+      "at": "2026-12-26T14:12:45.365Z",
+      "type": "draft",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:12:46.022Z",
+      "type": "models",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:12:46.261Z",
+      "type": "click",
+      "s": "禁止项目写入"
+    },
+    {
+      "at": "2026-12-26T14:12:46.686Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:12:47.093Z",
+      "type": "click",
+      "s": "保存共同记忆"
+    },
+    {
+      "at": "2026-12-26T14:12:47.511Z",
+      "type": "submit",
+      "text": "QAUI_MEM41 合成偏好使用薄荷色",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:12:48.723Z",
+      "type": "memsave",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:12:48.962Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:12:49.155Z",
+      "type": "click",
+      "s": "查询、更正或遗忘记忆"
+    },
+    {
+      "at": "2026-12-26T14:12:49.347Z",
+      "type": "click",
+      "s": "查询"
+    },
+    {
+      "at": "2026-12-26T14:12:49.976Z",
+      "type": "searchMemory",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:12:50.212Z",
+      "type": "click",
+      "s": "更正"
+    },
+    {
+      "at": "2026-12-26T14:12:50.625Z",
+      "type": "click",
+      "s": "确认更正"
+    },
+    {
+      "at": "2026-12-26T14:12:51.487Z",
+      "type": "edited",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:12:51.726Z",
+      "type": "click",
+      "s": "查询"
+    },
+    {
+      "at": "2026-12-26T14:12:52.377Z",
+      "type": "click",
+      "s": "遗忘"
+    },
+    {
+      "at": "2026-12-26T14:12:52.792Z",
+      "type": "click",
+      "s": "确认遗忘"
+    },
+    {
+      "at": "2026-12-26T14:12:53.478Z",
+      "type": "click",
+      "s": "查询"
+    },
+    {
+      "at": "2026-12-26T14:12:53.659Z",
+      "type": "forgotten",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:12:57.043Z",
+      "type": "reload"
+    },
+    {
+      "at": "2026-12-26T14:12:57.060Z",
+      "type": "click",
+      "s": "搜索消息"
+    },
+    {
+      "at": "2026-12-26T14:12:57.959Z",
+      "type": "search",
+      "ran": true
+    },
+    {
+      "at": "2026-12-26T14:13:01.285Z",
+      "type": "reload"
+    }
+  ],
+  "screens": [
+    "open",
+    "input",
+    "limit",
+    "attachment",
+    "paste",
+    "layout",
+    "draft",
+    "models",
+    "chatmode",
+    "tools",
+    "memsave",
+    "searchMemory",
+    "confirmEdit",
+    "edited",
+    "forget",
+    "forgotten",
+    "search",
+    "reloaded"
+  ],
+  "first": {
+    "agent": "b17f2fb6-0314-4029-8fe3-ded78485613a",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 36,
+    "projects": 0
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T14:13:01.521Z"
+}

@@ -1,0 +1,216 @@
+{
+  "d": "M",
+  "tag": "live2",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:22:37.085Z",
+    "mode": "check",
+    "ok": true,
+    "check": {
+      "at": "2026-12-26T14:22:37.103Z",
+      "messages": [
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142226.972Z+0000_000121",
+          "r": "user",
+          "t": "运行 node qa-hold.mjs PQATR1 30，完成后返回 HOST 及 DONE-PQATR1。",
+          "key": "c7a8b7ae-6679-47cf-82c8-88d54510c30e",
+          "state": "processing",
+          "task": "task_9d5960dc-0d0c-47d8-b806-0cdca219e928",
+          "at": "2026-12-26T14:22:26.972Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142228.821Z+0000_000122",
+          "r": "user",
+          "t": "运行 node qa-hold.mjs PQATR2 30，完成后返回 HOST 及 DONE-PQATR2。",
+          "key": "6439bf5c-8f67-4812-b4bf-6eb20671557b",
+          "state": "processing",
+          "task": "task_4ee151ef-abc7-4791-89f4-739f6985b1a2",
+          "at": "2026-12-26T14:22:28.821Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142230.689Z+0000_000123",
+          "r": "user",
+          "t": "运行 node qa-hold.mjs PQATR3 30，完成后返回 HOST 及 DONE-PQATR3。",
+          "key": "3a343737-eba8-4235-85d4-167aa68db521",
+          "state": "processing",
+          "task": "task_bcc0f112-2838-4e4f-baee-0bc1dbc873c7",
+          "at": "2026-12-26T14:22:30.689Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142233.205Z+0000_000124",
+          "r": "user",
+          "t": "PQATRFOUR 只给第一个任务补充返回标记。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142226.972Z+0000_000121",
+          "key": "1487375e-dcb6-4e54-a2a6-34727bc0cf67",
+          "state": "queued",
+          "at": "2026-12-26T14:22:33.205Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142236.131Z+0000_000125",
+          "r": "user",
+          "t": "运行 node qa-hold.mjs PQATR5 30，完成后返回 HOST 及 DONE-PQATR5。",
+          "key": "6fe214d7-6404-49df-a453-741051b6e774",
+          "state": "processing",
+          "task": "task_c275a5f6-bb75-4c01-a357-4a8b9d4cee9d",
+          "at": "2026-12-26T14:22:36.131Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_c275a5f6-bb75-4c01-a357-4a8b9d4cee9d",
+          "t": "运行 node qa-hold.mjs PQATR5 30，完成后返回 HOST 及 DONE-PQATR5。",
+          "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142236.131Z+0000_000125",
+          "roundSource": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142236.131Z+0000_000125",
+          "job": "c275a5f6-bb75-4c01-a357-4a8b9d4cee9d",
+          "origin": "srv_MQbnvZmnUxNl",
+          "target": "srv_MQbnvZmnUxNl",
+          "run": "task_c275a5f6-bb75-4c01-a357-4a8b9d4cee9d",
+          "project": "prj_269761a88bd5b29c",
+          "status": "queued",
+          "err": "",
+          "summary": "",
+          "created": "2026-12-26T14:22:36.172Z",
+          "updated": "2026-12-26T14:22:36.172Z",
+          "events": []
+        },
+        {
+          "id": "task_bcc0f112-2838-4e4f-baee-0bc1dbc873c7",
+          "t": "运行 node qa-hold.mjs PQATR3 30，完成后返回 HOST 及 DONE-PQATR3。",
+          "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142230.689Z+0000_000123",
+          "roundSource": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142230.689Z+0000_000123",
+          "job": "bcc0f112-2838-4e4f-baee-0bc1dbc873c7",
+          "origin": "srv_MQbnvZmnUxNl",
+          "target": "srv_MQbnvZmnUxNl",
+          "run": "task_bcc0f112-2838-4e4f-baee-0bc1dbc873c7",
+          "turn": "codex-turn-830ca28c-69a3-4a23-a37b-d45fe7aff627-0",
+          "worker": "3f18a5bb-693d-46ad-87ef-966ad3d0040b",
+          "project": "prj_ab9dc517974ba1a7",
+          "status": "running",
+          "workerState": "running",
+          "err": "",
+          "summary": "",
+          "created": "2026-12-26T14:22:30.725Z",
+          "updated": "2026-12-26T14:22:30.922Z",
+          "agent": {
+            "id": "3f18a5bb-693d-46ad-87ef-966ad3d0040b",
+            "name": "qa-green · 运行 node qa-hold.mjs PQATR3 30，完成后返回 HOST 及 D",
+            "state": "running",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "a4b252f7501640a0866f666bb16ecf3b489f4f4890aa1b59d92037bbe8eefd89"
+          },
+          "events": [
+            [
+              "2026-12-26T14:22:30.877Z",
+              "codex-turn-830ca28c-69a3-4a23-a37b-d45fe7aff627-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "task_4ee151ef-abc7-4791-89f4-739f6985b1a2",
+          "t": "运行 node qa-hold.mjs PQATR2 30，完成后返回 HOST 及 DONE-PQATR2。",
+          "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142228.821Z+0000_000122",
+          "roundSource": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142228.821Z+0000_000122",
+          "job": "4ee151ef-abc7-4791-89f4-739f6985b1a2",
+          "origin": "srv_MQbnvZmnUxNl",
+          "target": "srv_MQbnvZmnUxNl",
+          "run": "task_4ee151ef-abc7-4791-89f4-739f6985b1a2",
+          "turn": "codex-turn-ff5292ac-1125-4143-b1ed-40258781c6de-0",
+          "worker": "03677ee0-745d-40b9-9f85-93026bd8056f",
+          "project": "prj_34a593a24ebc3392",
+          "status": "running",
+          "workerState": "running",
+          "err": "",
+          "summary": "",
+          "created": "2026-12-26T14:22:28.841Z",
+          "updated": "2026-12-26T14:22:29.010Z",
+          "agent": {
+            "id": "03677ee0-745d-40b9-9f85-93026bd8056f",
+            "name": "qa-blue · 运行 node qa-hold.mjs PQATR2 30，完成后返回 HOST 及 D",
+            "state": "running",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "502d6096969e0e013b99b4d4c7c6869d1fafef6804dbd3fe3ef0eb302e4fa772"
+          },
+          "events": [
+            [
+              "2026-12-26T14:22:28.974Z",
+              "codex-turn-ff5292ac-1125-4143-b1ed-40258781c6de-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "task_9d5960dc-0d0c-47d8-b806-0cdca219e928",
+          "t": "运行 node qa-hold.mjs PQATR1 30，完成后返回 HOST 及 DONE-PQATR1。",
+          "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142226.972Z+0000_000121",
+          "roundSource": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142226.972Z+0000_000121",
+          "job": "9d5960dc-0d0c-47d8-b806-0cdca219e928",
+          "origin": "srv_MQbnvZmnUxNl",
+          "target": "srv_MQbnvZmnUxNl",
+          "run": "task_9d5960dc-0d0c-47d8-b806-0cdca219e928",
+          "turn": "codex-turn-6cdb20f1-f7c5-483b-957e-2525a35decf4-0",
+          "worker": "4fa39379-e827-4815-a967-8d896d222080",
+          "project": "prj_504a26e83a8bff2f",
+          "status": "running",
+          "workerState": "running",
+          "err": "",
+          "summary": "",
+          "created": "2026-12-26T14:22:27.013Z",
+          "updated": "2026-12-26T14:22:27.198Z",
+          "agent": {
+            "id": "4fa39379-e827-4815-a967-8d896d222080",
+            "name": "qa-shop · 运行 node qa-hold.mjs PQATR1 30，完成后返回 HOST 及 D",
+            "state": "running",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "0600913212ab10b50c1d4c08d5b830f438d42d5e30c511f7e314d4b750755554"
+          },
+          "events": [
+            [
+              "2026-12-26T14:22:27.164Z",
+              "codex-turn-6cdb20f1-f7c5-483b-957e-2525a35decf4-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "5f80aa82669b4bd3fb809de232e890a42010439b92c97f395f3adfeb5916bfcc",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "edc76cad7284f6c2bd80ae3601a8f6822650189189b26e53f9db1c76bfdadeec",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "b368133aad99cc14fab1a67eb5b02e970127ec9f67b1408420de5e32c0374db4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "235f4bef2eb11f36f08207ce1570a1ae8e8ba38e7cba2abba9e910508a66f3d4",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 17
+    },
+    "end": "2026-12-26T14:22:37.103Z"
+  }
+}

@@ -1,0 +1,33 @@
+ const items=async()=>await get('Array.from(document.querySelectorAll("button,[role=button],input,textarea")).map(x=>x.getAttribute("aria-label")||x.title||x.placeholder||x.innerText||"").filter(Boolean).map(x=>x.slice(0,55)).slice(0,55)');
+ const click=async (list,selector='button,[role=button]')=>{
+ const r=await get('(()=>{const b=[...document.querySelectorAll('+JSON.stringify(selector)+')].find(x=>[x.innerText,x.getAttribute("aria-label"),x.placeholder,x.title].some(v=>v&&'+JSON.stringify(list)+'.includes(v.trim())));if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
+ if(!r)return false;
+ for(const type of ['mouseMoved','mousePressed','mouseReleased'])await call('Input.dispatchMouseEvent',{type,...r,button:'left',clickCount:1});
+ return true};
+ output.skip=await click(['跳过设置','Skip setup','Skip Setup']);await wait(650);
+ output.homeLabels=await items();
+ output.open=await click(['Core Bot','打开 Core Bot'])||await click(['Core Bot'],'span,div');
+ await wait(3500);
+ const field='[aria-label="给 Core Bot 发消息"]';
+ output.initial=await items();output.focusCount=await get('document.querySelectorAll('+JSON.stringify(field)+').length');
+ const snap=async label=>{
+   const pic=await call('Page.captureScreenshot',{format:'jpeg',quality:56,captureBeyondViewport:false});const data=Buffer.from(pic.data,'base64');let k=stamp+label;
+   const file=join(folder,k+'.jpg');fs.writeFileSync(file,data,{flag:'wx',mode:0o600});return {file,sha:sha(data),size:data.length,stamp:k}
+ };
+ output.screens=[await snap('b')];output.actions=[];
+ if(output.focusCount===1&&mode==='greet'){
+  for(const phrase of ['hi','你好','糯米好']){
+   await click(['给 Core Bot 发消息'],'textarea,input');
+   await call('Input.insertText',{text:phrase});await wait(100);
+   let at=new Date().toISOString();let before=await get('document.querySelector('+JSON.stringify(field)+').value');
+   if(before!==phrase){output.actions.push({at,phrase,mismatch:true});break}
+   const sent=await click(['发送']);await wait(145);
+   output.actions.push({at,phrase,sent,clear:await get('document.querySelector('+JSON.stringify(field)+').value===""'),focused:await get('document.activeElement===document.querySelector('+JSON.stringify(field)+')')});
+  }
+  await wait(2200);
+  output.screens.push(await snap('c'));
+ }
+ output.current=await items();output.visible=await get('document.body.innerText.slice(-650)');output.hasRC2=true;
+ await call('Page.reload',{ignoreCache:true});await wait(2800);
+ if(!await get('!!document.querySelector('+JSON.stringify(field)+')')){await click(['Core Bot','打开 Core Bot'])||await click(['Core Bot'],'span,div');await wait(1600)}
+ output.reopened=await get('document.body.innerText.slice(-600)');output.screens.push(await snap('d'));

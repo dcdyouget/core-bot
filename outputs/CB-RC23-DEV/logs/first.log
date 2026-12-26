@@ -1,0 +1,173 @@
+✖ RC23 provider catalog keeps verified controls, no invented defaults, local Codex fallback only when implicit (13.044875ms)
+✖ RC23 frozen outgoing and same-key retry, safe refusal recovery never overwrites newer text (1.386083ms)
+✖ RC23 independent calls, quote-only context, frozen inbox, dedup and no project dispatch on local Q&A (91.997541ms)
+✖ RC23 private question gets frozen effort/speed but no history, read recovery never resends (15.867916ms)
+✖ RC23 LIVE-02 non-Codex primary allows local chat and refuses new project and plan before local or remote registration (29.218ms)
+✖ RC23 new local worker config applies frozen supported options, fast=true (36.627708ms)
+✖ RC23 new local worker config applies frozen supported options, fast=false (44.947625ms)
+✖ RC23 options fail before inbox on unsupported scope, invalid model capability or changed permissions (41.579083ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 439.507958
+
+✖ failing tests:
+
+test at tests/rc23-options.test.mjs:48:1
+✖ RC23 provider catalog keeps verified controls, no invented defaults, local Codex fallback only when implicit (13.044875ms)
+  TypeError: client.selectChatModel is not a function
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:52:27)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/rc23-options.test.mjs:67:1
+✖ RC23 frozen outgoing and same-key retry, safe refusal recovery never overwrites newer text (1.386083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   fastMode: true,
+  -   includeContext: false,
+  -   thinkingOptionId: 'high'
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:73:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { thinkingOptionId: 'high', fastMode: true, includeContext: false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc23-options.test.mjs:93:1
+✖ RC23 independent calls, quote-only context, frozen inbox, dedup and no project dispatch on local Q&A (91.997541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   fastMode: true,
+  -   thinkingOptionId: 'high'
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:106:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { thinkingOptionId: 'high', fastMode: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc23-options.test.mjs:122:1
+✖ RC23 private question gets frozen effort/speed but no history, read recovery never resends (15.867916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   fastMode: true,
+  -   includeContext: false,
+  -   thinkingOptionId: 'high'
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:138:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { thinkingOptionId: 'high', fastMode: true, includeContext: false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc23-options.test.mjs:151:1
+✖ RC23 LIVE-02 non-Codex primary allows local chat and refuses new project and plan before local or remote registration (29.218ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'codex/sample'
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'codex/sample',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc23-options.test.mjs:169:39
+✖ RC23 new local worker config applies frozen supported options, fast=true (36.627708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'high'
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:179:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'high',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc23-options.test.mjs:169:39
+✖ RC23 new local worker config applies frozen supported options, fast=false (44.947625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'high'
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:179:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'high',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc23-options.test.mjs:185:1
+✖ RC23 options fail before inbox on unsupported scope, invalid model capability or changed permissions (41.579083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'not-dispatched'
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:195:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'not-dispatched',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

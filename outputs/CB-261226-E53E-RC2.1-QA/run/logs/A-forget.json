@@ -1,0 +1,51 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:12:26.001Z",
+  "tag": "forget",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_6v2pejySoD7k",
+    "at": "2026-12-26T15:12:26.260Z",
+    "mode": "revise",
+    "ok": true,
+    "before": [
+      [
+        "mem_59ea313e8dc6a4bd2b48e48e95f7f98277560563857073e561e22dd6c5081484",
+        "srv_6v2pejySoD7k:3f51cd35-5b81-4990-a596-1b88dcb225ab",
+        "合成约定RCPREFA修订4ff0cb"
+      ],
+      [
+        "mem_e0d3e0d65ce3bf6cebb193ee73362ac93386e4b9138c8c0741264e2d210371e3",
+        "srv__fcE_WBan4tg:83984e90-0dfd-4830-b23e-9b135b573ea2",
+        "合成约定RCPREFM修订dd45cb"
+      ],
+      [
+        "mem_04e2ff1b67ccdc927e0f4b12f21b39d1a90921f154f8566bbd4b541d66f0f9fa",
+        "srv_J_3ogSqrrCTB:add6b3bd-d8ad-4d66-bf27-1469438988bf",
+        "合成约定RCPREFW修订acf243"
+      ]
+    ],
+    "beforeN": 100,
+    "change": "ok",
+    "stale": {
+      "error": "Request failed: 记忆已变化，请重新查询后确认 requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "after": [
+      [
+        "mem_e0d3e0d65ce3bf6cebb193ee73362ac93386e4b9138c8c0741264e2d210371e3",
+        "srv__fcE_WBan4tg:83984e90-0dfd-4830-b23e-9b135b573ea2",
+        "合成约定RCPREFM修订dd45cb"
+      ],
+      [
+        "mem_04e2ff1b67ccdc927e0f4b12f21b39d1a90921f154f8566bbd4b541d66f0f9fa",
+        "srv_J_3ogSqrrCTB:add6b3bd-d8ad-4d66-bf27-1469438988bf",
+        "合成约定RCPREFW修订acf243"
+      ]
+    ],
+    "afterN": 100,
+    "end": "2026-12-26T15:12:26.277Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:12:26.390Z"
+}

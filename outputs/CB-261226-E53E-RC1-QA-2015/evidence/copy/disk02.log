@@ -1,0 +1,53 @@
+TAP version 13
+# H06 {"round":1,"saved":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"current":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"count":3,"idMap":[["仅在副本的消息","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0001_000002",null,null],["旧问题","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0002_000003",null,null],["编辑后的唯一答案","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0003_000004","work","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0002_000003"]],"jobs":0,"unread":1}
+# H06 {"round":2,"saved":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"current":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"count":3,"idMap":[["仅在副本的消息","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0001_000002",null,null],["旧问题","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0002_000003",null,null],["编辑后的唯一答案","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0003_000004","work","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0002_000003"]],"jobs":0,"unread":1}
+# H06 {"legacyIDs":["msg_1234567890123_old","result"]}
+# H06 {"round":3,"saved":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"current":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"count":3,"idMap":[["仅在副本的消息","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0001_000002",null,null],["旧问题","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0002_000003",null,null],["编辑后的唯一答案","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0003_000004","work","5b5f3cbe-bc2a-402a-b4e3-2d0105c75f01_20261226T000000.000Z+0002_000003"]],"jobs":0,"unread":1}
+# Subtest: H06 | migration stopped after a single record, two reopens and independent downgrade
+ok 1 - H06 | migration stopped after a single record, two reopens and independent downgrade
+  ---
+  duration_ms: 66.016625
+  type: 'test'
+  ...
+# H07 {"loss":"rename","before":"0a95c8fecd05920cd3c8a5a304c86ec2d46e418034a47c67c4e29113fa7b8f9d","old":["59006937-17f9-40db-81c6-f452e19ee42c_20261226T122222.092Z+0000_000001","59006937-17f9-40db-81c6-f452e19ee42c_20261226T122222.099Z+0000_000002"],"readOnly":true,"prior":["59006937-17f9-40db-81c6-f452e19ee42c_20261226T122222.092Z+0000_000001","59006937-17f9-40db-81c6-f452e19ee42c_20261226T122222.099Z+0000_000002"],"after":["59006937-17f9-40db-81c6-f452e19ee42c_20261226T122222.092Z+0000_000001","59006937-17f9-40db-81c6-f452e19ee42c_20261226T122222.099Z+0000_000002"],"jobs":0,"error":"本机身份或消息记录需要核对，已暂停编号","restored":["59006937-17f9-40db-81c6-f452e19ee42c_20261226T122222.092Z+0000_000001","59006937-17f9-40db-81c6-f452e19ee42c_20261226T122222.099Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | rename
+ok 2 - H07 | rename
+  ---
+  duration_ms: 22.442042
+  type: 'test'
+  ...
+# H07 {"loss":"header-only","before":"c89d36889d763203d06dc43d6fedb7df7b2bedce0b0897ab448d151135affcf7","old":["e5bf551e-edcb-4ef1-9946-aacca44dede6_20261226T122222.115Z+0000_000001","e5bf551e-edcb-4ef1-9946-aacca44dede6_20261226T122222.121Z+0000_000002"],"readOnly":true,"prior":["e5bf551e-edcb-4ef1-9946-aacca44dede6_20261226T122222.115Z+0000_000001","e5bf551e-edcb-4ef1-9946-aacca44dede6_20261226T122222.121Z+0000_000002"],"after":["e5bf551e-edcb-4ef1-9946-aacca44dede6_20261226T122222.115Z+0000_000001","e5bf551e-edcb-4ef1-9946-aacca44dede6_20261226T122222.121Z+0000_000002"],"jobs":0,"error":"本机身份或消息记录需要核对，已暂停编号","restored":["e5bf551e-edcb-4ef1-9946-aacca44dede6_20261226T122222.115Z+0000_000001","e5bf551e-edcb-4ef1-9946-aacca44dede6_20261226T122222.121Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | header-only
+ok 3 - H07 | header-only
+  ---
+  duration_ms: 21.579833
+  type: 'test'
+  ...
+# H07 {"loss":"missing-file","before":"c31bb9f00f21837e4a931ea2bd72a816afb1d1cbaa53c520cdb70f4a6ad5ff2a","old":["98608975-2331-4dee-a869-3a1e2c6f112d_20261226T122222.136Z+0000_000001","98608975-2331-4dee-a869-3a1e2c6f112d_20261226T122222.142Z+0000_000002"],"readOnly":true,"prior":["98608975-2331-4dee-a869-3a1e2c6f112d_20261226T122222.136Z+0000_000001","98608975-2331-4dee-a869-3a1e2c6f112d_20261226T122222.142Z+0000_000002"],"after":["98608975-2331-4dee-a869-3a1e2c6f112d_20261226T122222.136Z+0000_000001","98608975-2331-4dee-a869-3a1e2c6f112d_20261226T122222.142Z+0000_000002"],"jobs":0,"error":"本机身份或消息记录需要核对，已暂停编号","restored":["98608975-2331-4dee-a869-3a1e2c6f112d_20261226T122222.136Z+0000_000001","98608975-2331-4dee-a869-3a1e2c6f112d_20261226T122222.142Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | missing-file
+ok 4 - H07 | missing-file
+  ---
+  duration_ms: 21.114333
+  type: 'test'
+  ...
+# F03 {"write":"EISDIR"}
+# [core-bot] chat export unavailable
+# F03 {"ids":["d9ec7a81-c018-4282-9d2e-80909373a415_20261226T122222.156Z+0000_000001","d9ec7a81-c018-4282-9d2e-80909373a415_20261226T122222.164Z+0000_000002"],"len":[6,3508],"publications":2,"jobs":0}
+# F03 {"ids":["d9ec7a81-c018-4282-9d2e-80909373a415_20261226T122222.156Z+0000_000001","d9ec7a81-c018-4282-9d2e-80909373a415_20261226T122222.164Z+0000_000002"],"len":[6,3508],"publications":2,"jobs":0}
+# Subtest: F03 | private write and failed publication, persisted result before restart
+ok 5 - F03 | private write and failed publication, persisted result before restart
+  ---
+  duration_ms: 20.128167
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 453.025417
+
+

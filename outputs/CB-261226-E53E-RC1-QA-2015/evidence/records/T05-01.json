@@ -1,0 +1,37 @@
+{
+  "rid": "T05-01",
+  "code": "T05",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "重复派发与工作区复用",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "新隔离项目，无已有工作区，选择目录模式。",
+  "action": "用原生入口向该项目派发六个带不同编号的无写入小任务。再于不同工作树各运行一项。核对核心标签与实际项目。",
+  "expected": "六项为独立任务和会话，目录模式不重复创建同根工作区。工作树隔离且都属于登记项目。不得把手动会话用作 Worker。",
+  "required": "工作区数、项目、会话与标签",
+  "basis": "TC-ORCH-03",
+  "module": "项目目标与会话",
+  "fact": "独立 CODEX_HOME 未登录，主会话未取得有效模型回复。未执行「重复派发与工作区复用」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "前置阻塞",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/T05-01.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "新隔离项目，无已有工作区，选择目录模式。 用原生入口向该项目派发六个带不同编号的无写入小任务。再于不同工作树各运行一项。核对核心标签与实际项目。"
+}

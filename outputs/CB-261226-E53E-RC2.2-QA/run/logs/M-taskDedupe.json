@@ -1,0 +1,323 @@
+{
+  "d": "M",
+  "tag": "taskDedupe",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:29:32.421Z",
+    "mode": "localcheck",
+    "ok": true,
+    "same": [
+      {
+        "at": "2026-12-26T15:29:32.438Z",
+        "text": "运行 node qa-hold.mjs RCSAMEM 8",
+        "uuid": "9a7d3aac-f67a-4ab3-acac-3061e9b1afe4",
+        "message": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152932.424Z+0000_000152",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:29:32.438Z",
+        "text": "运行 node qa-hold.mjs RCSAMEM 8",
+        "uuid": "9a7d3aac-f67a-4ab3-acac-3061e9b1afe4",
+        "message": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152932.424Z+0000_000152",
+        "state": "queued"
+      }
+    ],
+    "conflict": {
+      "at": "2026-12-26T15:29:32.439Z",
+      "text": "运行 node qa-hold.mjs RCSAMEM 8 再次",
+      "uuid": "9a7d3aac-f67a-4ab3-acac-3061e9b1afe4",
+      "error": "Request failed: 请求编号与原消息不一致 requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "first": {
+      "at": "2026-12-26T15:29:34.153Z",
+      "messages": [
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152932.424Z+0000_000152",
+          "r": "user",
+          "t": "运行 node qa-hold.mjs RCSAMEM 8",
+          "key": "9a7d3aac-f67a-4ab3-acac-3061e9b1afe4",
+          "state": "processing",
+          "task": "task_ba2c885b-fb43-4c9f-aab5-156754288728",
+          "at": "2026-12-26T15:29:32.424Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_ba2c885b-fb43-4c9f-aab5-156754288728",
+          "t": "运行 node qa-hold.mjs RCSAMEM 8",
+          "source": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152932.424Z+0000_000152",
+          "roundSource": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152932.424Z+0000_000152",
+          "job": "ba2c885b-fb43-4c9f-aab5-156754288728",
+          "origin": "srv_R3JFOLOzPJot",
+          "target": "srv_R3JFOLOzPJot",
+          "run": "task_ba2c885b-fb43-4c9f-aab5-156754288728",
+          "turn": "codex-turn-9aa1d267-06f6-4745-bc73-867d7acc4273-0",
+          "worker": "dec520b7-ec43-4e76-94c9-c0bff05c9e95",
+          "project": "prj_3fb653447e7dee03",
+          "status": "running",
+          "workerState": "running",
+          "err": "",
+          "summary": "",
+          "created": "2026-12-26T15:29:32.438Z",
+          "updated": "2026-12-26T15:29:32.601Z",
+          "agent": {
+            "id": "dec520b7-ec43-4e76-94c9-c0bff05c9e95",
+            "name": "qa-shop · 运行 node qa-hold.mjs RCSAMEM 8",
+            "state": "running",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "cf49faf1c23dcff268e24c1d9fbb18f113d18b298ea57aec55dbec73f24bfe33"
+          },
+          "events": [
+            [
+              "2026-12-26T15:29:32.574Z",
+              "codex-turn-9aa1d267-06f6-4745-bc73-867d7acc4273-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "3594acd60a35f0ce100fc9416b992ec19e941835363f1e003b9c60722f877cd7",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "b98b0bd066672eb53d2604a50f7b0f87468dccde05804a1ed49395a50429c25b",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "f8661f3bbecf3ad8106612aba750abe1854e2ad6d27a59d274ce76d9ab22d36f",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "9b49976c6c05b48172b818c5741a4fab783e36f1ed26d3f9574e4c791f249115",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 28
+    },
+    "stop": {
+      "at": "2026-12-26T15:29:34.165Z",
+      "text": "停止",
+      "uuid": "6e0ebbc7-7fb5-4730-8555-85254d42923b",
+      "message": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152934.156Z+0000_000153",
+      "state": "queued"
+    },
+    "newKey": {
+      "at": "2026-12-26T15:29:35.678Z",
+      "text": "运行 node qa-hold.mjs RCSAMEM 8",
+      "uuid": "0c17981d-f8aa-4187-ab9e-97bb7c8924ad",
+      "message": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152935.668Z+0000_000156",
+      "state": "queued"
+    },
+    "stop2": {
+      "at": "2026-12-26T15:29:36.491Z",
+      "text": "停止",
+      "uuid": "c537966e-032c-495e-af5c-b875b81d67f2",
+      "message": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152936.481Z+0000_000157",
+      "state": "queued"
+    },
+    "next": {
+      "at": "2026-12-26T15:29:37.699Z",
+      "messages": [
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152932.424Z+0000_000152",
+          "r": "user",
+          "t": "运行 node qa-hold.mjs RCSAMEM 8",
+          "key": "9a7d3aac-f67a-4ab3-acac-3061e9b1afe4",
+          "state": "answered",
+          "task": "task_ba2c885b-fb43-4c9f-aab5-156754288728",
+          "at": "2026-12-26T15:29:32.424Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152934.156Z+0000_000153",
+          "r": "user",
+          "t": "停止",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152932.424Z+0000_000152",
+          "key": "6e0ebbc7-7fb5-4730-8555-85254d42923b",
+          "state": "answered",
+          "task": "task_ba2c885b-fb43-4c9f-aab5-156754288728",
+          "at": "2026-12-26T15:29:34.156Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152934.189Z+0000_000154",
+          "r": "bot",
+          "t": "已提交停止请求，等待执行端确认。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152934.156Z+0000_000153",
+          "at": "2026-12-26T15:29:34.189Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152934.211Z+0000_000155",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152932.424Z+0000_000152",
+          "task": "task_ba2c885b-fb43-4c9f-aab5-156754288728",
+          "at": "2026-12-26T15:29:34.211Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152935.668Z+0000_000156",
+          "r": "user",
+          "t": "运行 node qa-hold.mjs RCSAMEM 8",
+          "key": "0c17981d-f8aa-4187-ab9e-97bb7c8924ad",
+          "state": "answered",
+          "task": "task_c696a06b-c777-4154-ac8f-de0c1892dd03",
+          "at": "2026-12-26T15:29:35.668Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152936.481Z+0000_000157",
+          "r": "user",
+          "t": "停止",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152935.668Z+0000_000156",
+          "key": "c537966e-032c-495e-af5c-b875b81d67f2",
+          "state": "answered",
+          "task": "task_c696a06b-c777-4154-ac8f-de0c1892dd03",
+          "at": "2026-12-26T15:29:36.481Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152936.511Z+0000_000158",
+          "r": "bot",
+          "t": "已提交停止请求，等待执行端确认。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152936.481Z+0000_000157",
+          "at": "2026-12-26T15:29:36.511Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152936.537Z+0000_000159",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152935.668Z+0000_000156",
+          "task": "task_c696a06b-c777-4154-ac8f-de0c1892dd03",
+          "at": "2026-12-26T15:29:36.537Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_c696a06b-c777-4154-ac8f-de0c1892dd03",
+          "t": "运行 node qa-hold.mjs RCSAMEM 8",
+          "source": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152935.668Z+0000_000156",
+          "roundSource": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152935.668Z+0000_000156",
+          "job": "c696a06b-c777-4154-ac8f-de0c1892dd03",
+          "origin": "srv_R3JFOLOzPJot",
+          "target": "srv_R3JFOLOzPJot",
+          "run": "task_c696a06b-c777-4154-ac8f-de0c1892dd03",
+          "turn": "codex-turn-744e6e96-990e-45c9-9ef2-e0a1484662a0-0",
+          "worker": "669e265a-a230-42cc-b59f-01fc078e7725",
+          "project": "prj_3fb653447e7dee03",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_c696a06b-c777-4154-ac8f-de0c1892dd03",
+              "canceled",
+              "codex-turn-744e6e96-990e-45c9-9ef2-e0a1484662a0-0",
+              "2026-12-26T15:29:36.559Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T15:29:35.679Z",
+          "updated": "2026-12-26T15:29:36.559Z",
+          "agent": {
+            "id": "669e265a-a230-42cc-b59f-01fc078e7725",
+            "name": "qa-shop · 运行 node qa-hold.mjs RCSAMEM 8",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "cf49faf1c23dcff268e24c1d9fbb18f113d18b298ea57aec55dbec73f24bfe33"
+          },
+          "events": [
+            [
+              "2026-12-26T15:29:36.506Z",
+              "codex-turn-744e6e96-990e-45c9-9ef2-e0a1484662a0-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "task_ba2c885b-fb43-4c9f-aab5-156754288728",
+          "t": "运行 node qa-hold.mjs RCSAMEM 8",
+          "source": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152932.424Z+0000_000152",
+          "roundSource": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152932.424Z+0000_000152",
+          "job": "ba2c885b-fb43-4c9f-aab5-156754288728",
+          "origin": "srv_R3JFOLOzPJot",
+          "target": "srv_R3JFOLOzPJot",
+          "run": "task_ba2c885b-fb43-4c9f-aab5-156754288728",
+          "turn": "codex-turn-9aa1d267-06f6-4745-bc73-867d7acc4273-0",
+          "worker": "dec520b7-ec43-4e76-94c9-c0bff05c9e95",
+          "project": "prj_3fb653447e7dee03",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_ba2c885b-fb43-4c9f-aab5-156754288728",
+              "canceled",
+              "codex-turn-9aa1d267-06f6-4745-bc73-867d7acc4273-0",
+              "2026-12-26T15:29:34.235Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T15:29:32.438Z",
+          "updated": "2026-12-26T15:29:34.235Z",
+          "agent": {
+            "id": "dec520b7-ec43-4e76-94c9-c0bff05c9e95",
+            "name": "qa-shop · 运行 node qa-hold.mjs RCSAMEM 8",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "cf49faf1c23dcff268e24c1d9fbb18f113d18b298ea57aec55dbec73f24bfe33"
+          },
+          "events": [
+            [
+              "2026-12-26T15:29:34.181Z",
+              "codex-turn-9aa1d267-06f6-4745-bc73-867d7acc4273-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "3594acd60a35f0ce100fc9416b992ec19e941835363f1e003b9c60722f877cd7",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "b98b0bd066672eb53d2604a50f7b0f87468dccde05804a1ed49395a50429c25b",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "f8661f3bbecf3ad8106612aba750abe1854e2ad6d27a59d274ce76d9ab22d36f",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "9b49976c6c05b48172b818c5741a4fab783e36f1ed26d3f9574e4c791f249115",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 29
+    },
+    "end": "2026-12-26T15:29:37.699Z"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:25:31.779Z",
+  "tag": "blindcall",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:25:21.232Z",
+    "mode": "blind",
+    "ok": true,
+    "questions": [
+      {
+        "at": "2026-12-26T14:25:21.249Z",
+        "text": "RCRECALLWM 本批 M 端最近保存的合成偏好色选值是什么？仅回答完整值。",
+        "uuid": "e17793f2-07d3-4552-843b-7ed608812e2c",
+        "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142521.235Z+0000_000143",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:25:21.293Z",
+        "text": "RCRECALLWA 本批 A 端最近保存的合成偏好色选值是什么？仅回答完整值。",
+        "uuid": "d1e8bc41-a95c-486d-8a8a-c89973954873",
+        "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142521.252Z+0000_000144",
+        "state": "queued"
+      }
+    ],
+    "state": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:25:23.140Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 12,
+      "approvals": 0,
+      "chat": true
+    },
+    "queued": [
+      {
+        "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142521.235Z+0000_000143",
+        "r": "user",
+        "t": "RCRECALLWM 本批 M 端最近保存的合成偏好色选值是什么？仅回答完整值。",
+        "key": "e17793f2-07d3-4552-843b-7ed608812e2c",
+        "state": "processing",
+        "at": "2026-12-26T14:25:21.235Z"
+      },
+      {
+        "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142521.252Z+0000_000144",
+        "r": "user",
+        "t": "RCRECALLWA 本批 A 端最近保存的合成偏好色选值是什么？仅回答完整值。",
+        "key": "d1e8bc41-a95c-486d-8a8a-c89973954873",
+        "state": "processing",
+        "at": "2026-12-26T14:25:21.252Z"
+      }
+    ],
+    "end": "2026-12-26T14:25:23.149Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:25:35.800Z"
+}

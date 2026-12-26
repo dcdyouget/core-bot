@@ -1,0 +1,167 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:15:11.558Z",
+  "tag": "life",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_6v2pejySoD7k",
+    "at": "2026-12-26T15:15:11.801Z",
+    "mode": "local21",
+    "ok": true,
+    "send": {
+      "at": "2026-12-26T15:15:11.818Z",
+      "text": "请只运行 node qa-hold.mjs QALIFEAR 17 ，返回 HOST 与 MARKER 和 DONE-QALIFEAR，范围限该测试目录。",
+      "uuid": "aaf2a25b-9e5a-4fe5-a491-17a8466a1b71",
+      "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151511.805Z+0000_000310",
+      "state": "queued"
+    },
+    "active": [
+      "task_b0015357-e951-43c3-b95d-0413cde63147",
+      "running",
+      "standard",
+      "b0015357-e951-43c3-b95d-0413cde63147",
+      "core-bot-908e152e-c6d6-4df4-85a0-0e159e8460a7",
+      "aa32da0a-396f-4f61-8f08-2476c31231bc",
+      "task_b0015357-e951-43c3-b95d-0413cde63147",
+      "codex-turn-a3089753-6d90-4755-a970-7a50ba78d4cc-0",
+      "qa-four · 请只运行 node qa-hold.mjs QALIFEAR 17 ，返回 HOST 与"
+    ],
+    "cannot": {
+      "error": "Request failed: 受保护的任务 requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "control": {
+      "at": "2026-12-26T15:15:14.366Z",
+      "text": "停止",
+      "uuid": "885c4472-1189-4230-b110-6e62b3d3a2ad",
+      "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151514.357Z+0000_000311",
+      "state": "queued"
+    },
+    "after": [
+      "task_b0015357-e951-43c3-b95d-0413cde63147",
+      "canceled",
+      "standard",
+      "b0015357-e951-43c3-b95d-0413cde63147",
+      "core-bot-908e152e-c6d6-4df4-85a0-0e159e8460a7",
+      "aa32da0a-396f-4f61-8f08-2476c31231bc",
+      "task_b0015357-e951-43c3-b95d-0413cde63147",
+      "codex-turn-a3089753-6d90-4755-a970-7a50ba78d4cc-0",
+      "qa-four · 请只运行 node qa-hold.mjs QALIFEAR 17 ，返回 HOST 与"
+    ],
+    "final": {
+      "at": "2026-12-26T15:15:16.103Z",
+      "messages": [
+        {
+          "id": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151511.805Z+0000_000310",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs QALIFEAR 17 ，返回 HOST 与 MARKER 和 DONE-QALIFEAR，范围限该测试目录。",
+          "key": "aaf2a25b-9e5a-4fe5-a491-17a8466a1b71",
+          "state": "answered",
+          "task": "task_b0015357-e951-43c3-b95d-0413cde63147",
+          "at": "2026-12-26T15:15:11.805Z"
+        },
+        {
+          "id": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151514.357Z+0000_000311",
+          "r": "user",
+          "t": "停止",
+          "reply": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151511.805Z+0000_000310",
+          "key": "885c4472-1189-4230-b110-6e62b3d3a2ad",
+          "state": "answered",
+          "task": "task_b0015357-e951-43c3-b95d-0413cde63147",
+          "at": "2026-12-26T15:15:14.357Z"
+        },
+        {
+          "id": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151514.387Z+0000_000312",
+          "r": "bot",
+          "t": "已提交停止请求，等待执行端确认。",
+          "reply": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151514.357Z+0000_000311",
+          "at": "2026-12-26T15:15:14.387Z"
+        },
+        {
+          "id": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151514.399Z+0000_000313",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151511.805Z+0000_000310",
+          "task": "task_b0015357-e951-43c3-b95d-0413cde63147",
+          "at": "2026-12-26T15:15:14.399Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_b0015357-e951-43c3-b95d-0413cde63147",
+          "t": "请只运行 node qa-hold.mjs QALIFEAR 17 ，返回 HOST 与 MARKER 和 DONE-QALIFEAR，范围限该测试目录。",
+          "source": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151511.805Z+0000_000310",
+          "roundSource": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151511.805Z+0000_000310",
+          "job": "b0015357-e951-43c3-b95d-0413cde63147",
+          "origin": "srv_6v2pejySoD7k",
+          "target": "srv_6v2pejySoD7k",
+          "run": "task_b0015357-e951-43c3-b95d-0413cde63147",
+          "turn": "codex-turn-a3089753-6d90-4755-a970-7a50ba78d4cc-0",
+          "worker": "aa32da0a-396f-4f61-8f08-2476c31231bc",
+          "project": "prj_b2964a4551e44a8f",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_b0015357-e951-43c3-b95d-0413cde63147",
+              "canceled",
+              "codex-turn-a3089753-6d90-4755-a970-7a50ba78d4cc-0",
+              "2026-12-26T15:15:14.423Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T15:15:11.818Z",
+          "updated": "2026-12-26T15:15:14.423Z",
+          "agent": {
+            "id": "aa32da0a-396f-4f61-8f08-2476c31231bc",
+            "name": "qa-four · 请只运行 node qa-hold.mjs QALIFEAR 17 ，返回 HOST 与",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "e36cd06bdb7d1f7da43fc453990e88074b4569eed2237da4c296f108c3860b74"
+          },
+          "events": [
+            [
+              "2026-12-26T15:15:14.381Z",
+              "codex-turn-a3089753-6d90-4755-a970-7a50ba78d4cc-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "a07b94ff245f396561884c0ae666ae6b48ccfe4fb0eb74011a0edaad94073bd3",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "2df7d7d57cd70281af11af025bb04a87b902d702ea966ff2588c3c7e0194e0fd",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "c804f96ab7d66d676f5f79d3b07ce273f86ed007c4e55e058180e8cbfca45154",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "7f8d58728eec73bb35486993cb9e7c4c3291a02a0c02e0fcbcba54f91fb2990e",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 52
+    },
+    "available": [],
+    "end": "2026-12-26T15:15:16.103Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:15:16.155Z"
+}

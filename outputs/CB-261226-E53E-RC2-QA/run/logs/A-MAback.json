@@ -1,0 +1,103 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:23:37.136Z",
+  "tag": "MAback",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:23:37.395Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:23:40.858Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "online",
+          true,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ],
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 11,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 37761,
+      "at": 1798295020410,
+      "mode": "MA",
+      "sockets": 7,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "M": 5,
+          "W": 4,
+          "M-out": 5,
+          "W-out": 6
+        },
+        "files": {},
+        "at": 1798294847362
+      }
+    },
+    "end": "2026-12-26T14:23:40.858Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:23:41.013Z"
+}

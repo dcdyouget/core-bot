@@ -1,0 +1,221 @@
+{
+  "d": "W",
+  "id": "srv_Yr01tZpbUj6d",
+  "initial": {
+    "at": "2026-12-26T12:37:13.608Z",
+    "peers": [
+      [
+        "M",
+        "offline"
+      ],
+      [
+        "A",
+        "offline"
+      ]
+    ],
+    "agents": 1,
+    "workspaces": 1,
+    "botAgentId": "4d05c8aa-d395-423b-a32f-68b503fdd728",
+    "messages": 34,
+    "tasks": 1,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 4,
+    "unavailable": [
+      {
+        "label": "RC1-M",
+        "serverId": "srv_OQcrMyraKYne",
+        "reason": "离线"
+      },
+      {
+        "label": "RC1-A",
+        "serverId": "srv_oj9wenQO_lYT",
+        "reason": "离线"
+      }
+    ],
+    "settings": true,
+    "memory": [
+      [
+        "M",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 133
+  },
+  "op": "pause",
+  "actions": [],
+  "c": [
+    {
+      "at": "2026-12-26T12:37:15.437Z",
+      "peers": [
+        [
+          "M",
+          "offline"
+        ],
+        [
+          "A",
+          "offline"
+        ]
+      ],
+      "agents": 1,
+      "workspaces": 1,
+      "botAgentId": "4d05c8aa-d395-423b-a32f-68b503fdd728",
+      "messages": 34,
+      "tasks": 1,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 4,
+      "unavailable": [
+        {
+          "label": "RC1-M",
+          "serverId": "srv_OQcrMyraKYne",
+          "reason": "离线"
+        },
+        {
+          "label": "RC1-A",
+          "serverId": "srv_oj9wenQO_lYT",
+          "reason": "离线"
+        }
+      ],
+      "settings": true,
+      "memory": [
+        [
+          "M",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 133
+    },
+    {
+      "at": "2026-12-26T12:37:18.576Z",
+      "peers": [
+        [
+          "M",
+          "offline"
+        ],
+        [
+          "A",
+          "offline"
+        ]
+      ],
+      "agents": 1,
+      "workspaces": 1,
+      "botAgentId": "4d05c8aa-d395-423b-a32f-68b503fdd728",
+      "messages": 34,
+      "tasks": 1,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 4,
+      "unavailable": [
+        {
+          "label": "RC1-M",
+          "serverId": "srv_OQcrMyraKYne",
+          "reason": "离线"
+        },
+        {
+          "label": "RC1-A",
+          "serverId": "srv_oj9wenQO_lYT",
+          "reason": "离线"
+        }
+      ],
+      "settings": true,
+      "memory": [
+        [
+          "M",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 133
+    }
+  ],
+  "mode": "",
+  "net": {
+    "before": {
+      "daemon": {
+        "M": 12,
+        "A": 11
+      },
+      "files": {
+        "M": {
+          "poll": 481,
+          "added": 21,
+          "identical": 1910,
+          "conflict": 0,
+          "first": 1798288052906,
+          "last": 1798288632101
+        },
+        "A": {
+          "poll": 203,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798288052954,
+          "last": 1798288301404
+        }
+      },
+      "at": 1798288052863
+    },
+    "after": {
+      "daemon": {
+        "M": 12,
+        "A": 11
+      },
+      "files": {
+        "M": {
+          "poll": 481,
+          "added": 21,
+          "identical": 1910,
+          "conflict": 0,
+          "first": 1798288052906,
+          "last": 1798288632101
+        },
+        "A": {
+          "poll": 203,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798288052954,
+          "last": 1798288301404
+        }
+      },
+      "at": 1798288052863
+    },
+    "errors": [
+      {
+        "code": "ECONNREFUSED",
+        "time": 1798288062733
+      },
+      {
+        "time": 1798288633287
+      }
+    ]
+  },
+  "status": "running"
+}

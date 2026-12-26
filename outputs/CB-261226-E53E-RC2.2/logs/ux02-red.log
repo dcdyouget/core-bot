@@ -1,0 +1,74 @@
+UX02 {"fault":"read-offline","reads":20,"receipts":0,"cycles":1,"starts":2,"finals":1,"other":1}
+✖ UX02 per-request retry bound, independent delivery and recovery read-offline (195.19275ms)
+UX02 {"fault":"receipt-lost","reads":20,"receipts":20,"cycles":1,"starts":2,"finals":1,"other":1}
+✖ UX02 per-request retry bound, independent delivery and recovery receipt-lost (163.253583ms)
+UX02 {"fault":"receipt-offline","reads":20,"receipts":20,"cycles":1,"starts":2,"finals":1,"other":1}
+✖ UX02 per-request retry bound, independent delivery and recovery receipt-offline (148.523458ms)
+UX02 {"fault":"reconnect","reads":20,"receipts":0,"cycles":1,"starts":2,"finals":1,"other":1}
+✖ UX02 per-request retry bound, independent delivery and recovery reconnect (144.890208ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 810.65725
+
+✖ failing tests:
+
+test at tests/v3-execution.test.mjs:895:3
+✖ UX02 per-request retry bound, independent delivery and recovery read-offline (195.19275ms)
+  AssertionError [ERR_ASSERTION]: 20 pumps should not continually read or resend receipts
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/v3-execution.test.mjs:964:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/v3-execution.test.mjs:895:3
+✖ UX02 per-request retry bound, independent delivery and recovery receipt-lost (163.253583ms)
+  AssertionError [ERR_ASSERTION]: 20 pumps should not continually read or resend receipts
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/v3-execution.test.mjs:964:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/v3-execution.test.mjs:895:3
+✖ UX02 per-request retry bound, independent delivery and recovery receipt-offline (148.523458ms)
+  AssertionError [ERR_ASSERTION]: 20 pumps should not continually read or resend receipts
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/v3-execution.test.mjs:964:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/v3-execution.test.mjs:895:3
+✖ UX02 per-request retry bound, independent delivery and recovery reconnect (144.890208ms)
+  AssertionError [ERR_ASSERTION]: 20 pumps should not continually read or resend receipts
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/v3-execution.test.mjs:964:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

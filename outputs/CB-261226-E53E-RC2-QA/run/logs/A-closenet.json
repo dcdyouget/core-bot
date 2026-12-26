@@ -1,0 +1,101 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:38:56.417Z",
+  "tag": "closenet",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:38:56.713Z",
+    "mode": "observe",
+    "ok": true,
+    "state": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:38:56.719Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 38,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 37761,
+      "at": 1798295936317,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "M": 10,
+          "W": 10,
+          "M-out": 10,
+          "W-out": 12
+        },
+        "files": {
+          "W": {
+            "poll": 89,
+            "added": 302,
+            "identical": 23770,
+            "conflict": 0,
+            "first": 1798295100586,
+            "last": 1798295249257
+          },
+          "M": {
+            "poll": 89,
+            "added": 407,
+            "identical": 33054,
+            "conflict": 0,
+            "first": 1798295100862,
+            "last": 1798295249768
+          }
+        },
+        "at": 1798294847362
+      }
+    },
+    "finger": "5b13e25f2ca88458eef4503b17a0dc87e8fd04f85c7f43994ac31eba7390c8f1",
+    "end": "2026-12-26T14:38:56.719Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:38:56.837Z"
+}

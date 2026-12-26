@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: passive primary read corrects only stale closed status, once
+ok 1 - passive primary read corrects only stale closed status, once
+  ---
+  duration_ms: 2.211417
+  type: 'test'
+  ...
+# Subtest: passive idle reads reflect a verified closed primary without waking it
+ok 2 - passive idle reads reflect a verified closed primary without waking it
+  ---
+  duration_ms: 1.2935
+  type: 'test'
+  ...
+# Subtest: idle to closed rejects activity, permissions, conflicting identity and stale responses
+ok 3 - idle to closed rejects activity, permissions, conflicting identity and stale responses
+  ---
+  duration_ms: 1.692584
+  type: 'test'
+  ...
+# Subtest: native running and error statuses are preserved without starting work
+ok 4 - native running and error statuses are preserved without starting work
+  ---
+  duration_ms: 0.333625
+  type: 'test'
+  ...
+# Subtest: closed, offline, unbound or unauthorized snapshots leave the primary untouched
+ok 5 - closed, offline, unbound or unauthorized snapshots leave the primary untouched
+  ---
+  duration_ms: 2.316959
+  type: 'test'
+  ...
+# Subtest: late idle cannot overwrite newer binding, permission, live update, invalidation or pause
+ok 6 - late idle cannot overwrite newer binding, permission, live update, invalidation or pause
+  ---
+  duration_ms: 0.598334
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 119.461

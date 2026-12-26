@@ -1,0 +1,41 @@
+{
+  "rid": "C03-01",
+  "code": "C03",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "替换绑定与旧轮操作",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "使用带可计数 SDK 桩的有效任务和挂起许可。",
+  "action": "逐项改变父会话、工作区、目标、Worker、runId、attempt 或许可摘要之外的正文。分别重放旧批准、旧停止和旧补充，独立验证模式升级。",
+  "expected": "旧请求、错轮或身份不符的操作不会送达。模式漂移不能批准或提权。真实绑定仍匹配时按规则允许安全拒绝或停止。",
+  "required": "每个变体的拒绝原因、SDK 调用次数",
+  "basis": "V3-11",
+  "module": "权限与绑定",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "8 种绑定变更 × 批准、停止、追加共 24 次均拦截。许可正文变化拒批，模式漂移仅保留安全拒绝或停止。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/binding2.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    288,
+    294,
+    299
+  ],
+  "ts": "2026-12-26T12:22:55.730Z",
+  "ref": "evidence/records/C03-01.json",
+  "assigned": "权限与绑定 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:55 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "使用带可计数 SDK 桩的有效任务和挂起许可。 逐项改变父会话、工作区、目标、Worker、runId、attempt 或许可摘要之外的正文。分别重放旧批准、旧停止和旧补充，独立验证模式升级。"
+}

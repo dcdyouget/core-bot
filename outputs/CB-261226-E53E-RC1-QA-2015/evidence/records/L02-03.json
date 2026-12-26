@@ -1,0 +1,43 @@
+{
+  "rid": "L02-03",
+  "code": "L02",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "A",
+  "title": "注册、禁用与重载",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "测试宿主可安全切换该插件，无在途任务。",
+  "action": "核对侧栏、命令中心、斜杠命令、设置页和决策卡渲染。重载两次，禁用再启用。在多机客户端切换所选宿主。",
+  "expected": "入口不重复，禁用后相应入口消失，启用恢复。宿主切换加载对应数据，断开不会静默转向另一台。",
+  "required": "开关前后各入口、宿主切换结果",
+  "basis": "入口",
+  "module": "生命周期与设置",
+  "fact": "核实两次重载、禁用、重启及 5 次复用。重连重载时出现一次订阅释放异常。缺命令中心、斜杠和真实决策卡完整对照。",
+  "paths": [
+    "evidence/api/A-extra-reload.json",
+    "evidence/gate/A-preclose.json",
+    "evidence/ui/A04-plugin.jpg",
+    "evidence/ui/A04-plugin.txt",
+    "evidence/ui/A05-log.jpg",
+    "evidence/ui/A05-log.txt"
+  ],
+  "result": "阻塞",
+  "tid": "RC1-06",
+  "depth": "部分实测",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/L02-03.json",
+  "assigned": "宿主生命周期与插件集成负责人",
+  "fixPriority": "P2",
+  "ts": "2026-12-26T12:52:54.684Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:52:54 +08",
+  "channel": "共存实测，Web 与 API 分列",
+  "affected": [
+    "RC1-06"
+  ],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "测试宿主可安全切换该插件，无在途任务。 核对侧栏、命令中心、斜杠命令、设置页和决策卡渲染。重载两次，禁用再启用。在多机客户端切换所选宿主。"
+}

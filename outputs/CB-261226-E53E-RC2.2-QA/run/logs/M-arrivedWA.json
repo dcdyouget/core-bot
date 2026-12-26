@@ -1,0 +1,129 @@
+{
+  "d": "M",
+  "tag": "arrivedWA",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:36:02.141Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv_R3JFOLOzPJot",
+      "at": "2026-12-26T15:36:02.147Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 37,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [],
+    "search": [],
+    "messages": [],
+    "noDups": true,
+    "metrics": {
+      "pid": 5939,
+      "at": 1798299361562,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [
+        {
+          "code": "EPIPE",
+          "time": 1798298752361
+        },
+        {
+          "code": "EPIPE",
+          "time": 1798299297904
+        },
+        {
+          "code": "EPIPE",
+          "time": 1798299329193
+        }
+      ],
+      "evidence": {
+        "daemon": {
+          "W": 5,
+          "A-in": 5
+        },
+        "files": {
+          "A": {
+            "poll": 37,
+            "added": 346,
+            "identical": 7361,
+            "conflict": 0,
+            "first": 1798298752536,
+            "last": 1798299342458
+          },
+          "W": {
+            "poll": 41,
+            "added": 352,
+            "identical": 9180,
+            "conflict": 0,
+            "first": 1798298753954,
+            "last": 1798299317300
+          }
+        },
+        "at": 1798298460397
+      }
+    },
+    "published": {
+      "MW": [
+        403,
+        "cfc65c5ff4d44d3d204d1bba1696b9b866f53baf3df6bfffc179f0c184e158cb"
+      ],
+      "WM": [
+        352,
+        "c152750dcc9822944a7683c4e11b1dfbf3b4c676113445c9cd7cf2b98f1d4579"
+      ],
+      "MA": [
+        403,
+        "3bac9a5be4b50df89073a944244f4d25180da97155ff0b369a73ec8cafabc0de"
+      ],
+      "AM": [
+        346,
+        "65f8e445efa7ec9081fa4f1dc1ef64b4e984eca7394861e8cc054624523b4d6b"
+      ]
+    },
+    "end": "2026-12-26T15:36:02.180Z"
+  }
+}

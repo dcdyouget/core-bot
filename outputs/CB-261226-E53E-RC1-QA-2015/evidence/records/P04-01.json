@@ -1,0 +1,43 @@
+{
+  "rid": "P04-01",
+  "code": "P04",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "三机联测",
+  "title": "任务满载仍能查记忆",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "已完成 S07。M 三个普通名额均在执行长任务。",
+  "action": "M 三项满载时，清空项目问 S07 的标题前缀。另在 A 先后发起 W 和 M 各一项，清空目标问「刚才两项排查的进度怎么样」。断开与 W 的连接再问。",
+  "expected": "记忆查询在普通名额释放前得到答案，不创建 Worker。进度按最近两项分别核实，失联项标明未确认，不把旧回复当实时状态。",
+  "required": "问答时间、Worker 数、在线与失联回复",
+  "basis": "V3-08",
+  "module": "并发调度与目录锁",
+  "fact": "满载期间另发查询，未验证真实偏好命中及模型同时执行。",
+  "paths": [
+    "evidence/api/W-extra-busy.json",
+    "evidence/api/M-extra-busy.json",
+    "evidence/api/A-extra-busy.json",
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/A-preclose.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/P04-01.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:51:55.108Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:51:55 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "已完成 S07。M 三个普通名额均在执行长任务。 M 三项满载时，清空项目问 S07 的标题前缀。另在 A 先后发起 W 和 M 各一项，清空目标问「刚才两项排查的进度怎么样」。断开与 W 的连接再问。"
+}

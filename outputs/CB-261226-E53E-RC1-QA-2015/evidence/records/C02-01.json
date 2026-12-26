@@ -1,0 +1,43 @@
+{
+  "rid": "C02-01",
+  "code": "C02",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "三机联测",
+  "title": "两台设备抢答同一许可",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "W、A 均获准控制 M 同一任务，在 M 实际触发一条可安全批准或拒绝的测试许可。",
+  "action": "两端先核对同一请求，再同时提交决定，一端批准、一端拒绝。刷新两边，重试旧卡片。",
+  "expected": "真实许可只接受一次有效决定，另一次提示已处理或失效。无重复执行，旧卡不复现。无法触发真实许可时记录阻塞。",
+  "required": "同一许可 ID、提交时刻、唯一应答与实际副作用",
+  "basis": "V3-11",
+  "module": "权限与绑定",
+  "fact": "缺可安全触发的真实审批、工具、模型恢复或已交付会话。未执行「两台设备抢答同一许可」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/W-verify.json",
+    "evidence/gate/M-verify.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/C02-01.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "W、A 均获准控制 M 同一任务，在 M 实际触发一条可安全批准或拒绝的测试许可。 两端先核对同一请求，再同时提交决定，一端批准、一端拒绝。刷新两边，重试旧卡片。"
+}

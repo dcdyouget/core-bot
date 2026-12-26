@@ -1,0 +1,203 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:24:47.817Z",
+  "tag": "f05b",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:24:37.314Z",
+    "mode": "offline",
+    "ok": true,
+    "status": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:24:37.334Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 12,
+      "approvals": 0,
+      "chat": true
+    },
+    "a": {
+      "at": "2026-12-26T14:24:37.347Z",
+      "text": "undefined 合成离线文本",
+      "uuid": "3edba587-501b-47e8-b80c-88e12d9d0d8c",
+      "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142437.336Z+0000_000137",
+      "state": "queued"
+    },
+    "stop": {
+      "at": "2026-12-26T14:24:37.389Z",
+      "text": "停止",
+      "uuid": "12f5bc4e-f164-42e6-942b-6a5a9a77b2b1",
+      "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142437.352Z+0000_000138",
+      "state": "queued"
+    },
+    "check": {
+      "at": "2026-12-26T14:24:38.759Z",
+      "messages": [
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142250.086Z+0000_000097",
+          "r": "bot",
+          "t": "已停止本条问答。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142248.244Z+0000_000086",
+          "at": "2026-12-26T14:22:50.086Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142250.107Z+0001_000099",
+          "r": "user",
+          "t": "停止",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142248.280Z+0000_000088",
+          "at": "2026-12-26T14:22:50.090Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142250.126Z+0000_000100",
+          "r": "bot",
+          "t": "已停止本条问答。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142248.263Z+0000_000087",
+          "at": "2026-12-26T14:22:50.126Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142250.139Z+0001_000102",
+          "r": "user",
+          "t": "停止",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142248.298Z+0000_000089",
+          "at": "2026-12-26T14:22:50.123Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142250.151Z+0000_000103",
+          "r": "bot",
+          "t": "已停止本条问答。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142248.280Z+0000_000088",
+          "at": "2026-12-26T14:22:50.151Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142250.173Z+0001_000105",
+          "r": "user",
+          "t": "停止",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142248.314Z+0000_000090",
+          "at": "2026-12-26T14:22:50.155Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142250.193Z+0000_000106",
+          "r": "bot",
+          "t": "已停止本条问答。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142248.298Z+0000_000089",
+          "at": "2026-12-26T14:22:50.193Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142250.215Z+0000_000108",
+          "r": "bot",
+          "t": "已停止本条问答。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142248.314Z+0000_000090",
+          "at": "2026-12-26T14:22:50.215Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_ae7a4e3dd47b",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2WONLY",
+          "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.394Z+0000_000032",
+          "roundSource": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.394Z+0000_000032",
+          "origin": "srv_JPlZYKpVnbi2",
+          "target": "srv_JPlZYKpVnbi2",
+          "run": "task_ae7a4e3dd47b",
+          "project": "prj_5f83e281b84ae21c",
+          "status": "blocked",
+          "workerState": "waiting",
+          "err": "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。",
+          "summary": "",
+          "group": "cmt_045c14e3cf",
+          "created": "2026-12-26T14:18:04.449Z",
+          "updated": "2026-12-26T14:18:11.811Z",
+          "events": []
+        },
+        {
+          "id": "task_4ea761f47301",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2WONLY",
+          "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.394Z+0000_000032",
+          "roundSource": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.394Z+0000_000032",
+          "origin": "srv_JPlZYKpVnbi2",
+          "target": "srv_JPlZYKpVnbi2",
+          "run": "task_4ea761f47301",
+          "project": "prj_5f83e281b84ae21c",
+          "status": "blocked",
+          "workerState": "waiting",
+          "err": "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。",
+          "summary": "",
+          "group": "cmt_045c14e3cf",
+          "created": "2026-12-26T14:18:04.448Z",
+          "updated": "2026-12-26T14:18:04.476Z",
+          "events": []
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "b45b5f69164c2172010d187cb512241cb0867abd4fce4192bb81c54ee64b2f6e",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "18919bebe5a9b8c05290ee5776edef5596253daf6f70aac4bd8a245eaf4de2db",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "348362f34b0a4ffc874822eda735c86912d3a5a013ce48f2dfeca64cd313fe4b",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "ca61674bd4e06ecd6d6652412a5768a18b7d0c9653bbc742f2f82cf07c1feee7",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 12
+    },
+    "end": "2026-12-26T14:24:38.759Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:24:51.259Z"
+}

@@ -1,0 +1,40 @@
+{
+  "rid": "N01-02",
+  "code": "N01",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M",
+  "title": "原生输入和连续输入切换",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "桌面原生输入有未发送草稿和小型测试附件。",
+  "action": "尝试切换连续输入。处理完草稿和附件后再切换，填入新草稿，往返切换，分别发送带不同标记的文本。",
+  "expected": "原生未处理内容受到保护，切换有明确反馈。草稿和附件不静默丢失，每个标记只发一次、只进入选定入口。",
+  "required": "两种草稿、附件状态和发送记录",
+  "basis": "V3-12",
+  "module": "原生入口与回归",
+  "fact": "M 原生入口可输入，模型重试未完成。未验证完整切换、附件和听写。",
+  "paths": [
+    "evidence/ui/M04-before-native.jpg",
+    "evidence/ui/M04-before-native.txt",
+    "evidence/ui/M05-native-result.jpg",
+    "evidence/ui/M05-native-result.txt",
+    "evidence/api/M-preroute.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-03",
+  "depth": "部分实测",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/N01-02.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:31:58.445Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:31:58 +08",
+  "channel": "共存实测，Web 与 API 分列",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "桌面原生输入有未发送草稿和小型测试附件。 尝试切换连续输入。处理完草稿和附件后再切换，填入新草稿，往返切换，分别发送带不同标记的文本。"
+}

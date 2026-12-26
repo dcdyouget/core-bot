@@ -1,0 +1,82 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:24:14.412Z",
+  "tag": "nocall",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:24:03.816Z",
+    "mode": "observe",
+    "ok": true,
+    "state": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:24:03.837Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 12,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 34428,
+      "at": 1798295042908,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "M": 4,
+          "A-in": 8
+        },
+        "files": {},
+        "at": 1798294836134
+      }
+    },
+    "finger": "44ead586be64d8d93a4d8ec74a63c79d0a649ca9016c2a507bf9d6034f7aa800",
+    "end": "2026-12-26T14:24:03.838Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:24:16.367Z"
+}

@@ -1,0 +1,98 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:11:14.791Z",
+  "tag": "dropWM",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_J_3ogSqrrCTB",
+    "at": "2026-12-26T15:11:04.085Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv_J_3ogSqrrCTB",
+      "at": "2026-12-26T15:11:06.725Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "38b6ba24-81d4-4272-a3ea-5f4dd6ccf962",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_03f691160092d973",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_b58432ba3828fc3a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e47f195a078e3489",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_186e4281c79cb549",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 42,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 44592,
+      "at": 1798297866015,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "M": 4,
+          "A-in": 5
+        },
+        "files": {
+          "A": {
+            "poll": 30,
+            "added": 355,
+            "identical": 9922,
+            "conflict": 0,
+            "first": 1798297826954,
+            "last": 1798297862634
+          },
+          "M": {
+            "poll": 30,
+            "added": 423,
+            "identical": 11911,
+            "conflict": 0,
+            "first": 1798297827614,
+            "last": 1798297863335
+          }
+        },
+        "at": 1798297124552
+      }
+    },
+    "end": "2026-12-26T15:11:06.727Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:11:19.618Z"
+}

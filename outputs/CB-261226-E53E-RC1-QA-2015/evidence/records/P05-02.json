@@ -1,0 +1,40 @@
+{
+  "rid": "P05-02",
+  "code": "P05",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M→A",
+  "title": "长终答不挤掉原生回复",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "原生轮正处理较长测试任务。另有已确认受限模式、空闲名额和不同目录。",
+  "action": "并行发长回复样例。先保存执行端最终原文，再在聊天和另一端打开、复制比较，等待原生轮结束。另在主轮暂停时复测 S07 的本地检索。",
+  "expected": "以执行端已生成的完整正文为准，首尾、长度和内容一致，无 900 字截断。原生轮也独立交付一次。检索不唤醒暂停轮。",
+  "required": "两份正文长度和摘要、首尾标记、两轮终态",
+  "basis": "V3-08",
+  "module": "并发调度与目录锁",
+  "fact": "没有可核实的长终答和同轮原生回复。未执行「长终答不挤掉原生回复」完整步骤。",
+  "paths": [
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/M-verify.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "前置阻塞",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/P05-02.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "原生轮正处理较长测试任务。另有已确认受限模式、空闲名额和不同目录。 并行发长回复样例。先保存执行端最终原文，再在聊天和另一端打开、复制比较，等待原生轮结束。另在主轮暂停时复测 S07 的本地检索。"
+}

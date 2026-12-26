@@ -1,0 +1,349 @@
+TAP version 13
+# H06 {"round":1,"saved":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"current":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","7944aae3bc9c3321eaa1474bdf31f87c2baf0cb0e40d0649214836f0aacad4d7"],"count":3,"idMap":[["仅在副本的消息","20938032-9735-4795-923a-88bd82234a57_20261226T000000.000Z+0001_000002",null,null],["旧问题","20938032-9735-4795-923a-88bd82234a57_20261226T000000.000Z+0002_000003",null,null],["编辑后的唯一答案","20938032-9735-4795-923a-88bd82234a57_20261226T000000.000Z+0003_000004","work","20938032-9735-4795-923a-88bd82234a57_20261226T000000.000Z+0002_000003"]],"jobs":0,"unread":1}
+# Subtest: H06 | migration stopped after a single record, two reopens and independent downgrade
+not ok 1 - H06 | migration stopped after a single record, two reopens and independent downgrade
+  ---
+  duration_ms: 32.837083
+  type: 'test'
+  location: '<isolated>/qa/disk01.mjs:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'work'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'work'
+  operator: 'strictEqual'
+  stack: |-
+    check (file://<isolated>/qa/disk01.mjs:59:76)
+    async TestContext.<anonymous> (file://<isolated>/qa/disk01.mjs:62:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# H07 {"loss":"rename","before":"0c41a9404c00805caf777f91542ddfe70e8409f4139b8b79cb4771764db1778b","old":["3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.805Z+0000_000001","3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.808Z+0000_000002"],"readOnly":true,"prior":["3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.805Z+0000_000001","3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.808Z+0000_000002"],"after":["3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.805Z+0000_000001","3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.808Z+0000_000002"],"jobs":0,"error":"本机身份或消息记录需要核对，已暂停编号","restored":["3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.805Z+0000_000001","3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.808Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | rename
+not ok 2 - H07 | rename
+  ---
+  duration_ms: 17.478291
+  type: 'test'
+  location: '<isolated>/qa/disk01.mjs:70:59'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        {
+          changeSeq: 1,
+          createdAt: '2026-12-26T10:56:11.805Z',
+          id: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.805Z+0000_000001',
+    ...
+          role: 'bot',
+    -     taskId: undefined,
+          text: '旧一'
+        },
+        {
+          changeSeq: 1,
+          createdAt: '2026-12-26T10:56:11.808Z',
+    ...
+          role: 'bot',
+    -     taskId: undefined,
+          text: '旧二'
+        }
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      role: 'bot'
+      id: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.805Z+0000_000001'
+      text: '旧一'
+      createdAt: '2026-12-26T10:56:11.805Z'
+      identity:
+        deviceId: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c'
+        timeId: '20261226T105611.805Z+0000'
+        deviceSeq: 1
+      messageId: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.805Z+0000_000001'
+      changeSeq: 1
+    1:
+      role: 'bot'
+      id: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.808Z+0000_000002'
+      text: '旧二'
+      createdAt: '2026-12-26T10:56:11.808Z'
+      identity:
+        deviceId: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c'
+        timeId: '20261226T105611.808Z+0000'
+        deviceSeq: 2
+      messageId: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.808Z+0000_000002'
+      changeSeq: 1
+  actual:
+    0:
+      role: 'bot'
+      id: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.805Z+0000_000001'
+      text: '旧一'
+      createdAt: '2026-12-26T10:56:11.805Z'
+      identity:
+        deviceId: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c'
+        timeId: '20261226T105611.805Z+0000'
+        deviceSeq: 1
+      messageId: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.805Z+0000_000001'
+      changeSeq: 1
+    1:
+      role: 'bot'
+      id: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.808Z+0000_000002'
+      text: '旧二'
+      createdAt: '2026-12-26T10:56:11.808Z'
+      identity:
+        deviceId: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c'
+        timeId: '20261226T105611.808Z+0000'
+        deviceSeq: 2
+      messageId: '3dcdf06e-7f4c-40b6-a5cd-e3beb9eb4f8c_20261226T105611.808Z+0000_000002'
+      changeSeq: 1
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/disk01.mjs:87:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# H07 {"loss":"header-only","before":"1dbb5a770b55ab0c1f6f9dc6b2135ba9b7a72e65001322964059eee000a6c964","old":["526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.821Z+0000_000001","526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.825Z+0000_000002"],"readOnly":true,"prior":["526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.821Z+0000_000001","526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.825Z+0000_000002"],"after":["526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.821Z+0000_000001","526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.825Z+0000_000002"],"jobs":0,"error":"本机身份或消息记录需要核对，已暂停编号","restored":["526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.821Z+0000_000001","526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.825Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | header-only
+not ok 3 - H07 | header-only
+  ---
+  duration_ms: 15.319
+  type: 'test'
+  location: '<isolated>/qa/disk01.mjs:70:59'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        {
+          changeSeq: 1,
+          createdAt: '2026-12-26T10:56:11.821Z',
+          id: '526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.821Z+0000_000001',
+    ...
+          role: 'bot',
+    -     taskId: undefined,
+          text: '旧一'
+        },
+        {
+          changeSeq: 1,
+          createdAt: '2026-12-26T10:56:11.825Z',
+    ...
+          role: 'bot',
+    -     taskId: undefined,
+          text: '旧二'
+        }
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      role: 'bot'
+      id: '526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.821Z+0000_000001'
+      text: '旧一'
+      createdAt: '2026-12-26T10:56:11.821Z'
+      identity:
+        deviceId: '526e98fc-117c-4275-a68c-f2ce9cb0d94a'
+        timeId: '20261226T105611.821Z+0000'
+        deviceSeq: 1
+      messageId: '526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.821Z+0000_000001'
+      changeSeq: 1
+    1:
+      role: 'bot'
+      id: '526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.825Z+0000_000002'
+      text: '旧二'
+      createdAt: '2026-12-26T10:56:11.825Z'
+      identity:
+        deviceId: '526e98fc-117c-4275-a68c-f2ce9cb0d94a'
+        timeId: '20261226T105611.825Z+0000'
+        deviceSeq: 2
+      messageId: '526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.825Z+0000_000002'
+      changeSeq: 1
+  actual:
+    0:
+      role: 'bot'
+      id: '526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.821Z+0000_000001'
+      text: '旧一'
+      createdAt: '2026-12-26T10:56:11.821Z'
+      identity:
+        deviceId: '526e98fc-117c-4275-a68c-f2ce9cb0d94a'
+        timeId: '20261226T105611.821Z+0000'
+        deviceSeq: 1
+      messageId: '526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.821Z+0000_000001'
+      changeSeq: 1
+    1:
+      role: 'bot'
+      id: '526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.825Z+0000_000002'
+      text: '旧二'
+      createdAt: '2026-12-26T10:56:11.825Z'
+      identity:
+        deviceId: '526e98fc-117c-4275-a68c-f2ce9cb0d94a'
+        timeId: '20261226T105611.825Z+0000'
+        deviceSeq: 2
+      messageId: '526e98fc-117c-4275-a68c-f2ce9cb0d94a_20261226T105611.825Z+0000_000002'
+      changeSeq: 1
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/disk01.mjs:87:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# H07 {"loss":"missing-file","before":"652adcfe545488be4a33875b80cd84a5e08ecc43d7e04e62ddfd6fbcc0ad4381","old":["77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.836Z+0000_000001","77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.839Z+0000_000002"],"readOnly":false,"prior":["38d9f310-8967-4561-88d6-1e2b95dbbe67_20261226T105611.836Z+0000_000001","38d9f310-8967-4561-88d6-1e2b95dbbe67_20261226T105611.839Z+0000_000002"],"after":["38d9f310-8967-4561-88d6-1e2b95dbbe67_20261226T105611.836Z+0000_000001","38d9f310-8967-4561-88d6-1e2b95dbbe67_20261226T105611.839Z+0000_000002","38d9f310-8967-4561-88d6-1e2b95dbbe67_20261226T105611.839Z+0001_000003"],"jobs":1,"restored":["77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.836Z+0000_000001","77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.839Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | missing-file
+not ok 4 - H07 | missing-file
+  ---
+  duration_ms: 26.27075
+  type: 'test'
+  location: '<isolated>/qa/disk01.mjs:70:59'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        {
+          changeSeq: 1,
+          createdAt: '2026-12-26T10:56:11.836Z',
+          id: '77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.836Z+0000_000001',
+    ...
+          role: 'bot',
+    -     taskId: undefined,
+          text: '旧一'
+        },
+        {
+          changeSeq: 1,
+          createdAt: '2026-12-26T10:56:11.839Z',
+    ...
+          role: 'bot',
+    -     taskId: undefined,
+          text: '旧二'
+        }
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      role: 'bot'
+      id: '77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.836Z+0000_000001'
+      text: '旧一'
+      createdAt: '2026-12-26T10:56:11.836Z'
+      identity:
+        deviceId: '77bd807a-2640-4873-af00-b54fb4fd83e2'
+        timeId: '20261226T105611.836Z+0000'
+        deviceSeq: 1
+      messageId: '77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.836Z+0000_000001'
+      changeSeq: 1
+    1:
+      role: 'bot'
+      id: '77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.839Z+0000_000002'
+      text: '旧二'
+      createdAt: '2026-12-26T10:56:11.839Z'
+      identity:
+        deviceId: '77bd807a-2640-4873-af00-b54fb4fd83e2'
+        timeId: '20261226T105611.839Z+0000'
+        deviceSeq: 2
+      messageId: '77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.839Z+0000_000002'
+      changeSeq: 1
+  actual:
+    0:
+      role: 'bot'
+      id: '77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.836Z+0000_000001'
+      text: '旧一'
+      createdAt: '2026-12-26T10:56:11.836Z'
+      identity:
+        deviceId: '77bd807a-2640-4873-af00-b54fb4fd83e2'
+        timeId: '20261226T105611.836Z+0000'
+        deviceSeq: 1
+      messageId: '77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.836Z+0000_000001'
+      changeSeq: 1
+    1:
+      role: 'bot'
+      id: '77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.839Z+0000_000002'
+      text: '旧二'
+      createdAt: '2026-12-26T10:56:11.839Z'
+      identity:
+        deviceId: '77bd807a-2640-4873-af00-b54fb4fd83e2'
+        timeId: '20261226T105611.839Z+0000'
+        deviceSeq: 2
+      messageId: '77bd807a-2640-4873-af00-b54fb4fd83e2_20261226T105611.839Z+0000_000002'
+      changeSeq: 1
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/disk01.mjs:87:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# M04 {"reject":"仅能合并同范围的多条不同记忆","ids":["mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b","mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b"]}
+# M04 {"reject":"记忆已变更，请重新查看后再修改","ids":["mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b","mem_609159f57bbc2dfd6c0a0f6bfc1a204f33bcea057a057ce9fdea355ac5793b81"]}
+# M04 {"reject":"仅能合并同范围的多条不同记忆","ids":["mem_0988100ba8866b7e1b68c2533110dba8ba069438f469049f95845c12d6024c51","mem_dd0e3537714633c4eec58b6af13842592d8f285bf4ea6633efbb222f1fd217bf"]}
+# M04 {"before":[["mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b","test:1ca3000e-5f69-4cbb-8f08-cc6342a385d6"],["mem_609159f57bbc2dfd6c0a0f6bfc1a204f33bcea057a057ce9fdea355ac5793b81","test:988dd4c2-1543-46ac-90b1-8c6e049a85ec"],["mem_0988100ba8866b7e1b68c2533110dba8ba069438f469049f95845c12d6024c51","test:227fb8db-90db-4ec7-93a7-182a69efa45b"]],"kept":["mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b","test:8f9feb1c-f88e-431b-a896-95fe3f5fcd44"],"removed":[{"id":"mem_0988100ba8866b7e1b68c2533110dba8ba069438f469049f95845c12d6024c51","revision":"test:2c8fdc76-30d4-4835-9afb-0a68541c9711","originServerId":"test","updatedAt":"2026-12-26T10:56:11.879Z","kind":"memory","removed":true},{"id":"mem_609159f57bbc2dfd6c0a0f6bfc1a204f33bcea057a057ce9fdea355ac5793b81","revision":"test:538433da-5033-48af-833d-e00688d2906f","originServerId":"test","updatedAt":"2026-12-26T10:56:11.879Z","kind":"memory","removed":true},{"id":"mem_e6f78e0aeedbd9d4debc51b31ce2603660dc42ef348adb31d1c94c134f09576b","revision":"test:cee411be-6408-4d62-a0a9-8465ed5acfaf","originServerId":"test","updatedAt":"2026-12-26T10:56:11.883Z","kind":"memory","removed":true}],"final":["mem_dd0e3537714633c4eec58b6af13842592d8f285bf4ea6633efbb222f1fd217bf"]}
+# Subtest: M04 | disk copy with scope, revision, duplicate and old-page restore
+ok 5 - M04 | disk copy with scope, revision, duplicate and old-page restore
+  ---
+  duration_ms: 31.172917
+  type: 'test'
+  ...
+# M07 {"mode":"count","old":"91d034a9127a2b5452b7dd7e2a43acd9f47970ea409a75e0c7154078583ca91f","bytes":185,"series":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2],"version":2,"stable":"mem_18d832f717a11bf08dc0425002a2e9878d83c4288245ad2dd2af8041d0f4cad8"}
+# M07 {"mode":"count","valid":"68f6254fd3cf024141dc8c25383d538969c014ad29f7c5bfb9824bc635b6f902","reopened":"8e295df48d01d83997c916d91dda8386e02aefa24cbab4828b8d7d827c1d43c3","damaged":"refused","restore":"match"}
+# Subtest: M07 | count, silent atomic replacement and bad checkpoint
+ok 6 - M07 | count, silent atomic replacement and bad checkpoint
+  ---
+  duration_ms: 253.072291
+  type: 'test'
+  ...
+# M07 {"mode":"bytes","old":"f6191868cdcc2446d7560eadaff303778db9262e2a2c8edc26d89f5eb780e6f4","bytes":162012,"series":[1,1,1,1,2,2],"version":2,"stable":"mem_18d832f717a11bf08dc0425002a2e9878d83c4288245ad2dd2af8041d0f4cad8"}
+# M07 {"mode":"bytes","valid":"69f2877e351c8247c6cb027a7f420acacba973183011de68b4c7002507a68c3b","reopened":"390adffd11d5e804ceb90d6e20fc7946efbae70ac41b38deb191d41eea02c0a9","damaged":"refused","restore":"match"}
+# Subtest: M07 | bytes, silent atomic replacement and bad checkpoint
+ok 7 - M07 | bytes, silent atomic replacement and bad checkpoint
+  ---
+  duration_ms: 42.967292
+  type: 'test'
+  ...
+# F03 {"write":"EISDIR"}
+# [core-bot] chat export unavailable
+# F03 {"ids":["220cc3ec-b52e-4edb-bdfd-371bc3ac879d_20261226T105612.190Z+0000_000001","220cc3ec-b52e-4edb-bdfd-371bc3ac879d_20261226T105612.194Z+0000_000002"],"len":[6,3508],"publications":2,"jobs":0}
+# Subtest: F03 | private write and failed publication, persisted result before restart
+not ok 8 - F03 | private write and failed publication, persisted result before restart
+  ---
+  duration_ms: 13.753541
+  type: 'test'
+  location: '<isolated>/qa/disk01.mjs:129:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '220cc3ec-b52e-4edb-bdfd-371bc3ac879d_20261226T105612.194Z+0000_000002'
+    - '156983ff-f2a3-4d56-bd04-ed7fdade07dd'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '156983ff-f2a3-4d56-bd04-ed7fdade07dd'
+  actual: '220cc3ec-b52e-4edb-bdfd-371bc3ac879d_20261226T105612.194Z+0000_000002'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/disk01.mjs:140:233)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 3
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 679.27125

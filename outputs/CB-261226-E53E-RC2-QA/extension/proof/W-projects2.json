@@ -1,0 +1,143 @@
+{
+  "at": "2026-12-26T13:42:43.578Z",
+  "device": "W",
+  "mode": "projects",
+  "host": "srv_F_2LjA89xLVt",
+  "workspace": "wks_4f753755e194fe7f",
+  "control": "Paseo terminal SDK 0.22.4",
+  "terminal": "44d34870-54b3-481d-8d9e-dcb321d4f2f9",
+  "result": {
+    "device": "W",
+    "mode": "projects",
+    "at": "2026-12-26T13:42:32.850Z",
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "node": "v24.14.0",
+    "exit": 0,
+    "data": {
+      "at": "2026-12-26T13:42:32.905Z",
+      "root": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz",
+      "device": "W",
+      "mode": "projects",
+      "port": 17871,
+      "platform": "win32",
+      "release": "10.0.26300",
+      "osUser": "root",
+      "osHome": "C:\\Users\\13763",
+      "node": "v24.14.0",
+      "testHome": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\test-home",
+      "paseoHome": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\test-home\\.paseo",
+      "codexHome": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\test-home\\.codex",
+      "filteredEnvironment": true,
+      "share": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\unpaired-share\\history-v3",
+      "shareEmpty": true,
+      "hasBot": false,
+      "paseoExecutable": "C:\\Users\\13763\\AppData\\Local\\Programs\\Paseo\\resources\\bin\\paseo.cmd",
+      "codexExecutable": "C:\\Users\\13763\\AppData\\Local\\Programs\\OpenAI\\Codex\\bin\\codex.exe",
+      "versions": {
+        "paseo": "0.22.4",
+        "codex": "0.179.0",
+        "codes": [
+          0,
+          0
+        ]
+      },
+      "execFlags": {
+        "--ephemeral": true,
+        "--ignore-user-config": true,
+        "--ignore-rules": true,
+        "--skip-git-repo-check": true,
+        "--sandbox": true,
+        "--no-tools": false,
+        "--disable-tools": false,
+        "--tools": false,
+        "--no-mcp": false
+      },
+      "isolatedLogin": {
+        "exit": 1,
+        "state": "not_logged_in",
+        "code": ""
+      },
+      "loginLauncher": {
+        "exit": 1,
+        "state": "not_logged_in"
+      },
+      "browserCandidates": [
+        "chrome.exe",
+        "msedge.exe"
+      ],
+      "daemon": {
+        "serverId": "srv_JPlZYKpVnbi2",
+        "pid": 21348,
+        "workerPid": 40740,
+        "startedAt": "2026-12-26T13:41:30.086Z",
+        "version": "0.22.4",
+        "listen": "127.0.0.1:17871",
+        "relayEnabled": false,
+        "reachable": "reachable",
+        "desktopManaged": false,
+        "codexProvider": true
+      },
+      "listRc": 0,
+      "registeredCount": 0,
+      "projects": [],
+      "fixtures": [
+        {
+          "project": "qa-shop",
+          "invocation": "1953564b-7241-4683-b21e-8b3f39f636ea",
+          "setup": true,
+          "hostHash": "0f4c1c59baabab1dff94c7308136dc37119e47ca48a5606a79557332520b24b1",
+          "dirHash": "f30e541a1776ee0787677c3f1c05d6df9d1b31480f114ed5ed121ea493e9e159",
+          "start": "2026-12-26T13:42:34.145Z",
+          "end": "2026-12-26T13:42:34.159Z",
+          "nonceMatched": true,
+          "sentinelUnchanged": true
+        },
+        {
+          "project": "qa-blue",
+          "invocation": "73e18360-6250-40f1-aa5d-25ecce4ddbb0",
+          "setup": true,
+          "hostHash": "67d9b684c330663d5ffab0a5cf8f14cece2ced901d061252d168b4702b7cc7e2",
+          "dirHash": "c9cc0e4ad83303a3d3b2f4d006438d80b527d7d918e173ee51eb3297fa93a17e",
+          "start": "2026-12-26T13:42:34.228Z",
+          "end": "2026-12-26T13:42:34.238Z",
+          "nonceMatched": true,
+          "sentinelUnchanged": true
+        },
+        {
+          "project": "qa-green",
+          "invocation": "ae95d29b-7f56-4165-b511-064935c6dd4d",
+          "setup": true,
+          "hostHash": "2a86f8e886b728c83fa7b3bd4d811fe9077458a0a4d244f6f45b495a13fab354",
+          "dirHash": "0dc53e068b2e3ab9fa34680e5c5d4f25d8bea55c9f2fa9f9e4e7d35bd247e81e",
+          "start": "2026-12-26T13:42:34.317Z",
+          "end": "2026-12-26T13:42:34.331Z",
+          "nonceMatched": true,
+          "sentinelUnchanged": true
+        },
+        {
+          "project": "qa-four",
+          "invocation": "72f6c38e-d117-458d-9d33-7b25670533f4",
+          "setup": true,
+          "hostHash": "3c2fc10088b6415b6b4ec4c88ba4f7e5755c89c9dbb2180cdefbcbd2bed5ca51",
+          "dirHash": "ecfd6f462807bbbe942d02e4da45ff193cf427f422df8e8cef259955ad233075",
+          "start": "2026-12-26T13:42:34.411Z",
+          "end": "2026-12-26T13:42:34.422Z",
+          "nonceMatched": true,
+          "sentinelUnchanged": true
+        }
+      ],
+      "web": {
+        "code": 200,
+        "type": "text/html; charset=utf-8",
+        "isPaseo": true,
+        "script": true,
+        "sha256": "baf3b938fcab1c6f12904e261d2f339c5faa19831790fd7ed99a233b5b6d9b62"
+      },
+      "ok": true
+    },
+    "ok": true
+  },
+  "terminalClosed": true,
+  "finished": "2026-12-26T13:42:46.676Z"
+}

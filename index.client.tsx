@@ -3,7 +3,7 @@ import type { PluginClientContext, PluginSidebarItemProps } from "@getpaseo/plug
 import { useState, useEffect, useSyncExternalStore } from "react";
 import { Text } from "react-native";
 import { useSubscription } from "@getpaseo/plugin/client";
-import { cachedSnapshot, conversationState, openIfNeeded, rememberSnapshot, visibleUnread } from "./client/state";
+import { activityCounts, cachedSnapshot, conversationState, openIfNeeded, rememberSnapshot, readAnchor, visibleUnread } from "./client/state";
 import { monitorSubscription, type MonitorSnapshot } from "./shared/contracts";
 import { SidebarRow } from "@getpaseo/plugin/client/ui";
 import {
@@ -19,7 +19,7 @@ import { CoreBotSettingsScreen } from "./client/settings-screen";
 function CoreBotSidebarItem({ currentScreen, openScreen, theme, host }: PluginSidebarItemProps) {
   const [live, setLive] = useState<{ hostId: string; snapshot: MonitorSnapshot }>();
   const snapshot = live?.hostId === host.id ? live.snapshot : cachedSnapshot(host.id);
-  useSubscription(monitorSubscription, { passive: true }, (next) => {
+  const stream = useSubscription(monitorSubscription, { passive: true }, (next) => {
     rememberSnapshot(host.id, next);
     setLive({ hostId: host.id, snapshot: next });
   });
@@ -27,17 +27,17 @@ function CoreBotSidebarItem({ currentScreen, openScreen, theme, host }: PluginSi
   const { at } = useSyncExternalStore(store.read.subscribe, store.read.get);
   const latest = snapshot?.messages.at(-1);
   useEffect(() => {
-    if (!at && latest) store.read.set({ at: latest.createdAt });
+    if (!at && latest) store.read.set({ at: readAnchor(latest) });
   }, [store, at, latest]);
-  const pending = snapshot?.decisions.filter((d) => d.status === "pending").length ?? 0;
+  const { pending, running } = activityCounts(stream.status === "live" ? snapshot : undefined);
   const unread = visibleUnread(snapshot?.messages ?? [], at);
   // A passive subscription can briefly restart during a host or plugin reload.
   // Only a confirmed local session failure needs action in the sidebar.
   const error = snapshot?.botInitError;
-  const working = snapshot?.botWorking || snapshot?.tasks.some((t) => t.status === "running");
+  const working = running ? running + ' 运行中' : '';
   const status = [
-    error ? "检查本机会话" : working ? "工作中" : "",
-    pending ? pending + " 待决策" : "",
+    error ? "检查本机会话" : working,
+    pending ? pending + " 待关注" : "",
     unread ? unread + " 未读" : "",
   ]
     .filter(Boolean)

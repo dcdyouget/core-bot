@@ -1,0 +1,29 @@
+✖ RC2.1 confirm dictation independently, retain drafts on unsupported platforms or scoped sends (48.648375ms)
+✖ RC2.1 private question reaches only one local model, no history or disk content, same key after restart (14.12525ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 321.290166
+
+✖ failing tests:
+
+test at tests/rc2-composer.test.mjs:231:1
+✖ RC2.1 confirm dictation independently, retain drafts on unsupported platforms or scoped sends (48.648375ms)
+  TypeError: Cannot read properties of undefined (reading 'props')
+      at Object.press (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-composer.test.mjs:93:7)
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-composer.test.mjs:234:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+
+test at tests/rc2-inbox.test.mjs:780:1
+✖ RC2.1 private question reaches only one local model, no history or disk content, same key after restart (14.12525ms)
+  TypeError: inbox.privateQuestion is not a function
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:787:32)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

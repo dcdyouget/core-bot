@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+case " $* " in
+  *' commit '*)
+    while [ "$1" = "-c" ]; do shift 2; done
+    [ "$1" = "-C" ] && [ "$3" = commit ] && [ "$4" = --allow-empty ] && [ "$7" = "test fixture" ] || exit 92
+    case "$2" in "$TMPDIR"/core-bot-orch-*/Repo) ;; *) exit 93;; esac
+    test -d "$2/.git/objects"
+    printf '%s\n' "$R/qa/.git/objects" > "$2/.git/objects/info/alternates"
+    /usr/bin/git -C "$2" update-ref HEAD "$(/usr/bin/git -C "$R/qa" rev-parse HEAD)"
+    echo "test fixture: reused source HEAD; no commit" >> "$R/fixture.log"
+    ;;
+  *' push '*) exit 94;;
+  *) exec /usr/bin/git "$@";;
+esac

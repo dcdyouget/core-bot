@@ -1,3 +1,5 @@
+import type { ParallelScheduler } from "./parallel-scheduler";
+import { checkedModelOptions, normalizedComposer } from "./composer-options";
 import { committee, includedRuns } from "./committee-delivery";
 import { deliverResult } from "./result-delivery";
 import { continueAgent, stopAgent, restoreAgent } from "./native-session";
@@ -9,10 +11,14 @@ import {
   pauseFor,
   runOf,
   sourceOf,
+  stopTarget, stopState, stopNotice, type StopState,
   terminal,
   upstreamFor,
 } from "./execution";
-import { matchesWorker, resolveWorkerMode, verifiedWorker } from "./worker-ownership";
+import {
+  matchesWorker, resolveWorkerMode, restrictedWorkerMode, RestrictedModeError, verifiedWorker,
+  readOnlyUnavailable, requestsReadOnly, requiresReadOnly,
+} from "./worker-ownership";
 import crypto from "node:crypto";
 import type { PluginNotifications } from "@getpaseo/plugin/server";
 import type { AgentTimelineItem, PaseoAgent, PaseoApi } from "./paseo-types";
@@ -52,6 +58,10 @@ export interface SubscriptionRecommendation {
 }
 
 export interface DispatchWorkerInput {
+  jobId?: string;
+  composer?: PendingDispatchSpec["composer"];
+  modeCeiling?: string;
+  execution?: TaskRecord["execution"];
   lifetime?: TaskRecord["lifetime"];
   reuse?: TaskRecord;
   botAgentId?: string;
@@ -95,6 +105,7 @@ export type DispatchWorkerResult =
   | {
       ok: false;
       error: string;
+      blockedTaskId?: string;
       coverage?: ReturnType<HostRegistry["getCoverage"]>;
       ambiguousCandidates?: Array<{
         serverId: string;
@@ -227,7 +238,6 @@ interface ActiveWatcher {
   serverId: string;
   workerAgentId: string;
   lastStatus: string | null;
-  notifiedTerminal: boolean;
   stop: () => void;
 }
 
@@ -241,16 +251,41 @@ function slugifyBranch(title: string): string {
   return `core-bot/${cleaned || "task"}-${suffix}`;
 }
 
-function extractLastAssistantSummary(items: AgentTimelineItem[]): string | null {
+function extractLastAssistantSummary(items: AgentTimelineItem[], full = false): string | null {
   for (let i = items.length - 1; i >= 0; i -= 1) {
     const item = items[i];
-    if (item.type === "assistant_message" && item.text.trim()) {
+    if (item.type === "assistant_message" && !("phase" in item && item.phase === "commentary") && item.text.trim()) {
       const text = item.text.trim();
-      return text.length > 900 ? `${text.slice(0, 900)}…` : text;
+      return !full && text.length > 900 ? `${text.slice(0, 900)}…` : text;
     }
   }
   return null;
 }
+
+class ReadOnlyIsolationError extends Error {
+  constructor() {
+    super(readOnlyUnavailable);
+  }
+}
+
+// Lives only across the matching agents.create call. A task snapshot, a label
+// lookup or a previous process can never supply the first Worker for a stop.
+type Launch = {
+  scope: string;
+  creatingKey: string;
+  initialScope?: string;
+  first?: string;
+  requested?: boolean;
+  consumed?: boolean;
+  sent?: boolean;
+};
+export type LocalStart = {
+  binding?: StopBinding;
+  source?: string;
+  ready?: Promise<void>;
+  notify?: () => void;
+};
+export type StopBinding = { target: string; scope: string; turn?: string; launch?: Launch };
 
 export class WorkerManager {
   private readonly localPaseo: PaseoApi;
@@ -264,7 +299,7 @@ export class WorkerManager {
   private disposed = false;
   private readonly connecting = new Set<string>();
   private retry?: ReturnType<typeof setTimeout>;
-  private settling = new Set<string>();
+  private settling = new Map<string, { priority: number; work: Promise<void> }>();
   private readonly reporting = new Set<string>();
   private readonly operating = new Set<string>();
   private readonly receiptChecks = new Map<string, { token: string; binding: string; expires: number }>();
@@ -272,10 +307,48 @@ export class WorkerManager {
   private readonly candidates = new Set<string>();
   private readonly unarchive: typeof restoreAgent;
 
+  private registration(task: TaskRecord) {
+    return crypto
+      .createHash("sha256")
+      .update(
+        JSON.stringify([
+          task.id,
+          task.jobId,
+          task.botAgentId,
+          task.originServerId,
+          task.targetServerId,
+          task.projectId,
+          task.projectPath,
+          task.sourceMessageId,
+          task.mandate,
+          task.modeCeiling,
+          task.execution?.originServerId,
+          task.execution?.originAgentId,
+          task.execution?.publisher,
+          task.execution?.fingerprint,
+          // Old claims must retain their original digest on upgrade.
+          ...(task.pendingDispatch?.composer ? [task.pendingDispatch.composer] : []),
+        ]),
+      )
+      .digest("hex");
+  }
+
+  async registered(task: TaskRecord) {
+    if (!task.jobId) return !task.execution;
+    if (this.botSession.messages.readOnly) return false;
+    if (task.id !== "task_" + task.jobId || task.controllerId || !this.canExecute(task)) return false;
+    return this.botSession.messages.hasClaim("registration-" + task.id, this.registration(task));
+  }
+
+  canPublish: (task: TaskRecord, run: string) => boolean = (t) => !t.execution;
+  canExecute: (task: TaskRecord) => boolean = (t) => !t.execution;
+  private readonly scheduler?: ParallelScheduler;
   private readonly launchingQueued = new Set<string>();
+  private readonly launches = new Map<string, Launch>();
   private readonly opening = new Map<string, ReturnType<PaseoApi["workspaces"]["create"]>>();
 
   constructor(options: {
+    scheduler?: ParallelScheduler;
     unarchive?: typeof restoreAgent;
     localPaseo: PaseoApi;
     hostRegistry: HostRegistry;
@@ -285,6 +358,7 @@ export class WorkerManager {
     notifications: PluginNotifications;
     getSettings: () => CoreBotSettingsValues;
   }) {
+    this.scheduler = options.scheduler;
     this.unarchive = options.unarchive ?? restoreAgent;
     this.localPaseo = options.localPaseo;
     this.hostRegistry = options.hostRegistry;
@@ -295,7 +369,7 @@ export class WorkerManager {
     this.getSettings = options.getSettings;
     this.hostRegistry.beforeDisconnect?.(async (serverId) => {
       for (const w of this.watchers.values()) if (w.serverId === serverId) w.stop();
-      await Promise.allSettled([...this.releases]);
+      await Promise.allSettled([...this.releases, ...Array.from(this.settling.values(), (s) => s.work)]);
     });
   }
 
@@ -321,7 +395,7 @@ export class WorkerManager {
         task.workerAgentId &&
         (task.status === "running" || task.status === "waiting_decision" || task.status === "queued")
       ) {
-        void this.startTracking(task);
+        this.trackBackground(this.startTracking(task));
       }
     }
     // Recover queued dependent tasks whose upstream dependencies settled across a reload.
@@ -332,8 +406,10 @@ export class WorkerManager {
         !task.workerAgentId &&
         (task.pendingDispatch || task.dependsOn?.length)
       ) {
-        void this.tryAdvanceQueuedTask(task.id).catch((err) =>
-          console.warn("[core-bot] recovering queued task", task.id, err),
+        this.trackBackground(
+          this.tryAdvanceQueuedTask(task.id).catch((err) =>
+            console.warn("[core-bot] recovering queued task", task.id, err),
+          ),
         );
       }
     }
@@ -454,7 +530,7 @@ export class WorkerManager {
     const upstream: TaskRecord[] = [];
     for (const depId of uniqueDeps) {
       const dep = this.eventStore.getTask?.(depId);
-      if (!dep || !this.controls(dep)) {
+      if (!dep || dep.jobId || !this.controls(dep)) {
         return { ok: false, error: `前置依赖任务 ${depId} 不存在或不属于本机 Core Bot。` };
       }
       upstream.push(dep);
@@ -470,14 +546,21 @@ export class WorkerManager {
     return { ok: true, state: pending ? "wait" : "ready", upstream };
   }
 
+  private trackBackground(work: Promise<unknown>) {
+    this.releases.add(work);
+    const remove = () => this.releases.delete(work);
+    void work.then(remove, remove);
+  }
   async dispose() {
     this.disposed = true;
+    this.launches.clear();
     clearTimeout(this.retry);
     for (const watcher of this.watchers.values()) {
       watcher.stop();
     }
     this.watchers.clear();
-    await Promise.allSettled([...this.releases]);
+    while (this.releases.size || this.settling.size)
+      await Promise.allSettled([...this.releases, ...Array.from(this.settling.values(), (s) => s.work)]);
   }
 
   private async mainAgent() {
@@ -507,10 +590,11 @@ export class WorkerManager {
     );
   }
 
-  async checkSource(task: TaskRecord) {
-    if (!this.controls(task) || !task.workerAgentId) throw new Error("无法确认来源任务归属");
+  async checkSource(task: TaskRecord, purpose: "live" | "stop_or_deny" = "live") {
+    if (!this.controls(task) || !task.workerAgentId || !(await this.registered(task)))
+      throw new Error("无法确认来源任务归属");
     const api = await this.hostRegistry.getClient(task.targetServerId);
-    return verifiedWorker(api, task, task.originServerId);
+    return verifiedWorker(api, task, task.originServerId, purpose);
   }
 
   private async profile(serverId: string, id?: string, provider?: string) {
@@ -528,14 +612,26 @@ export class WorkerManager {
   async dispatchWorker(
     input: DispatchWorkerInput,
     staging?: Map<string, TaskRecord>,
+    original?: LocalStart,
   ): Promise<DispatchWorkerResult> {
     const settings = this.getSettings();
     const self = this.hostRegistry.getSelf();
 
     const primary = this.botSession.getState();
+    if (this.botSession.messages?.readOnly) return { ok: false, error: "本机身份待核对" };
     if (!primary.agentId || primary.initError || (input.botAgentId && input.botAgentId !== primary.agentId))
       return { ok: false, error: "只能从当前 Core Bot 主会话派发任务" };
 
+    if (input.jobId) {
+      try {
+        await this.botSession.assertAction(
+          primary.agentId,
+          input.orchestrationGroupId ? "corebot_orchestrate_plan" : "corebot_dispatch_worker",
+        );
+      } catch {
+        return { ok: false, error: "宿主工具已停用或设置无法核验" };
+      }
+    }
     // Only the current Paseo registry can supply the destination. Never turn
     // a model-provided directory into a project by opening it.
     const targetHost = input.hostQuery?.trim() || input.scopeHint?.serverId;
@@ -578,8 +674,40 @@ export class WorkerManager {
     } = resolution.project;
 
     const now = new Date().toISOString();
-    const taskId = `task_${crypto.randomBytes(6).toString("hex")}`;
+    const taskId = input.jobId ? "task_" + input.jobId : `task_${crypto.randomBytes(6).toString("hex")}`;
+    const composer = normalizedComposer(input.composer);
+    if (composer && (!input.jobId || input.execution || targetServerId !== self.serverId ||
+        input.reuse || input.profileId || input.orchestrationGroupId || !input.provider ||
+        composer.includeContext !== undefined))
+      return { ok: false, error: "当前派发方式不支持自定义问答选项" };
+    const previous = input.jobId && this.eventStore.getTask(taskId);
+    if (previous) {
+      if (
+        previous.sourceMessageId !== input.sourceMessageId ||
+        previous.projectId !== projectId ||
+        previous.targetServerId !== targetServerId ||
+        JSON.stringify(previous.pendingDispatch?.composer) !== JSON.stringify(composer) ||
+        previous.mandate !== input.mandate
+      )
+        return { ok: false, error: "派发编号已被占用" };
+      return { ok: true, task: previous };
+    }
     const dependsOn = input.dependsOn?.map((id) => id.trim());
+    if (
+      input.reuse?.jobId ||
+      (input.parentTaskId && this.eventStore.getTask(input.parentTaskId)?.jobId) ||
+      dependsOn?.some((id) => {
+        const prior = staging?.get(id);
+        if (!prior?.jobId) return !!this.eventStore.getTask?.(id)?.jobId;
+        return (
+          !input.jobId ||
+          !input.orchestrationGroupId ||
+          input.orchestrationGroupId !== prior.orchestrationGroupId ||
+          prior.sourceMessageId !== input.sourceMessageId
+        );
+      })
+    )
+      return { ok: false, error: "请从原消息引用该任务进行操作" };
     if (dependsOn && (dependsOn.some((id) => !id) || new Set(dependsOn).size !== dependsOn.length))
       return { ok: false, error: "依赖不能重复或为空" };
     try {
@@ -609,11 +737,18 @@ export class WorkerManager {
         : undefined;
     const workspaceMode =
       reuse?.workspaceMode ?? input.workspaceMode ?? settings.workspaceMode ?? "directory";
+    const source =
+      input.sourceMessageId && this.botSession.messages?.local?.(primary.agentId, input.sourceMessageId);
     const isReadOnly =
+      !!input.readOnly ||
+      preset.id === "review" ||
+      preset.id === "investigate" ||
       input.orchestrationKind === "advisor" ||
       input.orchestrationKind === "committee_member" ||
-      preset.id === "review" ||
-      (input.readOnly ?? preset.id === "investigate");
+      input.taskKind === "advisor" ||
+      input.taskKind === "committee" ||
+      requestsReadOnly(input.mandate) ||
+      (!!source && source.role === "user" && requestsReadOnly(source.text));
     const initialSteps: TaskStep[] =
       input.initialSteps && input.initialSteps.length > 0
         ? input.initialSteps.map((title, idx) => ({
@@ -644,6 +779,7 @@ export class WorkerManager {
           ];
 
     const pendingSpec: PendingDispatchSpec = {
+      ...(composer && { composer }),
       hostQuery: targetServerId,
       projectId,
       projectPath,
@@ -669,6 +805,9 @@ export class WorkerManager {
       delete pendingSpec.promptOverride;
     }
     const draftTask: TaskRecord = {
+      execution: input.execution,
+      jobId: input.jobId,
+      modeCeiling: input.modeCeiling,
       id: taskId,
       runId: taskId,
       attempt: 0,
@@ -715,9 +854,24 @@ export class WorkerManager {
       staging.set(taskId, draftTask);
       return { ok: true, task: draftTask };
     }
+    if (draftTask.jobId)
+      await this.botSession.messages.claim("registration-" + taskId, this.registration(draftTask), true);
+    // A stop can be accepted even before registration is visible. Link only
+    // this fresh local dispatch, never a previous task found by ID.
+    if (
+      original &&
+      draftTask.jobId &&
+      !draftTask.execution &&
+      draftTask.sourceMessageId &&
+      draftTask.sourceMessageId === original.source &&
+      draftTask.targetServerId === self.serverId &&
+      !draftTask.workerAgentId
+    )
+      original.binding = this.captureStop(draftTask, false);
     await this.eventStore.createTask(draftTask);
+    original?.notify?.();
 
-    if (depCheck.state === "wait" || primary.pause) {
+    if (depCheck.state === "wait" || (primary.pause && !input.jobId)) {
       await this.tryAdvanceQueuedTask(taskId);
       const task = this.eventStore.getTask(taskId) ?? draftTask;
       return { ok: true, task, queuedForDependencies: task.status === "queued" };
@@ -725,27 +879,171 @@ export class WorkerManager {
 
     this.launchingQueued.add(taskId);
     try {
-      return await this.launchTaskWorker(draftTask, pendingSpec, depCheck.upstream);
+      return await this.launchTaskWorker(draftTask, pendingSpec, depCheck.upstream, original?.binding);
     } finally {
       this.launchingQueued.delete(taskId);
+      await this.finishLaunch(taskId);
     }
   }
 
+  // Cancel belongs to this launch and attempt only. In-flight SDK creates
+  // cannot be revoked by ID until the host supplies a verified worker.
+  private stopKey(task: TaskRecord) {
+    return "stop-create-" + JSON.stringify([task.id, runOf(task), task.attempt, task.sourceMessageId]);
+  }
+  private stopPending(task: TaskRecord) {
+    return !!task.jobId && this.botSession.messages.hasClaim(this.stopKey(task), this.registration(task));
+  }
+  private stopScope(task: TaskRecord) {
+    return crypto
+      .createHash("sha256")
+      .update(
+        JSON.stringify([
+          this.registration(task),
+          stopTarget({ ...task, workerAgentId: undefined }),
+          task.runId,
+          task.requestId,
+          task.launchKey,
+          task.workspaceDirectory,
+          task.workspaceMode,
+          task.ownerGroup,
+          task.provider,
+          task.pause?.id,
+          task.pause?.pending,
+        ]),
+      )
+      .digest("hex");
+  }
+
+  captureStop(task: TaskRecord, original: boolean): StopBinding {
+    const scope = this.stopScope(task);
+    const launch = this.launches.get(task.id);
+    const creating =
+      original &&
+      !task.execution &&
+      task.jobId &&
+      !task.pause &&
+      ((!task.workerAgentId && task.status === "queued" && task.workerStatus === "creating") ||
+        (task.workerAgentId && launch?.first === task.workerAgentId && task.status === "running")) &&
+      task.workspaceId &&
+      task.requestId &&
+      task.launchKey &&
+      task.projectId &&
+      task.sourceMessageId &&
+      task.sourceMessageId === sourceOf(task) &&
+      task.runId === task.id &&
+      task.attempt === 0 &&
+      launch?.scope === scope;
+    return { target: stopTarget(task), scope, turn: task.turnId, launch: creating ? launch : undefined };
+  }
+
+  // Keep strict equality for already-bound Workers. A creating stop can only
+  // advance to the unique ID returned by the original in-process SDK call.
+  stopBindingKey(binding: StopBinding, task: TaskRecord) {
+    if (
+      this.disposed ||
+      !this.controls(task) ||
+      task.workerArchivedAt ||
+      (binding.turn && binding.turn !== task.turnId)
+    )
+      return;
+    const key = stopTarget(task);
+    const scope = this.stopScope(task);
+    if (binding.target === key && binding.scope === scope) return key;
+    const launch = binding.launch;
+    if (
+      !launch ||
+      launch.consumed ||
+      launch.scope !== scope ||
+      task.pause ||
+      task.status === "paused_model" ||
+      (binding.scope !== launch.scope && binding.scope !== launch.initialScope) ||
+      launch.creatingKey !== stopTarget({ ...task, workerAgentId: undefined })
+    )
+      return;
+    if (task.workerAgentId ? launch.first !== task.workerAgentId : task.workerStatus !== "creating") return;
+    return key;
+  }
+
+  private async finishLaunch(id: string) {
+    const launch = this.launches.get(id);
+    this.launches.delete(id);
+    if (launch) await this.checkCreatedStop(id, launch);
+  }
+
+  private async checkCreatedStop(id: string, launch: Launch) {
+    const task = this.eventStore.getTask(id);
+    if (
+      this.disposed ||
+      !launch.requested ||
+      launch.consumed ||
+      launch.sent ||
+      !task?.jobId ||
+      !task.workerAgentId ||
+      task.workerAgentId !== launch.first ||
+      this.stopScope(task) !== launch.scope ||
+      task.pause ||
+      terminal(task.status)
+    )
+      return;
+    // The create-finally path and completion of the durable claim can race.
+    // Once handed off, a lost SDK reply must not cause maintenance to retry.
+    launch.consumed = true;
+    const result = await this.followupWorker({
+      taskId: id,
+      action: "cancel",
+      expectedStop: stopTarget(task),
+      localStop: { ...this.captureStop(task, false), launch },
+    }).catch(() => undefined);
+    return result?.stop;
+  }
+  waitReason(id: string) {
+    return this.scheduler?.waitReason(id);
+  }
   private async launchTaskWorker(
     task: TaskRecord,
     spec: PendingDispatchSpec,
+    upstream: TaskRecord[],
+    initial?: StopBinding,
+  ): Promise<DispatchWorkerResult> {
+    if (this.botSession.messages?.readOnly || !(await this.registered(task)))
+      return { ok: false, error: "本机身份或授权待核对，已暂停派发" };
+    if (!this.scheduler) return this.createWorker(task, spec, upstream, initial);
+    try {
+      if (!(await this.scheduler.reserve(task))) return { ok: true, task };
+    } catch {
+      return { ok: false, error: "暂时无法核对项目，请检查目标是否可用" };
+    }
+    try {
+      return await this.createWorker(task, spec, upstream, initial);
+    } finally {
+      this.scheduler.finishStarting(task.id);
+    }
+  }
+
+  private async createWorker(
+    task: TaskRecord,
+    spec: PendingDispatchSpec,
     upstreamTasks: TaskRecord[],
+    initial?: StopBinding,
   ): Promise<DispatchWorkerResult> {
     const settings = this.getSettings();
     const self = this.hostRegistry.getSelf();
     const primary = this.botSession.getState();
     const botAgentId = task.botAgentId;
-    if (!botAgentId || !this.controls(task) || primary.initError || primary.pause || this.disposed) {
+    if (
+      !botAgentId ||
+      !this.controls(task) ||
+      primary.initError ||
+      (primary.pause && !task.jobId) ||
+      this.disposed
+    ) {
       return { ok: false, error: "主会话不可用或已变化，任务保持等待" };
     }
     let providerSpec = spec.provider || task.provider || "";
     let creating = false;
     let allocatedAgentId: string | undefined;
+    let inconsistentAllocation = false;
     let rejectedBeforeAllocation = false;
     let uncertainOrAllocated = false;
     let lastRevision = -1;
@@ -807,7 +1105,7 @@ export class WorkerManager {
       const profile = selected.profile;
       if (!catalog.some((p) => p.id === providerSpec || p.provider === providerSpec))
         throw new Error("模型不可用 " + providerSpec + "，请选择目标主机上的可用模型");
-      const modeId = await resolveWorkerMode(targetApi, providerSpec, task.projectPath, main);
+      const modeId = await this.workerMode(task, targetApi, providerSpec, main);
       const inherited =
         !task.workspaceId && task.workspaceMode === "directory" && preset.id === "review"
           ? upstreamTasks.filter(
@@ -833,21 +1131,51 @@ export class WorkerManager {
       if (workspaceHandle.projectId !== task.projectId) {
         throw new Error("工作区所属项目发生变化，已停止派发。请刷新后重新选择项目。");
       }
+      if (this.scheduler && task.targetServerId === this.hostRegistry.getSelf().serverId) {
+        if (!workspaceHandle.directory) throw Error("无法核实工作目录");
+        if (!(await this.scheduler.bind(task.id, workspaceHandle.directory))) {
+          await this.eventStore.updateTask(task.id, { workspaceId: workspaceHandle.id }, task);
+          return { ok: true, task };
+        }
+      }
       const requestId = task.requestId || "start-" + task.id;
       const launchKey = task.launchKey || "worker-" + task.id;
-      const bound = await this.eventStore.updateTask(
-        task.id,
-        {
-          workspaceId: workspaceHandle.id,
-          provider: providerSpec,
-          launchKey,
-          requestId,
-          workerStatus: "creating",
-          workspaceMode: inherited.length === 1 ? "worktree" : task.workspaceMode,
-        },
-        task,
-      );
-      if (!bound || this.disposed || !this.controls(task) || this.botSession.getState().pause)
+      const activation = {
+        workspaceId: workspaceHandle.id,
+        workspaceDirectory: workspaceHandle.directory ?? undefined,
+        provider: providerSpec,
+        launchKey,
+        requestId,
+        workerStatus: "creating",
+        workspaceMode: inherited.length === 1 ? "worktree" : task.workspaceMode,
+      } as const;
+      // A reader can see the committed creating row before updateTask resolves.
+      // Publish its expected binding first. Only the matching SDK call can fill first.
+      const planned = { ...task, ...activation };
+      const launch: Launch = { scope: this.stopScope(planned), creatingKey: stopTarget(planned) };
+      if (task.jobId) this.launches.set(task.id, launch);
+      if (
+        initial &&
+        initial.scope === this.stopScope(task) &&
+        task.runId === task.id &&
+        task.attempt === 0 &&
+        !task.pause &&
+        !task.workerAgentId &&
+        workspaceHandle.id &&
+        sourceOf(task) === task.sourceMessageId
+      ) {
+        launch.initialScope = initial.scope;
+        initial.launch = launch;
+      }
+      const bound = await this.eventStore.updateTask(task.id, activation, task);
+      if (
+        !bound ||
+        (task.jobId &&
+          (this.stopScope(bound) !== launch.scope || stopTarget(bound) !== launch.creatingKey)) ||
+        this.disposed ||
+        !this.controls(task) ||
+        (this.botSession.getState().pause && !task.jobId)
+      )
         return { ok: false, error: "任务或主会话已变更" };
       const systemPromptParts = [
         preset.systemPrompt,
@@ -888,10 +1216,39 @@ export class WorkerManager {
           ].join("\n");
 
       const titlePrefix = spec.titlePrefix ?? "[Core Bot]";
-      const agentTitle = task.title.startsWith("[") ? task.title : `${titlePrefix} ${task.title}`;
+      const agentTitle = task.jobId
+        ? task.title
+        : task.title.startsWith("[")
+          ? task.title
+          : `${titlePrefix} ${task.title}`;
 
-      if ((await this.mainAgent()).currentModeId !== main.currentModeId)
+      const composer = normalizedComposer(spec.composer);
+      let serviceTier: "priority" | "fast" | "default" | undefined;
+      if (composer) {
+        if (!task.jobId || task.execution || task.targetServerId !== self.serverId ||
+            profile || providerSpec !== spec.provider || composer.includeContext !== undefined)
+          throw Error("当前项目执行方式不支持自定义选项");
+        const checked = await checkedModelOptions(targetApi, providerSpec, composer,
+          workspaceHandle.directory ?? task.projectPath, modeId);
+        if (checked.problem) throw Error(checked.problem);
+        serviceTier = checked.serviceTier;
+      }
+      const confirmed = await this.mainAgent();
+      if (
+        confirmed.currentModeId !== main.currentModeId ||
+        (task.jobId && confirmed.provider !== main.provider)
+      )
         throw new Error("主会话权限模式已变化，请刷新");
+      if (
+        (task.jobId || requiresReadOnly(task)) &&
+        (await this.workerMode(task, targetApi, providerSpec, confirmed)) !== modeId
+      )
+        throw new Error("执行权限已变化，请刷新");
+      if (!(await this.registered(task))) throw Error("执行授权已变更");
+      if (await this.stopPending(bound)) {
+        await this.handleWorkerCanceled(bound.id);
+        return { ok: false, error: "已停止任务" };
+      }
       creating = true;
       const agentHandle = await workspaceHandle.agents.create({
         idempotencyKey: launchKey,
@@ -906,9 +1263,14 @@ export class WorkerManager {
             snapshot.revision < 0
           ) {
             uncertainOrAllocated = true;
+            inconsistentAllocation = true;
             return;
           }
-          allocatedAgentId ??= snapshot.agentId || snapshot.agent?.id;
+          for (const seen of [snapshot.agentId, snapshot.agent?.id]) {
+            if (!seen) continue;
+            if (allocatedAgentId && allocatedAgentId !== seen) inconsistentAllocation = true;
+            allocatedAgentId ??= seen;
+          }
           if (
             snapshot.outcomeUnknown ||
             snapshot.agentId !== null ||
@@ -928,6 +1290,8 @@ export class WorkerManager {
           provider: providerSpec,
           systemPrompt: systemPromptParts.join("\n\n"),
           ...(modeId ? { modeId } : {}),
+          ...(composer?.thinkingOptionId && { thinkingOptionId: composer.thinkingOptionId }),
+          ...(serviceTier && { options: { service_tier: serviceTier } }),
           ...(profile && typeof profile.thinkingOptionId === "string"
             ? { thinkingOptionId: profile.thinkingOptionId }
             : {}),
@@ -961,6 +1325,8 @@ export class WorkerManager {
         },
       });
 
+      if (!inconsistentAllocation && (!allocatedAgentId || allocatedAgentId === agentHandle.id))
+        launch.first = agentHandle.id;
       allocatedAgentId = agentHandle.id;
       uncertainOrAllocated = true;
       const now = new Date().toISOString();
@@ -989,7 +1355,8 @@ export class WorkerManager {
       if (!updatedTask || updatedTask.workerAgentId !== agentHandle.id)
         return { ok: false, error: "任务状态已变更，等待核对创建结果" };
 
-      void this.startTracking(updatedTask);
+      // Continue observing even when a pending cancel loses its receipt.
+      this.trackBackground(this.startTracking(updatedTask));
       return {
         ok: true,
         task: updatedTask,
@@ -998,7 +1365,24 @@ export class WorkerManager {
       };
     } catch (err) {
       const msg = errorText(err);
-      const kind = classifyFailure(msg);
+      if (err instanceof ReadOnlyIsolationError && !creating) {
+        const blocked = await this.eventStore.updateTask(
+          task.id,
+          {
+            status: "blocked",
+            workerStatus: "waiting",
+            lastError: msg,
+            pause: pauseFor(msg, providerSpec, "permission"),
+          },
+          task,
+          (live) => !live.workerAgentId && this.controls(live),
+        );
+        return { ok: false, error: msg, blockedTaskId: blocked?.id };
+      }
+      // A definite pre-allocation refusal has no live session to resume.
+      // Preserve the pause path for an uncertain creation or a live worker.
+      const refused = err instanceof RestrictedModeError && task.jobId && !creating && !task.workerAgentId;
+      const kind = refused ? "business" : classifyFailure(msg);
       if (kind !== "business" || creating) {
         const pause = pauseFor(msg, providerSpec, kind === "permission" ? "permission" : "launch");
         const unconfirmed = creating && (!rejectedBeforeAllocation || uncertainOrAllocated);
@@ -1027,18 +1411,22 @@ export class WorkerManager {
     }
   }
 
-  private async tryAdvanceQueuedTask(taskId: string): Promise<{
+  private async tryAdvanceQueuedTask(
+    taskId: string,
+    resuming = false,
+  ): Promise<{
     launched?: TaskRecord;
     failed?: { taskId: string; title: string; reason: string };
   }> {
-    if (this.launchingQueued.has(taskId) || this.disposed) return {};
+    if (this.launchingQueued.has(taskId) || (!resuming && this.operating.has(taskId)) || this.disposed)
+      return {};
     const task = this.eventStore.getTask?.(taskId);
     if (
       !task ||
       task.status !== "queued" ||
       task.workerAgentId ||
       !this.controls(task) ||
-      this.botSession.getState().pause ||
+      (this.botSession.getState().pause && !task.jobId) ||
       (!task.pendingDispatch && !task.dependsOn?.length)
     ) {
       return {};
@@ -1049,6 +1437,20 @@ export class WorkerManager {
       const current = this.eventStore.getTask?.(depId);
       const dep = current && upstreamFor(task, current);
       if (!dep || !this.controls(dep)) return {};
+      if (dep.jobId || task.jobId) {
+        if (
+          !dep.jobId ||
+          !task.jobId ||
+          !task.orchestrationGroupId ||
+          task.orchestrationGroupId !== dep.orchestrationGroupId ||
+          task.sourceMessageId !== dep.sourceMessageId ||
+          task.projectId !== dep.projectId ||
+          task.targetServerId !== dep.targetServerId ||
+          !(await this.registered(task)) ||
+          !(await this.registered(dep))
+        )
+          return {};
+      }
       upstream.push(dep);
     }
 
@@ -1078,7 +1480,7 @@ export class WorkerManager {
         const existing = await this.findCreated(fresh);
         if (existing) {
           if (existing.status !== "running") return {};
-          void this.startTracking(existing);
+          this.trackBackground(this.startTracking(existing));
           return { launched: existing };
         }
         await this.eventStore.updateTask(
@@ -1108,6 +1510,7 @@ export class WorkerManager {
       return { failed: { taskId: fresh.id, title: fresh.title, reason: launched.error } };
     } finally {
       this.launchingQueued.delete(taskId);
+      await this.finishLaunch(taskId);
     }
   }
 
@@ -1138,6 +1541,11 @@ export class WorkerManager {
       }
     }
 
+    if (this.scheduler) {
+      for (const task of this.eventStore.getProjection().tasks)
+        if (task.status === "queued" && !task.dependsOn?.length && task.id !== taskId)
+          this.trackBackground(this.tryAdvanceQueuedTask(task.id));
+    }
     const finished = this.eventStore.getTask?.(taskId);
     const committeeStatus =
       finished?.orchestrationKind === "committee_member"
@@ -1147,7 +1555,11 @@ export class WorkerManager {
     return { launched, failedDependents, committeeStatus };
   }
 
-  async orchestratePlan(input: OrchestratePlanInput): Promise<
+  async orchestratePlan(
+    input: OrchestratePlanInput,
+    independentMode?: "auto" | "auto-review",
+    progress?: (stage: "目标核验" | "步骤校验" | "登记" | "启动") => void,
+  ): Promise<
     | {
         ok: true;
         groupId: string;
@@ -1239,7 +1651,9 @@ export class WorkerManager {
     }
 
     // 2. Refresh targets once and pre-validate every node's target before launching anything
-    await this.hostRegistry.refreshTargets();
+    progress?.("目标核验");
+    if (independentMode) await this.hostRegistry.refreshLocalProjects();
+    else await this.hostRegistry.refreshTargets();
     for (const item of ordered) {
       const resolution = this.hostRegistry.resolveTarget({
         hostQuery: item.hostQuery,
@@ -1256,6 +1670,7 @@ export class WorkerManager {
       }
     }
 
+    progress?.("步骤校验");
     const groupId = `wf_${crypto.randomBytes(5).toString("hex")}`;
     const keyToTaskId = new Map<string, string>();
     const staged = new Map<string, TaskRecord>();
@@ -1263,6 +1678,7 @@ export class WorkerManager {
       const result = await this.dispatchWorker(
         {
           ...item,
+          ...(independentMode && { jobId: crypto.randomUUID(), modeCeiling: independentMode }),
           botAgentId: primary.agentId,
           scopeHint: input.scopeHint,
           sourceMessageId: input.sourceMessageId,
@@ -1274,12 +1690,26 @@ export class WorkerManager {
       if (!result.ok) return { ok: false, error: item.key + " " + result.error };
       keyToTaskId.set(item.key, result.task.id);
     }
+    if (independentMode)
+      for (const task of staged.values()) {
+        if (
+          task.targetServerId !== this.hostRegistry.getSelf().serverId ||
+          task.projectId !== input.scopeHint?.projectId ||
+          task.projectPath !== input.scopeHint?.projectPath ||
+          !task.jobId
+        )
+          return { ok: false, error: "计划目标已变化" };
+        await this.botSession.messages.claim("registration-" + task.id, this.registration(task), true);
+      }
+    progress?.("登记");
     await this.eventStore.createPlan([...staged.values()]);
+    progress?.("启动");
     await Promise.all(
       [...staged.values()].filter((t) => !t.dependsOn?.length).map((t) => this.tryAdvanceQueuedTask(t.id)),
     );
     const taskList = ordered.map(({ key }) => {
-      const t = this.eventStore.getTask(keyToTaskId.get(key)!)!;
+      const t = this.eventStore.getTask(keyToTaskId.get(key)!);
+      if (!t || t.orchestrationGroupId !== groupId) throw Error("未确认计划步骤");
       return {
         key,
         taskId: t.id,
@@ -1317,7 +1747,7 @@ export class WorkerManager {
   > {
     const self = this.hostRegistry.getSelf().serverId;
     const sourceTask = this.eventStore.getTask?.(input.fromTaskId);
-    if (!sourceTask || sourceTask.originServerId !== self) {
+    if (!sourceTask || sourceTask.jobId || sourceTask.originServerId !== self) {
       return { ok: false, error: `未找到可交接的本机 Core Bot 子任务 ${input.fromTaskId}` };
     }
 
@@ -1335,12 +1765,10 @@ export class WorkerManager {
     }
 
     const readOnly =
-      input.readOnly ??
-      (input.presetId === "investigate" || input.presetId === "review"
-        ? true
-        : input.presetId === "implement" || input.presetId === "bugfix"
-          ? false
-          : sourceTask.readOnly);
+      requiresReadOnly(sourceTask) ||
+      !!input.readOnly ||
+      input.presetId === "investigate" ||
+      input.presetId === "review";
 
     const promptOverride = buildHandoffPrompt({
       fromTask: sourceTask,
@@ -1668,7 +2096,7 @@ export class WorkerManager {
 
     if (input.sourceTaskId) {
       sourceTask = this.eventStore.getTask?.(input.sourceTaskId);
-      if (!sourceTask || sourceTask.originServerId !== self) {
+      if (!sourceTask || sourceTask.jobId || sourceTask.originServerId !== self) {
         return { ok: false, error: `未找到待审查的子任务 ${input.sourceTaskId}` };
       }
       try {
@@ -1895,9 +2323,17 @@ export class WorkerManager {
   }
 
   // Close stale cards locally. Never answer a permission on the user's behalf.
-  private async dismissPending(taskId: string, label: string) {
+  private async dismissPending(taskId: string, label: string, stopped?: TaskRecord) {
     for (const d of this.eventStore.getProjection().decisions) {
       if (d.taskId !== taskId || d.status !== "pending") continue;
+      if (
+        stopped?.jobId &&
+        (d.runId !== stopped.runId ||
+          d.attempt !== stopped.attempt ||
+          d.workerAgentId !== stopped.workerAgentId ||
+          d.targetServerId !== stopped.targetServerId)
+      )
+        continue;
       const updated = await this.eventStore.resolveDecision(d.id, "dismissed", {
         optionLabel: label,
         resolvedByServerId: this.hostRegistry.getSelf().serverId,
@@ -1918,7 +2354,6 @@ export class WorkerManager {
       serverId,
       workerAgentId,
       lastStatus: initial.status === "running" ? "running" : (task.workerStatus ?? "running"),
-      notifiedTerminal: false,
       stop: () => {
         if (this.watchers.get(task.id) !== watcher) return;
         this.watchers.delete(task.id);
@@ -2017,7 +2452,6 @@ export class WorkerManager {
       ) {
         await this.handleWorkerTurnSettled(currentTask.id, targetApi, workerAgentId);
       } else if (snapshot.status === "running" && currentTask.workerStatus !== "running") {
-        watcher.notifiedTerminal = false;
         await this.eventStore.updateTask(currentTask.id, {
           status:
             currentTask.status === "waiting_decision" || snapshot.pendingPermissions?.length
@@ -2054,7 +2488,14 @@ export class WorkerManager {
         }
         if (!("event" in ev)) return;
         const nowTask = this.eventStore.getTask(task.id);
-        if (!nowTask || nowTask.attempt !== task.attempt || nowTask.runId !== task.runId) return;
+        if (
+          !nowTask ||
+          nowTask.attempt !== task.attempt ||
+          nowTask.runId !== task.runId ||
+          nowTask.workerAgentId !== workerAgentId ||
+          nowTask.workspaceId !== task.workspaceId
+        )
+          return;
         const turn = "turnId" in ev.event ? ev.event.turnId : undefined;
         if (
           typeof turn === "string" &&
@@ -2094,9 +2535,9 @@ export class WorkerManager {
             resolution: inner.resolution,
           });
         } else if (inner.type === "turn_completed" && !inner.nextTurnPending) {
-          void this.handleWorkerTurnSettled(task.id, targetApi, workerAgentId);
+          void this.handleWorkerTurnSettled(task.id, targetApi, workerAgentId, inner.turnId);
         } else if (inner.type === "turn_canceled" && !inner.nextTurnPending) {
-          void this.handleWorkerCanceled(task.id);
+          void this.handleWorkerCanceled(task.id, inner.turnId);
         } else if (inner.type === "turn_failed") {
           void this.handleWorkerFailed(
             task.id,
@@ -2107,8 +2548,7 @@ export class WorkerManager {
       });
       cleanups.push(() => {
         const p = timelineSub.release().catch((err) => console.warn("[core-bot] release", err));
-        this.releases.add(p);
-        void p.finally(() => this.releases.delete(p));
+        this.trackBackground(p);
       });
       await timelineSub.ready;
     } catch (err) {
@@ -2143,45 +2583,91 @@ export class WorkerManager {
     await reconcile();
   }
 
-  handleWorkerCanceled(taskId: string) {
-    return this.settleOnce(taskId, async () => {
+  // An idle snapshot is provisional. A stop or failure observed during I/O
+  // invalidates the older completion all the way to the store's write guard.
+  private settleOnce(
+    taskId: string,
+    turn: string | null | undefined,
+    priority: number,
+    settle: (valid: () => boolean) => Promise<void>,
+  ): Promise<void> {
+    const task = this.eventStore.getTask(taskId);
+    if (
+      !task ||
+      this.disposed ||
+      terminal(task.status) ||
+      (turn && (task.ignoredTurns?.includes(turn) || (task.turnId && task.turnId !== turn)))
+    )
+      return Promise.resolve();
+    const key = JSON.stringify([taskId, runOf(task), task.attempt, task.workerAgentId]);
+    const active = this.settling.get(key);
+    if (active && active.priority >= priority) return active.work;
+    const entry = { priority, work: Promise.resolve() };
+    this.settling.set(key, entry);
+    const valid = () => {
+      const current = this.eventStore.getTask(taskId);
+      return (
+        !this.disposed &&
+        this.settling.get(key) === entry &&
+        !!current &&
+        current.runId === task.runId &&
+        current.attempt === task.attempt &&
+        current.workerAgentId === task.workerAgentId &&
+        !(turn && (current.ignoredTurns?.includes(turn) || (current.turnId && current.turnId !== turn)))
+      );
+    };
+    entry.work = settle(valid).finally(() => {
+      if (this.settling.get(key) === entry) this.settling.delete(key);
+    });
+    this.trackBackground(entry.work);
+    return entry.work;
+  }
+
+  handleWorkerCanceled(taskId: string, turnId?: string | null) {
+    return this.settleOnce(taskId, turnId, 3, async (valid) => {
       const task = this.eventStore.getTask(taskId);
       if (!task || !this.controls(task) || !["running", "waiting_decision", "queued"].includes(task.status))
         return;
-      await this.eventStore.updateTask(
+      const committed = await this.eventStore.updateTask(
         taskId,
         { status: "canceled", workerStatus: "idle", lastError: "执行已停止" },
         task,
+        valid,
       );
+      if (!committed) return;
       this.watchers.get(taskId)?.stop();
-      await this.dismissPending(taskId, "子会话已停止");
+      await this.dismissPending(taskId, "子会话已停止", committed);
       await this.advanceOrchestrationAfterTask(taskId);
+      if (task.jobId) await this.deliver(committed, runOf(task));
     });
   }
 
-  // The hook, the agent stream and the timeline can observe the same turn ending.
-  private async settleOnce(taskId: string, settle: () => Promise<void>) {
-    if (this.settling.has(taskId)) return;
-    this.settling.add(taskId);
-    try {
-      await settle();
-    } finally {
-      this.settling.delete(taskId);
-    }
-  }
-
   handleWorkerFailed(taskId: string, reason: string, turnId?: string | null) {
-    // A diagnostic can arrive alongside the actual turn result. Never take the settlement lock for it.
     const kind = classifyFailure(reason);
     if (kind === "quota_query" || kind === "notification") return this.setFailed(taskId, reason, turnId);
-    return this.settleOnce(taskId, () => this.setFailed(taskId, reason, turnId));
+    return this.settleOnce(taskId, turnId, 2, (valid) =>
+      this.setFailed(taskId, reason, turnId, undefined, valid),
+    );
   }
 
-  handleWorkerTurnSettled(taskId: string, targetApi: PaseoApi, workerAgentId: string) {
-    return this.settleOnce(taskId, () => this.setCompleted(taskId, targetApi, workerAgentId));
+  handleWorkerTurnSettled(
+    taskId: string,
+    targetApi: PaseoApi,
+    workerAgentId: string,
+    turnId?: string | null,
+  ) {
+    return this.settleOnce(taskId, turnId, 1, (valid) =>
+      this.setCompleted(taskId, targetApi, workerAgentId, valid, turnId),
+    );
   }
 
-  private async setFailed(taskId: string, reason: string, turnId?: string | null, warning?: string) {
+  private async setFailed(
+    taskId: string,
+    reason: string,
+    turnId?: string | null,
+    warning?: string,
+    valid = () => true,
+  ) {
     const task = this.eventStore.getTask(taskId);
     const watcher = this.watchers.get(taskId);
     if (
@@ -2190,8 +2676,7 @@ export class WorkerManager {
       terminal(task.status) ||
       task.pause ||
       task.status === "blocked" ||
-      (turnId && (task.ignoredTurns?.includes(turnId) || (task.turnId && task.turnId !== turnId))) ||
-      watcher?.notifiedTerminal
+      (turnId && (task.ignoredTurns?.includes(turnId) || (task.turnId && task.turnId !== turnId)))
     )
       return;
     const originalKind = classifyFailure(reason);
@@ -2218,6 +2703,7 @@ export class WorkerManager {
     } else {
       warning = direct;
     }
+    if (!valid()) return;
     if (warning) reason = warning;
     const kind = warning ? classifyFailure(reason, true) : originalKind;
     if (kind === "quota_query" || kind === "notification") {
@@ -2241,12 +2727,13 @@ export class WorkerManager {
           ),
         },
         task,
+        valid,
       );
+      if (!valid()) return;
       watcher?.stop();
       await this.dismissPending(taskId, "任务已暂停");
       return;
     }
-    if (watcher) watcher.notifiedTerminal = true;
     const committed = await this.eventStore.updateTask(
       taskId,
       {
@@ -2255,18 +2742,22 @@ export class WorkerManager {
         lastError: reason,
       },
       task,
+      valid,
     );
-    if (!committed) {
-      if (watcher) watcher.notifiedTerminal = false;
-      return;
-    }
+    if (!committed) return;
     watcher?.stop();
     await this.dismissPending(taskId, "子会话执行失败");
     const advance = await this.advanceOrchestrationAfterTask(taskId);
     await this.notifyBotOfWorkerResult(committed, "failed", reason, advance);
   }
 
-  private async setCompleted(taskId: string, targetApi: PaseoApi, workerAgentId: string): Promise<void> {
+  private async setCompleted(
+    taskId: string,
+    targetApi: PaseoApi,
+    workerAgentId: string,
+    valid: () => boolean,
+    observedTurn?: string | null,
+  ): Promise<void> {
     const task = this.eventStore.getTask(taskId);
     if (
       !task ||
@@ -2286,7 +2777,6 @@ export class WorkerManager {
     });
     if (
       hasPendingDecisions ||
-      watcher?.notifiedTerminal ||
       task.status === "completed" ||
       task.status === "failed" ||
       task.status === "canceled"
@@ -2295,64 +2785,61 @@ export class WorkerManager {
     const worker = targetApi.agents.ref(workerAgentId);
     const current = worker.current();
     if (current?.nextTurnPending || current?.activeTurn || current?.pendingPermissions?.length) return;
-    if (current?.status === "error" && current.lastError) return this.setFailed(taskId, current.lastError);
+    if (current?.status === "error" && current.lastError)
+      return this.setFailed(taskId, current.lastError, observedTurn, undefined, valid);
     if (current && !matchesWorker(task, current, task.originServerId, task.targetServerId))
       return this.detachUnverified(taskId);
-    if (watcher) watcher.notifiedTerminal = true;
-
-    let summary = task.summary || "Worker 已完成本轮执行，请查看详细改动。";
-    try {
-      const tail = await worker.timeline.refetch({
-        direction: "tail",
-        limit: 1,
-        wholeTurns: true,
-      });
-      const entries = tail.entries ?? [];
-      const lastTurn = entries.at(-1)?.turnId;
-      if (lastTurn && (task.ignoredTurns?.includes(lastTurn) || (task.turnId && task.turnId !== lastTurn))) {
-        if (watcher) watcher.notifiedTerminal = false;
-        return;
-      }
+    const tail = await worker.timeline
+      .refetch({ direction: "tail", limit: 1, wholeTurns: true })
+      .catch(() => undefined);
+    if (!tail || !valid()) return; // a transient read failure is not a terminal outcome
+    const entries = tail.entries ?? [];
+    const lastTurn = entries.at(-1)?.turnId;
+    const expectedTurn = observedTurn || task.turnId;
+    if (lastTurn && (task.ignoredTurns?.includes(lastTurn) || (expectedTurn && expectedTurn !== lastTurn)))
+      return;
+    const matching = entries.filter((e) => !lastTurn || e.turnId === lastTurn);
+    if (
+      task.requestId &&
+      matching.some((e) => e.item.type === "user_message") &&
+      !(lastTurn && expectedTurn === lastTurn) &&
+      !matching.some(
+        (e) =>
+          e.item.type === "user_message" &&
+          (e.item.clientMessageId === task.requestId || e.item.messageId === task.requestId),
+      )
+    )
+      return;
+    const items = matching.map((e) => e.item);
+    const warning = quotaWarning(items, [task.title, task.mandate]);
+    if (warning) return this.setFailed(taskId, warning, lastTurn, warning, valid);
+    const summary = extractLastAssistantSummary(items);
+    if (!summary) {
       if (
-        task.requestId &&
-        entries.some((e) => e.item.type === "user_message") &&
-        !(lastTurn && task.turnId === lastTurn) &&
-        !entries.some(
-          (e) =>
-            e.item.type === "user_message" &&
-            (e.item.clientMessageId === task.requestId || e.item.messageId === task.requestId),
-        )
-      ) {
-        if (watcher) watcher.notifiedTerminal = false;
+        worker.current()?.status === "running" ||
+        worker.current()?.activeTurn ||
+        worker.current()?.nextTurnPending
+      )
         return;
-      }
-      const items = entries.filter((e) => !lastTurn || e.turnId === lastTurn).map((entry) => entry.item);
-      const warning = quotaWarning(items, [task.title, task.mandate]);
-      if (warning) {
-        if (watcher) watcher.notifiedTerminal = false;
-        return this.setFailed(taskId, warning, lastTurn, warning);
-      }
-      const extracted = extractLastAssistantSummary(items);
-      if (extracted) {
-        summary = extracted;
-      }
-    } catch {
-      if (task.requestId) {
-        if (watcher) watcher.notifiedTerminal = false;
-        return;
-      }
+      return this.setFailed(taskId, "未取得可核实的本轮终答", lastTurn || expectedTurn, undefined, valid);
     }
-
+    if (task.jobId)
+      await this.botSession.messages.savePrompt(
+        "result-" + runOf(task),
+        extractLastAssistantSummary(items, true)!,
+      );
     const latest = this.eventStore.getTask(taskId);
     if (
+      !valid() ||
       !latest ||
-      latest.attempt !== task.attempt ||
-      latest.runId !== task.runId ||
+      latest.pause ||
+      (latest.turnId && lastTurn && latest.turnId !== lastTurn) ||
+      worker.current()?.activeTurn ||
+      worker.current()?.pendingPermissions?.length ||
       (latest.status !== "running" && latest.status !== "queued") ||
       (watcher && this.watchers.get(taskId) !== watcher) ||
       worker.current()?.nextTurnPending
     ) {
-      if (watcher) watcher.notifiedTerminal = false;
       return;
     }
     const now = new Date().toISOString();
@@ -2375,11 +2862,9 @@ export class WorkerManager {
         steps: updatedSteps,
       },
       latest,
+      valid,
     );
-    if (!committed) {
-      if (watcher) watcher.notifiedTerminal = false;
-      return;
-    }
+    if (!committed) return;
     watcher?.stop();
     const advance = await this.advanceOrchestrationAfterTask(taskId);
     await this.notifyBotOfWorkerResult(committed, "completed", summary, advance);
@@ -2416,13 +2901,15 @@ export class WorkerManager {
     await this.deliver(leader, runOf(leader), advance);
   }
 
-  private deliver(task: TaskRecord, runId: string, advance?: OrchestrationAdvanceSummary) {
+  private async deliver(task: TaskRecord, runId: string, advance?: OrchestrationAdvanceSummary) {
+    if (task.jobId && !(await this.registered(task))) return;
     return deliverResult(
       {
         botSession: this.botSession,
         eventStore: this.eventStore,
         localPaseo: this.localPaseo,
         reporting: this.reporting,
+        canPublish: this.canPublish,
         authorized: (t) => !this.disposed && this.controls(t),
       },
       task,
@@ -2541,12 +3028,115 @@ export class WorkerManager {
     taskId: string;
     decision?: import("../shared/contracts").DecisionRecord;
     sourceMessageId?: string;
+    fromServer?: string;
+    queuedOnly?: boolean;
+    expectedStop?: string;
+    localStop?: StopBinding;
     message?: string;
     action: "send" | "cancel" | "archive";
-  }): Promise<{ ok: boolean; error?: string; runId?: string }> {
-    const task = this.eventStore.getTask(input.taskId);
-    if (!task || !this.controls(task)) return { ok: false, error: "当前主会话无权操作该任务" };
+  }): Promise<{ ok: boolean; error?: string; runId?: string; pendingStop?: boolean; stop?: StopState }> {
+    const initial = this.eventStore.getTask(input.taskId);
+    if (!initial || !this.controls(initial)) return { ok: false, error: "当前主会话无权操作该任务" };
+    let task: TaskRecord = initial;
+    let expected = input.expectedStop ?? stopTarget(task);
+    let sentTurn: string | undefined;
+    const stopped = (fallback?: StopState) => {
+      const current = this.eventStore.getTask(task.id);
+      const state =
+        ((sentTurn && current?.turnId !== sentTurn) ||
+        (task.turnId && current?.turnId !== task.turnId) ||
+        (input.localStop && current && this.stopBindingKey(input.localStop, current) !== expected)
+          ? "changed"
+          : stopState(expected, current)) ??
+        fallback ??
+        "unknown";
+      const ok = state === "canceled" || state === "pending" || state === "creating";
+      return {
+        ok,
+        stop: state,
+        error: ok ? undefined : stopNotice[state],
+        pendingStop: state === "creating",
+      };
+    };
+    if (input.action === "send" && this.botSession.messages?.readOnly)
+      return { ok: false, error: "本机身份待核对，已暂停派发" };
+    if (!(await this.registered(task))) return { ok: false, error: "执行授权已变更" };
+    if (input.action === "cancel" && input.localStop) {
+      // Registration and the inbox processing write both yield to creation.
+      const current = this.eventStore.getTask(initial.id);
+      const key = current && this.stopBindingKey(input.localStop, current);
+      if (
+        !current ||
+        !key ||
+        (expected !== input.localStop.target &&
+          expected !== input.localStop.launch?.creatingKey &&
+          expected !== key)
+      )
+        return { ok: false, stop: "changed" };
+      task = current;
+      expected = key;
+    }
+    if (
+      input.action === "cancel" &&
+      (expected !== stopTarget(task) || stopState(expected, this.eventStore.getTask(task.id)))
+    )
+      return stopped();
+    if (
+      input.queuedOnly &&
+      (!task.jobId ||
+        input.action !== "cancel" ||
+        task.status !== "queued" ||
+        task.workerAgentId ||
+        task.pause)
+    )
+      return { ok: false, error: "任务已变化，请重新确认" };
+    if (
+      task.jobId &&
+      input.action === "cancel" &&
+      (!task.workerAgentId || (input.localStop?.launch && this.launchingQueued.has(task.id))) &&
+      (this.launchingQueued.has(task.id) || task.workerStatus === "creating" || task.pause?.pending)
+    ) {
+      const creating = this.launches.get(task.id);
+      if (
+        input.localStop &&
+        task.workerStatus === "creating" &&
+        (!creating || creating !== input.localStop.launch)
+      )
+        return { ok: false, stop: "changed" };
+      if (creating && task.workerStatus === "creating" && creating.scope !== this.stopScope(task))
+        return { ok: false, stop: "changed" };
+      if (task.workerAgentId && creating?.first !== task.workerAgentId) return { ok: false, stop: "changed" };
+      await this.botSession.messages.claim(this.stopKey(task), this.registration(task), true);
+      const latest = this.eventStore.getTask(task.id);
+      if (!latest || latest.runId !== task.runId || latest.attempt !== task.attempt)
+        return { ok: false, error: "任务已变化" };
+      // A queued dispatch can cross both activation and allocation during claim.
+      const launch = creating ?? input.localStop?.launch ?? this.launches.get(task.id);
+      if (input.localStop && !this.stopBindingKey(input.localStop, latest))
+        return { ok: false, stop: "changed" };
+      if (launch && (latest.workerStatus === "creating" || latest.workerAgentId)) {
+        if (
+          this.stopScope(latest) !== launch.scope ||
+          (latest.workerAgentId && latest.workerAgentId !== launch.first)
+        )
+          return { ok: false, stop: "changed" };
+        launch.requested = true;
+        if (latest.workerAgentId && !this.launchingQueued.has(task.id)) {
+          const state = await this.checkCreatedStop(task.id, launch);
+          if (state) return { ok: state === "canceled" || state === "pending", stop: state };
+        }
+      }
+      return { ok: true, pendingStop: true, stop: "creating" };
+    }
+    if (task.jobId && input.action === "send") {
+      try {
+        await this.botSession.assertAction(task.botAgentId, "corebot_send_to_worker");
+      } catch {
+        return { ok: false, error: "宿主已停用此工具或设置无法核验" };
+      }
+    }
     const decision = input.decision;
+    if (task.jobId && decision) return { ok: false, error: "请从原消息引用该任务进行操作" };
     const validDecision = () =>
       decision &&
       input.action === "send" &&
@@ -2568,36 +3158,140 @@ export class WorkerManager {
     )
       return { ok: false, error: "决策已失效" };
     if (this.launchingQueued.has(task.id) || this.operating.has(task.id))
-      return { ok: false, error: "任务正在处理，请稍后重试" };
+      return input.action === "cancel" ? stopped("busy") : { ok: false, error: "任务正在处理，请稍后重试" };
     this.operating.add(task.id);
     try {
       if (input.action === "cancel" && !terminal(task.status)) {
+        if (task.jobId && !task.workerAgentId && (task.workerStatus === "creating" || task.pause?.pending))
+          return { ok: false, error: "创建结果待核实" };
         if (task.workerAgentId) {
-          const { agent, ref } = await this.checkSource(task);
+          const { agent } = await this.checkSource(task, "stop_or_deny");
+          if (!(await this.registered(task))) return stopped("denied");
+          const current = this.eventStore.getTask(task.id);
+          if (stopState(expected, current) || !current) return stopped();
+          if (
+            (agent.activeTurn?.turnId && current.turnId && current.turnId !== agent.activeTurn.turnId) ||
+            (task.turnId && current.turnId !== task.turnId)
+          )
+            return stopped("changed");
+          const observedTurn = agent.activeTurn?.turnId;
           if (
             agent.status === "running" ||
             agent.activeTurn ||
             agent.nextTurnPending ||
             agent.pendingPermissions?.length
           ) {
-            await stopAgent(task.originServerId, task.targetServerId, agent.id);
-            const fresh = (await ref.refresh())?.agent;
-            if (!fresh || fresh.status === "running" || fresh.activeTurn || fresh.nextTurnPending)
-              return { ok: true }; // wait for native turn_canceled
+            // cancelAgent only acknowledges submission. The event can win
+            // even when the transport subsequently drops the acknowledgement.
+            try {
+              // Opening the SDK client yields as well. Recheck ownership and
+              // the exact turn after connecting, right up to cancelAgent.
+              const sent = await stopAgent(
+                task.originServerId,
+                task.targetServerId,
+                agent.id,
+                async (send) => {
+                  const verified = await this.checkSource(task, "stop_or_deny").catch(() => undefined);
+                  if (!verified || !(await this.registered(task))) return false;
+                  const live = this.eventStore.getTask(task.id);
+                  const worker = verified.agent;
+                  // The first turn.before can be journaled while connecting.
+                  // Both SDK reads must independently identify that exact turn.
+                  const firstTurn =
+                    input.localStop &&
+                    !current.turnId &&
+                    observedTurn &&
+                    task.runId === task.id &&
+                    task.attempt === 0 &&
+                    !task.execution &&
+                    task.sourceMessageId &&
+                    sourceOf(task) === task.sourceMessageId &&
+                    task.requestId &&
+                    task.launchKey &&
+                    live?.turnId === observedTurn &&
+                    worker.activeTurn?.turnId === observedTurn;
+                  if (
+                    this.disposed ||
+                    !live ||
+                    !this.controls(live) ||
+                    live.controllerId !== task.controllerId ||
+                    live.workerArchivedAt ||
+                    (live.turnId !== current.turnId && !firstTurn) ||
+                    stopState(expected, live) ||
+                    this.stopScope(task) !== this.stopScope(live) ||
+                    (live.jobId && (!this.canExecute(live) || this.botSession.messages.readOnly)) ||
+                    (input.localStop && this.stopBindingKey(input.localStop, live) !== expected) ||
+                    worker.id !== agent.id ||
+                    worker.archivedAt ||
+                    !matchesWorker(live, worker, live.originServerId, live.targetServerId) ||
+                    (worker.activeTurn?.turnId && live.turnId && worker.activeTurn.turnId !== live.turnId) ||
+                    (observedTurn && worker.activeTurn?.turnId !== observedTurn) ||
+                    !(
+                      worker.status === "running" ||
+                      worker.activeTurn ||
+                      worker.nextTurnPending ||
+                      worker.pendingPermissions?.length
+                    )
+                  )
+                    return false;
+                  const launch = input.localStop?.launch;
+                  if (launch) {
+                    if (launch.sent || launch.first !== worker.id) return false;
+                    launch.sent = true;
+                  }
+                  sentTurn = live.turnId;
+                  await send();
+                  return true;
+                },
+              );
+              if (!sent) return stopped("denied");
+            } catch {
+              return stopped("unknown");
+            }
+            return stopped("pending");
           }
+          // An idle observation can precede natural completion. A direct
+          // local stop needs an actual cancellation event for that Worker.
+          if (input.localStop) return stopped("unknown");
+          if (this.settling.has(JSON.stringify([task.id, runOf(task), task.attempt, task.workerAgentId])))
+            return stopped("unknown");
+          if (
+            agent.status !== "idle" ||
+            current.status === "waiting_decision" ||
+            this.eventStore
+              .getProjection()
+              .decisions.some(
+                (d) =>
+                  d.taskId === task.id &&
+                  d.status === "pending" &&
+                  d.runId === task.runId &&
+                  d.attempt === task.attempt,
+              )
+          )
+            return stopped("unknown");
         }
-        await this.eventStore.updateTask(
+        // Only queued or already idle work is canceled by us. A concurrent
+        // terminal event owns its own decision cleanup and final delivery.
+        const canceled = await this.eventStore.updateTask(
           task.id,
           { status: "canceled", lastError: "用户取消了任务", workerStatus: "idle" },
           task,
+          (current) =>
+            stopTarget(current) === expected &&
+            current.turnId === task.turnId &&
+            (!input.queuedOnly || (!current.workerAgentId && current.workerStatus !== "creating")),
         );
+        if (!canceled) return stopped();
         this.watchers.get(task.id)?.stop();
-        await this.dismissPending(task.id, "用户取消了任务");
+        await this.dismissPending(task.id, "用户取消了任务", canceled);
         await this.advanceOrchestrationAfterTask(task.id);
-        return { ok: true };
+        if (canceled.jobId) await this.deliver(canceled, runOf(canceled));
+        return stopped();
       }
       if (!task.workerAgentId || input.action === "cancel") throw new Error("当前任务无需停止或尚未绑定会话");
       const api = await this.hostRegistry.getClient(task.targetServerId);
+      if (input.action === "send" && !requiresReadOnly(task) && requestsReadOnly(input.message))
+        throw Error(readOnlyUnavailable);
       if (input.action === "send" && task.autoArchived && task.workerArchivedAt) {
         await this.restoreBoundWorker(api, task, task.workerArchivedAt);
         await this.eventStore.updateTask(task.id, { workerArchivedAt: "", autoArchived: false });
@@ -2628,6 +3322,8 @@ export class WorkerManager {
       await this.verifyMode(task, api, agent);
       const runId = crypto.randomUUID();
       const requestId = "follow-" + runId;
+      if (this.scheduler && !(await this.scheduler.reserve(task, agent.cwd)))
+        return { ok: false, error: "等待项目可用" };
       await this.botSession.messages.savePrompt(requestId, text);
       if (decision && !validDecision()) throw new Error("决策已失效");
       const next = await this.eventStore.updateTask(
@@ -2638,6 +3334,19 @@ export class WorkerManager {
           promptKey: requestId,
           attempt: 0,
           runSourceMessageId: input.sourceMessageId || sourceOf(task) || "",
+          ...(task.jobId && {
+            runOrigins: {
+              ...task.runOrigins,
+              [runId]: {
+                originServerId: input.fromServer ?? task.originServerId,
+                publisher:
+                  input.fromServer === task.execution?.originServerId && task.execution
+                    ? task.execution.publisher
+                    : ("executor" as const),
+                sourceText: text.slice(0, 140),
+              },
+            },
+          }),
           quotaQueryError: "",
           status: "running",
           workerStatus: "sending",
@@ -2672,6 +3381,15 @@ export class WorkerManager {
       try {
         await dismissOld(decision?.id);
         if (decision && !validDecision()) throw new Error("决策已失效");
+        if (task.jobId) {
+          const current = this.eventStore.getTask(task.id);
+          if (current?.runId !== runId || current.attempt !== 0 || current.workerAgentId !== agent.id)
+            throw Error("请求所属轮次已变化");
+          const live = await this.checkSource(current);
+          await this.verifyMode(current, api, live.agent);
+          await this.botSession.assertAction(current.botAgentId, "corebot_send_to_worker");
+          if (!(await this.registered(current))) throw Error("任务授权已变化");
+        }
         await ref.send(text, { activeTurnBehavior: "queue", messageId: requestId });
       } catch (err) {
         const reason = errorText(err);
@@ -2693,11 +3411,13 @@ export class WorkerManager {
         return { ok: false, error: reason };
       }
       const fresh = await this.eventStore.updateTask(task.id, { workerStatus: "running" }, next);
-      if (fresh) void this.startTracking(fresh);
+      if (fresh) this.trackBackground(this.startTracking(fresh));
       return { ok: true, runId };
     } catch (err) {
+      if (input.action === "cancel") return stopped("denied");
       return { ok: false, error: errorText(err) };
     } finally {
+      this.scheduler?.finishStarting(task.id);
       this.operating.delete(task.id);
     }
   }
@@ -2719,8 +3439,34 @@ export class WorkerManager {
     await this.checkSource(task);
   }
 
+  private async restrictedMode(task: TaskRecord, api: PaseoApi, provider: string, main: PaseoAgent) {
+    await this.botSession.assertAction(
+      task.botAgentId,
+      task.orchestrationGroupId ? "corebot_orchestrate_plan" : "corebot_dispatch_worker",
+    );
+    const family = provider.split("/")[0];
+    if (
+      family !== "codex" ||
+      main.provider !== family ||
+      !task.modeCeiling ||
+      !["auto", "auto-review"].includes(task.modeCeiling) ||
+      ![task.modeCeiling, "full-access"].includes(main.currentModeId ?? "")
+    )
+      throw new RestrictedModeError();
+    return restrictedWorkerMode(api, task, family);
+  }
+
+  private async workerMode(task: TaskRecord, api: PaseoApi, provider: string, main: PaseoAgent) {
+    // The SDK can select a mode but cannot attest a non-writing boundary for
+    // the initial prompt, shell and tools. Never inherit a mode for this role.
+    if (requiresReadOnly(task)) throw new ReadOnlyIsolationError();
+    return task.jobId
+      ? this.restrictedMode(task, api, provider, main)
+      : resolveWorkerMode(api, provider, task.projectPath, main);
+  }
+
   private async verifyMode(task: TaskRecord, api: PaseoApi, agent: PaseoAgent) {
-    const mode = await resolveWorkerMode(api, agent.provider, task.projectPath, await this.mainAgent());
+    const mode = await this.workerMode(task, api, agent.provider, await this.mainAgent());
     if (mode && agent.currentModeId !== mode)
       throw new Error("Worker 权限模式与当前 Bot 不匹配，请先在 Paseo 调整");
   }
@@ -2871,12 +3617,24 @@ export class WorkerManager {
     const state = this.botSession.getState();
     const origin = this.hostRegistry.getSelf().serverId;
     if (state.initError || state.agentId !== input.agentId) throw new Error("主会话已变更");
+    if (["resume", "snapshot"].includes(input.action) && this.botSession.messages?.readOnly)
+      throw Error("本机身份待核对，已暂停派发");
     const key = input.taskId || "main";
+    let reserved = false;
     if (this.operating.has(key)) throw new Error("正在处理，请勿重复提交");
     this.operating.add(key);
     try {
       let task = input.taskId ? this.eventStore.getTask(input.taskId) : undefined;
       if (input.taskId && (!task || task.originServerId !== origin)) throw new Error("仅可操作本机任务");
+      if (task?.jobId && (!(await this.registered(task)) || ["adopt", "snapshot"].includes(input.action)))
+        throw Error("无法核实原任务授权");
+      if (task?.jobId && input.action === "resume" && (await this.stopPending(task)))
+        throw Error("该轮已请求停止，禁止重新启动");
+      if (task?.jobId && input.action === "resume")
+        await this.botSession.assertAction(
+          task.botAgentId,
+          task.workerAgentId ? "corebot_send_to_worker" : "corebot_dispatch_worker",
+        );
       if (task && input.action === "opened") {
         if (
           !this.controls(task) ||
@@ -2951,7 +3709,10 @@ export class WorkerManager {
           presetId: "investigate",
           workspaceMode: "directory",
         });
-        if (!res.ok) throw new Error(res.error);
+        if (!res.ok) {
+          if (res.blockedTaskId) return { notice: "已单独建单 " + res.blockedTaskId + "。" + res.error };
+          throw new Error(res.error);
+        }
         return { notice: "已新建只读任务 " + res.task.id };
       }
       if (task && input.action === "adopt") {
@@ -3106,16 +3867,21 @@ export class WorkerManager {
       const models = (await this.hostRegistry.fetchProvidersForHost(target, true)).filter(
         (p) => main.currentModeId === "full-access" || p.provider === main.provider,
       );
-      if (input.action === "list") return { models };
+      if (input.action === "list") {
+        if (task && requiresReadOnly(task)) return { models: [], notice: readOnlyUnavailable };
+        return { models };
+      }
       if (input.action !== "resume" || !input.provider || !models.some((m) => m.id === input.provider))
         throw new Error("模型暂不可用，请刷新");
       const choice = input.provider;
-      const mode = await resolveWorkerMode(api, choice, task?.projectPath ?? main.cwd, main);
+      const mode = task
+        ? await this.workerMode(task, api, choice, main)
+        : await resolveWorkerMode(api, choice, main.cwd, main);
       if (task && !task.workerAgentId) {
         const existing = await this.findCreated(task);
         if (existing) {
           if (existing.status !== "running") return { notice: "已找到原会话，请核对原会话的错误记录" };
-          void this.startTracking(existing);
+          this.trackBackground(this.startTracking(existing));
           return { notice: "已找到原会话，正在核对已有执行" };
         } else {
           if (pause.pending || (task.workerStatus === "creating" && task.launchKey))
@@ -3137,7 +3903,7 @@ export class WorkerManager {
             (live) => this.sameResume(input.agentId, pause, task, live),
           );
           if (!updated) throw new Error("任务已变更");
-          await this.tryAdvanceQueuedTask(task.id);
+          await this.tryAdvanceQueuedTask(task.id, true);
           return { notice: "已恢复派发" };
         }
       }
@@ -3156,6 +3922,11 @@ export class WorkerManager {
         const worker = (await ref.refresh())?.agent;
         if (worker?.status === "running" || worker?.activeTurn || worker?.nextTurnPending)
           throw new Error("原任务已有活动执行，请等待核实");
+      }
+      if (task && this.scheduler) {
+        const current = await this.checkSource(task);
+        reserved = await this.scheduler.reserve(task, current.agent.cwd ?? task.workspaceDirectory);
+        if (!reserved) throw Error("正在等待执行名额或工作目录，请稍后继续");
       }
       const messageId = (pause.pending && task?.requestId) || "resume-" + pause.id;
       const context = task
@@ -3260,6 +4031,7 @@ export class WorkerManager {
       await this.reconcileResume(task).catch(() => {});
       return { notice: "已提交恢复，等待原生执行回执" };
     } finally {
+      if (reserved) this.scheduler?.finishStarting(key);
       this.operating.delete(key);
     }
   }
@@ -3271,7 +4043,7 @@ export class WorkerManager {
       const found = await this.findCreated(task);
       if (!found) return "暂未查到原会话，创建结果仍待核实，请勿重复派发";
       if (found.status !== "running") return "已找到原会话，请核对原会话的错误记录";
-      void this.startTracking(found);
+      this.trackBackground(this.startTracking(found));
       return "已找到原会话，正在核对已有执行";
     }
     const id = task?.requestId || "resume-" + pause.id;
@@ -3473,6 +4245,18 @@ export class WorkerManager {
       for (const task of tasks) {
         if (this.disposed) return;
         if (this.operating.has(task.id)) continue;
+        if (task.jobId && !terminal(task.status) && (await this.stopPending(task))) {
+          // A durable intent is not permission to issue another cancellation
+          // after a restart or uncertain reply. Only recover the observer.
+          if (task.workerAgentId) {
+            if (!this.watchers.has(task.id)) await this.startTracking(task).catch(() => {});
+          } else if (!this.launchingQueued.has(task.id) && task.workerStatus === "creating") {
+            const existing = await this.findCreated(task).catch(() => undefined);
+            if (existing?.workerAgentId) await this.startTracking(existing).catch(() => {});
+          } else if (task.status === "queued" && !this.launchingQueued.has(task.id))
+            await this.handleWorkerCanceled(task.id);
+          continue;
+        }
         if (task.pause?.pending) await this.reconcileResume(task).catch(() => {});
         if (task.status === "queued" && !task.workerAgentId && task.pendingDispatch)
           await this.tryAdvanceQueuedTask(task.id).catch(() => {});
@@ -3480,7 +4264,8 @@ export class WorkerManager {
           await this.startTracking(task);
         }
         for (const result of task.results ?? [])
-          if (!result.deliveredAt && result.status !== "canceled") await this.deliver(task, result.runId);
+          if (!result.deliveredAt && (task.jobId || result.status !== "canceled"))
+            await this.deliver(task, result.runId);
         this.candidates.delete(task.id);
         if (!(await this.eligible(task).catch(() => false))) continue;
         this.candidates.add(task.id);

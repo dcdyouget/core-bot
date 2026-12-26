@@ -1,0 +1,27 @@
+{
+  "d": "W",
+  "op": "mutex",
+  "sizes": [
+    [
+      "baseline",
+      "queued,canceled,canceled,canceled,canceled,canceled",
+      0,
+      13
+    ],
+    [
+      "same-dir",
+      "canceled,canceled,canceled,canceled,canceled,queued,running",
+      0,
+      14
+    ],
+    [
+      "end",
+      "canceled,canceled,canceled,canceled,canceled,canceled,canceled",
+      0,
+      14
+    ]
+  ],
+  "requests": 4,
+  "errors": 0,
+  "cleanup": 0
+}

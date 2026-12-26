@@ -1,0 +1,80 @@
+[
+  {
+    "route": "W→M",
+    "connection": "unregistered",
+    "visible": false,
+    "control": false,
+    "attempted": "list-targets + 目标端精确授权检查",
+    "sent": false,
+    "reason": "发端未登记目标，执行端也无本批项目 control。",
+    "evidence": [
+      "evidence/W-livePeers.json",
+      "evidence/M-create.json"
+    ]
+  },
+  {
+    "route": "W→A",
+    "connection": "unregistered",
+    "visible": false,
+    "control": false,
+    "attempted": "list-targets + 目标端精确授权检查",
+    "sent": false,
+    "reason": "发端未登记目标，执行端也无本批项目 control。",
+    "evidence": [
+      "evidence/W-livePeers.json",
+      "evidence/A-create.json"
+    ]
+  },
+  {
+    "route": "M→W",
+    "connection": "online",
+    "visible": true,
+    "control": false,
+    "attempted": "list-targets + 目标端精确授权检查",
+    "sent": false,
+    "reason": "已在线，可见专用项目。执行端未授予该项目 control。",
+    "evidence": [
+      "evidence/M-livePeers.json",
+      "evidence/W-create.json"
+    ]
+  },
+  {
+    "route": "M→A",
+    "connection": "online",
+    "visible": true,
+    "control": false,
+    "attempted": "list-targets + 目标端精确授权检查",
+    "sent": false,
+    "reason": "已在线，可见专用项目。执行端未授予该项目 control。",
+    "evidence": [
+      "evidence/M-livePeers.json",
+      "evidence/A-create.json"
+    ]
+  },
+  {
+    "route": "A→W",
+    "connection": "unregistered",
+    "visible": false,
+    "control": false,
+    "attempted": "list-targets + 目标端精确授权检查",
+    "sent": false,
+    "reason": "发端未登记目标，执行端也无本批项目 control。",
+    "evidence": [
+      "evidence/A-livePeers.json",
+      "evidence/W-create.json"
+    ]
+  },
+  {
+    "route": "A→M",
+    "connection": "unregistered",
+    "visible": false,
+    "control": false,
+    "attempted": "list-targets + 目标端精确授权检查",
+    "sent": false,
+    "reason": "发端未登记目标，执行端也无本批项目 control。",
+    "evidence": [
+      "evidence/A-livePeers.json",
+      "evidence/M-create.json"
+    ]
+  }
+]

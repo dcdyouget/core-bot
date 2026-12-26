@@ -1,0 +1,9 @@
+PASS empty isolated home, explicit unauthenticated, zero HTTP requests, ms 142
+Loopback model gpt-5.4 tool names ["message_user"]
+PASS real local CLI, verified thread/start readOnly, networkAccess=false, no environments, no MCP, turn/completed, synthetic SSE only
+Loopback model gpt-5.4 tool names ["message_user"]
+PASS model HTTP input matches preview, same ID and receipt rereads, one request UTF-8
+Loopback model gpt-5.4 tool names ["message_user"]
+PASS model HTTP input matches preview, same ID and receipt rereads, one request PNG
+PASS no private markers in test plugin storage or CLI files, no shared messages, memory or project workers
+PASS extra unsupported CLI configuration stopped before turn

@@ -1,0 +1,15 @@
+✔ Escape reaches a focused input in capture phase but leaves modal and composition keys alone (0.4015ms)
+✔ panel is opt-in, remembers width and expansion per host, and resets independently (0.109583ms)
+✔ composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone (0.227583ms)
+✔ native composer layout follows multiline prompts, queue and CLI switch banners without replacing the editor (1.204083ms)
+✔ non-web or unsupported hosts keep the complete native chat (0.058958ms)
+✔ observeComposer reports the embedded composer column width on wide screens and resizes (0.238583ms)
+✔ target changes focus only the embedded native editor and never navigate to an agent (0.094417ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.935292

@@ -1,0 +1,26 @@
+TAP version 13
+# F06 {"requested":2,"allocated":2,"freed":1,"visible":["latest"]}
+# F06 {"requested":3,"allocated":3,"freed":3}
+# Subtest: F06 | missing first frame, superseded snapshot, rebuilt subscriptions
+ok 1 - F06 | missing first frame, superseded snapshot, rebuilt subscriptions
+  ---
+  duration_ms: 55.355625
+  type: 'test'
+  ...
+# A08 {"phase":"first","archived":["worker_1"],"states":[["idle","worker_1","completed",true,true],["unknown","worker_2","completed",true,null],["persist","worker_3","completed",true,null],["active","worker_4","running",false,null],["tree","worker_6","completed",true,null],["unowned","worker_7","completed",true,null],["pending","worker_8","completed",true,null],["busy","worker_9","completed",true,null]],"file":"14f5a1dcf45e0667e7f915e1f6e82de94566f70adb14a906108875ce086c4e4c"}
+# A08 {"phase":"reopen","archived":["worker_1"],"states":[["idle","worker_1","completed",true,true],["unknown","worker_2","completed",true,null],["persist","worker_3","completed",true,null],["active","worker_4","running",false,null],["tree","worker_6","completed",true,null],["unowned","worker_7","completed",true,null],["pending","worker_8","completed",true,null],["busy","worker_9","completed",true,null]],"file":"14f5a1dcf45e0667e7f915e1f6e82de94566f70adb14a906108875ce086c4e4c"}
+# Subtest: A08 | auto-maintenance reopens protected records with project files intact
+ok 2 - A08 | auto-maintenance reopens protected records with project files intact
+  ---
+  duration_ms: 35.035041
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 337.670917

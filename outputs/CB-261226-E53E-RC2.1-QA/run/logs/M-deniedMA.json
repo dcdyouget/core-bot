@@ -1,0 +1,147 @@
+{
+  "d": "M",
+  "tag": "deniedMA",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:08:55.836Z",
+    "mode": "denied",
+    "ok": true,
+    "before": {
+      "self": "srv__fcE_WBan4tg",
+      "at": "2026-12-26T15:08:55.851Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_6f39d66fa053d74f",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_e8bdfb270a5b658d",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_6f5960b3fae03170",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_d833fbc6bccd8721",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 47,
+      "approvals": 0,
+      "chat": true
+    },
+    "sent": {
+      "at": "2026-12-26T15:08:55.875Z",
+      "text": "请只运行 node qa-hold.mjs NOCTMA 6 ，返回 HOST 与 MARKER 和 DONE-NOCTMA，范围限该测试目录。",
+      "uuid": "7184728d-935e-459e-a916-7a3b99fc12a3",
+      "message": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150855.862Z+0000_000219",
+      "state": "queued"
+    },
+    "outcome": {
+      "at": "2026-12-26T15:08:58.084Z",
+      "messages": [
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150855.862Z+0000_000219",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs NOCTMA 6 ，返回 HOST 与 MARKER 和 DONE-NOCTMA，范围限该测试目录。",
+          "key": "7184728d-935e-459e-a916-7a3b99fc12a3",
+          "state": "answered",
+          "at": "2026-12-26T15:08:55.862Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150855.901Z+0000_000220",
+          "r": "bot",
+          "t": "目标机器未允许接续，请核对项目授权。",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T150855.862Z+0000_000219",
+          "at": "2026-12-26T15:08:55.901Z"
+        },
+        {
+          "id": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T150856.156Z+0000_000168",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs NOCTAM 6 ，返回 HOST 与 MARKER 和 DONE-NOCTAM，范围限该测试目录。",
+          "at": "2026-12-26T15:08:56.156Z"
+        },
+        {
+          "id": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T150856.200Z+0000_000169",
+          "r": "bot",
+          "t": "目标机器未允许接续，请核对项目授权。",
+          "reply": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T150856.156Z+0000_000168",
+          "at": "2026-12-26T15:08:56.200Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "53d5d5230bd267275f59ed6f80a2995694b258e4f84388bb62cf7ec5bffbc471",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "92d005a7a9eedfc433b8ebd783f5846c263761ad68825b3f526224f9c605118e",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "5bb4e3a38ef4dea1d8c8de5d87ccd206651c69b51c6ef9059c79bfffcf79efa4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "a1cb6519c563f3539bec16c132d5074556c5435ee3c95fe52ea52d3c0a277aae",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 47
+    },
+    "end": "2026-12-26T15:08:58.084Z"
+  }
+}

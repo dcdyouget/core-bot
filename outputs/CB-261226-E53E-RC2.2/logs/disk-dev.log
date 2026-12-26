@@ -1,0 +1,22 @@
+OBS {"phase":"late-unknown","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"尚未确认本轮是否停止，请核对原任务进度。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-unknown #1 (86.633416ms)
+OBS {"phase":"consume-unknown","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","create returned","followup cancel","SDK cancel"],"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","strippedMatches":true,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 consume-unknown #1 (73.787959ms)
+OBS {"phase":"restart","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 restart #1 (69.141542ms)
+OBS {"phase":"late-restart","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-restart #1 (62.646916ms)
+EARLY {"phase":"non-start-creating","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace non-start-creating (79.225542ms)
+EARLY {"phase":"non-start-sdk","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace non-start-sdk (80.904667ms)
+EARLY {"phase":"non-start","queued":true,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace non-start (96.503166ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 706.566708

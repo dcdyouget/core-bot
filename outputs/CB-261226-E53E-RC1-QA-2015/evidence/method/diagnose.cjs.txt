@@ -1,0 +1,16 @@
+return connect(async(client,id,hosts,rpc)=>{
+let old=get('extra-mutex.json')
+let r={d,id,at:at(),work:[],log:[]}
+for(let t of old.steps.at(-1).tasks.filter(x=>x.worker)){
+let a=(await client.fetchAgent(t.worker)).agent
+let tl=await client.fetchAgentTimeline(t.worker,{limit:100})
+r.work.push({t,status:a.status,err:String(a.lastError||'').slice(0,145),last:a.lastTurnId,info:a.currentModeId,model:a.model,entries:tl.entries.map(y=>({at:y.timestamp||y.createdAt,turn:y.turnId||y.item?.turnId,type:y.item?.type,name:y.item?.name,reason:y.item?.reason,text:String(y.item?.text||y.item?.message||y.item?.detail?.text||'').slice(0,210)}))})
+}
+let s=await rpc('bootstrap',{ensureBot:false})
+r.state=await measure(client,rpc)
+r.terminals=s.tasks.filter(t=>t.status!=='canceled').map(x=>({id:x.id,source:x.sourceMessageId,mandate:x.mandate,status:x.status,results:x.results,execution:x.execution,runId:x.runId,summary:x.summary,turn:x.turnId}))
+let logs=await client.getPluginLogs('core-bot')
+r.log=logs.map(x=>[x.timestamp||x.at,x.message?.slice(0,320)]).filter(y=>/subscription|cleanup|^.*(?:[Ee]rror:|[Ff]ailed|Plugin ready|Loading plugin|Stopping plugin|Plugin stopped|timeout|断开)/i.test(y[1]))
+put('diagnose.json',r)
+return {d,id,at:r.at,count:r.work.length,states:r.terminals.map(x=>x.status),cleanup:r.log.filter(y=>y[1].includes('cleanup failed')).length}
+})

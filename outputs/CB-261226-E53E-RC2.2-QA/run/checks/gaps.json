@@ -1,0 +1,295 @@
+{
+  "pairs": [
+    {
+      "route": "W→M",
+      "third": "A",
+      "prior": 3,
+      "reconnected": 6,
+      "thirdCount": 0,
+      "selectedSameOrder": true,
+      "pairedAllCounts": [
+        529,
+        545
+      ],
+      "edits": 2,
+      "rpcOff": true,
+      "evidence": [
+        "run/logs/W-writeWM.json",
+        "run/logs/W-priorWM.json",
+        "run/logs/W-arrivedWM.json",
+        "run/logs/W-reopenWM.json",
+        "run/logs/W-finalWM.json",
+        "run/logs/W-sortedWM.json",
+        "run/logs/A-finalWM.json",
+        "run/logs/M-finalWM.json",
+        "run/logs/M-sortedWM.json"
+      ]
+    },
+    {
+      "route": "M→W",
+      "third": "A",
+      "prior": 3,
+      "reconnected": 6,
+      "thirdCount": 0,
+      "selectedSameOrder": true,
+      "pairedAllCounts": [
+        529,
+        545
+      ],
+      "edits": 2,
+      "rpcOff": true,
+      "evidence": [
+        "run/logs/M-writeWM.json",
+        "run/logs/M-priorWM.json",
+        "run/logs/M-arrivedWM.json",
+        "run/logs/M-reopenWM.json",
+        "run/logs/M-finalWM.json",
+        "run/logs/M-sortedWM.json",
+        "run/logs/A-finalWM.json",
+        "run/logs/W-finalWM.json",
+        "run/logs/W-sortedWM.json"
+      ]
+    },
+    {
+      "route": "M→A",
+      "third": "W",
+      "prior": 3,
+      "reconnected": 6,
+      "thirdCount": 0,
+      "selectedSameOrder": true,
+      "pairedAllCounts": [
+        565,
+        551
+      ],
+      "edits": 2,
+      "rpcOff": true,
+      "evidence": [
+        "run/logs/M-writeMA.json",
+        "run/logs/M-priorMA.json",
+        "run/logs/M-arrivedMA.json",
+        "run/logs/M-reopenMA.json",
+        "run/logs/M-finalMA.json",
+        "run/logs/M-sortedMA.json",
+        "run/logs/W-finalMA.json",
+        "run/logs/A-finalMA.json",
+        "run/logs/A-sortedMA.json"
+      ]
+    },
+    {
+      "route": "A→M",
+      "third": "W",
+      "prior": 3,
+      "reconnected": 6,
+      "thirdCount": 0,
+      "selectedSameOrder": true,
+      "pairedAllCounts": [
+        565,
+        551
+      ],
+      "edits": 2,
+      "rpcOff": true,
+      "evidence": [
+        "run/logs/A-writeMA.json",
+        "run/logs/A-priorMA.json",
+        "run/logs/A-arrivedMA.json",
+        "run/logs/A-reopenMA.json",
+        "run/logs/A-finalMA.json",
+        "run/logs/A-sortedMA.json",
+        "run/logs/W-finalMA.json",
+        "run/logs/M-finalMA.json",
+        "run/logs/M-sortedMA.json"
+      ]
+    },
+    {
+      "route": "W→A",
+      "third": "M",
+      "prior": 3,
+      "reconnected": 6,
+      "thirdCount": 0,
+      "selectedSameOrder": true,
+      "pairedAllCounts": [
+        571,
+        577
+      ],
+      "edits": 2,
+      "rpcOff": true,
+      "evidence": [
+        "run/logs/W-writeWA.json",
+        "run/logs/W-priorWA.json",
+        "run/logs/W-arrivedWA.json",
+        "run/logs/W-reopenWA.json",
+        "run/logs/W-finalWA.json",
+        "run/logs/W-sortedWA.json",
+        "run/logs/M-finalWA.json",
+        "run/logs/A-finalWA.json",
+        "run/logs/A-sortedWA.json"
+      ]
+    },
+    {
+      "route": "A→W",
+      "third": "M",
+      "prior": 3,
+      "reconnected": 6,
+      "thirdCount": 0,
+      "selectedSameOrder": true,
+      "pairedAllCounts": [
+        571,
+        577
+      ],
+      "edits": 2,
+      "rpcOff": true,
+      "evidence": [
+        "run/logs/A-writeWA.json",
+        "run/logs/A-priorWA.json",
+        "run/logs/A-arrivedWA.json",
+        "run/logs/A-reopenWA.json",
+        "run/logs/A-finalWA.json",
+        "run/logs/A-sortedWA.json",
+        "run/logs/M-finalWA.json",
+        "run/logs/W-finalWA.json",
+        "run/logs/W-sortedWA.json"
+      ]
+    }
+  ],
+  "final": {
+    "W": {
+      "at": "2026-12-26T15:36:19.453Z",
+      "count": 577,
+      "order": "e4c20fecff215edddbfc23a74cadc555bf26a75f7ccfa3574549ad9a47c6304a",
+      "canonical": "e9c1dcb9da0f1c1fd302cde9c3c41456d8437d990af245d165adc4afef74581c",
+      "dangling": 0,
+      "duplicates": 0,
+      "streams": {
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763": {
+          "n": 205,
+          "min": 1,
+          "max": 205,
+          "sample": [
+            "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.074Z+0000_000001",
+            "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.239Z+0000_000002"
+          ],
+          "uniqueSequence": 205,
+          "uniqueTime": 205,
+          "gaps": 0
+        },
+        "9076262e-b337-4ad6-8a51-5e4732c0549b": {
+          "n": 187,
+          "min": 1,
+          "max": 187,
+          "sample": [
+            "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T151946.223Z+0000_000001",
+            "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T151946.466Z+0000_000002"
+          ],
+          "uniqueSequence": 187,
+          "uniqueTime": 187,
+          "gaps": 0
+        },
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912": {
+          "n": 185,
+          "min": 1,
+          "max": 185,
+          "sample": [
+            "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T151957.580Z+0000_000001",
+            "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T151957.668Z+0000_000002"
+          ],
+          "uniqueSequence": 185,
+          "uniqueTime": 185,
+          "gaps": 0
+        }
+      }
+    },
+    "M": {
+      "at": "2026-12-26T15:36:30.357Z",
+      "count": 577,
+      "order": "e4c20fecff215edddbfc23a74cadc555bf26a75f7ccfa3574549ad9a47c6304a",
+      "canonical": "e9c1dcb9da0f1c1fd302cde9c3c41456d8437d990af245d165adc4afef74581c",
+      "dangling": 0,
+      "duplicates": 0,
+      "streams": {
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763": {
+          "n": 205,
+          "min": 1,
+          "max": 205,
+          "sample": [
+            "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.074Z+0000_000001",
+            "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.239Z+0000_000002"
+          ],
+          "uniqueSequence": 205,
+          "uniqueTime": 205,
+          "gaps": 0
+        },
+        "9076262e-b337-4ad6-8a51-5e4732c0549b": {
+          "n": 187,
+          "min": 1,
+          "max": 187,
+          "sample": [
+            "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T151946.223Z+0000_000001",
+            "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T151946.466Z+0000_000002"
+          ],
+          "uniqueSequence": 187,
+          "uniqueTime": 187,
+          "gaps": 0
+        },
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912": {
+          "n": 185,
+          "min": 1,
+          "max": 185,
+          "sample": [
+            "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T151957.580Z+0000_000001",
+            "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T151957.668Z+0000_000002"
+          ],
+          "uniqueSequence": 185,
+          "uniqueTime": 185,
+          "gaps": 0
+        }
+      }
+    },
+    "A": {
+      "at": "2026-12-26T15:36:30.597Z",
+      "count": 577,
+      "order": "e4c20fecff215edddbfc23a74cadc555bf26a75f7ccfa3574549ad9a47c6304a",
+      "canonical": "e9c1dcb9da0f1c1fd302cde9c3c41456d8437d990af245d165adc4afef74581c",
+      "dangling": 0,
+      "duplicates": 0,
+      "streams": {
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763": {
+          "n": 205,
+          "min": 1,
+          "max": 205,
+          "sample": [
+            "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.074Z+0000_000001",
+            "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.239Z+0000_000002"
+          ],
+          "uniqueSequence": 205,
+          "uniqueTime": 205,
+          "gaps": 0
+        },
+        "9076262e-b337-4ad6-8a51-5e4732c0549b": {
+          "n": 187,
+          "min": 1,
+          "max": 187,
+          "sample": [
+            "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T151946.223Z+0000_000001",
+            "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T151946.466Z+0000_000002"
+          ],
+          "uniqueSequence": 187,
+          "uniqueTime": 187,
+          "gaps": 0
+        },
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912": {
+          "n": 185,
+          "min": 1,
+          "max": 185,
+          "sample": [
+            "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T151957.580Z+0000_000001",
+            "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T151957.668Z+0000_000002"
+          ],
+          "uniqueSequence": 185,
+          "uniqueTime": 185,
+          "gaps": 0
+        }
+      }
+    }
+  },
+  "disclaimer": "双机隔离时核本对六条新增，不把之前分组不同的全库算成一致。最后恢复三机文件分发后再核全量。未实测可用 RPC 对照和真实模型。"
+}

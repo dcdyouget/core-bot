@@ -1,0 +1,184 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:18:35.382Z",
+  "tag": "localonly",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:18:24.832Z",
+    "mode": "check",
+    "ok": true,
+    "check": {
+      "at": "2026-12-26T14:18:24.843Z",
+      "messages": [
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141735.627Z+0000_000023",
+          "r": "user",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2ARONLY",
+          "at": "2026-12-26T14:17:35.627Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141735.634Z+0000_000024",
+          "r": "bot",
+          "t": "尚未确认能隔离写入，未启动任务。请使用可核验的只读环境。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141735.627Z+0000_000023",
+          "at": "2026-12-26T14:17:35.634Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141735.635Z+0000_000025",
+          "r": "user",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2ARONLY",
+          "at": "2026-12-26T14:17:35.635Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141735.648Z+0000_000026",
+          "r": "user",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2ARONLY",
+          "at": "2026-12-26T14:17:35.648Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141735.687Z+0000_000027",
+          "r": "bot",
+          "t": "未能确认只读隔离或可用模型，未启动评审。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141735.635Z+0000_000025",
+          "at": "2026-12-26T14:17:35.687Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141735.708Z+0000_000028",
+          "r": "bot",
+          "t": "未能确认只读隔离或可用模型，未启动评审。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141735.648Z+0000_000026",
+          "at": "2026-12-26T14:17:35.708Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.358Z+0000_000029",
+          "r": "user",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2WONLY",
+          "key": "49158c7b-4d26-4450-8871-2198a3e506b9",
+          "state": "answered",
+          "at": "2026-12-26T14:18:04.358Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.370Z+0000_000030",
+          "r": "bot",
+          "t": "尚未确认能隔离写入，未启动任务。请使用可核验的只读环境。",
+          "reply": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.358Z+0000_000029",
+          "at": "2026-12-26T14:18:04.370Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.373Z+0000_000031",
+          "r": "user",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2WONLY",
+          "key": "f1573691-4dc0-4fc2-89b4-904b840b99f7",
+          "state": "answered",
+          "at": "2026-12-26T14:18:04.373Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.394Z+0000_000032",
+          "r": "user",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2WONLY",
+          "key": "d800fa37-6f45-4723-9813-08d6cfa1137f",
+          "state": "answered",
+          "at": "2026-12-26T14:18:04.394Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.462Z+0000_000033",
+          "r": "bot",
+          "t": "未能确认只读隔离或可用模型，未启动评审。",
+          "reply": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.373Z+0000_000031",
+          "at": "2026-12-26T14:18:04.462Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.492Z+0000_000034",
+          "r": "bot",
+          "t": "未能确认只读隔离或可用模型，未启动评审。",
+          "reply": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.394Z+0000_000032",
+          "at": "2026-12-26T14:18:04.492Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_ae7a4e3dd47b",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2WONLY",
+          "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.394Z+0000_000032",
+          "roundSource": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.394Z+0000_000032",
+          "origin": "srv_JPlZYKpVnbi2",
+          "target": "srv_JPlZYKpVnbi2",
+          "run": "task_ae7a4e3dd47b",
+          "project": "prj_5f83e281b84ae21c",
+          "status": "blocked",
+          "workerState": "waiting",
+          "err": "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。",
+          "summary": "",
+          "group": "cmt_045c14e3cf",
+          "created": "2026-12-26T14:18:04.449Z",
+          "updated": "2026-12-26T14:18:11.811Z",
+          "events": []
+        },
+        {
+          "id": "task_4ea761f47301",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2WONLY",
+          "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.394Z+0000_000032",
+          "roundSource": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.394Z+0000_000032",
+          "origin": "srv_JPlZYKpVnbi2",
+          "target": "srv_JPlZYKpVnbi2",
+          "run": "task_4ea761f47301",
+          "project": "prj_5f83e281b84ae21c",
+          "status": "blocked",
+          "workerState": "waiting",
+          "err": "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。",
+          "summary": "",
+          "group": "cmt_045c14e3cf",
+          "created": "2026-12-26T14:18:04.448Z",
+          "updated": "2026-12-26T14:18:04.476Z",
+          "events": []
+        },
+        {
+          "id": "task_dc4776194456",
+          "t": "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2WONLY",
+          "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.373Z+0000_000031",
+          "roundSource": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141804.373Z+0000_000031",
+          "origin": "srv_JPlZYKpVnbi2",
+          "target": "srv_JPlZYKpVnbi2",
+          "run": "task_dc4776194456",
+          "project": "prj_5f83e281b84ae21c",
+          "status": "blocked",
+          "workerState": "waiting",
+          "err": "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。",
+          "summary": "",
+          "created": "2026-12-26T14:18:04.420Z",
+          "updated": "2026-12-26T14:18:04.447Z",
+          "events": []
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "b45b5f69164c2172010d187cb512241cb0867abd4fce4192bb81c54ee64b2f6e",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "18919bebe5a9b8c05290ee5776edef5596253daf6f70aac4bd8a245eaf4de2db",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "348362f34b0a4ffc874822eda735c86912d3a5a013ce48f2dfeca64cd313fe4b",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "ca61674bd4e06ecd6d6652412a5768a18b7d0c9653bbc742f2f82cf07c1feee7",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 4
+    },
+    "end": "2026-12-26T14:18:24.843Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:18:37.308Z"
+}

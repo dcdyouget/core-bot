@@ -1,0 +1,389 @@
+{
+  "d": "A",
+  "id": "srv_oj9wenQO_lYT",
+  "step": "write",
+  "at": "2026-12-26T12:37:31.058Z",
+  "before": {
+    "at": "2026-12-26T12:37:31.057Z",
+    "peers": [
+      [
+        "W",
+        "offline"
+      ],
+      [
+        "M",
+        "offline"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 4,
+    "unavailable": [
+      {
+        "label": "RC1-W",
+        "serverId": "srv_Yr01tZpbUj6d",
+        "reason": "离线"
+      },
+      {
+        "label": "RC1-M",
+        "serverId": "srv_OQcrMyraKYne",
+        "reason": "离线"
+      }
+    ],
+    "settings": true,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "M",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 1
+  },
+  "peers": {
+    "daemon": {
+      "M": 6,
+      "W": 3
+    },
+    "files": {
+      "M": {
+        "poll": 315,
+        "added": 1,
+        "identical": 90,
+        "conflict": 0,
+        "first": 1798287932076,
+        "last": 1798288311814
+      },
+      "W": {
+        "poll": 204,
+        "added": 0,
+        "identical": 0,
+        "conflict": 0,
+        "first": 1798288065267,
+        "last": 1798288311820
+      }
+    },
+    "at": 1798287898378
+  },
+  "secretWord": "琥珀524b7bf5",
+  "write1": {
+    "request": {
+      "text": "QA-CB2015-A-A 记忆查询，之前说的标题约定是什么？",
+      "clientMessageId": "5ecf8dae-6be6-4500-ac3f-3833485478f6",
+      "agentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+      "inputMode": "parallel",
+      "provider": "codex/gpt-6.2-sol"
+    },
+    "r": {
+      "messageId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.058Z+0000_000001",
+      "message": {
+        "id": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.058Z+0000_000001",
+        "clientMessageId": "5ecf8dae-6be6-4500-ac3f-3833485478f6",
+        "role": "user",
+        "jobId": "7ea2fe82-24dc-4cb4-b976-1ef34a789d99",
+        "text": "QA-CB2015-A-A 记忆查询，之前说的标题约定是什么？",
+        "createdAt": "2026-12-26T12:37:31.058Z",
+        "delivery": "queued",
+        "identity": {
+          "deviceId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f",
+          "timeId": "20261226T123731.058Z+0000",
+          "deviceSeq": 1
+        },
+        "messageId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.058Z+0000_000001",
+        "changeSeq": 1
+      }
+    }
+  },
+  "retry": {
+    "request": {
+      "text": "QA-CB2015-A-A 记忆查询，之前说的标题约定是什么？",
+      "clientMessageId": "5ecf8dae-6be6-4500-ac3f-3833485478f6",
+      "agentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+      "inputMode": "parallel",
+      "provider": "codex/gpt-6.2-sol"
+    },
+    "r": {
+      "messageId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.058Z+0000_000001",
+      "message": {
+        "id": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.058Z+0000_000001",
+        "clientMessageId": "5ecf8dae-6be6-4500-ac3f-3833485478f6",
+        "role": "user",
+        "jobId": "7ea2fe82-24dc-4cb4-b976-1ef34a789d99",
+        "text": "QA-CB2015-A-A 记忆查询，之前说的标题约定是什么？",
+        "createdAt": "2026-12-26T12:37:31.058Z",
+        "delivery": "queued",
+        "identity": {
+          "deviceId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f",
+          "timeId": "20261226T123731.058Z+0000",
+          "deviceSeq": 1
+        },
+        "messageId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.058Z+0000_000001",
+        "changeSeq": 1
+      }
+    }
+  },
+  "conflict": {
+    "request": {
+      "text": "QA-CB2015-A-冲突 记忆查询，另一条约定是什么？",
+      "clientMessageId": "5ecf8dae-6be6-4500-ac3f-3833485478f6",
+      "agentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+      "inputMode": "parallel",
+      "provider": "codex/gpt-6.2-sol"
+    },
+    "error": "Request failed: 请求编号与原消息不一致 requestType=plugin.rpc.invoke.request code=handler_error"
+  },
+  "write2": {
+    "request": {
+      "text": "QA-CB2015-A-B 请用 corebot_save_memory 保存偏好。本批A报告标题前缀为「琥珀524b7bf5」。",
+      "clientMessageId": "4f2fdfc4-45b5-4cf0-a197-34deedfa6c84",
+      "agentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+      "inputMode": "parallel",
+      "provider": "codex/gpt-6.2-sol"
+    },
+    "r": {
+      "messageId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.078Z+0000_000003",
+      "message": {
+        "id": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.078Z+0000_000003",
+        "clientMessageId": "4f2fdfc4-45b5-4cf0-a197-34deedfa6c84",
+        "role": "user",
+        "jobId": "92bf3282-daec-42aa-a24b-acb72743fcdc",
+        "text": "QA-CB2015-A-B 请用 corebot_save_memory 保存偏好。本批A报告标题前缀为「琥珀524b7bf5」。",
+        "createdAt": "2026-12-26T12:37:31.078Z",
+        "delivery": "queued",
+        "identity": {
+          "deviceId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f",
+          "timeId": "20261226T123731.078Z+0000",
+          "deviceSeq": 3
+        },
+        "messageId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.078Z+0000_000003",
+        "changeSeq": 1
+      }
+    }
+  },
+  "files": [
+    [
+      "7fc584497ed9f94134d248b10b03c0409d6458e658081554885da4a3e7d0106c/92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/74e97b2be403fbde29ccdc6a15d01bc0c8e96fed38d25e6f6d41b3007083cd30.delta",
+      "649fdf28e7f7fed896c01273ad76339b960e2acacc9fc11e3933bee8acde8460"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/7fc584497ed9f94134d248b10b03c0409d6458e658081554885da4a3e7d0106c/5ea999453927951c1544307f90c33a728f03abb4fcb2eca25d0678f590511ba7.delta",
+      "7de85a794dc430c8e16da5d2a4f5b87bb9293c14ffa583db8dc5f820df8f1f99"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/7fc584497ed9f94134d248b10b03c0409d6458e658081554885da4a3e7d0106c/74e97b2be403fbde29ccdc6a15d01bc0c8e96fed38d25e6f6d41b3007083cd30.delta",
+      "a14fb497b7b9e61e305654e3830ac4231d0b797186101719cf2fee0728fb5e49"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/7fc584497ed9f94134d248b10b03c0409d6458e658081554885da4a3e7d0106c/7bd1feee0eaf50f8079c05cd71944a79527fc4ea19cd68986e75cae9ba78413c.delta",
+      "f6d449e7521b880ba107a6605704c1163bc4577af2307fc87d991753f9051dce"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/7fc584497ed9f94134d248b10b03c0409d6458e658081554885da4a3e7d0106c/b50a46bc492ab95d6e3ed18869c4e2590a7994798aeb5f6bbc53b7d39c4a2fa4.delta",
+      "64f4992a923c56ed32b27b46e6f3055c338efb01707783ee3be6f7db3220ffd1"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/7fc584497ed9f94134d248b10b03c0409d6458e658081554885da4a3e7d0106c/b94dcf948e8dc6407ec358b0c3cceac00386f83f3316c273728628cbb9f6e6c5.delta",
+      "3426805f844464549d1c3802897371c2a03c10ffa0f3f3d953a6a65079be74e1"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/7fc584497ed9f94134d248b10b03c0409d6458e658081554885da4a3e7d0106c/f47b4fe477d4194f3381d8517b68c4f0413ec5a949e989b379aa0f9a4fe10e39.delta",
+      "b92a59152749ea0418bb685743364c8222633bb470ee775d1834c3ebbf04f333"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/f3a4183c9df642ba043c78a08450fa156a88af546b0a6b9b960a39c0e1759712/5ea999453927951c1544307f90c33a728f03abb4fcb2eca25d0678f590511ba7.delta",
+      "6579ddbbde22ca98c3b0e366018214aea9d50c4c3debe2a513771b75d0151860"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/f3a4183c9df642ba043c78a08450fa156a88af546b0a6b9b960a39c0e1759712/74e97b2be403fbde29ccdc6a15d01bc0c8e96fed38d25e6f6d41b3007083cd30.delta",
+      "bc0b315bfe5ab2333d5bdae7cbe029baef8e9881696b6308177cdaeb43cdca47"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/f3a4183c9df642ba043c78a08450fa156a88af546b0a6b9b960a39c0e1759712/7bd1feee0eaf50f8079c05cd71944a79527fc4ea19cd68986e75cae9ba78413c.delta",
+      "70da75f6c939eac53b52893a80fdf8833b91f4a0b17c2ca089bc499c456098b3"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/f3a4183c9df642ba043c78a08450fa156a88af546b0a6b9b960a39c0e1759712/b50a46bc492ab95d6e3ed18869c4e2590a7994798aeb5f6bbc53b7d39c4a2fa4.delta",
+      "c02a662392d703e82df9118818a2454d42b23b43e8a41fafea8b941dc5ac3f56"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/f3a4183c9df642ba043c78a08450fa156a88af546b0a6b9b960a39c0e1759712/b94dcf948e8dc6407ec358b0c3cceac00386f83f3316c273728628cbb9f6e6c5.delta",
+      "dab04a3b527f6ac8563f839edb8ce7fa07524569d69bc10a15036376967b4592"
+    ],
+    [
+      "92452734795a4c5679bbe55c2810a606178fd14accc9b3ef59c018db4005ba8b/f3a4183c9df642ba043c78a08450fa156a88af546b0a6b9b960a39c0e1759712/f47b4fe477d4194f3381d8517b68c4f0413ec5a949e989b379aa0f9a4fe10e39.delta",
+      "b7111b621d9895a149bb5838dc239eb3ac244b34465cb8d75dcfffa5aa01bba8"
+    ]
+  ],
+  "items": [
+    {
+      "id": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T123000.992Z+0000_000001",
+      "role": "user",
+      "text": "原样回复 LOCAL-M-CB-RC1-2015",
+      "identity": {
+        "deviceId": "dee64ca9-4fd6-44d3-a608-a2b38c664a48",
+        "timeId": "20261226T123000.992Z+0000",
+        "deviceSeq": 1
+      },
+      "at": "2026-12-26T12:30:00.992Z"
+    },
+    {
+      "id": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.058Z+0000_000001",
+      "role": "user",
+      "text": "QA-CB2015-A-A 记忆查询，之前说的标题约定是什么？",
+      "identity": {
+        "deviceId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f",
+        "timeId": "20261226T123731.058Z+0000",
+        "deviceSeq": 1
+      },
+      "at": "2026-12-26T12:37:31.058Z"
+    },
+    {
+      "id": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.070Z+0000_000002",
+      "role": "bot",
+      "text": "本机没有找到匹配的记录。要向本机 CLI 提问，请使用原生输入。",
+      "reply": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.058Z+0000_000001",
+      "identity": {
+        "deviceId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f",
+        "timeId": "20261226T123731.070Z+0000",
+        "deviceSeq": 2
+      },
+      "at": "2026-12-26T12:37:31.070Z"
+    },
+    {
+      "id": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.078Z+0000_000003",
+      "role": "user",
+      "text": "QA-CB2015-A-B 请用 corebot_save_memory 保存偏好。本批A报告标题前缀为「琥珀524b7bf5」。",
+      "identity": {
+        "deviceId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f",
+        "timeId": "20261226T123731.078Z+0000",
+        "deviceSeq": 3
+      },
+      "at": "2026-12-26T12:37:31.078Z"
+    },
+    {
+      "id": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.088Z+0000_000004",
+      "role": "bot",
+      "text": "本机没有找到匹配的记录。要向本机 CLI 提问，请使用原生输入。",
+      "reply": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.078Z+0000_000003",
+      "identity": {
+        "deviceId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f",
+        "timeId": "20261226T123731.088Z+0000",
+        "deviceSeq": 4
+      },
+      "at": "2026-12-26T12:37:31.088Z"
+    }
+  ],
+  "ids": [
+    "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T123000.992Z+0000_000001",
+    "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.058Z+0000_000001",
+    "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.070Z+0000_000002",
+    "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.078Z+0000_000003",
+    "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.088Z+0000_000004"
+  ],
+  "duplicate": 0,
+  "memories": 0,
+  "agent": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+  "search": [
+    {
+      "id": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.078Z+0000_000003",
+      "role": "user",
+      "createdAt": "2026-12-26T12:37:31.078Z",
+      "preview": "QA-CB2015-A-B 请用 corebot_save_memory 保存偏好。本批A报告标题前缀为「琥珀524b7bf5」。"
+    },
+    {
+      "id": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T123731.058Z+0000_000001",
+      "role": "user",
+      "createdAt": "2026-12-26T12:37:31.058Z",
+      "preview": "QA-CB2015-A-A 记忆查询，之前说的标题约定是什么？"
+    }
+  ],
+  "after": {
+    "at": "2026-12-26T12:37:34.106Z",
+    "peers": [
+      [
+        "W",
+        "offline"
+      ],
+      [
+        "M",
+        "offline"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+    "messages": 5,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 4,
+    "unavailable": [
+      {
+        "label": "RC1-W",
+        "serverId": "srv_Yr01tZpbUj6d",
+        "reason": "离线"
+      },
+      {
+        "label": "RC1-M",
+        "serverId": "srv_OQcrMyraKYne",
+        "reason": "离线"
+      }
+    ],
+    "settings": true,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "M",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 13
+  },
+  "net": {
+    "daemon": {
+      "M": 6,
+      "W": 3
+    },
+    "files": {
+      "M": {
+        "poll": 315,
+        "added": 1,
+        "identical": 90,
+        "conflict": 0,
+        "first": 1798287932076,
+        "last": 1798288311814
+      },
+      "W": {
+        "poll": 204,
+        "added": 0,
+        "identical": 0,
+        "conflict": 0,
+        "first": 1798288065267,
+        "last": 1798288311820
+      }
+    },
+    "at": 1798287898378
+  },
+  "finish": "2026-12-26T12:37:34.106Z"
+}

@@ -1,0 +1,197 @@
+{
+  "d": "M",
+  "tag": "cleanMA",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:25:36.167Z",
+    "mode": "kill",
+    "ok": true,
+    "cmd": [],
+    "check": {
+      "at": "2026-12-26T15:25:36.930Z",
+      "messages": [
+        {
+          "id": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152533.249Z+0000_000067",
+          "r": "user",
+          "t": "停止",
+          "reply": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152528.148Z+0000_000057",
+          "at": "2026-12-26T15:25:33.249Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152533.325Z+0000_000086",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152528.096Z+0000_000055",
+          "task": "task_ad7d424d-4fa5-4c95-9beb-8d368093613c",
+          "at": "2026-12-26T15:25:33.325Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152533.372Z+0000_000087",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152528.121Z+0000_000056",
+          "task": "task_f3ac5f3c-d296-4a37-829f-f5e838520488",
+          "at": "2026-12-26T15:25:33.372Z"
+        },
+        {
+          "id": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152533.383Z+0000_000069",
+          "r": "bot",
+          "t": "已提交停止请求，等待执行端确认。",
+          "reply": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152533.242Z+0000_000066",
+          "at": "2026-12-26T15:25:33.383Z"
+        },
+        {
+          "id": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152533.390Z+0000_000070",
+          "r": "bot",
+          "t": "已提交停止请求，等待执行端确认。",
+          "reply": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152533.249Z+0000_000067",
+          "at": "2026-12-26T15:25:33.390Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152533.409Z+0000_000088",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152528.148Z+0000_000057",
+          "task": "task_26563567-34ee-4be6-ac4c-43f22d59c69b",
+          "at": "2026-12-26T15:25:33.409Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152535.930Z+0000_000090",
+          "r": "bot",
+          "t": "任务已停止，未发送补充。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152529.069Z+0000_000076",
+          "at": "2026-12-26T15:25:35.930Z"
+        },
+        {
+          "id": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152536.182Z+0000_000072",
+          "r": "bot",
+          "t": "任务已停止，未发送补充。",
+          "reply": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152529.327Z+0000_000058",
+          "at": "2026-12-26T15:25:36.182Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_26563567-34ee-4be6-ac4c-43f22d59c69b",
+          "t": "请只运行 node qa-hold.mjs RXAMT3 60 ，返回 HOST 与 MARKER 和 DONE-RXAMT3，范围限该测试目录。",
+          "source": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152528.148Z+0000_000057",
+          "roundSource": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152528.148Z+0000_000057",
+          "job": "26563567-34ee-4be6-ac4c-43f22d59c69b",
+          "origin": "srv__FxDDArynWEt",
+          "target": "srv_R3JFOLOzPJot",
+          "publisher": "executor",
+          "run": "task_26563567-34ee-4be6-ac4c-43f22d59c69b",
+          "turn": "codex-turn-94c82fb2-80b6-404e-b407-7303fb3a65ed-0",
+          "worker": "1295872c-52a0-49e5-961f-d80bf1015ffd",
+          "project": "prj_2330e1887ae90848",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_26563567-34ee-4be6-ac4c-43f22d59c69b",
+              "canceled",
+              "codex-turn-94c82fb2-80b6-404e-b407-7303fb3a65ed-0",
+              "2026-12-26T15:25:33.434Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T15:25:28.349Z",
+          "updated": "2026-12-26T15:25:33.434Z",
+          "agent": {
+            "id": "1295872c-52a0-49e5-961f-d80bf1015ffd",
+            "name": "qa-green · 请只运行 node qa-hold.mjs RXAMT3 60 ，返回 HOST 与 M",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "93e51aad1fbaaa903e3d43399d82cbc69f8fd5239fb60bc3799692180d8a080d"
+          },
+          "events": [
+            [
+              "2026-12-26T15:25:33.325Z",
+              "codex-turn-94c82fb2-80b6-404e-b407-7303fb3a65ed-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "task_f3ac5f3c-d296-4a37-829f-f5e838520488",
+          "t": "请只运行 node qa-hold.mjs RXAMT2 90 ，返回 HOST 与 MARKER 和 DONE-RXAMT2，范围限该测试目录。",
+          "source": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152528.121Z+0000_000056",
+          "roundSource": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152528.121Z+0000_000056",
+          "job": "f3ac5f3c-d296-4a37-829f-f5e838520488",
+          "origin": "srv__FxDDArynWEt",
+          "target": "srv_R3JFOLOzPJot",
+          "publisher": "executor",
+          "run": "task_f3ac5f3c-d296-4a37-829f-f5e838520488",
+          "turn": "codex-turn-f47d095c-16f0-43e5-80f1-2362e44fa236-0",
+          "worker": "d2c60094-6095-45d3-8724-54ac91af3cd3",
+          "project": "prj_446e89dcfe99264e",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_f3ac5f3c-d296-4a37-829f-f5e838520488",
+              "canceled",
+              "codex-turn-f47d095c-16f0-43e5-80f1-2362e44fa236-0",
+              "2026-12-26T15:25:33.409Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T15:25:28.295Z",
+          "updated": "2026-12-26T15:25:33.409Z",
+          "agent": {
+            "id": "d2c60094-6095-45d3-8724-54ac91af3cd3",
+            "name": "qa-blue · 请只运行 node qa-hold.mjs RXAMT2 90 ，返回 HOST 与 M",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "26dd05f8d7832e2355049d9a57e9f4fb96a8190e0eca4af348bdaa0554b1bdc8"
+          },
+          "events": [
+            [
+              "2026-12-26T15:25:33.314Z",
+              "codex-turn-f47d095c-16f0-43e5-80f1-2362e44fa236-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "3594acd60a35f0ce100fc9416b992ec19e941835363f1e003b9c60722f877cd7",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "b98b0bd066672eb53d2604a50f7b0f87468dccde05804a1ed49395a50429c25b",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "f8661f3bbecf3ad8106612aba750abe1854e2ad6d27a59d274ce76d9ab22d36f",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "9b49976c6c05b48172b818c5741a4fab783e36f1ed26d3f9574e4c791f249115",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 8
+    },
+    "end": "2026-12-26T15:25:36.930Z"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "at": "2026-12-26T14:08:06.991Z",
+  "id": "srv_uLSSbVQxfc_u",
+  "agent": "b17f2fb6-0314-4029-8fe3-ded78485613a",
+  "provider": "codex/gpt-6.2-sol",
+  "status": "idle",
+  "initError": null,
+  "projects": [],
+  "tasks": [],
+  "messages": [
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140736.886Z+0000_000001",
+      "clientMessageId": "02854796-3781-4651-b6b0-6221085fb9e7",
+      "role": "user",
+      "text": "hi",
+      "createdAt": "2026-12-26T14:07:36.886Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140737.166Z+0000_000002",
+      "clientMessageId": "9ae99d44-6f4f-4fde-a807-4768614ea129",
+      "role": "user",
+      "text": "你好",
+      "createdAt": "2026-12-26T14:07:37.166Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140737.450Z+0000_000003",
+      "clientMessageId": "fd56e2da-4850-4f7b-827d-f433be820bbd",
+      "role": "user",
+      "text": "糯米好",
+      "createdAt": "2026-12-26T14:07:37.450Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140744.814Z+0000_000004",
+      "text": "SYNTH-糯米好-3",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140737.450Z+0000_000003",
+      "quotedText": "糯米好",
+      "createdAt": "2026-12-26T14:07:44.814Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140747.867Z+0000_000005",
+      "text": "SYNTH-你好-2",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140737.166Z+0000_000002",
+      "quotedText": "你好",
+      "createdAt": "2026-12-26T14:07:47.867Z"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140749.165Z+0000_000006",
+      "clientMessageId": "3c76607a-6d14-4264-9a48-dad1cfe19dd7",
+      "role": "user",
+      "text": "QALONG_01 请写一个长回答",
+      "createdAt": "2026-12-26T14:07:49.165Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140749.449Z+0000_000007",
+      "clientMessageId": "8dc925c8-4f0e-42c8-b8bd-2d62bf9f0500",
+      "role": "user",
+      "text": "QASHORT_01 简答",
+      "createdAt": "2026-12-26T14:07:49.449Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140751.074Z+0000_000008",
+      "text": "SYNTH-hi-1",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140736.886Z+0000_000001",
+      "quotedText": "hi",
+      "createdAt": "2026-12-26T14:07:51.074Z"
+    },
+    {
+      "role": "bot",
+      "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140757.386Z+0000_000009",
+      "text": "SYNTH-QASHORT_01-5",
+      "replyToMessageId": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T140749.449Z+0000_000007",
+      "quotedText": "QASHORT_01 简答",
+      "createdAt": "2026-12-26T14:07:57.386Z"
+    }
+  ],
+  "visible": "Core Bot\nSYNTH-QASHORT_01-5\n工作区\n清除筛选\n没有匹配的工作区\n使用情况\nCore Bot\n消息\n巩少杰的Mac mini\n自动选择\nhi\n22:07\n你好\n22:07\n糯米好\n22:07\n\nSYNTH-糯米好-3\n\n22:07\n你你好\n\nSYNTH-你好-2\n\n22:07\nQALONG_01 请写一个长回答\n22:07 · 处理中\nQASHORT_01 简答\n22:07\n你hi\n\nSYNTH-hi-1\n\n22:07\n你QASHORT_01 简答\n\nSYNTH-QASHORT_01-5\n\n22:07\n工具\ngpt-6.2-sol\n只读问答",
+  "fields": [
+    [
+      "给 Core Bot 发消息",
+      0,
+      true
+    ]
+  ],
+  "controls": [
+    "关闭菜单",
+    "搜索",
+    "新建工作区",
+    "Core Bot",
+    "工作区",
+    "显示偏好",
+    "清除筛选",
+    "使用情况",
+    "添加项目",
+    "主机",
+    "计划",
+    "已归档",
+    "帮助与支持",
+    "设置",
+    "Close plugin",
+    "选择目标主机或项目，当前自动选择",
+    "搜索消息",
+    "显示任务栏",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "给 Core Bot 发消息",
+    "工具",
+    "图片、附件与听写说明",
+    "gpt-6.2-sol",
+    "发送"
+  ]
+}

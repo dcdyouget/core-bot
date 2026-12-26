@@ -1,0 +1,37 @@
+{
+  "rid": "U07-03",
+  "code": "U07",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A",
+  "title": "旧主会话和 Worker 同轮汇报",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "在原生入口派发原始任务一，记录来源，插入独立闲聊二。",
+  "action": "让任务一终报与闲聊二相近，插入一次定向补充。核对确认、汇报、引用、任务链接和原生时间线。",
+  "expected": "任务确认和汇报各指向真实来源。闲聊不带 Worker 链接。来源不明时不猜测。内部工具文本和系统通知不进入可见聊天。",
+  "required": "消息 ID 和三个回合对应关系",
+  "basis": "TC-REG-03",
+  "module": "输入、消息与查找",
+  "fact": "缺指定原生界面操作与可核对的前后状态。未执行「旧主会话和 Worker 同轮汇报」完整步骤。",
+  "paths": [
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-03",
+  "depth": "前置阻塞",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/U07-03.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "在原生入口派发原始任务一，记录来源，插入独立闲聊二。 让任务一终报与闲聊二相近，插入一次定向补充。核对确认、汇报、引用、任务链接和原生时间线。"
+}

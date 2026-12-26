@@ -1,0 +1,22 @@
+import {fleet,read,root,save} from './fleet.mjs'
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import {createHash} from 'node:crypto'
+const sha=x=>createHash('sha256').update(x).digest('hex')
+await fleet(async(api,d)=>{
+const dir=read(root+'/'+d+'-stage.json').dir,q=read(root+'/'+d+'-load.json').id
+let src=process.env.O+'-LOCAL-ONLY/'+d
+let items=[]
+for(const name of ['restore.json','start-point/messages/'+q+'/identity-v3.log','start-point/messages/'+q+'/local-cache/projection.json']){
+const result=await api.readFile(dir,name,undefined,16000)
+const x=JSON.parse(Buffer.from(result.bytes).toString())
+if(name.includes('identity'))assert(x.server===q&&x.device)
+if(name.includes('projection'))assert(x.tasks.length===0&&x.decisions.length===0&&x.totalEvents===0)
+if(name==='restore.json')assert(x.valid&&x.files===2)
+fs.mkdirSync(path.dirname(src+'/'+name),{recursive:true})
+fs.writeFileSync(src+'/'+name,result.bytes,{mode:0o600})
+items.push({name,sha:sha(result.bytes),equal:sha(result.bytes)===sha(fs.readFileSync(src+'/'+name))})
+}
+console.log(d,items.length)
+save(root+'/'+d+'-auditblank.json',{d,at:new Date().toISOString(),origin:'private pristine synthetic baseline only',items})})

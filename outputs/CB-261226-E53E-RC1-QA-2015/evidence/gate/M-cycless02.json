@@ -1,0 +1,201 @@
+{
+  "d": "M",
+  "id": "srv_OQcrMyraKYne",
+  "initial": {
+    "at": "2026-12-26T12:31:52.621Z",
+    "peers": [
+      [
+        "W",
+        "online"
+      ],
+      [
+        "A",
+        "online"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 5,
+    "unavailable": [],
+    "settings": true,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 2
+  },
+  "op": "isolate",
+  "actions": [],
+  "c": [
+    {
+      "at": "2026-12-26T12:31:54.427Z",
+      "peers": [
+        [
+          "W",
+          "online"
+        ],
+        [
+          "A",
+          "offline"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+      "messages": 1,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 5,
+      "unavailable": [
+        {
+          "label": "RC1-A",
+          "serverId": "srv_oj9wenQO_lYT",
+          "reason": "离线"
+        }
+      ],
+      "settings": true,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 2
+    },
+    {
+      "at": "2026-12-26T12:31:56.931Z",
+      "peers": [
+        [
+          "W",
+          "online"
+        ],
+        [
+          "A",
+          "offline"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+      "messages": 1,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 5,
+      "unavailable": [
+        {
+          "label": "RC1-A",
+          "serverId": "srv_oj9wenQO_lYT",
+          "reason": "离线"
+        }
+      ],
+      "settings": true,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 2
+    }
+  ],
+  "mode": "WM",
+  "net": {
+    "before": {
+      "daemon": {
+        "A": 6,
+        "W": 3
+      },
+      "files": {
+        "A": {
+          "poll": 314,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798287932928,
+          "last": 1798288311215
+        },
+        "W": {
+          "poll": 208,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798288063668,
+          "last": 1798288311188
+        }
+      },
+      "at": 1798287898069
+    },
+    "after": {
+      "daemon": {
+        "A": 6,
+        "W": 3
+      },
+      "files": {
+        "A": {
+          "poll": 315,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798287932928,
+          "last": 1798288312422
+        },
+        "W": {
+          "poll": 211,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798288063668,
+          "last": 1798288314790
+        }
+      },
+      "at": 1798287898069
+    },
+    "errors": [
+      {
+        "code": "ETIMEDOUT",
+        "time": 1798287998322
+      },
+      {
+        "code": "ETIMEDOUT",
+        "time": 1798288001353
+      }
+    ]
+  },
+  "status": "running"
+}

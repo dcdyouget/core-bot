@@ -1,0 +1,27 @@
+✔ worker quota completed (2.062667ms)
+✔ worker quota failed (1.120667ms)
+✔ main channel checks the exact turn and local user source (4.758458ms)
+✔ quotes, echoes, tool output and diagnostics (1.360625ms)
+✔ original request recovery send (8.370542ms)
+✔ original request recovery completed (61.695667ms)
+✔ original request recovery failed (3.499208ms)
+✔ original request recovery canceled (7.016125ms)
+✔ coded failure alone requires trusted error context (0.26425ms)
+✔ trusted worker failure without turn (22.195667ms)
+✔ trusted worker failure offline (19.2905ms)
+✔ trusted worker failure provider_error without turn (16.3925ms)
+✔ trusted worker failure provider_error offline (12.099ms)
+✔ trusted worker failure 429 without turn (19.405667ms)
+✔ trusted worker failure 429 offline (19.325958ms)
+✔ trusted worker failure provider_error: 429 without turn (7.969125ms)
+✔ trusted worker failure provider_error: 429 offline (10.100917ms)
+✔ execution fallback rejects quoted warnings and unrelated services (0.145792ms)
+✔ primary agent.turn.after handles exact host failures with offline timeline (68.331ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 425.135958

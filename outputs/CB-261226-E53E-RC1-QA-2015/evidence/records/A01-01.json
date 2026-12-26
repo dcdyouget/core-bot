@@ -1,0 +1,37 @@
+{
+  "rid": "A01-01",
+  "code": "A01",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "运行中和结束后的决策卡",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "各有一个正在运行和已完成的原生任务，能使用 corebot_post_decision。",
+  "action": "两种状态分别创建 question 和 review，分别使用选项及自定义回复。打开后先不答，检查状态，再明确提交。",
+  "expected": "建卡不创建轮次。运行中进入当前轮，已完成任务仅提交后复用原 Worker 开新轮。原轮和依赖证据保留。",
+  "required": "八种组合的任务、轮次与提交数",
+  "basis": "QA2-N4",
+  "module": "审批与归档",
+  "fact": "缺可安全触发的真实审批、工具、模型恢复或已交付会话。未执行「运行中和结束后的决策卡」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/A01-01.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "各有一个正在运行和已完成的原生任务，能使用 corebot_post_decision。 两种状态分别创建 question 和 review，分别使用选项及自定义回复。打开后先不答，检查状态，再明确提交。"
+}

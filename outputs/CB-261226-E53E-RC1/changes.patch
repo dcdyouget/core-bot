@@ -1,0 +1,2432 @@
+diff --git a/OVERVIEW.md b/OVERVIEW.md
+index 60ebcd3..64d51d4 100644
+--- a/OVERVIEW.md
++++ b/OVERVIEW.md
+@@ -22,15 +22,15 @@ The main agent delegates with `corebot_dispatch_worker`. A plan uses `corebot_or
+ 
+ After stopping a request, send a new user message to authorize further work. Core Bot combines committee reviews into one report per group. When a worker is assigned later, the original task message gains an “打开会话” link that syncs across devices. Open the verified Worker chat to switch between “设为临时会话” and “保留会话”.
+ 
+-Paseo subscriptions can wake the main agent. The plugin records pending reports, checks native receipts and uses a per-run ID for final replies. A task in `paused_model` or `blocked` holds dependents under both failure policies. Choose “选择模型并继续” to reselect a model only when the previous attempt failed before delivery. Switching providers shares necessary context with the destination provider. If delivery is uncertain, select “核对原请求” first. If the host accepted the request, wait at least one minute and check again. Only after the checks for that same request confirm an idle session, an empty unpaused queue and sufficient timeline coverage with no execution trace may you manually select “核对后确认未执行，使用原模型重试”.
++Paseo subscriptions can wake the main agent. The plugin records pending reports, checks native receipts and uses a per-run ID for final replies. A successful decision card also records delivery for its main session and turn. Repeated completion events reuse that receipt. An unconfirmed card leaves the ordinary reply path available. A task in `paused_model` or `blocked` holds dependents under both failure policies. Choose “选择模型并继续” to reselect a model only when the previous attempt failed before delivery. Switching providers shares necessary context with the destination provider. If delivery is uncertain, select “核对原请求” first. If the host accepted the request, wait at least one minute and check again. Only after the checks for that same request confirm an idle session, an empty unpaused queue and sufficient timeline coverage with no execution trace may you manually select “核对后确认未执行，使用原模型重试”.
+ 
+ For V3 remote dispatch, the destination registers the request under its own Core Bot and checks the sender's project grant. The original host still owns the sequence of a multi-step plan. Existing native dispatch retains its original controller. Live control checks the recorded worker ID, task metadata, workspace and parent information on the target host. The plugin does not import manual sessions. Paseo hooks and subscriptions to individual agents and timelines provide progress, permission and completion events. Active remote sessions also reconcile on reconnect and once a minute. Terminal tasks release their subscriptions. A follow-up from Core Bot resumes tracking.
+ 
+ Core Bot refreshes the Paseo project registry before dispatch. It matches an existing project by ID, name or root directory. A supplied path must match a registered root. Missing or ambiguous targets stop dispatch. Directory tasks reuse a visible workspace at the project root when available. New workspaces and Git worktrees always carry the owning project ID.
+ 
+-The independent path accepts explicitly targeted Codex work only in an available attended `auto` or `auto-review` mode. It checks the advertised permission tier before launch and live operations. When SDK 0.22.4 omits the tier, the live built-in Codex mode and provider snapshot must match the pinned provider definition. Unknown, dangerous and unattended modes are rejected. It never selects Full Access. No permission hook or prompt proves write isolation. The composer warns about writes and blocks common read-only instructions. Wording alone cannot establish a sandbox. Native workers follow the current Bot permission mode. Restricted sessions require a verified equivalent mode. A profile can supply model and thinking settings. Permission changes are checked separately. The executor rechecks the complete pending request before an approval. When the mode changes it still permits denial and cancellation if the remaining ownership, project and run checks pass. Use a direct reply to a V3 task for follow-ups. Native handoff, advisor, dependency and decision tools cannot repurpose that task. Instructions for reviews and advisors ask for read-only work. Actual file isolation depends on the provider's sandbox.
++The independent path accepts explicitly targeted Codex work only in an available attended `auto` or `auto-review` mode. It checks the advertised permission tier before launch and live operations. When SDK 0.22.4 omits the tier, the live built-in Codex mode and provider snapshot must match the pinned provider definition. Unknown, dangerous and unattended modes are rejected. It never selects Full Access. No permission hook or prompt proves write isolation. The composer warns about writes and blocks common read-only instructions. Wording alone cannot establish a sandbox. Authorized implementation workers follow the current Bot permission mode. Restricted sessions require a verified equivalent mode. A profile can supply model and thinking settings. Permission changes are checked separately. The executor rechecks the complete pending request before an approval. When the mode changes it still permits denial and cancellation if the remaining ownership, project and run checks pass. Use a direct reply to a V3 task for follow-ups. Native handoff, advisor, dependency and decision tools cannot repurpose that task. Read-only reviews, investigations, advisors, committee members and tasks created from historical summaries require enforced write isolation. This integration cannot verify that boundary, so it keeps the task blocked before worker creation. A model change or a follow-up cannot clear the restriction. A verified historical summary creates a separate task and leaves the original untouched.
+ 
+-Each worker keeps its native ID. The label `core-bot-<parent ID>` groups related workers. Live operations verify the dispatching host, original parent, destination, workspace, task, agent and metadata. Historical conversations are available across archived main sessions. A replacement main agent requires explicit adoption before controlling an old worker. Subscription tools with a target require verification when a permission request reaches the plugin. The host controls any native calls that bypass plugin hooks.
++Each worker keeps its native ID. The label `core-bot-<parent ID>` groups related workers. Live operations verify the dispatching host, original parent, destination, workspace, task, agent and metadata. Historical conversations are available across archived main sessions. Opening archived replies checks the workspace and project on the destination, including links that predate project IDs. The project registry supplies the current name. Conflicting or unavailable ownership hides the replies. A replacement main agent requires explicit adoption before controlling an old worker. Subscription tools with a target require verification when a permission request reaches the plugin. The host controls any native calls that bypass plugin hooks.
+ 
+ Temporary workers are eligible for archive only after successful delivery and at least 24 hours of continuous inactivity. The initial setting is preview. Settings allow disabling the policy, extending the grace period or enabling scheduled agent archive. Active sessions, worktrees, uncertain ownership and unavailable background-work inventory prevent automatic archive. Core Bot never removes a workspace or its files.
+ 
+@@ -45,7 +45,7 @@ For V3 execution on another host, both ends need a paired link and the destinati
+ ## Data and visibility
+ 
+ - Core Bot automatically creates a private background workspace using Paseo’s managed directory feature. It reuses the same main agent after a reload. Existing installations keep their original workspace and agent when available. No project is created or selected for chat. To access projectless workspaces on 0.22.4, Core Bot uses a separate local SDK client with the projectless capability. It connects to `127.0.0.1:6767` and checks the daemon ID. Set `CORE_BOT_LOCAL_PORT` in the plugin environment for another local port.
+-- The private directory `~/.paseo/core-bot/messages/<serverId>` stores `identity-v3.log`, request aliases, durable claims, run bodies and `execution-v3.log`. One local writer assigns `deviceId_timeId_deviceSeq`. Edits and recalls retain that identity and advance a change counter. The original agent JSONL files and legacy replica remain readable. Imported conversation data cannot enqueue work or grant permission. A changed hostname or a missing counter detected against a trusted local replica keeps the history readable and suspends numbering and V3 dispatch. Do not delete the identity log to work around this check.
++- The private directory `~/.paseo/core-bot/messages/<serverId>` stores `identity-v3.log`, request aliases, durable claims, run bodies and `execution-v3.log`. One local writer assigns `deviceId_timeId_deviceSeq`. Edits and recalls retain that identity and advance a change counter. The original agent JSONL files and legacy replica remain readable. Imported conversation data cannot enqueue work or grant permission. A changed hostname or an unverifiable journal keeps surviving history readable and suspends numbering and new dispatch. Startup checks local replica records even when sharing is disabled. The private file `identity-v3.log.checkpoint` records a lower bound on the last durable write. It cannot issue IDs. Keep it with the entire private directory and restore a verified, consistent backup before resuming. Never reset individual files to clear this warning.
+ - Legacy task and decision events use per-host JSONL files in the existing data directory (default `~/.paseo/core-bot/data`). Changes merge in the background and the monitor reconciles on reconnect. Any previously configured shared directory stays in use. Project lookup works independently of file sharing. A separately synchronized directory can expose paths, prompts, approvals and summaries to its readers. Only the local event owner controls a legacy task. The panel can also show read-only live session summaries and explicitly authorized decisions from other hosts. Chat history is kept separately.
+ - The assistant reads Paseo host, project, provider and profile information. User messages and task context go to configured agents. Workers operate in project directories by default, with optional Git worktree isolation. Workers retain their own Paseo sessions.
+ 
+diff --git a/client/conversation.tsx b/client/conversation.tsx
+index 227fcfa..155a474 100644
+--- a/client/conversation.tsx
++++ b/client/conversation.tsx
+@@ -12,6 +12,7 @@ import {
+   type ChatMessage,
+   type WorkerLink,
+ } from "../shared/contracts";
++import { conflictingWorkerLink } from "../shared/project-binding";
+ import { messageOrder } from "../shared/message-order";
+ import { quotedDraft, quotedPrompt } from "../shared/native-message";
+ import { Arrival, useReducedMotion, WorkingIndicator } from "./chat-motion";
+@@ -348,6 +349,18 @@ export function Conversation(props: Props) {
+   );
+ }
+ 
++function workerForMessage(message: ChatMessage, snapshot: MonitorSnapshot): WorkerLink | undefined {
++  const link = message.workerLink;
++  const task = message.taskId && snapshot.tasks.find(t => t.id === message.taskId);
++  if (link && message.taskId && link.id !== message.taskId) return;
++  if (task && (task.workerStatus === "unverified" || (link && conflictingWorkerLink(task, link)))) return;
++  const selected = task || link;
++  if (!selected || (message.targetServerId && message.targetServerId !== selected.targetServerId)) return;
++  const projectId = selected.projectId ?? link?.projectId ?? message.projectId;
++  if (message.projectId && projectId !== message.projectId) return;
++  return projectId === selected.projectId ? selected : { ...selected, projectId };
++}
++
+ function Transcript({
+   snapshot,
+   theme,
+@@ -558,11 +571,7 @@ function Transcript({
+                         waiting={snapshot.tasks.some(t => t.status === "queued" && (t.runSourceMessageId || t.sourceMessageId) === item.id)}
+                         theme={theme}
+                         openWorker={openWorker}
+-                        task={
+-                          (item.taskId ? snapshot.tasks.find(
+-                            (t) => t.id === item.taskId && t.workerStatus !== "unverified",
+-                          ) : undefined) ?? item.workerLink
+-                        }
++                        task={workerForMessage(item, snapshot)}
+                         local={local}
+                         retry={() => local && retry(local)}
+                         disabled={disabled}
+diff --git a/client/worker-chat.tsx b/client/worker-chat.tsx
+index 9f1beed..95549a4 100644
+--- a/client/worker-chat.tsx
++++ b/client/worker-chat.tsx
+@@ -11,10 +11,63 @@ import {
+   type WorkerLink,
+   type LiveSession,
+ } from "../shared/contracts";
++import { conflictingWorkerLink, sameProjectPath } from "../shared/project-binding";
+ import { Recovery } from "./recovery";
+ import { ActionButton } from "./controls";
+ import { onEscape } from "./web";
+ 
++// A display name can change or be shared by several projects. Resolve the
++// target workspace on its own host, including old links without a project ID.
++async function archiveProject(
++  api: ReturnType<typeof getPaseoClient>,
++  link: WorkerLink,
++  record: MonitorSnapshot["tasks"][number] | undefined,
++  cwd?: string | null,
++) {
++  const [host, catalog] = await Promise.all([api.hosts.list(), api.projects.list()]);
++  if (host.self.serverId !== link.targetServerId) throw Error("无法核实目标主机");
++  const seen = new Set<string>();
++  let cursor: string | undefined;
++  let projectId: string | undefined;
++  let directory: string | undefined;
++  do {
++    const page = await api.workspaces.list({ page: { limit: 100, cursor } });
++    for (const workspace of page.entries) {
++      if (workspace.id !== link.workspaceId) continue;
++      if (
++        projectId ||
++        !workspace.projectId ||
++        workspace.background ||
++        workspace.internal ||
++        workspace.archivingAt ||
++        (link.projectId !== undefined && link.projectId !== workspace.projectId) ||
++        (record?.projectId !== undefined && record.projectId !== workspace.projectId) ||
++        (record?.workspaceDirectory &&
++          !sameProjectPath(record.workspaceDirectory, workspace.workspaceDirectory)) ||
++        (cwd && !sameProjectPath(cwd, workspace.workspaceDirectory))
++      )
++        throw Error("无法核实工作区的项目归属");
++      projectId = workspace.projectId;
++      directory = workspace.workspaceDirectory;
++    }
++    cursor = page.pageInfo.nextCursor ?? undefined;
++    if (cursor && seen.has(cursor)) throw Error("无法核实工作区的项目归属");
++    if (cursor) seen.add(cursor);
++  } while (cursor);
++  const matches = catalog.projects.filter((p) => p.projectId === projectId);
++  const project = matches[0];
++  const name = project?.projectCustomName?.trim() || project?.projectDisplayName?.trim();
++  if (
++    !projectId ||
++    !directory ||
++    matches.length !== 1 ||
++    !name ||
++    (record?.projectPath && !sameProjectPath(record.projectPath, project.projectRootPath))
++  )
++    throw Error("无法确认项目归属，请返回后重新核实");
++  return { projectId, directory, name };
++}
++
+ export function WorkerChat({
+   task,
+   theme,
+@@ -30,83 +83,138 @@ export function WorkerChat({
+ }) {
+   const destination = useHosts().find((host) => host.serverId === task.targetServerId);
+   const { targetServerId, workerAgentId, workspaceId, id } = task;
+-  const archived = snapshot?.tasks.find(
+-    (item) =>
+-      item.id === id && item.workerAgentId === workerAgentId && item.targetServerId === targetServerId,
+-  )?.workerArchivedAt;
+   const native = "native" in task && task.native;
++  const record = native ? undefined : snapshot?.tasks.find((t) => t.id === id);
++  const archived = record?.workerArchivedAt;
++  const conflict = record && (record.workerStatus === "unverified" || conflictingWorkerLink(record, task));
++  const binding = JSON.stringify([
++    snapshot?.selfServerId,
++    snapshot?.botAgentId,
++    targetServerId,
++    workerAgentId,
++    workspaceId,
++    id,
++    task.ownerGroup,
++    task.botAgentId,
++    task.originServerId,
++    task.projectId,
++    task.projectName,
++    !!readOnly,
++    archived,
++    !!conflict,
++    record?.projectId,
++    record?.projectName,
++    record?.projectPath,
++    record?.workspaceDirectory,
++    record?.workerAgentId,
++    record?.targetServerId,
++    record?.workspaceId,
++    record?.originServerId,
++    record?.botAgentId,
++    record?.ownerGroup,
++    record?.workerStatus,
++  ]);
+   const check = useQuery({
+-    queryKey: [
+-      "core-bot",
+-      targetServerId,
+-      native ? "native" : "worker",
+-      workerAgentId,
+-      workspaceId,
+-      id,
+-      task.ownerGroup,
+-      task.botAgentId,
+-      task.originServerId,
+-      !!readOnly,
+-      archived,
+-    ],
++    queryKey: ["core-bot", targetServerId, native ? "native" : "worker", binding],
+     placeholderData: undefined,
+     enabled: destination?.status === "online",
+     retry: false,
+     gcTime: 0,
+-    refetchOnWindowFocus: false,
+-    queryFn: async () => {
++    refetchOnWindowFocus: true,
++    queryFn: async (context) => {
++      if (conflict) throw Error("子会话或项目归属已变化");
+       if (!workerAgentId) throw new Error("尚未创建子会话");
+-      const ref = getPaseoClient(targetServerId).agents.ref(workerAgentId);
++      const api = getPaseoClient(targetServerId);
++      const ref = api.agents.ref(workerAgentId);
+       const agent = (await ref.refresh())?.agent;
+       if (!agent) throw new Error("在目标主机上找不到此会话");
+       if (native) {
+-        if (!workspaceId || agent.workspaceId !== workspaceId || agent.id !== workerAgentId ||
+-            agent.internal || agent.background || agent.archivedAt ||
+-            !snapshot?.activity?.sessions.some(s => s.native && s.targetServerId === targetServerId &&
+-              s.workspaceId === workspaceId && s.workerAgentId === workerAgentId))
++        if (
++          !workspaceId ||
++          agent.workspaceId !== workspaceId ||
++          agent.id !== workerAgentId ||
++          agent.internal ||
++          agent.background ||
++          agent.archivedAt ||
++          !snapshot?.activity?.sessions.some(
++            (s) =>
++              s.native &&
++              s.targetServerId === targetServerId &&
++              s.workspaceId === workspaceId &&
++              s.workerAgentId === workerAgentId,
++          )
++        )
+           throw new Error("暂时无法确认此会话");
+         return workerAgentId;
+       }
+-      const parent = agent.labels?.["paseo.parent-agent-id"];
+-      const origin = agent.labels?.["paseo.parent-server-id"];
+-      // Old replicated links predate parent IDs. Only open the read-only timeline
+-      // after validating the native parent on the authenticated source host.
+-      if (!task.botAgentId && readOnly && parent && origin === task.originServerId) {
+-        const primary = (await getPaseoClient(origin).agents.ref(parent).refresh())?.agent;
+-        if (!primary?.background || primary.id !== parent || primary.metadata?.[CORE_BOT_ROLE_KEY] !== "main")
+-          throw new Error("无法核实原主会话，保留历史摘要");
+-      }
+-      if (
+-        !workspaceId ||
+-        agent.id !== workerAgentId ||
+-        workspaceId !== agent.workspaceId ||
+-        !parent ||
+-        !task.originServerId ||
+-        origin !== task.originServerId ||
+-        (task.botAgentId ? parent !== task.botAgentId : !readOnly) ||
+-        ("parentAgentId" in agent && agent.parentAgentId && agent.parentAgentId !== parent) ||
+-        (task.ownerGroup !== undefined &&
+-          (task.ownerGroup !== "core-bot-" + parent ||
+-            agent.labels?.["core-bot.owner"] !== task.ownerGroup)) ||
+-        agent.metadata?.[CORE_BOT_ROLE_KEY] !== "worker" ||
+-        agent.metadata?.[CORE_BOT_TASK_ID_KEY] !== id
+-      )
+-        throw new Error("无法确认子会话归属");
++      type Child = typeof agent;
++      const verifyChild = async (agent: Child) => {
++        const parent = agent.labels?.["paseo.parent-agent-id"];
++        const origin = agent.labels?.["paseo.parent-server-id"];
++        // Old replicated links predate parent IDs. Only open the read-only timeline
++        // after validating the native parent on the authenticated source host.
++        if (!task.botAgentId && readOnly && parent && origin === task.originServerId) {
++          const primary = (await getPaseoClient(origin).agents.ref(parent).refresh())?.agent;
++          if (
++            !primary?.background ||
++            primary.id !== parent ||
++            primary.metadata?.[CORE_BOT_ROLE_KEY] !== "main"
++          )
++            throw new Error("无法核实原主会话，保留历史摘要");
++        }
++        if (
++          !workspaceId ||
++          agent.id !== workerAgentId ||
++          workspaceId !== agent.workspaceId ||
++          !parent ||
++          !task.originServerId ||
++          origin !== task.originServerId ||
++          (task.botAgentId ? parent !== task.botAgentId : !readOnly) ||
++          ("parentAgentId" in agent && agent.parentAgentId && agent.parentAgentId !== parent) ||
++          (task.ownerGroup !== undefined &&
++            (task.ownerGroup !== "core-bot-" + parent ||
++              agent.labels?.["core-bot.owner"] !== task.ownerGroup)) ||
++          agent.metadata?.[CORE_BOT_ROLE_KEY] !== "worker" ||
++          agent.metadata?.[CORE_BOT_TASK_ID_KEY] !== id
++        )
++          throw new Error("无法确认子会话归属");
++      };
++      await verifyChild(agent);
+       if (!agent.archivedAt && !archived) return workerAgentId;
+       if (!ref.timeline?.refetch) throw new Error("已归档 · 只读，当前客户端无法读取历史回复");
+-      try {
+-        const page = await ref.timeline.refetch({ direction: "tail", limit: 120, wholeTurns: true });
+-        const replies = page.entries.flatMap(({ item }) => {
+-          if (item.type !== "assistant_message") return [];
+-          const text = item.text.trim();
+-          return text && text !== "NO_REPLY" ? [text] : [];
++      const project = await archiveProject(api, task, record, agent.cwd);
++      if (context?.signal?.aborted) throw Error("归档查询已取消");
++      const page = await ref.timeline
++        .refetch({ direction: "tail", limit: 120, wholeTurns: true })
++        .catch(() => {
++          throw new Error("已归档 · 只读，历史回复读取失败，请返回后重试");
+         });
+-        return { replies };
+-      } catch {
+-        throw new Error("已归档 · 只读，历史回复读取失败，请返回后重试");
+-      }
++      // The workspace can be reassigned while the history request is in flight.
++      const current = (await ref.refresh())?.agent;
++      if (!current) throw Error("无法核实子会话归属");
++      await verifyChild(current);
++      const verified = await archiveProject(api, task, record, current.cwd);
++      if (verified.projectId !== project.projectId || !sameProjectPath(verified.directory, project.directory))
++        throw Error("工作区项目归属已变化");
++      if (context?.signal?.aborted) throw Error("归档查询已取消");
++      const replies = page.entries.flatMap(({ item }) => {
++        if (item.type !== "assistant_message") return [];
++        const text = item.text.trim();
++        return text && text !== "NO_REPLY" ? [text] : [];
++      });
++      return { replies, binding, projectName: verified.name };
+     },
+   });
++  const history =
++    destination?.status === "online" &&
++    !conflict &&
++    !check.isFetching &&
++    !check.error &&
++    !check.isPlaceholderData &&
++    typeof check.data !== "string" &&
++    check.data?.binding === binding
++      ? check.data
++      : undefined;
+   const track = useRpc(recoveryRpc);
+   const agentId = snapshot?.botAgentId;
+   const current = snapshot?.tasks.find(
+@@ -129,6 +237,7 @@ export function WorkerChat({
+   const temporary =
+     current?.lifetime === "temporary" &&
+     !readOnly &&
++    !conflict &&
+     destination?.status === "online" &&
+     typeof check.data === "string" &&
+     check.data === workerAgentId &&
+@@ -157,7 +266,9 @@ export function WorkerChat({
+       >
+         <ActionButton theme={theme} label="返回 Core Bot" icon="ArrowLeft" showLabel onPress={close} />
+         <Text numberOfLines={1} style={{ flex: 1, color: c.foreground }}>
+-          {task.projectName} · {task.title}
++          {history?.projectName ??
++            (typeof check.data === "string" && !archived ? task.projectName : "归属待核实")}{" "}
++          · {task.title}
+         </Text>
+         <Text numberOfLines={1} style={{ color: c.foregroundMuted, maxWidth: "30%" }}>
+           {task.targetHostLabel}
+@@ -169,15 +280,17 @@ export function WorkerChat({
+             ? "目标主机尚未连接，连接后将自动打开会话。"
+             : "请在当前 Paseo 客户端连接 " + task.targetHostLabel + " 后打开此会话。"}
+         </Text>
++      ) : conflict ? (
++        <Text style={{ padding: 20, color: c.statusDanger }}>子会话或项目归属已变化，请重新打开。</Text>
+       ) : check.error ? (
+         <Text style={{ padding: 20, color: c.statusDanger }}>打开会话失败，{check.error.message}</Text>
+       ) : check.isFetching || check.isPlaceholderData ? (
+         <Loading />
+-      ) : check.data && typeof check.data !== "string" ? (
++      ) : history ? (
+         <ScrollView key={workerAgentId} style={{ flex: 1 }} contentContainerStyle={{ padding: 16, gap: 16 }}>
+           <Text style={{ color: c.foregroundMuted }}>已归档 · 只读 · 最近的助手回复</Text>
+-          {check.data.replies.length ? (
+-            check.data.replies.map((reply, index) => (
++          {history.replies.length ? (
++            history.replies.map((reply, index) => (
+               <Text key={index} selectable style={{ color: c.foreground }}>
+                 {reply}
+               </Text>
+@@ -193,7 +306,11 @@ export function WorkerChat({
+               <Recovery lifecycleOnly theme={theme} task={current} snapshot={snapshot} />
+             </View>
+           )}
+-          <AgentChat composer={readOnly || native ? false : undefined} hostId={targetServerId} agentId={check.data} />
++          <AgentChat
++            composer={readOnly || native ? false : undefined}
++            hostId={targetServerId}
++            agentId={check.data}
++          />
+         </>
+       ) : (
+         <Loading />
+diff --git a/server/bot-tools.ts b/server/bot-tools.ts
+index ef40cb6..b3964af 100644
+--- a/server/bot-tools.ts
++++ b/server/bot-tools.ts
+@@ -679,41 +679,43 @@ export function createCoreBotTools(deps: {
+       allowCustomReply: z.boolean().optional().describe("是否允许用户输入自定义回复，默认 true"),
+     }),
+     async execute(input, { agent }) {
+-      const task = eventStore.getTask(input.taskId);
+-      if (!task || task.jobId || (task.controllerId || task.botAgentId) !== agent.id || !task.workerAgentId) {
++      return messages.trackDecision(agent.id, async published => {
++        const task = eventStore.getTask(input.taskId);
++        if (!task || task.jobId || (task.controllerId || task.botAgentId) !== agent.id || !task.workerAgentId) {
++          return {
++            isError: true,
++            text: `未找到任务 ${input.taskId} 或其尚未绑定 Worker Session`,
++          };
++        }
++        if (!(await messages.permitsTask(agent.id, [task], input.messageId))) return invalidSource;
++        await workerManager.checkSource(task);
++        const decision = await decisionRouter.createQuestionDecision({
++          botAgentId: agent.id,
++          taskId: task.id,
++          targetServerId: task.targetServerId,
++          targetHostLabel: task.targetHostLabel,
++          projectName: task.projectName,
++          workerAgentId: task.workerAgentId,
++          sourceType: input.sourceType,
++          title: input.title,
++          description: input.description,
++          detailSummary: input.detailSummary,
++          options: input.options,
++          allowCustomReply: input.allowCustomReply ?? true,
++        }, agent.id);
++        await published();
+         return {
+-          isError: true,
+-          text: `未找到任务 ${input.taskId} 或其尚未绑定 Worker Session`,
++          text: JSON.stringify(
++            {
++              ok: true,
++              decisionId: decision.id,
++              message: "已向对话流与右侧监控面板发送非阻塞决策卡片。",
++            },
++            null,
++            2,
++          ),
+         };
+-      }
+-      if (!(await messages.permitsTask(agent.id, [task], input.messageId))) return invalidSource;
+-      await workerManager.checkSource(task);
+-      const decision = await decisionRouter.createQuestionDecision({
+-        botAgentId: agent.id,
+-        taskId: task.id,
+-        targetServerId: task.targetServerId,
+-        targetHostLabel: task.targetHostLabel,
+-        projectName: task.projectName,
+-        workerAgentId: task.workerAgentId,
+-        sourceType: input.sourceType,
+-        title: input.title,
+-        description: input.description,
+-        detailSummary: input.detailSummary,
+-        options: input.options,
+-        allowCustomReply: input.allowCustomReply ?? true,
+-      });
+-      messages.markDelivered(agent.id);
+-      return {
+-        text: JSON.stringify(
+-          {
+-            ok: true,
+-            decisionId: decision.id,
+-            message: "已向对话流与右侧监控面板发送非阻塞决策卡片。",
+-          },
+-          null,
+-          2,
+-        ),
+-      };
++      }).catch(error => ({isError:true, text:String(error.message ?? error)}));
+     },
+   });
+ 
+diff --git a/server/chat-replica.ts b/server/chat-replica.ts
+index 797dd08..9af9c52 100644
+--- a/server/chat-replica.ts
++++ b/server/chat-replica.ts
+@@ -1,4 +1,4 @@
+-import { appendFile, mkdir, readFile, truncate } from "node:fs/promises";
++import { appendFile, mkdir, readFile, stat, truncate } from "node:fs/promises";
+ import { dirname, join } from "node:path";
+ import { z } from "zod";
+ import { globalId } from "../shared/message-order";
+@@ -51,6 +51,7 @@ export class ChatReplica {
+   private highestTime = "";
+   private readonly seen = new Map<string, number>();
+   private writes = Promise.resolve();
++  private interrupted = false;
+   private readonly self: string;
+   private readonly label: string;
+   private readonly members: Set<string>;
+@@ -81,6 +82,39 @@ export class ChatReplica {
+     return replica;
+   }
+ 
++  // Pairing may be disabled or unavailable during recovery. Check only the
++  // local writer's durable changes, never a peer's counter or a provider turn.
++  static async localEvidence(directory: string, server: string) {
++    const rows = new Map<string, Change>();
++    let uncertain = false;
++    for (const file of ["replica.jsonl", "replica-v3.log"]) {
++      const raw = await readFile(join(directory, file), "utf8").catch(e => {
++        if (e.code !== "ENOENT") throw e;
++        return "";
++      });
++      const complete = raw.slice(0, raw.lastIndexOf("\n") + 1);
++      if (file === "replica-v3.log" && raw !== complete) uncertain = true;
++      for (const line of complete.split("\n")) {
++        if (!line) continue;
++        try {
++          const row = change.parse(JSON.parse(line));
++          const { identity, messageId, id } = row.message;
++          if (row.origin !== server || (!identity && !messageId)) continue;
++          const prior = rows.get(id);
++          if (!identity || globalId(identity) !== messageId ||
++              (prior && prior.message.messageId !== messageId)) {
++            uncertain = true;
++            continue;
++          }
++          if (!prior || prior.seq < row.seq) rows.set(id, row);
++        } catch {
++          uncertain = true;
++        }
++      }
++    }
++    return { uncertain, messages: [...rows.values()].map(row => row.message) };
++  }
++
+   get originServerId() {
+     return this.self;
+   }
+@@ -96,7 +130,16 @@ export class ChatReplica {
+     });
+     // All writes end with a newline. Discard only an interrupted final write.
+     const complete = raw.slice(0, raw.lastIndexOf("\n") + 1);
+-    if (!legacyFile && complete.length !== raw.length) await truncate(this.file, Buffer.byteLength(complete));
++    if (!legacyFile && complete.length !== raw.length) {
++      // Do not erase the last evidence of V3 state before the identity check.
++      if (this.file.endsWith("replica-v3.log")) {
++        const identity = await stat(join(dirname(this.file), "identity-v3.log")).catch(e => {
++          if (e.code !== "ENOENT") throw e;
++        });
++        this.interrupted = !identity?.size;
++      }
++      if (!this.interrupted) await truncate(this.file, Buffer.byteLength(complete));
++    }
+     for (const line of complete.split("\n")) {
+       if (!line) continue;
+       const entry = change.parse(JSON.parse(line));
+@@ -154,6 +197,7 @@ export class ChatReplica {
+ 
+   private commit(build: () => Change[]) {
+     const run = this.writes.then(async () => {
++      if (this.interrupted) throw Error("本机身份或副本待核对");
+       const rows = build();
+       if (!rows.length) return;
+       await mkdir(dirname(this.file), { recursive: true, mode: 0o700 });
+diff --git a/server/decision-router.ts b/server/decision-router.ts
+index bdb5281..c623a8d 100644
+--- a/server/decision-router.ts
++++ b/server/decision-router.ts
+@@ -1,4 +1,4 @@
+-import { resolveWorkerMode, verifiedWorker } from "./worker-ownership";
++import { readOnlyUnavailable, requiresReadOnly, resolveWorkerMode, verifiedWorker } from "./worker-ownership";
+ import crypto from "node:crypto";
+ import type { PluginNotifications } from "@getpaseo/plugin/server";
+ import type { AgentPermissionRequest, AgentPermissionResponse, JsonValue, PaseoApi } from "./paseo-types";
+@@ -154,9 +154,10 @@ export class DecisionRouter {
+     this.getSettings = options.getSettings;
+   }
+ 
+-  async publishDecisionCard(decision: DecisionRecord): Promise<void> {
++  async publishDecisionCard(decision: DecisionRecord, expectedAgent?: string): Promise<void> {
+     const botAgentId =
+       this.botSession.getState().agentId ?? (!decision.taskId ? decision.botAgentId : undefined);
++    if (expectedAgent && expectedAgent !== botAgentId) throw Error("决策已保存，原会话已切换，未发送卡片");
+     if (!botAgentId) return;
+ 
+     const payload = toTimelineData(decision);
+@@ -169,6 +170,7 @@ export class DecisionRouter {
+         data: payload as unknown as JsonValue,
+       });
+     } catch (err) {
++      if (expectedAgent) throw Error("决策已保存，卡片未确认送达，请查看需要我关注");
+       console.error("[core-bot] failed to append decision timeline card:", err);
+     }
+   }
+@@ -264,7 +266,7 @@ export class DecisionRouter {
+     detailSummary?: string;
+     options: DecisionOption[];
+     allowCustomReply?: boolean;
+-  }): Promise<DecisionRecord> {
++  }, expectedAgent?: string): Promise<DecisionRecord> {
+     const now = new Date().toISOString();
+     const self = this.hostRegistry.getSelf();
+     const normalizedOptions =
+@@ -307,7 +309,7 @@ export class DecisionRouter {
+     ) {
+       await this.eventStore.updateTask(task.id, { status: "waiting_decision" }, task);
+     }
+-    await this.publishDecisionCard(stored);
++    await this.publishDecisionCard(stored, expectedAgent);
+ 
+     if (this.getSettings().autoNotifyOnDecision) {
+       void this.notifications
+@@ -413,7 +415,10 @@ export class DecisionRouter {
+         if (task?.jobId && (decision.sourceType !== "permission" || !decision.runId ||
+             decision.botAgentId !== task.botAgentId || !await this.authorize?.(task)))
+           throw Error("该任务授权已变化");
+-        const denyOnly = !!task?.jobId && (chosenOption?.behavior === "deny" || !!customText);
++        const denyOnly = decision.sourceType === "permission" &&
++          (chosenOption?.behavior === "deny" || !!customText);
++        if (task && !denyOnly && this.botSession.messages?.readOnly) throw Error("本机身份待核对，已暂停派发");
++        if (task && !denyOnly && requiresReadOnly(task)) throw Error(readOnlyUnavailable);
+         const purpose = denyOnly ? "stop_or_deny" : "live";
+         const completed = task?.status === "completed";
+         if (
+diff --git a/server/host-registry.ts b/server/host-registry.ts
+index 2ad540c..0b18c25 100644
+--- a/server/host-registry.ts
++++ b/server/host-registry.ts
+@@ -1,4 +1,6 @@
+ import path from "node:path";
++import { sameProjectPath } from "../shared/project-binding";
++export { sameProjectPath };
+ import type { HostDirectory, PaseoApi } from "./paseo-types";
+ import type { FullAgentProfile } from "./model-selector";
+ import type {
+@@ -22,16 +24,6 @@ function normalizeText(value: string): string {
+     .replace(/[\s_-]+/g, "");
+ }
+ 
+-function projectPathKey(value: string) {
+-  const windows = /^[a-z]:[\\/]/i.test(value) || /^[\\/]{2}/.test(value);
+-  const normalized = windows ? value.replaceAll("\\", "/").toLowerCase() : value;
+-  return normalized.replace(/\/+$/, "") || "/";
+-}
+-
+-export function sameProjectPath(a: string, b: string) {
+-  return Boolean(a && b) && projectPathKey(a) === projectPathKey(b);
+-}
+-
+ export class HostRegistry {
+   private readonly localPaseo: PaseoApi;
+   private releaseObservers?: (serverId: string) => Promise<void>;
+diff --git a/server/message-channel.ts b/server/message-channel.ts
+index b8c7f03..8b22c2b 100644
+--- a/server/message-channel.ts
++++ b/server/message-channel.ts
+@@ -10,6 +10,9 @@ import path from "node:path";
+ import type { PluginTurnOutcome } from "@getpaseo/plugin/server";
+ import {
+   ChatMessageSchema,
++  CORE_BOT_DECISION_TIMELINE_KIND,
++  CORE_BOT_DECISION_TIMELINE_VERSION,
++  DecisionTimelineDataSchema,
+   WorkerLinkSchema,
+   type ChatMessage,
+   type TargetScope,
+@@ -424,13 +427,12 @@ export class MessageChannel {
+           if (!entry.identity) legacy.push({ owner, entry });
+       }
+       const known = new Map(legacy.map(x => [x.entry.id, x.entry]));
+-      for (const row of this.replica?.localHistory() ?? []) {
++      const localRows = this.replica?.localHistory() ?? [];
++      this.identity.verifyHistory(localRows);
++      for (const row of localRows) {
+         const existing = this.identity.lookup(row.id)?.entry;
+-        if (row.identity?.deviceId === this.identity.deviceId &&
+-            (existing?.messageId !== row.messageId || (existing?.changeSeq ?? 0) < (row.changeSeq ?? 0)))
+-          this.identity.suspend();
+         const item = known.get(row.id);
+-        if (!item && !existing) legacy.push({ owner: "legacy-replica", entry: row });
++        if (!item && !existing && !row.identity && !row.messageId) legacy.push({ owner: "legacy-replica", entry: row });
+         if (item && !item.removed && (row.removed || (row.editedAt ?? "") > (item.editedAt ?? ""))) {
+           item.text = row.removed ? "" : row.text;
+           item.removed = row.removed;
+@@ -470,6 +472,10 @@ export class MessageChannel {
+       else if (!records.has(row.id) || (row.editedAt || "") > (records.get(row.id)?.editedAt || ""))
+         records.set(row.id, row);
+     }
++    for (const entry of this.identity?.recoveredHistory() ?? []) {
++      // Supersede stale legacy aliases even if chat sharing is now disabled.
++      this.conversations.get(primary)!.set(entry.id, entry);
++    }
+     if (!this.readOnly) await this.repairTaskReplies(primary);
+     this.history = { primary, records, sources };
+     if (this.identity) {
+@@ -1287,6 +1293,30 @@ export class MessageChannel {
+     );
+   }
+ 
++  private readonly posting = new Map<string, Set<Promise<unknown>>>();
++
++  // Capture the source before any asynchronous ownership or timeline checks.
++  // A successful append, not the tool transport's completion, is the receipt.
++  async trackDecision<T>(agentId: string, post: (published: () => Promise<void>) => Promise<T>) {
++    const turn = this.turns.get(agentId);
++    if (!turn) return post(async () => {});
++    const key = JSON.stringify(["decision", agentId, turn]);
++    const pending = this.posting.get(key) ?? new Set<Promise<unknown>>();
++    this.posting.set(key, pending);
++    const work = post(async () => {
++      this.delivered.add(agentId + "@" + turn);
++      this.onChange(agentId);
++      await this.claim(key, "published", true);
++    });
++    pending.add(work);
++    try {
++      return await work;
++    } finally {
++      pending.delete(work);
++      if (!pending.size) this.posting.delete(key);
++    }
++  }
++
+   markDelivered(agentId: string) {
+     const turnId = this.turns.get(agentId);
+     if (turnId && this.awaitingReply(agentId)) {
+@@ -1442,7 +1472,11 @@ export class MessageChannel {
+       }
+     }
+     if (key) this.callbacks.delete(agentId + "@" + key);
+-    const delivered = key && this.delivered.delete(agentId + "@" + key);
++    const receipt = JSON.stringify(["decision", agentId, key]);
++    const pending = this.posting.get(receipt);
++    if (pending) await Promise.allSettled(pending);
++    const delivered = key && (this.delivered.delete(agentId + "@" + key) ||
++      await this.hasClaim(receipt, "published"));
+     await this.load(agentId);
+     const sources = this.sources(agentId, key);
+     if (!sources.length) {
+@@ -1472,7 +1506,7 @@ export class MessageChannel {
+         );
+     }
+     if (sources.length) this.onChange(agentId);
+-    if (paused || mixed || sources.length > 1) return;
++    if (paused || mixed || sources.length > 1 || delivered) return;
+     let text = "";
+     let role: ChatMessage["role"] = "notice";
+     if (outcome.kind === "failed") {
+@@ -1482,7 +1516,6 @@ export class MessageChannel {
+     } else {
+       // One fallback at turn end, never a mirror of the provider stream.
+       if (
+-        delivered ||
+         (key &&
+           [...this.conversations.get(agentId)!.values()].some((m) => m.role !== "user" && m.turnId === key))
+       )
+@@ -1498,12 +1531,20 @@ export class MessageChannel {
+       if (lastPrompt >= 0) turn.splice(0, lastPrompt + 1);
+       // Reload can land between a tool call and turn.after, with no live delivery marker.
+       if (
+-        turn.some(
+-          ({ item }) =>
+-            item.type === "tool_call" &&
+-            item.status === "completed" &&
+-            /(?:^|[._])corebot_(send_message|manage_message|post_decision)$/.test(item.name),
+-        )
++        turn.some(({ item }) => {
++          if (item.type === "plugin" && turnId && item.kind === CORE_BOT_DECISION_TIMELINE_KIND &&
++              item.version === CORE_BOT_DECISION_TIMELINE_VERSION) {
++            const card = DecisionTimelineDataSchema.safeParse(item.data).data;
++            const task = card?.taskId && this.getTask?.(card.taskId);
++            return !!task && card?.status === "pending" && card.sourceType !== "permission" &&
++              item.id === "decision:" + card.decisionId &&
++              (task.controllerId || task.botAgentId) === agentId &&
++              task.targetServerId === card.targetServerId && task.workerAgentId === card.workerAgentId &&
++              sources.some(source => source.id === this.alias(sourceOf(task) ?? ""));
++          }
++          return item.type === "tool_call" && item.status === "completed" &&
++            /(?:^|[._])corebot_(send_message|manage_message)$/.test(item.name);
++        })
+       )
+         return;
+       for (const { item } of turn.reverse()) {
+@@ -1516,13 +1557,13 @@ export class MessageChannel {
+       }
+       if (!text || text === "NO_REPLY") return;
+     }
+-    await this.write(agentId, () => ({
+-      id: randomUUID(),
+-      role,
+-      text,
+-      createdAt: new Date().toISOString(),
+-      turnId: key,
+-      ...this.reply(agentId, key),
+-    }));
++    await this.write(agentId, log => {
++      // Another finish may have fetched the same timeline concurrently.
++      for (const entry of log.values()) {
++        if (entry.turnId === key && entry.role !== "user") return entry;
++      }
++      return { id: randomUUID(), role, text, createdAt: new Date().toISOString(),
++        turnId: key, ...this.reply(agentId, key) };
++    });
+   }
+ }
+diff --git a/server/message-identity.ts b/server/message-identity.ts
+index 389b7c8..bf07528 100644
+--- a/server/message-identity.ts
++++ b/server/message-identity.ts
+@@ -1,5 +1,7 @@
+ import { randomUUID } from "node:crypto";
+-import { mkdir, open, readFile, truncate } from "node:fs/promises";
++import { constants } from "node:fs";
++import { ChatReplica } from "./chat-replica";
++import { mkdir, open, readFile, rename, stat, truncate } from "node:fs/promises";
+ import { hostname } from "node:os";
+ import { join } from "node:path";
+ import { ChatMessageSchema, type ChatMessage, type TargetScope } from "../shared/contracts";
+@@ -56,35 +58,135 @@ export class MessageIdentityLog {
+     await mkdir(directory, { recursive: true, mode: 0o700 });
+     const file = join(directory, "identity-v3.log");
+     const log = new MessageIdentityLog(file);
+-    const raw = await readFile(file, "utf8").catch((e) => {
+-      if (e.code !== "ENOENT") throw e;
+-      return undefined;
+-    });
++    const read = (path: string) =>
++      readFile(path, "utf8").catch((e) => {
++        if (e.code !== "ENOENT") throw e;
++        return undefined;
++      });
++    const [raw, checkpoint, evidence, executions] = await Promise.all([
++      read(file),
++      read(file + ".checkpoint"),
++      ChatReplica.localEvidence(directory, server),
++      stat(join(directory, "execution-v3.log")).catch((e) => {
++        if (e.code !== "ENOENT") throw e;
++      }),
++    ]);
++    if (evidence.uncertain) log.suspend();
+     if (raw === undefined) {
+-      log.device = randomUUID();
+-      await log.append({ server, machine, device: log.device }, "wx");
++      if (checkpoint !== undefined || executions?.size || evidence.messages.length) log.suspend();
++      if (!log.readOnly) {
++        log.device = randomUUID();
++        await log.append({ server, machine, device: log.device }, true);
++      }
++      log.verifyHistory(evidence.messages);
+       return log;
+     }
++
+     const complete = raw.slice(0, raw.lastIndexOf("\n") + 1);
+-    const [header, ...lines] = complete.trimEnd().split("\n");
+-    const identity = JSON.parse(header);
+-    if (!identity.device || identity.server !== server) throw Error("设备身份需要核对，已暂停编号");
+-    log.device = identity.device;
+-    if (identity.machine !== machine) log.suspend();
+-    for (const line of lines) {
+-      const { agent, entry } = JSON.parse(line);
+-      ChatMessageSchema.parse(entry);
+-      log.apply(agent, entry);
++    log.bytes = Buffer.byteLength(complete);
++    const [header, ...lines] = complete.split("\n");
++    let identity;
++    try {
++      identity = JSON.parse(header);
++    } catch {
++      log.suspend();
++    }
++    if (identity?.server && identity.server !== server) throw Error("设备身份需要核对，已暂停编号");
++    if (
++      identity?.server !== server ||
++      typeof identity?.device !== "string" ||
++      !identity.device ||
++      identity.machine !== machine
++    )
++      log.suspend();
++    log.device = identity?.device ?? "";
++    try {
++      for (const line of lines.slice(0, -1)) {
++        const { agent, entry } = JSON.parse(line);
++        ChatMessageSchema.parse(entry);
++        log.apply(agent, entry);
++      }
++      if (checkpoint !== undefined) {
++        const mark = JSON.parse(checkpoint);
++        const entry = log.lookup(mark.messageId)?.entry;
++        if (
++          !entry ||
++          mark.messageId !== entry.messageId ||
++          !Number.isSafeInteger(mark.changeSeq) ||
++          mark.changeSeq < 1 ||
++          (entry.changeSeq ?? 0) < mark.changeSeq ||
++          !Number.isSafeInteger(mark.bytes) ||
++          mark.bytes <= 0 ||
++          log.bytes < mark.bytes
++        )
++          log.suspend();
++      }
++    } catch {
++      // Keep the verified prefix readable, without repairing or rewriting it.
++      log.suspend();
++    }
++    if (!log.seq && executions?.size) log.suspend();
++    log.verifyHistory(evidence.messages);
++    if (!log.readOnly) {
++      if (raw !== complete) await truncate(file, log.bytes);
++      // Existing pre-checkpoint journals acquire a rollback witness on upgrade.
++      if (log.seq && checkpoint === undefined) await log.checkpoint([...log.byAlias.values()].at(-1)!.entry);
+     }
+-    if (!log.readOnly && raw !== complete) await truncate(file, Buffer.byteLength(complete));
+     return log;
+   }
+ 
+-  private async append(value: unknown, flags = "a") {
+-    const fd = await open(this.file, flags, 0o600);
++  private bytes = 0;
++  private readonly recovered = new Map<string, Entry>();
++  verifyHistory(rows: Entry[]) {
++    for (const row of rows) {
++      if (!row.identity && !row.messageId) continue;
++      const own = this.byAlias.get(row.id)?.entry;
++      if (
++        !row.identity ||
++        row.identity.deviceId !== this.device ||
++        !own ||
++        own.messageId !== row.messageId ||
++        own.createdAt !== row.createdAt ||
++        own.role !== row.role ||
++        (own.changeSeq ?? 0) < (row.changeSeq ?? 0)
++      ) {
++        this.suspend();
++        // Only show the replica's public projection. Never restore an inbox from it.
++        if (row.identity && globalId(row.identity) === row.messageId) {
++          this.recovered.set(row.id, row);
++          this.reverse.set(row.messageId, row.id);
++        }
++      }
++    }
++  }
++  recoveredHistory() {
++    return this.recovered.values();
++  }
++
++  // This is a lower bound for detecting loss, never an allocation source.
++  private async checkpoint(entry: Entry) {
++    const target = this.file + ".checkpoint";
++    const temp = target + "." + randomUUID();
++    const fd = await open(temp, "wx", 0o600);
++    try {
++      await fd.writeFile(
++        JSON.stringify({ bytes: this.bytes, messageId: entry.messageId, changeSeq: entry.changeSeq }),
++      );
++      await fd.sync();
++    } finally {
++      await fd.close();
++    }
++    await rename(temp, target);
++  }
++
++  private async append(value: unknown, initial = false) {
++    const fd = await open(this.file, initial ? "wx" : constants.O_WRONLY | constants.O_APPEND, 0o600);
+     try {
+-      await fd.writeFile(JSON.stringify(value) + "\n");
++      if ((await fd.stat()).size !== this.bytes) throw Error("身份日志已变化，需要核对");
++      const line = JSON.stringify(value) + "\n";
++      await fd.writeFile(line);
+       await fd.sync();
++      this.bytes += Buffer.byteLength(line);
+     } finally {
+       await fd.close();
+     }
+@@ -123,7 +225,9 @@ export class MessageIdentityLog {
+     return this.reverse.get(id) ?? id;
+   }
+   lookup(id: string) {
+-    return this.byAlias.get(this.alias(id));
++    const alias = this.alias(id);
++    const recovered = this.recovered.get(alias);
++    return recovered ? { agent: "legacy-replica", entry: recovered } : this.byAlias.get(alias);
+   }
+   entries(agent: string) {
+     return [...this.byAlias.values()].filter((e) => e.agent === agent).map((e) => e.entry);
+@@ -156,6 +260,7 @@ export class MessageIdentityLog {
+       ChatMessageSchema.parse(entry);
+       try {
+         await this.append({ agent, entry });
++        await this.checkpoint(entry);
+         this.apply(agent, entry);
+         return entry;
+       } catch (err) {
+diff --git a/server/message-inbox.ts b/server/message-inbox.ts
+index d9e1295..cec4ff4 100644
+--- a/server/message-inbox.ts
++++ b/server/message-inbox.ts
+@@ -5,6 +5,7 @@ import type { BotSessionManager } from "./bot-session";
+ import type { CoreBotEventStore } from "./event-store";
+ import type { WorkerManager } from "./worker-manager";
+ import type { Entry } from "./message-identity";
++import { requestsReadOnly } from "./worker-ownership";
+ import { contextFor } from "./context-builder";
+ import { ownsSource, reportId, terminal } from "./execution";
+ 
+@@ -74,6 +75,7 @@ export class MessageInbox {
+     const state = this.bot.getState();
+     if (this.closed || state.agentId !== agentId || state.initError) throw Error("当前会话已切换");
+     const channel = this.bot.messages;
++    if (channel.readOnly) throw Error("本机身份待核对，已暂停派发");
+     await channel.load(agentId);
+     const id = "inbox-" + clientMessageId;
+     const fingerprint = createHash("sha256")
+@@ -414,9 +416,7 @@ export class MessageInbox {
+       return;
+     }
+     if (
+-      /只读|(?:只|仅)(?:分析|查|看|检查|审查|审阅|评审|做分析|做审查)|独立审查|(?:禁止|不要|不许|无需|不应|不准|别|不)(?:做|进行)?(?:任何)?(?:修改|改|写|动|编辑|变更|提交)|read[- ]?only|(?:do not|don't|no)\s+(?:edit|modif|writ|chang)/i.test(
+-        job.text,
+-      ) &&
++      requestsReadOnly(job.text) &&
+       (action === "start" || action === "follow")
+     )
+       return reply("尚未确认能隔离写入，未启动任务。请先在原生输入中选择可核验的只读环境。");
+diff --git a/server/worker-manager.ts b/server/worker-manager.ts
+index e4934cf..bb400a4 100644
+--- a/server/worker-manager.ts
++++ b/server/worker-manager.ts
+@@ -13,7 +13,10 @@ import {
+   terminal,
+   upstreamFor,
+ } from "./execution";
+-import { matchesWorker, resolveWorkerMode, restrictedWorkerMode, verifiedWorker } from "./worker-ownership";
++import {
++  matchesWorker, resolveWorkerMode, restrictedWorkerMode, verifiedWorker,
++  readOnlyUnavailable, requestsReadOnly, requiresReadOnly,
++} from "./worker-ownership";
+ import crypto from "node:crypto";
+ import type { PluginNotifications } from "@getpaseo/plugin/server";
+ import type { AgentTimelineItem, PaseoAgent, PaseoApi } from "./paseo-types";
+@@ -99,6 +102,7 @@ export type DispatchWorkerResult =
+   | {
+       ok: false;
+       error: string;
++      blockedTaskId?: string;
+       coverage?: ReturnType<HostRegistry["getCoverage"]>;
+       ambiguousCandidates?: Array<{
+         serverId: string;
+@@ -256,6 +260,12 @@ function extractLastAssistantSummary(items: AgentTimelineItem[], full = false):
+   return null;
+ }
+ 
++class ReadOnlyIsolationError extends Error {
++  constructor() {
++    super(readOnlyUnavailable);
++  }
++}
++
+ export class WorkerManager {
+   private readonly localPaseo: PaseoApi;
+   private readonly hostRegistry: HostRegistry;
+@@ -556,7 +566,7 @@ export class WorkerManager {
+     const self = this.hostRegistry.getSelf();
+ 
+     const primary = this.botSession.getState();
+-    if (input.jobId && this.botSession.messages.readOnly) return { ok:false, error:"本机身份待核对" };
++    if (this.botSession.messages?.readOnly) return { ok:false, error:"本机身份待核对" };
+     if (!primary.agentId || primary.initError || (input.botAgentId && input.botAgentId !== primary.agentId))
+       return { ok: false, error: "只能从当前 Core Bot 主会话派发任务" };
+ 
+@@ -643,11 +653,11 @@ export class WorkerManager {
+         : undefined;
+     const workspaceMode =
+       reuse?.workspaceMode ?? input.workspaceMode ?? settings.workspaceMode ?? "directory";
+-    const isReadOnly =
+-      input.orchestrationKind === "advisor" ||
+-      input.orchestrationKind === "committee_member" ||
+-      preset.id === "review" ||
+-      (input.readOnly ?? preset.id === "investigate");
++    const source = input.sourceMessageId && this.botSession.messages?.local?.(primary.agentId, input.sourceMessageId);
++    const isReadOnly = !!input.readOnly || preset.id === "review" || preset.id === "investigate" ||
++      input.orchestrationKind === "advisor" || input.orchestrationKind === "committee_member" ||
++      input.taskKind === "advisor" || input.taskKind === "committee" ||
++      requestsReadOnly(input.mandate) || (!!source && source.role === "user" && requestsReadOnly(source.text));
+     const initialSteps: TaskStep[] =
+       input.initialSteps && input.initialSteps.length > 0
+         ? input.initialSteps.map((title, idx) => ({
+@@ -770,7 +780,8 @@ export class WorkerManager {
+   }
+ 
+   private async launchTaskWorker(task: TaskRecord, spec: PendingDispatchSpec, upstream: TaskRecord[]): Promise<DispatchWorkerResult> {
+-    if (!await this.registered(task)) return { ok: false, error: "授权已变更" };
++    if (this.botSession.messages?.readOnly || !await this.registered(task))
++      return { ok: false, error: "本机身份或授权待核对，已暂停派发" };
+     if (!this.scheduler) return this.createWorker(task, spec, upstream);
+     try {
+       if (!(await this.scheduler.reserve(task))) return { ok: true, task };
+@@ -858,8 +869,7 @@ export class WorkerManager {
+       const profile = selected.profile;
+       if (!catalog.some((p) => p.id === providerSpec || p.provider === providerSpec))
+         throw new Error("模型不可用 " + providerSpec + "，请选择目标主机上的可用模型");
+-      const modeId = task.jobId ? await this.restrictedMode(task, targetApi, providerSpec, main)
+-        : await resolveWorkerMode(targetApi, providerSpec, task.projectPath, main);
++      const modeId = await this.workerMode(task, targetApi, providerSpec, main);
+       const inherited =
+         !task.workspaceId && task.workspaceMode === "directory" && preset.id === "review"
+           ? upstreamTasks.filter(
+@@ -953,7 +963,8 @@ export class WorkerManager {
+       const confirmed = await this.mainAgent();
+       if (confirmed.currentModeId !== main.currentModeId || (task.jobId && confirmed.provider !== main.provider))
+         throw new Error("主会话权限模式已变化，请刷新");
+-      if (task.jobId && (await this.restrictedMode(task, targetApi, providerSpec, confirmed)) !== modeId)
++      if ((task.jobId || requiresReadOnly(task)) &&
++          (await this.workerMode(task, targetApi, providerSpec, confirmed)) !== modeId)
+         throw new Error("执行权限已变化，请刷新");
+       if (!await this.registered(task)) throw Error("执行授权已变更");
+       creating = true;
+@@ -1062,6 +1073,13 @@ export class WorkerManager {
+       };
+     } catch (err) {
+       const msg = errorText(err);
++      if (err instanceof ReadOnlyIsolationError && !creating) {
++        const blocked = await this.eventStore.updateTask(task.id, {
++          status: "blocked", workerStatus: "waiting", lastError: msg,
++          pause: pauseFor(msg, providerSpec, "permission"),
++        }, task, live => !live.workerAgentId && this.controls(live));
++        return { ok: false, error: msg, blockedTaskId: blocked?.id };
++      }
+       const kind = classifyFailure(msg);
+       if (kind !== "business" || creating) {
+         const pause = pauseFor(msg, providerSpec, kind === "permission" ? "permission" : "launch");
+@@ -1403,13 +1421,8 @@ export class WorkerManager {
+       }
+     }
+ 
+-    const readOnly =
+-      input.readOnly ??
+-      (input.presetId === "investigate" || input.presetId === "review"
+-        ? true
+-        : input.presetId === "implement" || input.presetId === "bugfix"
+-          ? false
+-          : sourceTask.readOnly);
++    const readOnly = requiresReadOnly(sourceTask) || !!input.readOnly ||
++      input.presetId === "investigate" || input.presetId === "review";
+ 
+     const promptOverride = buildHandoffPrompt({
+       fromTask: sourceTask,
+@@ -2622,6 +2635,8 @@ export class WorkerManager {
+   }): Promise<{ ok: boolean; error?: string; runId?: string }> {
+     const task = this.eventStore.getTask(input.taskId);
+     if (!task || !this.controls(task)) return { ok: false, error: "当前主会话无权操作该任务" };
++    if (input.action === "send" && this.botSession.messages?.readOnly)
++      return { ok: false, error: "本机身份待核对，已暂停派发" };
+     if (!await this.registered(task)) return { ok: false, error: "执行授权已变更" };
+     if (input.queuedOnly && (!task.jobId || input.action !== "cancel" || task.status !== "queued" ||
+         task.workerAgentId || task.workerStatus === "creating" || task.pause))
+@@ -2686,6 +2701,7 @@ export class WorkerManager {
+       }
+       if (!task.workerAgentId || input.action === "cancel") throw new Error("当前任务无需停止或尚未绑定会话");
+       const api = await this.hostRegistry.getClient(task.targetServerId);
++      if (input.action === "send" && !requiresReadOnly(task) && requestsReadOnly(input.message)) throw Error(readOnlyUnavailable);
+       if (input.action === "send" && task.autoArchived && task.workerArchivedAt) {
+         await this.restoreBoundWorker(api, task, task.workerArchivedAt);
+         await this.eventStore.updateTask(task.id, { workerArchivedAt: "", autoArchived: false });
+@@ -2836,9 +2852,16 @@ export class WorkerManager {
+     return restrictedWorkerMode(api, task, family);
+   }
+ 
++  private async workerMode(task: TaskRecord, api: PaseoApi, provider: string, main: PaseoAgent) {
++    // The SDK can select a mode but cannot attest a non-writing boundary for
++    // the initial prompt, shell and tools. Never inherit a mode for this role.
++    if (requiresReadOnly(task)) throw new ReadOnlyIsolationError();
++    return task.jobId ? this.restrictedMode(task, api, provider, main)
++      : resolveWorkerMode(api, provider, task.projectPath, main);
++  }
++
+   private async verifyMode(task: TaskRecord, api: PaseoApi, agent: PaseoAgent) {
+-    const mode = task.jobId ? await this.restrictedMode(task, api, agent.provider, await this.mainAgent()) :
+-      await resolveWorkerMode(api, agent.provider, task.projectPath, await this.mainAgent());
++    const mode = await this.workerMode(task, api, agent.provider, await this.mainAgent());
+     if (mode && agent.currentModeId !== mode)
+       throw new Error("Worker 权限模式与当前 Bot 不匹配，请先在 Paseo 调整");
+   }
+@@ -2989,6 +3012,8 @@ export class WorkerManager {
+     const state = this.botSession.getState();
+     const origin = this.hostRegistry.getSelf().serverId;
+     if (state.initError || state.agentId !== input.agentId) throw new Error("主会话已变更");
++    if (["resume", "snapshot"].includes(input.action) && this.botSession.messages?.readOnly)
++      throw Error("本机身份待核对，已暂停派发");
+     const key = input.taskId || "main";
+     let reserved = false;
+     if (this.operating.has(key)) throw new Error("正在处理，请勿重复提交");
+@@ -3072,7 +3097,10 @@ export class WorkerManager {
+           presetId: "investigate",
+           workspaceMode: "directory",
+         });
+-        if (!res.ok) throw new Error(res.error);
++        if (!res.ok) {
++          if (res.blockedTaskId) return { notice: "已单独建单 " + res.blockedTaskId + "。" + res.error };
++          throw new Error(res.error);
++        }
+         return { notice: "已新建只读任务 " + res.task.id };
+       }
+       if (task && input.action === "adopt") {
+@@ -3227,12 +3255,15 @@ export class WorkerManager {
+       const models = (await this.hostRegistry.fetchProvidersForHost(target, true)).filter(
+         (p) => main.currentModeId === "full-access" || p.provider === main.provider,
+       );
+-      if (input.action === "list") return { models };
++      if (input.action === "list") {
++        if (task && requiresReadOnly(task)) return { models: [], notice: readOnlyUnavailable };
++        return { models };
++      }
+       if (input.action !== "resume" || !input.provider || !models.some((m) => m.id === input.provider))
+         throw new Error("模型暂不可用，请刷新");
+       const choice = input.provider;
+-      const mode = task?.jobId ? await this.restrictedMode(task, api, choice, main)
+-        : await resolveWorkerMode(api, choice, task?.projectPath ?? main.cwd, main);
++      const mode = task ? await this.workerMode(task, api, choice, main)
++        : await resolveWorkerMode(api, choice, main.cwd, main);
+       if (task && !task.workerAgentId) {
+         const existing = await this.findCreated(task);
+         if (existing) {
+diff --git a/server/worker-ownership.ts b/server/worker-ownership.ts
+index 6b42723..71ea7ac 100644
+--- a/server/worker-ownership.ts
++++ b/server/worker-ownership.ts
+@@ -2,6 +2,24 @@ import { CORE_BOT_ROLE_KEY, CORE_BOT_TASK_ID_KEY, type TaskRecord } from "../sha
+ import type { PaseoAgent, PaseoApi } from "./paseo-types";
+ import { permittedMode } from "./restricted-mode";
+ 
++export const readOnlyUnavailable = "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。";
++
++// Natural-language restrictions may only tighten a request. They cannot
++// establish effective permissions or override a structured read-only role.
++export function requestsReadOnly(text = "") {
++  return /只读|(?:只|仅)(?:分析|查|看|检查|审查|审阅|评审|做分析|做审查)|独立审查|(?:禁止|不要|不许|无需|不应|不准|别|不)(?:做|进行)?(?:任何)?(?:修改|改|写|动|编辑|变更|提交)|read[- ]?only|(?:do not|don't|no)\s+(?:edit|modif|writ|chang)/i.test(text);
++}
++
++export function requiresReadOnly(task: TaskRecord) {
++  const spec = task.pendingDispatch;
++  return !!(task.readOnly || spec?.readOnly ||
++    task.orchestrationKind === "advisor" || task.orchestrationKind === "committee_member" ||
++    ["review", "investigate"].includes(task.presetId) ||
++    ["review", "investigate"].includes(spec?.presetId ?? "") ||
++    ["review", "advisor", "committee"].includes(spec?.taskKind ?? "") ||
++    requestsReadOnly(task.mandate));
++}
++
+ type Identity = Pick<PaseoAgent, "id" | "metadata"> & {
+   workspaceId?: string | null;
+   labels?: Readonly<Record<string, string>> | null;
+diff --git a/shared/contracts.ts b/shared/contracts.ts
+index 131eee1..5dde484 100644
+--- a/shared/contracts.ts
++++ b/shared/contracts.ts
+@@ -334,6 +334,7 @@ export type SyncInfo = z.infer<typeof SyncInfoSchema>;
+ 
+ // A message can link to a worker without exporting its mandate, path or decisions.
+ export const WorkerLinkSchema = TaskRecordSchema.pick({
++  projectId: true,
+   botAgentId: true,
+   ownerGroup: true,
+   id: true,
+diff --git a/shared/project-binding.ts b/shared/project-binding.ts
+new file mode 100644
+index 0000000..dfd9982
+--- /dev/null
++++ b/shared/project-binding.ts
+@@ -0,0 +1,27 @@
++import type { WorkerLink } from "./contracts";
++
++function projectPathKey(value: string) {
++  const windows = /^[a-z]:[\\/]/i.test(value) || /^[\\/]{2}/.test(value);
++  const normalized = windows ? value.replaceAll("\\", "/").toLowerCase() : value;
++  return normalized.replace(/\/+$/, "") || "/";
++}
++
++export function sameProjectPath(a: string, b: string) {
++  return Boolean(a && b) && projectPathKey(a) === projectPathKey(b);
++}
++
++// Older replicated links deliberately omit some of the local task fields.
++// Missing constraints must still be checked against the actual target host.
++export function conflictingWorkerLink(left: WorkerLink, right: WorkerLink) {
++  const keys = [
++    "id",
++    "workerAgentId",
++    "targetServerId",
++    "workspaceId",
++    "originServerId",
++    "botAgentId",
++    "ownerGroup",
++    "projectId",
++  ] as const;
++  return keys.some((key) => left[key] !== undefined && right[key] !== undefined && left[key] !== right[key]);
++}
+diff --git a/tests/core-bot.test.mjs b/tests/core-bot.test.mjs
+index ce88185..ccfe26c 100644
+--- a/tests/core-bot.test.mjs
++++ b/tests/core-bot.test.mjs
+@@ -476,14 +476,14 @@ function dispatchFixture(defaultWorkerProvider = "codex") {
+         ),
+     },
+     getSettings: () => ({
+-      defaultPresetId: "investigate",
++      defaultPresetId: "implement",
+       defaultWorkerProvider,
+       workspaceMode: "directory",
+     }),
+   });
+   manager.startTracking = async () => {};
+   const dispatch = (opts = {}) =>
+-    manager.dispatchWorker({ title: "了解项目", mandate: "只读", ...opts });
++    manager.dispatchWorker({ title: "实现需求", mandate: "实现获准的修改", ...opts });
+   return { api, registry, calls, dispatch, projects, root, manager };
+ }
+ 
+@@ -1380,7 +1380,7 @@ test("native dispatch records its originating request before the worker reports
+   const tools = createCoreBotTools({ messages, workerManager: manager, eventStore: { getTask } });
+   const tool = tools.find((t) => t.name === "corebot_dispatch_worker");
+   const result = await tool.execute(
+-    tool.input.parse({ title: "econtrol", projectId: "p1", mandate: "只读" }),
++    tool.input.parse({ title: "econtrol", projectId: "p1", mandate: "查 econtrol 的 Issue" }),
+     { agent: { id: "main" } },
+   );
+   await linking;
+diff --git a/tests/memory-panel.test.mjs b/tests/memory-panel.test.mjs
+index e908525..762cf88 100644
+--- a/tests/memory-panel.test.mjs
++++ b/tests/memory-panel.test.mjs
+@@ -49,6 +49,7 @@ const stub = (id) => "data:text/javascript," + encodeURIComponent(stubs[id]);
+ const components = /\/(?:memory-panel|monitor-panel|worker-chat|bot-screen)\.tsx$/;
+ const hook = registerHooks({
+   resolve(id, ctx, next) {
++    if (id === "../shared/project-binding") return next(id + ".ts", ctx);
+     if (components.test(ctx.parentURL) && Object.hasOwn(stubs, id))
+       return { shortCircuit: true, url: stub(id) };
+     return next(id, ctx);
+diff --git a/tests/orchestration-harness.mjs b/tests/orchestration-harness.mjs
+index e93b3be..2becdbe 100644
+--- a/tests/orchestration-harness.mjs
++++ b/tests/orchestration-harness.mjs
+@@ -344,3 +344,14 @@ export async function makeHarness(t, opts = {}) {
+     emitBotTimeline: (ev) => botTimelineHandler?.(ev),
+   };
+ }
++
++// Only business-flow tests that need a successful read-only worker opt in.
++// This fake mode has no provider and is never evidence of filesystem isolation.
++export async function makeReadOnlySimulation(t, options) {
++  const h = await makeHarness(t, options);
++  const wm = h.workerManager;
++  const original = wm.workerMode.bind(wm);
++  t.mock.method(wm, "workerMode", async (task, ...args) =>
++    task.readOnly ? "simulated-read-only" : original(task, ...args));
++  return h;
++}
+diff --git a/tests/orchestration.test.mjs b/tests/orchestration.test.mjs
+index 40d31e4..ac4c632 100644
+--- a/tests/orchestration.test.mjs
++++ b/tests/orchestration.test.mjs
+@@ -1,6 +1,6 @@
+ import { join } from "node:path";
+ import assert from "node:assert/strict";
+-import { makeHarness } from "./orchestration-harness.mjs";
++import { makeHarness, makeReadOnlySimulation } from "./orchestration-harness.mjs";
+ import test from "node:test";
+ 
+ const { selectWorkerModel, inferTaskKind } = await import("../server/model-selector.ts");
+@@ -156,7 +156,7 @@ test("native durable subscription suppresses duplicate plugin reports while fall
+ });
+ 
+ test("serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue", async (t) => {
+-  const h = await makeHarness(t);
++  const h = await makeReadOnlySimulation(t);
+ 
+   // Cycle rejection before creating any worker
+   const cyclic = await h.workerManager.orchestratePlan({
+@@ -278,7 +278,7 @@ test("serial and parallel DAG launches roots in parallel, injects upstream summa
+ });
+ 
+ test("worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator", async (t) => {
+-  const h = await makeHarness(t);
++  const h = await makeReadOnlySimulation(t);
+   const first = await h.workerManager.dispatchWorker({
+     sourceMessageId: "orig-user-msg",
+     title: "排查性能瓶颈",
+@@ -325,7 +325,7 @@ test("worker handoff transfers full context to a fresh worker sub-session while
+ });
+ 
+ test("committee launches two contrasting read-only workers in parallel and supports cross-review exchange", async (t) => {
+-  const h = await makeHarness(t);
++  const h = await makeReadOnlySimulation(t);
+   const cmt = await h.workerManager.startCommittee({
+     sourceMessageId: "cmt-msg",
+     topic: "多机同步架构选型",
+@@ -372,7 +372,7 @@ test("committee launches two contrasting read-only workers in parallel and suppo
+ });
+ 
+ test("advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context", async (t) => {
+-  const h = await makeHarness(t);
++  const h = await makeReadOnlySimulation(t);
+   const worker = await h.workerManager.dispatchWorker({
+     sourceMessageId: "adv-msg",
+     title: "重构队列",
+@@ -787,7 +787,7 @@ test("QA 09/16 - deterministic fast and single-family model choice", async (t) =
+       "antigravity/gemini-4-carbon",
+     );
+   }
+-  const h = await makeHarness(t, {
++  const h = await makeReadOnlySimulation(t, {
+     providers: [
+       {
+         enabled: true,
+diff --git a/tests/qa2-archived.test.mjs b/tests/qa2-archived.test.mjs
+index 79348ab..8c90c9d 100644
+--- a/tests/qa2-archived.test.mjs
++++ b/tests/qa2-archived.test.mjs
+@@ -8,7 +8,12 @@ const modules = {
+   "@getpaseo/plugin/client": `
+     export const useHosts=()=>[{serverId:"mini",status:"online"}];
+     export const useRpc=()=>()=>{throw Error("unexpected RPC")};
+-    export const getPaseoClient=host=>({agents:{ref:id=>globalThis.fixture.ref(host,id)}});
++    export const getPaseoClient=host=>({
++      agents:{ref:id=>globalThis.fixture.ref(host,id)},
++      hosts:{list:async()=>({self:{serverId:host}})},
++      workspaces:{list:async()=>({entries:[{id:"shared",projectId:"shop",workspaceDirectory:"/shop"}],pageInfo:{}})},
++      projects:{list:async()=>({projects:[{projectId:"shop",projectDisplayName:"Shop",projectRootPath:"/shop"}]})},
++    });
+   `,
+   "@getpaseo/plugin/client/ui":
+     'export const Loading="Loading",ScrollView="ScrollView",AgentChat="AgentChat"',
+@@ -25,6 +30,7 @@ const modules = {
+ const url = new URL("../client/worker-chat.tsx", import.meta.url);
+ const hook = registerHooks({
+   resolve(id, ctx, next) {
++    if (id === "../shared/project-binding") return next(id + ".ts", ctx);
+     if (ctx.parentURL === url.href && Object.hasOwn(modules, id))
+       return { shortCircuit: true, url: "data:text/javascript," + encodeURIComponent(modules[id]) };
+     return next(id, ctx);
+diff --git a/tests/qa2-delivery.test.mjs b/tests/qa2-delivery.test.mjs
+index d8010d6..72d1dbf 100644
+--- a/tests/qa2-delivery.test.mjs
++++ b/tests/qa2-delivery.test.mjs
+@@ -1,10 +1,10 @@
+ import test from "node:test";
+ import assert from "node:assert/strict";
+-import { makeHarness } from "./orchestration-harness.mjs";
++import { makeHarness, makeReadOnlySimulation } from "./orchestration-harness.mjs";
+ const { createCoreBotTools } = await import("../server/bot-tools.ts");
+ 
+ test("QA2 committee keeps reviews private and settles both rounds", async (t) => {
+-  const h = await makeHarness(t);
++  const h = await makeReadOnlySimulation(t);
+   const {
+     members: [a, b],
+     groupId,
+@@ -73,7 +73,7 @@ test("QA2 fallback upgrades once", async (t) => {
+ });
+ 
+ test("QA2 concurrent member finals share a durable message and cannot replay a previous review", async (t) => {
+-  const h = await makeHarness(t);
++  const h = await makeReadOnlySimulation(t);
+   const {
+     members: [a, b],
+     groupId,
+@@ -122,7 +122,7 @@ test("QA2 concurrent member finals share a durable message and cannot replay a p
+ 
+ for (const mode of ["failed review", "different source", "different group"]) {
+   test("QA2 committee suppresses plugin wake for " + mode, async (t) => {
+-    const h = await makeHarness(t);
++    const h = await makeReadOnlySimulation(t);
+     const {
+       members: [a, b],
+       groupId,
+@@ -168,7 +168,7 @@ for (const subscriptions of ["A", "B", "AB", ""]) {
+   test(
+     "QA2 ten-minute synthesis reminder with native subscriptions " + (subscriptions || "none"),
+     async (t) => {
+-      const h = await makeHarness(t);
++      const h = await makeReadOnlySimulation(t);
+       const { members } = await h.workerManager.startCommittee({
+         sourceMessageId: "qa2",
+         topic: "QA2",
+@@ -212,7 +212,7 @@ for (const subscriptions of ["A", "B", "AB", ""]) {
+ 
+ for (const mode of ["native", "plugin", "muted"]) {
+   test("QA2 committee failure is local and terminal: " + mode, async (t) => {
+-    const h = await makeHarness(t);
++    const h = await makeReadOnlySimulation(t);
+     const notices = [];
+     h.settings.autoNotifyOnFinish = mode !== "muted";
+     t.mock.method(h.workerManager.notifications, "send", async (notice) => {
+@@ -315,7 +315,7 @@ test("QA2 formal upgrade clears the working indicator and repairs an interrupted
+ });
+ 
+ test("QA2 canceled synthesis stays quiet until explicit consensus", async (t) => {
+-  const h = await makeHarness(t);
++  const h = await makeReadOnlySimulation(t);
+   const {
+     members: [a, b],
+   } = await h.workerManager.startCommittee({
+diff --git a/tests/qa2-idle.test.mjs b/tests/qa2-idle.test.mjs
+index 7b584af..53af7d9 100644
+--- a/tests/qa2-idle.test.mjs
++++ b/tests/qa2-idle.test.mjs
+@@ -1,11 +1,11 @@
+ import assert from "node:assert/strict";
+ import test from "node:test";
+-import { makeHarness } from "./orchestration-harness.mjs";
++import { makeHarness, makeReadOnlySimulation } from "./orchestration-harness.mjs";
+ 
+ const node = { title: "review", mandate: "inspect", projectId: "proj-econtrol" };
+ 
+ test("N4 review overrides implementation and false", async (t) => {
+-  const h = await makeHarness(t);
++  const h = await makeReadOnlySimulation(t);
+   for (const extra of [
+     { presetId: "review" },
+     { orchestrationKind: "advisor" },
+diff --git a/tests/v3-archive-entry.test.mjs b/tests/v3-archive-entry.test.mjs
+new file mode 100644
+index 0000000..367238e
+--- /dev/null
++++ b/tests/v3-archive-entry.test.mjs
+@@ -0,0 +1,303 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { existsSync, readFileSync } from "node:fs";
++import { join } from "node:path";
++import ts from "typescript";
++import { makeHarness } from "./orchestration-harness.mjs";
++
++const contracts = await import("../shared/contracts.ts");
++const { ChatReplica, chatPage } = await import("../server/chat-replica.ts");
++const { WorkerLinkSchema, MonitorSnapshotSchema } = contracts;
++const modules = {
++  "../shared/contracts": contracts,
++  // Also run this suite against the frozen QA source that predates the helper.
++  "../shared/project-binding": existsSync(new URL("../shared/project-binding.ts", import.meta.url))
++    ? await import("../shared/project-binding.ts")
++    : undefined,
++  "../shared/message-order": await import("../shared/message-order.ts"),
++  "../shared/native-message": await import("../shared/native-message.ts"),
++  "./state": await import("../client/state.ts"),
++  "./target-scope": await import("../client/target-scope.ts"),
++};
++const compile = (name, dependencies) => {
++  const code = ts.transpileModule(
++    readFileSync(new URL("../client/" + name + ".tsx", import.meta.url), "utf8"),
++    {
++      compilerOptions: {
++        jsx: ts.JsxEmit.ReactJSX,
++        module: ts.ModuleKind.CommonJS,
++        target: ts.ScriptTarget.ES2022,
++      },
++    },
++  ).outputText;
++  const exports = {};
++  new Function("exports", "require", code)(exports, (key) => dependencies[key] ?? {});
++  return exports;
++};
++const flatten = (tree) =>
++  Array.isArray(tree)
++    ? tree.flatMap(flatten)
++    : tree?.props
++      ? [tree, ...flatten(tree.props.children)]
++      : [tree];
++const content = (tree) =>
++  flatten(tree)
++    .filter((x) => typeof x === "string")
++    .join(" ");
++
++async function fixture(t, remote = false, legacy = false) {
++  const h = await makeHarness(t);
++  const { task } = await h.workerManager.dispatchWorker({
++    projectId: "proj-econtrol",
++    title: "review",
++    mandate: "check",
++  });
++  await h.completeWorker(task.id, "archived");
++  const archivedAt = new Date().toISOString();
++  await h.eventStore.updateTask(task.id, { workerArchivedAt: archivedAt });
++  const agent = h.workerAgents.get(task.workerAgentId);
++  Object.assign(agent, { archivedAt, cwd: task.projectPath });
++  const [{ pendingDispatch, ...record }] = h.eventStore.getProjection().tasks;
++  const state = {
++    reads: 0,
++    host: "mini",
++    result: {},
++    projectId: record.projectId,
++    name: "qa-shop",
++    workspace: {
++      id: record.workspaceId,
++      projectId: record.projectId,
++      workspaceDirectory: record.projectPath,
++      workspaceKind: "directory",
++      internal: false,
++      background: false,
++    },
++  };
++  const api = {
++    hosts: { list: async () => ({ self: { serverId: state.host } }) },
++    projects: {
++      list: async () => ({
++        projects: [
++          { projectId: state.projectId, projectRootPath: record.projectPath, projectDisplayName: state.name },
++          { projectId: "blue", projectRootPath: "/different", projectDisplayName: state.name },
++        ],
++      }),
++    },
++    workspaces: {
++      list: async ({ page }) =>
++        page.cursor
++          ? { entries: state.workspace ? [state.workspace] : [], pageInfo: {} }
++          : { entries: [], pageInfo: { nextCursor: "second" } },
++    },
++    agents: {
++      ref: (id) => ({
++        refresh: async () => ({
++          agent: id === agent.id ? agent : { id, background: true, metadata: { "coreBot.role": "main" } },
++        }),
++        timeline: {
++          refetch: async () => {
++            state.reads++;
++            state.duringRead?.();
++            return { entries: [{ item: { type: "assistant_message", text: "SHOP-ANSWER" } }] };
++          },
++        },
++      }),
++    },
++  };
++  const jsx = (type, props) => (typeof type === "function" ? type(props) : { type, props });
++  const noop = () => {};
++  const deps = {
++    ...modules,
++    "react/jsx-runtime": { jsx, jsxs: jsx },
++    react: {
++      useState: (x) => [x, noop],
++      useEffect: noop,
++      useLayoutEffect: noop,
++      useRef: (current) => ({ current }),
++      useMemo: (f) => f(),
++      useSyncExternalStore: (_, get) => get(),
++      memo: (f) => f,
++    },
++    "react-native": { View: "View", Text: "Text", Platform: { OS: "web" }, StyleSheet: {} },
++    "@getpaseo/plugin/client": {
++      useComposers: () => [],
++      useRpc: () => noop,
++      useHosts: () => [{ serverId: "mini", status: "online" }],
++      getPaseoClient: (id) => {
++        assert.equal(id, "mini");
++        return api;
++      },
++    },
++    "@getpaseo/plugin/client/ui": { useToast: () => ({}), AgentChat: "AgentChat", Loading: "Loading" },
++    "@tanstack/react-query": {
++      useQuery: (q) => {
++        state.query = q;
++        return state.result;
++      },
++    },
++    "./controls": { ActionButton: "button" },
++    "./chat-motion": { useReducedMotion: () => true },
++  };
++  deps["./message"] = compile("message", deps);
++  const { Conversation } = compile("conversation", deps);
++  const { WorkerChat } = compile("worker-chat", deps);
++  const link = WorkerLinkSchema.parse(record);
++  if (legacy) {
++    delete link.projectId;
++    delete link.botAgentId;
++    delete link.ownerGroup;
++  }
++  let message = { id: "m", role: "bot", taskId: task.id, text: "summary", createdAt: archivedAt };
++  if (remote) {
++    const replica = new ChatReplica("air", "air", ["mini", "air"], join(h.dir, "copy.log"), noop);
++    const page = chatPage.parse({
++      op: "chat",
++      clock: [],
++      changes: [{ origin: "mini", label: "M", seq: 1, message: { ...message, workerLink: link } }],
++    });
++    await replica.receive(page.changes);
++    [message] = replica.remote();
++    assert.equal(message.taskId, undefined);
++  }
++  const snapshot = MonitorSnapshotSchema.parse({
++    selfServerId: remote ? "air" : "mini",
++    selfHostLabel: "local",
++    botAgentId: "bot-main",
++    botWorkspaceId: "ws-bot",
++    botProvider: null,
++    botStatus: "idle",
++    botWorking: false,
++    botInitError: null,
++    messageRevision: "1",
++    messages: [message],
++    hasEarlierMessages: false,
++    hosts: [],
++    projects: [],
++    availableProviders: [],
++    agentProfiles: [],
++    tasks: remote ? [] : [record],
++    decisions: [],
++    memories: [],
++    digests: [],
++    syncInfo: h.eventStore.getSyncInfo(),
++  });
++  const theme = { colors: {} };
++  state.open = () => {
++    state.selected = undefined;
++    const transcript = Conversation({
++      theme,
++      snapshot,
++      openWorker: (task) => {
++        state.selected = task;
++      },
++    });
++    const button = flatten(transcript).find((x) => x?.type === "button" && x.props.label === record.title);
++    button?.props.onPress();
++    if (state.selected) state.render();
++    return state.selected;
++  };
++  state.render = () => WorkerChat({ task: state.selected, theme, readOnly: remote, snapshot, close: noop });
++  state.load = async () => {
++    state.result = { data: await state.query.queryFn() };
++    return content(state.render());
++  };
++  return Object.assign(state, { snapshot, record, agent });
++}
++
++for (const remote of [false, true]) {
++  const path = remote ? "replica" : "task snapshot";
++  test(
++    "CB-02 A05 | " + path + " → message action → archived worker uses verified renamed project",
++    async (t) => {
++      const f = await fixture(t, remote);
++      assert.equal(f.open().projectId, f.projectId);
++      f.name = "new-shop";
++      const text = await f.load();
++      assert.match(text, /new-shop/);
++      assert.doesNotMatch(text, /econtrol/);
++      assert.match(text, /SHOP-ANSWER/);
++      assert.equal(f.reads, 1);
++    },
++  );
++  for (const conflict of ["workspace", "host", "missing", "same name"]) {
++    test("CB-02 A05 | " + path + " refuses " + conflict + " conflict before timeline", async (t) => {
++      const f = await fixture(t, remote);
++      if (conflict === "host") f.host = "other";
++      if (conflict === "workspace") f.workspace.projectId = "blue";
++      if (conflict === "missing") f.workspace = null;
++      if (conflict === "same name") {
++        const binding = remote ? f.snapshot.messages[0].workerLink : f.snapshot.tasks[0];
++        binding.projectId = "blue";
++        binding.projectName = f.name;
++      }
++      assert.ok(f.open());
++      await assert.rejects(f.load(), /归属|项目|主机/);
++      assert.equal(f.reads, 0);
++    });
++  }
++}
++
++test("CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name", async (t) => {
++  const f = await fixture(t, true, true);
++  assert.equal(f.open().projectId, undefined);
++  assert.match(await f.load(), /qa-shop/);
++  f.workspace = null;
++  await assert.rejects(f.load(), /项目|归属/);
++  assert.equal(f.reads, 1);
++});
++
++test("CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck", async (t) => {
++  const f = await fixture(t);
++  f.open();
++  assert.match(await f.load(), /SHOP-ANSWER/);
++  const key = f.query.queryKey;
++  for (const flags of [{ isFetching: true }, { isPlaceholderData: true }, { error: Error("offline") }]) {
++    const previous = f.result;
++    f.result = { ...previous, ...flags };
++    assert.doesNotMatch(content(f.render()), /SHOP-ANSWER/);
++    f.result = previous;
++  }
++  f.snapshot.tasks[0] = { ...f.record, projectId: "blue" };
++  assert.doesNotMatch(content(f.render()), /SHOP-ANSWER/);
++  assert.notDeepEqual(f.query.queryKey, key);
++  await assert.rejects(f.load(), /归属|项目/);
++  assert.equal(f.reads, 1);
++});
++
++test("CB-02 | message and authoritative snapshot cannot silently override one another", async (t) => {
++  const f = await fixture(t);
++  f.snapshot.messages[0].workerLink = WorkerLinkSchema.parse({ ...f.record, projectId: "blue" });
++  if (f.open()) await assert.rejects(f.load(), /项目|归属/);
++  assert.equal(f.reads, 0);
++});
++
++test("CB-02 | workspace changes during fetch discard the reply", async (t) => {
++  const f = await fixture(t, true);
++  f.open();
++  f.duringRead = () => {
++    f.workspace.projectId = "blue";
++  };
++  await assert.rejects(f.load(), /归属|项目/);
++  assert.doesNotMatch(content(f.render()), /SHOP-ANSWER/);
++});
++
++test("CB-02 | archive agent changes workspace during fetch, no old body survives", async (t) => {
++  const f = await fixture(t);
++  f.open();
++  f.duringRead = () => {
++    f.agent.workspaceId = "elsewhere";
++  };
++  await assert.rejects(f.load(), /归属|项目/);
++  assert.doesNotMatch(content(f.render()), /SHOP-ANSWER/);
++});
++
++test("CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID", async (t) => {
++  const f = await fixture(t);
++  f.record.projectPath = "C:\\QA\\shop";
++  f.snapshot.tasks[0].projectPath = "c:/qa/Shop/";
++  f.snapshot.tasks[0].workspaceDirectory = "C:\\qa\\shop";
++  f.workspace.workspaceDirectory = "C:/qa/SHOP";
++  f.agent.cwd = "c:\\QA\\SHOP";
++  f.open();
++  assert.match(await f.load(), /SHOP-ANSWER/);
++});
+diff --git a/tests/v3-card-delivery.test.mjs b/tests/v3-card-delivery.test.mjs
+new file mode 100644
+index 0000000..da53f60
+--- /dev/null
++++ b/tests/v3-card-delivery.test.mjs
+@@ -0,0 +1,172 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { join } from "node:path";
++import { makeHarness } from "./orchestration-harness.mjs";
++const { MessageChannel } = await import("../server/message-channel.ts");
++const { DecisionRouter } = await import("../server/decision-router.ts");
++const { createCoreBotTools } = await import("../server/bot-tools.ts");
++
++const main = "bot-main";
++const visible = (channel, id = main) =>
++  channel
++    .list(id)
++    .filter((m) => m.role === "bot")
++    .map((m) => m.text);
++async function setup(t, append = async () => {}) {
++  const h = await makeHarness(t);
++  const cards = [];
++  const ref = h.paseo.agents.ref;
++  h.paseo.agents.ref = (id) => {
++    const r = ref(id);
++    r.timeline.append = async (card) => {
++      await append();
++      cards.push({ id, card });
++    };
++    return r;
++  };
++  const router = new DecisionRouter({
++    ...h,
++    localPaseo: h.paseo,
++    getSettings: () => ({ autoNotifyOnDecision: false }),
++  });
++  const tool = createCoreBotTools({ ...h, decisionRouter: router }).find(
++    (x) => x.name === "corebot_post_decision",
++  );
++  const ch = h.messages;
++  await ch.attachHistory(main, []);
++  async function start(turnId, id = main) {
++    ch.begin(id, turnId);
++    await ch.write(id, () => ({
++      role: "user",
++      id: "q-" + turnId,
++      turnId,
++      text: "问题",
++      createdAt: new Date().toISOString(),
++      delivery: "processing",
++    }));
++    h.timelineEntries.set(
++      id,
++      [
++        { type: "user_message", text: "问题", clientMessageId: "q-" + turnId },
++        { type: "assistant_message", text: "最终 " + turnId },
++      ].map((item, i) => ({ item, turnId, seqEnd: i + 1, timestamp: Date.now() })),
++    );
++  }
++  await start("U08");
++  const { task } = await h.workerManager.dispatchWorker({
++    title: "sample",
++    mandate: "q",
++    sourceMessageId: "q-U08",
++    projectId: "proj-econtrol",
++  });
++  const post = () =>
++    tool.execute(
++      tool.input.parse({
++        taskId: task.id,
++        title: "选择",
++        description: "确认原文",
++        options: [{ id: "a", label: "确认" }],
++      }),
++      { agent: { id: main } },
++    );
++  const finish = (channel = ch, turnId = "U08", id = main) =>
++    channel.finish(h.paseo, id, turnId, { kind: "completed" });
++  const reload = () =>
++    new MessageChannel(
++      join(h.dir, "messages"),
++      () => {},
++      undefined,
++      (id) => h.eventStore.getTask(id),
++    );
++  return { h, ch, post, finish, cards, start, reload };
++}
++
++test("CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn", async (t) => {
++  const { ch, post, finish, cards, start, reload } = await setup(t);
++  assert.ok(!(await post()).isError);
++  await finish();
++  await finish();
++  const reopened = reload();
++  await finish(reopened);
++  assert.equal(cards.length, 1);
++  assert.deepEqual(visible(ch), []);
++  assert.deepEqual(visible(reopened), []);
++  await start("U08", "other");
++  await finish(ch, "U08", "other");
++  assert.deepEqual(visible(ch, "other"), ["最终 U08"]);
++  await start("next");
++  await finish();
++  await finish(ch, "next");
++  assert.deepEqual(visible(ch), ["最终 next"]);
++});
++
++test("CB-04 U08 | completed tool transport cannot stand in for a failed card", async (t) => {
++  const { h, ch, post, finish, cards } = await setup(t, async () => {
++    throw Error("offline");
++  });
++  const result = await post().catch((e) => ({ isError: true, text: e.message }));
++  h.timelineEntries
++    .get(main)
++    .splice(1, 0, {
++      turnId: "U08",
++      item: { type: "tool_call", name: "paseo.corebot_post_decision", status: "completed" },
++    });
++  await finish();
++  await finish();
++  assert.equal(cards.length, 0);
++  assert.deepEqual(visible(ch), ["最终 U08"]);
++  assert.ok(result.isError);
++});
++
++test("CB-04 U08 | finish during append cannot steal next turn or create fallback", async (t) => {
++  const entered = Promise.withResolvers(),
++    release = Promise.withResolvers();
++  const { ch, post, finish, cards, start } = await setup(t, () => {
++    entered.resolve();
++    return release.promise;
++  });
++  const pending = post();
++  await entered.promise;
++  const first = Promise.all([finish(), finish()]);
++  await new Promise((resolve) => setImmediate(resolve));
++  await start("next");
++  release.resolve();
++  await Promise.all([pending, first]);
++  assert.equal(ch.awaitingReply(main), true);
++  await finish(ch, "next");
++  assert.equal(cards.length, 1);
++  assert.deepEqual(visible(ch), ["最终 next"]);
++});
++
++test("CB-04 | ordinary completion is single even with concurrent re-entry and reload", async (t) => {
++  const { ch, finish, reload } = await setup(t);
++  await Promise.all([finish(), finish(), finish()]);
++  const reopened = reload();
++  await finish(reopened);
++  assert.deepEqual(visible(ch), ["最终 U08"]);
++  assert.deepEqual(visible(reopened), ["最终 U08"]);
++});
++
++test("CB-04 | a real plugin card alone survives reload even if the private receipt is lost", async (t) => {
++  const { h, ch, post, finish, cards, reload } = await setup(t);
++  assert.ok(!(await post()).isError);
++  await finish();
++  const reopened = reload();
++  t.mock.method(reopened, "hasClaim", async () => false);
++  h.timelineEntries.get(main).splice(1, 0, { turnId: "U08", item: cards[0].card });
++  await finish(reopened);
++  assert.deepEqual(visible(ch), []);
++  assert.deepEqual(visible(reopened), []);
++});
++
++test("CB-04 | a card for another task cannot suppress an ordinary answer after reload", async (t) => {
++  const { h, post, cards, finish, reload } = await setup(t);
++  await post();
++  const other = structuredClone(cards[0].card);
++  other.data.taskId = "unrelated";
++  const reopened = reload();
++  t.mock.method(reopened, "hasClaim", async () => false);
++  h.timelineEntries.get(main).splice(1, 0, { turnId: "U08", item: other });
++  await finish(reopened);
++  assert.deepEqual(visible(reopened), ["最终 U08"]);
++});
+diff --git a/tests/v3-identity-loss.test.mjs b/tests/v3-identity-loss.test.mjs
+new file mode 100644
+index 0000000..cc651b9
+--- /dev/null
++++ b/tests/v3-identity-loss.test.mjs
+@@ -0,0 +1,203 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { randomUUID } from "node:crypto";
++import { join } from "node:path";
++import { readFile, writeFile, rename, unlink } from "node:fs/promises";
++import { makeHarness } from "./orchestration-harness.mjs";
++const { MessageIdentityLog } = await import("../server/message-identity.ts");
++const { MessageChannel } = await import("../server/message-channel.ts");
++const { ChatReplica } = await import("../server/chat-replica.ts");
++const { MessageInbox } = await import("../server/message-inbox.ts");
++
++const agentId = "bot-main";
++const row = { id: "old", role: "user", text: "原文", createdAt: "2026-12-26T00:00:00.000Z" };
++async function fixture(t, paired = true) {
++  const h = await makeHarness(t);
++  const peers = join(h.dir, "chat-peers.json");
++  const dir = join(h.dir, "messages", "mini");
++  const file = join(dir, "identity-v3.log");
++  if (paired) await writeFile(peers, '["mini","air"]');
++  async function boot(machine = "original", check) {
++    const replica = await ChatReplica.open(h.dir, { serverId: "mini", label: "M" }, () => {}, true);
++    const log = await MessageIdentityLog.open(dir, "mini", machine);
++    await check?.(log);
++    const channel = new MessageChannel(
++      dir,
++      () => {},
++      replica,
++      (id) => h.eventStore.getTask(id),
++      log,
++    );
++    await channel.attachHistory(agentId, []);
++    h.botSession.messages = channel;
++    return channel;
++  }
++  const ch = await boot();
++  assert.equal(ch.readOnly, false);
++  await ch.write(agentId, () => row);
++  await ch.independentReply(agentId, "answer", "old", "答复");
++  await ch.flushPublications();
++  return { h, dir, file, peers, boot, ch };
++}
++
++for (const damage of ["missing", "offline", "header", "cut", "broken", "empty", "renamed", "wrong device"]) {
++  test(
++    "CB-01 H07 | " + damage + " keeps original identities, quotes and bytes until trusted restore",
++    async (t) => {
++      const { h, dir, file, peers, boot, ch } = await fixture(t);
++      const before = ch.list(agentId);
++      const raw = await readFile(file, "utf8");
++      const replica = join(dir, "replica-v3.log");
++      const evidence = await readFile(replica);
++      const absent = damage === "missing" || damage === "offline";
++      if (absent) await rename(file, file + ".backup");
++      if (damage === "offline") await unlink(peers);
++      if (damage === "header") await writeFile(file, raw.split("\n")[0] + "\n");
++      if (damage === "cut") await writeFile(file, raw.slice(0, -13));
++      if (damage === "broken") await writeFile(file, raw.split("\n")[0] + "\ninvalid\n");
++      if (damage === "empty") await writeFile(file, "");
++      if (damage === "wrong device")
++        await writeFile(file, raw.replaceAll(before[0].identity.deviceId, randomUUID()));
++      // Include pre-upgrade logs that have no local checkpoint.
++      await unlink(file + ".checkpoint").catch((e) => {
++        if (e.code !== "ENOENT") throw e;
++      });
++      const original = absent ? undefined : await readFile(file);
++      const current = await boot(damage === "renamed" ? "clone" : "original", async (log) => {
++        if (absent) await assert.rejects(readFile(file), { code: "ENOENT" });
++        assert.equal(log.readOnly, true);
++      });
++      assert.equal(current.readOnly, true);
++      const projection = (c) =>
++        c
++          .list(agentId)
++          .map(({ id, text, replyToMessageId, quotedText }) => ({ id, text, replyToMessageId, quotedText }));
++      assert.deepEqual(projection(current), projection(ch));
++      assert.equal(current.search(agentId, "答复")[0].id, before[1].id);
++      assert.equal(current.list(agentId)[1].replyToMessageId, before[0].id);
++      const inbox = new MessageInbox(h.botSession, h.eventStore, h.workerManager, "mini");
++      t.after(() => inbox.dispose());
++      await assert.rejects(
++        inbox.submit(
++          { agentId, text: "核对合成文档", clientMessageId: randomUUID() },
++          { serverId: "mini", projectId: "proj-econtrol", projectName: "Sample" },
++        ),
++        /核对/,
++      );
++      await assert.rejects(current.publish(agentId, "new"), /核对/);
++      assert.equal(
++        (await h.workerManager.dispatchWorker({ title: "new", mandate: "test", projectId: "proj-econtrol" }))
++          .ok,
++        false,
++      );
++      assert.equal(
++        current.jobs(agentId).length + h.sessions.length + h.eventStore.getProjection().tasks.length,
++        0,
++      );
++      assert.deepEqual(await readFile(replica), evidence);
++      if (absent) await assert.rejects(readFile(file), { code: "ENOENT" });
++      else assert.deepEqual(await readFile(file), original);
++      await writeFile(file, raw);
++      const restored = await boot();
++      assert.deepEqual(projection(restored), projection(ch));
++      await restored.publish(agentId, "continued");
++      assert.equal(restored.list(agentId).at(-1).identity.deviceSeq, 3);
++      assert.equal(restored.list(agentId).at(-1).identity.deviceId, before[0].identity.deviceId);
++    },
++  );
++}
++
++test("CB-01 | private only, losing committed rows without a replica still stops allocation", async (t) => {
++  const { file, boot } = await fixture(t, false);
++  const bytes = await readFile(file, "utf8");
++  await writeFile(file, bytes.slice(0, bytes.lastIndexOf("\n", bytes.length - 2) + 1));
++  assert.equal((await boot()).readOnly, true);
++  await unlink(file);
++  assert.equal((await boot()).readOnly, true);
++  await assert.rejects(readFile(file), { code: "ENOENT" });
++});
++
++test("CB-01 | blank and legacy-only migration allocate exactly once without replay", async (t) => {
++  const h = await makeHarness(t);
++  const dir = join(h.dir, "messages", "mini");
++  const legacy = join(dir, agentId + ".jsonl");
++  const first = await MessageIdentityLog.open(dir, "mini");
++  assert.equal(first.readOnly, false);
++  const data = JSON.stringify(row) + "\n";
++  await writeFile(legacy, data);
++  await unlink(join(dir, "identity-v3.log"));
++  const boot = async () => {
++    const log = await MessageIdentityLog.open(dir, "mini");
++    const ch = new MessageChannel(dir, () => {}, undefined, undefined, log);
++    await ch.attachHistory(agentId, []);
++    assert.equal(ch.readOnly, false);
++    assert.equal(ch.jobs(agentId).length, 0);
++    return ch.list(agentId);
++  };
++  const history = await boot();
++  assert.equal(history[0].identity.deviceSeq, 1);
++  assert.deepEqual(await boot(), history);
++  assert.equal(await readFile(legacy, "utf8"), data);
++});
++
++test("CB-01 | a live writer never recreates a missing file and private execution evidence survives restart", async (t) => {
++  const { file, dir, ch, boot } = await fixture(t, false);
++  await unlink(file);
++  await assert.rejects(ch.publish(agentId, "new"));
++  assert.equal(ch.readOnly, true);
++  await assert.rejects(readFile(file), { code: "ENOENT" });
++  await unlink(file + ".checkpoint").catch((e) => {
++    if (e.code !== "ENOENT") throw e;
++  });
++  await writeFile(join(dir, "execution-v3.log"), '{"taskId":"synthetic"}\n');
++  assert.equal((await boot()).readOnly, true);
++  await assert.rejects(readFile(file), { code: "ENOENT" });
++});
++
++test("CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work", async (t) => {
++  const { h, file, dir, ch, boot } = await fixture(t);
++  const { task } = await h.workerManager.dispatchWorker({
++    title: "test",
++    mandate: "sample",
++    projectId: "proj-econtrol",
++  });
++  await h.completeWorker(task.id, "done");
++  const legacy = join(dir, agentId + ".jsonl");
++  const bytes = JSON.stringify({ ...row, text: "旧稿" }) + "\n";
++  await writeFile(legacy, bytes);
++  await unlink(file);
++  const locked = await boot();
++  assert.equal(locked.list(agentId)[0].id, ch.list(agentId)[0].id);
++  assert.equal(locked.list(agentId)[0].text, row.text);
++  assert.equal(await readFile(legacy, "utf8"), bytes);
++  const result = await h.workerManager.followupWorker({ taskId: task.id, action: "send", message: "new" });
++  assert.equal(result.ok, false);
++  assert.equal(h.sentToWorkers.length, 0);
++});
++
++test("CB-01 | an interrupted replica and missing identity are not an empty first launch", async (t) => {
++  const { file, dir, boot } = await fixture(t);
++  const replica = join(dir, "replica-v3.log");
++  const fragment = (await readFile(replica, "utf8")).slice(0, 90);
++  await writeFile(replica, fragment);
++  await unlink(file);
++  await unlink(file + ".checkpoint").catch((e) => {
++    if (e.code !== "ENOENT") throw e;
++  });
++  const locked = await boot();
++  assert.equal(locked.readOnly, true);
++  assert.equal(await readFile(replica, "utf8"), fragment);
++  await assert.rejects(readFile(file), { code: "ENOENT" });
++});
++
++test("CB-01 | a header alone with pre-checkpoint execution history is not a blank device", async (t) => {
++  const { file, dir, boot } = await fixture(t, false);
++  const header = (await readFile(file, "utf8")).split("\n")[0] + "\n";
++  await writeFile(file, header);
++  await unlink(file + ".checkpoint").catch((e) => {
++    if (e.code !== "ENOENT") throw e;
++  });
++  await writeFile(join(dir, "execution-v3.log"), '{"taskId":"synthetic"}\n');
++  assert.equal((await boot()).readOnly, true);
++  assert.equal(await readFile(file, "utf8"), header);
++});
+diff --git a/tests/v3-inbox.test.mjs b/tests/v3-inbox.test.mjs
+index 4fe6a19..ad12469 100644
+--- a/tests/v3-inbox.test.mjs
++++ b/tests/v3-inbox.test.mjs
+@@ -43,6 +43,8 @@ test("V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound
+   await until(() => h.eventStore.getProjection().tasks.every((t) => t.status === "running"));
+   assert.equal(h.sessions.filter((s) => s.config.modeId === "auto").length, 2);
+   const messages = () => h.messages.list(agentId);
++  // The local answer and the two launches are independent completions.
++  await until(() => messages().some((m) => m.replyToMessageId === ask.messageId));
+   assert.equal(messages().find((m) => m.replyToMessageId === ask.messageId)?.text, "发布规则需确认");
+   const follow = { ...request("也查原因"), replyToMessageId: first.messageId };
+   const d = await api.submit(follow);
+@@ -194,17 +196,7 @@ test("V3-09 real temporary Git worktrees, plan quota and approval release", asyn
+   const git = (...args) =>
+     execFileSync(
+       "git",
+-      [
+-        "-c",
+-        "core.hooksPath=/dev/null",
+-        "-c",
+-        "user.name=CoreBotTest",
+-        "-c",
+-        "user.email=test@example.invalid",
+-        "-c",
+-        "commit.gpgSign=false",
+-        ...args,
+-      ],
++      ["-c", "core.hooksPath=/dev/null", ...args],
+       {
+         cwd: h.dir,
+         stdio: "pipe",
+@@ -212,8 +204,7 @@ test("V3-09 real temporary Git worktrees, plan quota and approval release", asyn
+       },
+     );
+   git("init", "-q", root);
+-  git("-C", root, "commit", "--allow-empty", "-q", "-m", "test fixture");
+-  git("-C", root, "worktree", "add", "--detach", "-q", tree);
++  git("-C", root, "worktree", "add", "--orphan", "-q", "-b", "check", tree);
+   const records = [];
+   const make = (id, projectPath, group = "plan") => ({
+     id,
+diff --git a/tests/v3-read-only-boundary.test.mjs b/tests/v3-read-only-boundary.test.mjs
+new file mode 100644
+index 0000000..3fe8d3a
+--- /dev/null
++++ b/tests/v3-read-only-boundary.test.mjs
+@@ -0,0 +1,172 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { makeHarness } from "./orchestration-harness.mjs";
++const { createCoreBotTools } = await import("../server/bot-tools.ts");
++const { DecisionRouter } = await import("../server/decision-router.ts");
++const agentId = "bot-main";
++const projectId = "proj-econtrol";
++const job = { title: "sample", mandate: "核对样例", projectId };
++const review = { ...job, taskKind: "review", presetId: "implement", readOnly: false };
++const isolation = /只读.*(隔离|禁写)/;
++
++for (const mode of ["full-access", "auto"]) {
++  for (const workspaceMode of ["directory", "worktree"]) {
++    test(
++      "CB-03 A09 | " + mode + " " + workspaceMode + " labels a review but never starts an unverified writer",
++      async (t) => {
++        const h = await makeHarness(t, { mode });
++        const create = t.mock.method(h.paseo.workspaces, "create");
++        const result = await h.workerManager.dispatchWorker({ ...review, workspaceMode });
++        const task = h.eventStore.getProjection().tasks[0];
++        assert.equal(task.readOnly, true);
++        assert.equal(task.presetId, "review");
++        assert.deepEqual(
++          h.sessions.map((s) => s.config.modeId),
++          [],
++        );
++        assert.equal(create.mock.calls.length, 0);
++        assert.equal(result.ok, false);
++        assert.match(result.error, isolation);
++        assert.equal(task.status, "blocked");
++        assert.match(task.lastError, isolation);
++      },
++    );
++  }
++}
++
++test("CB-03 A09 | native source promise survives a false flag and a substituted implement preset", async (t) => {
++  const h = await makeHarness(t);
++  const ch = h.messages;
++  await ch.attachHistory(agentId, []);
++  ch.begin(agentId, "r");
++  await ch.write(agentId, () => ({
++    role: "user",
++    id: "source",
++    turnId: "r",
++    text: "请只读评审",
++    createdAt: new Date().toISOString(),
++    delivery: "processing",
++  }));
++  const tool = createCoreBotTools(h).find((x) => x.name === "corebot_dispatch_worker");
++  const result = await tool.execute(
++    tool.input.parse({ ...job, messageId: "source", presetId: "implement", readOnly: false }),
++    { agent: { id: agentId } },
++  );
++  assert.equal(h.sessions.length, 0);
++  assert.ok(result.isError);
++  assert.match(result.text, isolation);
++});
++
++test("CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only", async (t) => {
++  const h = await makeHarness(t);
++  const wm = h.workerManager;
++  h.paseo.providers.listModes = async () => ({
++    modes: [{ id: "full-access" }, { id: "read-only", permissionTier: "safe" }],
++  });
++  for (const extra of [
++    { readOnly: true },
++    { presetId: "investigate", readOnly: false },
++    { mandate: "只读" },
++    { taskKind: "advisor" },
++    { taskKind: "committee" },
++    { presetId: "review", provider: "antigravity/gemini-4-neon" },
++  ]) {
++    const result = await wm.dispatchWorker({ ...job, ...extra });
++    assert.equal(result.ok, false);
++    assert.match(result.error, isolation);
++  }
++  assert.match((await wm.consultAdvisor({ topic: "review", question: "核对", projectId })).error, isolation);
++  assert.match(
++    (await wm.startCommittee({ topic: "review", problemPrompt: "核对", projectId })).error,
++    isolation,
++  );
++  assert.equal(h.sessions.length, 0);
++});
++
++test("CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive", async (t) => {
++  const h = await makeHarness(t, { mode: "full-access" });
++  const { task } = await h.workerManager.dispatchWorker({ ...job, presetId: "implement" });
++  assert.equal(h.sessions[0].config.modeId, "full-access");
++  await h.completeWorker(task.id, "可信摘要 QA");
++  const before = structuredClone(h.eventStore.getTask(task.id));
++  const result = await h.workerManager.recover({ agentId, taskId: task.id, action: "snapshot" });
++  const created = h.eventStore.getProjection().tasks.find((x) => x.id !== task.id);
++  assert.ok(created?.readOnly);
++  assert.equal(h.sessions.length, 1);
++  assert.equal(created.status, "blocked");
++  assert.match(result.notice, isolation);
++  assert.ok(result.notice.includes(created.id));
++  assert.deepEqual(h.eventStore.getTask(task.id), before);
++});
++
++// readOnly and presetId are immutable task creation fields in the journal.
++async function seedLegacy(h, patch) {
++  const { task } = await h.workerManager.dispatchWorker({ ...job, provider: "codex/gpt-5.4" });
++  const id = "legacy-" + task.id;
++  h.workerAgents.get(task.workerAgentId).metadata["coreBot.taskId"] = id;
++  return h.eventStore.createTask({ ...task, id, ...patch });
++}
++
++test("CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable", async (t) => {
++  const h = await makeHarness(t);
++  const wm = h.workerManager;
++  const task = await seedLegacy(h, { readOnly: true });
++  await wm.handleWorkerFailed(task.id, "subscription expired", "old");
++  h.workerAgents.get(task.workerAgentId).status = "error";
++  const paused = h.eventStore.getTask(task.id);
++  for (const provider of ["codex/gpt-5.4", "antigravity/gemini-4-neon"]) {
++    await assert.rejects(
++      wm.recover({ agentId, taskId: task.id, action: "resume", provider, pauseId: paused.pause.id }),
++      isolation,
++    );
++  }
++  assert.equal(h.sentToWorkers.length, 0);
++  assert.deepEqual(h.eventStore.getTask(task.id), paused);
++  const done = await seedLegacy(h, { presetId: "review", readOnly: false });
++  await h.completeWorker(done.id, "summary");
++  assert.match(
++    (await wm.followupWorker({ taskId: done.id, action: "send", message: "continue" })).error,
++    isolation,
++  );
++  assert.match(
++    (
++      await wm.handoffWorker({
++        fromTaskId: done.id,
++        taskDescription: "continue",
++        context: "sample",
++        currentState: "done",
++        presetId: "implement",
++        readOnly: false,
++      })
++    ).error,
++    isolation,
++  );
++  assert.equal(h.sentToWorkers.length, 0);
++  assert.equal(h.sessions.length, 2);
++});
++
++test("CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker", async (t) => {
++  const h = await makeHarness(t);
++  const task = await seedLegacy(h, { readOnly: true });
++  const ref = h.paseo.agents.ref;
++  h.paseo.agents.ref = id => {
++    const agent = ref(id);
++    agent.timeline.append = async () => {};
++    return agent;
++  };
++  const router = new DecisionRouter({
++    ...h,
++    localPaseo: h.paseo,
++    getSettings: () => ({ autoNotifyOnDecision: false }),
++  });
++  const card = await router.createQuestionDecision({
++    ...task,
++    title: "choose",
++    description: "test",
++    taskId: task.id,
++    options: [{ id: "yes", label: "go" }],
++  });
++  const answered = await router.resolveDecision({ decisionId: card.id, optionId: "yes" });
++  assert.equal(h.sentToWorkers.length, 0);
++  assert.match(answered.error, isolation);
++});

@@ -1,0 +1,46 @@
+✔ visible messages are scoped to the caller, editable in place and durable (145.007167ms)
+✔ failed sends restore the composer path without leaving phantom messages (6.998ms)
+✔ only a final answer can be delivered as fallback, scoped to the finished turn (6.564125ms)
+✔ concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace (5.61475ms)
+✔ a new primary never consumes legacy results without explicit adoption (4.005584ms)
+✔ explicit targets win over the default and private bot paths are excluded (2.139875ms)
+✔ working indicator stops in the same update as a reply, before the provider finishes (5.800917ms)
+✔ waiting state is cleared on cancellation, error and normal completion without a message tool (2.693708ms)
+✔ the main policy only trusts this plugin's exact Paseo chat and query identities (0.911667ms)
+✔ a new router cannot register its private directory as a project (4.656459ms)
+✔ new workers use full access even when a profile would ask for every command (3.672833ms)
+✔ automatic remote dispatch resolves full access on the destination before starting work (2.029792ms)
+✔ only equivalent unattended modes qualify and Pi receives no mode ID (0.578625ms)
+✔ an unavailable full access mode stops dispatch before creating a worktree (1.915416ms)
+✔ E CONTROL resolves through the registry and reuses a matching root workspace on a later page (0.356375ms)
+✔ missing, ambiguous, removed or contradictory targets never open a workspace or start work (0.413833ms)
+✔ a new directory or worktree always has a registered owner and an authoritative path (0.385125ms)
+✔ failed workspace listing or inconsistent ownership does not start a worker (0.352333ms)
+✔ concurrent tasks share workspace creation and a mid-lookup project removal stops creation (3.267959ms)
+✔ the installed permission hook skips cards only after a matching request succeeds (48.483375ms)
+✔ Windows paths match the registered root only and the host's original spelling wins (0.394167ms)
+✔ manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved (2.054583ms)
+✔ remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion (1.466125ms)
+✔ host reconnect replaces the prior remote watch and only one failure is reported (1.023792ms)
+✔ a worker losing its binding closes only its own cards, with no permission response (0.393625ms)
+✔ idle between queued turns cannot trigger a premature result, even through the hook (0.398167ms)
+✔ a completed fast worker can be recovered without observing the initial running transition (0.145542ms)
+✔ cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host (1.622ms)
+✔ duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route (1.069416ms)
+✔ failed project lists are distinct from an empty project registry and can recover (0.9745ms)
+✔ losing access to the host directory cannot silently dispatch using stale targets (1.059166ms)
+✔ a named search cannot reuse a local-only cache after a Windows host connects (0.9425ms)
+✔ remote project updates refresh the panel automatically and disconnect releases the subscription (0.882791ms)
+✔ the primary open hook actually exposes all-host search, preserves tool restrictions and checks native input (15.446666ms)
+✔ a stalled desktop cannot delay startup or refreshing the local project list (1.337417ms)
+✔ single-machine mode works without terminal, project creation, or a remote connection (1.01225ms)
+✔ cold passive bootstrap, sessions and sidebar restore the persisted address without opening it (51.901709ms)
+✔ native dispatch records its originating request before the worker reports in a different turn (5.874417ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 490.028458

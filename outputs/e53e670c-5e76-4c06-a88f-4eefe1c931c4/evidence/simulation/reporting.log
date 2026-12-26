@@ -1,0 +1,150 @@
+TAP version 13
+# [core-bot] result pending task_d3c92d3a4299 Error: report timeout
+#     at x.send (file://<isolated>/qa/reporting.mjs:47:271)
+#     at async deliverResult (file://<isolated>/qa/server/result-delivery.ts:178:5)
+#     at async WorkerManager.maintain (file://<isolated>/qa/server/worker-manager.ts:3611:84)
+#     at async TestContext.<anonymous> (file://<isolated>/qa/reporting.mjs:50:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+# O14 {"kind":"accepted-timeout","keys":["corebot-result:mini:task_d3c92d3a4299:task_d3c92d3a4299","corebot-result:mini:task_d3c92d3a4299:task_d3c92d3a4299"],"beforeRestore":[["corebot-result:mini:task_d3c92d3a4299:task_d3c92d3a4299","once · preliminary",true]],"native":true,"task":"task_d3c92d3a4299","run":"task_d3c92d3a4299","wakes":2,"rows":[["corebot-result:mini:task_d3c92d3a4299:task_d3c92d3a4299","once · preliminary",true]]}
+# O14 {"kind":"accepted-timeout","keys":["corebot-result:mini:task_d3c92d3a4299:task_d3c92d3a4299","corebot-result:mini:task_d3c92d3a4299:task_d3c92d3a4299"],"afterRestore":[["corebot-result:mini:task_d3c92d3a4299:task_d3c92d3a4299","once · preliminary",true]],"native":true,"wakes":2}
+# O14 {"native":true,"unchangedId":"corebot-result:mini:task_d3c92d3a4299:task_d3c92d3a4299","afterRecall":[]}
+# Subtest: O14 | accepted-timeout native=true
+ok 1 - O14 | accepted-timeout native=true
+  ---
+  duration_ms: 21.129584
+  type: 'test'
+  ...
+# [core-bot] result pending task_b2d5a047535c Error: report timeout
+#     at x.send (file://<isolated>/qa/reporting.mjs:47:271)
+#     at async deliverResult (file://<isolated>/qa/server/result-delivery.ts:178:5)
+#     at async WorkerManager.notifyBotOfWorkerResult (file://<isolated>/qa/server/worker-manager.ts:2488:5)
+#     at async WorkerManager.setCompleted (file://<isolated>/qa/server/worker-manager.ts:2457:5)
+#     at async WorkerManager.settleOnce (file://<isolated>/qa/server/worker-manager.ts:2236:7)
+#     at async Object.completeWorker (file://<isolated>/qa/tests/orchestration-harness.mjs:312:5)
+#     at async TestContext.<anonymous> (file://<isolated>/qa/reporting.mjs:48:2)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"kind":"accepted-timeout","keys":["corebot-result:mini:task_b2d5a047535c:task_b2d5a047535c","corebot-result:mini:task_b2d5a047535c:task_b2d5a047535c"],"beforeRestore":[["corebot-result:mini:task_b2d5a047535c:task_b2d5a047535c","once · preliminary",true]],"native":false,"task":"task_b2d5a047535c","run":"task_b2d5a047535c","wakes":2,"rows":[["corebot-result:mini:task_b2d5a047535c:task_b2d5a047535c","once · preliminary",true]]}
+# O14 {"kind":"accepted-timeout","keys":["corebot-result:mini:task_b2d5a047535c:task_b2d5a047535c","corebot-result:mini:task_b2d5a047535c:task_b2d5a047535c"],"afterRestore":[["corebot-result:mini:task_b2d5a047535c:task_b2d5a047535c","once · preliminary",true]],"native":false,"wakes":2}
+# O14 {"native":false,"unchangedId":"corebot-result:mini:task_b2d5a047535c:task_b2d5a047535c","afterRecall":[]}
+# Subtest: O14 | accepted-timeout native=false
+ok 2 - O14 | accepted-timeout native=false
+  ---
+  duration_ms: 6.370541
+  type: 'test'
+  ...
+# [core-bot] result pending task_502097203c5b Error: report timeout
+#     at x.send (file://<isolated>/qa/reporting.mjs:47:271)
+#     at deliverResult (file://<isolated>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/qa/server/worker-manager.ts:3611:84)
+#     at async TestContext.<anonymous> (file://<isolated>/qa/reporting.mjs:50:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"kind":"one-timeout","keys":["corebot-result:mini:task_502097203c5b:task_502097203c5b","corebot-result:mini:task_502097203c5b:task_502097203c5b"],"beforeRestore":[["corebot-result:mini:task_502097203c5b:task_502097203c5b","once · preliminary",true]],"native":true,"task":"task_502097203c5b","run":"task_502097203c5b","wakes":2,"rows":[["corebot-result:mini:task_502097203c5b:task_502097203c5b","once · preliminary",true]]}
+# O14 {"kind":"one-timeout","keys":["corebot-result:mini:task_502097203c5b:task_502097203c5b","corebot-result:mini:task_502097203c5b:task_502097203c5b"],"afterRestore":[["corebot-result:mini:task_502097203c5b:task_502097203c5b","once · preliminary",true]],"native":true,"wakes":2}
+# O14 {"native":true,"unchangedId":"corebot-result:mini:task_502097203c5b:task_502097203c5b","afterRecall":[]}
+# Subtest: O14 | one-timeout native=true
+ok 3 - O14 | one-timeout native=true
+  ---
+  duration_ms: 5.648459
+  type: 'test'
+  ...
+# [core-bot] result pending task_2acac671eaba Error: report timeout
+#     at x.send (file://<isolated>/qa/reporting.mjs:47:271)
+#     at deliverResult (file://<isolated>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.notifyBotOfWorkerResult (file://<isolated>/qa/server/worker-manager.ts:2488:5)
+#     at async WorkerManager.setCompleted (file://<isolated>/qa/server/worker-manager.ts:2457:5)
+#     at async WorkerManager.settleOnce (file://<isolated>/qa/server/worker-manager.ts:2236:7)
+#     at async Object.completeWorker (file://<isolated>/qa/tests/orchestration-harness.mjs:312:5)
+#     at async TestContext.<anonymous> (file://<isolated>/qa/reporting.mjs:48:2)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"kind":"one-timeout","keys":["corebot-result:mini:task_2acac671eaba:task_2acac671eaba","corebot-result:mini:task_2acac671eaba:task_2acac671eaba"],"beforeRestore":[["corebot-result:mini:task_2acac671eaba:task_2acac671eaba","once · preliminary",true]],"native":false,"task":"task_2acac671eaba","run":"task_2acac671eaba","wakes":2,"rows":[["corebot-result:mini:task_2acac671eaba:task_2acac671eaba","once · preliminary",true]]}
+# O14 {"kind":"one-timeout","keys":["corebot-result:mini:task_2acac671eaba:task_2acac671eaba","corebot-result:mini:task_2acac671eaba:task_2acac671eaba"],"afterRestore":[["corebot-result:mini:task_2acac671eaba:task_2acac671eaba","once · preliminary",true]],"native":false,"wakes":2}
+# O14 {"native":false,"unchangedId":"corebot-result:mini:task_2acac671eaba:task_2acac671eaba","afterRecall":[]}
+# Subtest: O14 | one-timeout native=false
+ok 4 - O14 | one-timeout native=false
+  ---
+  duration_ms: 4.064083
+  type: 'test'
+  ...
+# [core-bot] result pending task_af1cafd4d5f3 Error: report timeout
+#     at x.send (file://<isolated>/qa/reporting.mjs:47:271)
+#     at deliverResult (file://<isolated>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/qa/server/worker-manager.ts:3611:84)
+#     at async TestContext.<anonymous> (file://<isolated>/qa/reporting.mjs:50:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_af1cafd4d5f3 Error: report timeout
+#     at x.send (file://<isolated>/qa/reporting.mjs:47:271)
+#     at deliverResult (file://<isolated>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/qa/server/worker-manager.ts:3611:84)
+#     at async TestContext.<anonymous> (file://<isolated>/qa/reporting.mjs:50:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_af1cafd4d5f3 Error: report timeout
+#     at x.send (file://<isolated>/qa/reporting.mjs:47:271)
+#     at deliverResult (file://<isolated>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/qa/server/worker-manager.ts:3611:84)
+#     at async TestContext.<anonymous> (file://<isolated>/qa/reporting.mjs:50:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"kind":"outage","keys":["corebot-result:mini:task_af1cafd4d5f3:task_af1cafd4d5f3","corebot-result:mini:task_af1cafd4d5f3:task_af1cafd4d5f3","corebot-result:mini:task_af1cafd4d5f3:task_af1cafd4d5f3"],"beforeRestore":[],"native":true,"task":"task_af1cafd4d5f3","run":"task_af1cafd4d5f3","wakes":3,"rows":[]}
+# O14 {"kind":"outage","keys":["corebot-result:mini:task_af1cafd4d5f3:task_af1cafd4d5f3","corebot-result:mini:task_af1cafd4d5f3:task_af1cafd4d5f3","corebot-result:mini:task_af1cafd4d5f3:task_af1cafd4d5f3","corebot-result:mini:task_af1cafd4d5f3:task_af1cafd4d5f3"],"afterRestore":[["corebot-result:mini:task_af1cafd4d5f3:task_af1cafd4d5f3","once · preliminary",true]],"native":true,"wakes":4}
+# O14 {"native":true,"unchangedId":"corebot-result:mini:task_af1cafd4d5f3:task_af1cafd4d5f3","afterRecall":[]}
+# Subtest: O14 | outage native=true
+ok 5 - O14 | outage native=true
+  ---
+  duration_ms: 5.719042
+  type: 'test'
+  ...
+# [core-bot] result pending task_780657d2f28e Error: report timeout
+#     at x.send (file://<isolated>/qa/reporting.mjs:47:271)
+#     at deliverResult (file://<isolated>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.notifyBotOfWorkerResult (file://<isolated>/qa/server/worker-manager.ts:2488:5)
+#     at async WorkerManager.setCompleted (file://<isolated>/qa/server/worker-manager.ts:2457:5)
+#     at async WorkerManager.settleOnce (file://<isolated>/qa/server/worker-manager.ts:2236:7)
+#     at async Object.completeWorker (file://<isolated>/qa/tests/orchestration-harness.mjs:312:5)
+#     at async TestContext.<anonymous> (file://<isolated>/qa/reporting.mjs:48:2)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_780657d2f28e Error: report timeout
+#     at x.send (file://<isolated>/qa/reporting.mjs:47:271)
+#     at deliverResult (file://<isolated>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/qa/server/worker-manager.ts:3611:84)
+#     at async TestContext.<anonymous> (file://<isolated>/qa/reporting.mjs:50:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_780657d2f28e Error: report timeout
+#     at x.send (file://<isolated>/qa/reporting.mjs:47:271)
+#     at deliverResult (file://<isolated>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/qa/server/worker-manager.ts:3611:84)
+#     at async TestContext.<anonymous> (file://<isolated>/qa/reporting.mjs:50:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_780657d2f28e Error: report timeout
+#     at x.send (file://<isolated>/qa/reporting.mjs:47:271)
+#     at deliverResult (file://<isolated>/qa/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/qa/server/worker-manager.ts:3611:84)
+#     at async TestContext.<anonymous> (file://<isolated>/qa/reporting.mjs:50:57)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"kind":"outage","keys":["corebot-result:mini:task_780657d2f28e:task_780657d2f28e","corebot-result:mini:task_780657d2f28e:task_780657d2f28e","corebot-result:mini:task_780657d2f28e:task_780657d2f28e","corebot-result:mini:task_780657d2f28e:task_780657d2f28e"],"beforeRestore":[],"native":false,"task":"task_780657d2f28e","run":"task_780657d2f28e","wakes":4,"rows":[]}
+# O14 {"kind":"outage","keys":["corebot-result:mini:task_780657d2f28e:task_780657d2f28e","corebot-result:mini:task_780657d2f28e:task_780657d2f28e","corebot-result:mini:task_780657d2f28e:task_780657d2f28e","corebot-result:mini:task_780657d2f28e:task_780657d2f28e","corebot-result:mini:task_780657d2f28e:task_780657d2f28e"],"afterRestore":[["corebot-result:mini:task_780657d2f28e:task_780657d2f28e","once · preliminary",true]],"native":false,"wakes":5}
+# O14 {"native":false,"unchangedId":"corebot-result:mini:task_780657d2f28e:task_780657d2f28e","afterRecall":[]}
+# Subtest: O14 | outage native=false
+ok 6 - O14 | outage native=false
+  ---
+  duration_ms: 6.70925
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 337.704167

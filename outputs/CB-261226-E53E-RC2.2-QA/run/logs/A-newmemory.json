@@ -1,0 +1,158 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:25:02.647Z",
+  "tag": "newmemory",
+  "op": "run",
+  "data": {
+    "ok": true,
+    "mode": "mem21",
+    "device": "A",
+    "at": "2026-12-26T15:25:02.721Z",
+    "platform": "darwin",
+    "release": "27.3.0",
+    "node": "v22.23.1",
+    "verified": 116,
+    "zip": "25c40410e4b8959024696314cc4811022553e718dfe3957fb18ffcc64c9bd2d2",
+    "tests": [],
+    "rc": 0,
+    "payload": {
+      "results": [
+        {
+          "k": "digest-replay",
+          "actual": [
+            true,
+            true,
+            1
+          ],
+          "expected": [
+            true,
+            true,
+            1
+          ],
+          "pass": true
+        },
+        {
+          "k": "note",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "k": "memory",
+          "actual": [
+            "memory"
+          ],
+          "expected": [
+            "memory"
+          ],
+          "pass": true
+        },
+        {
+          "k": "result",
+          "actual": [
+            "result"
+          ],
+          "expected": [
+            "result"
+          ],
+          "pass": true
+        },
+        {
+          "k": "testing",
+          "actual": "result",
+          "expected": "result",
+          "pass": true
+        },
+        {
+          "k": "QAFLY937",
+          "actual": "result",
+          "expected": "result",
+          "pass": true
+        },
+        {
+          "k": "editors",
+          "actual": "memory",
+          "expected": "memory",
+          "pass": true
+        },
+        {
+          "k": "zzmissing98765",
+          "actual": "",
+          "expected": "",
+          "pass": true
+        },
+        {
+          "k": "161",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "k": "unchanged",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "k": "UTC",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "k": "month",
+          "actual": 2,
+          "expected": 2,
+          "pass": true
+        },
+        {
+          "k": "offset",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "k": "other",
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "k": "limit-1",
+          "actual": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "k": "limit-50",
+          "actual": 50,
+          "expected": 50,
+          "pass": true
+        },
+        {
+          "k": "default",
+          "actual": 12,
+          "expected": 12,
+          "pass": true
+        },
+        {
+          "k": "limit-0",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "k": "limit-51",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        }
+      ],
+      "count": 19,
+      "fails": []
+    },
+    "verifiedAfter": 116
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:25:03.016Z"
+}

@@ -1,0 +1,217 @@
+{
+  "d": "M",
+  "id": "srv_OQcrMyraKYne",
+  "initial": {
+    "at": "2026-12-26T12:37:23.697Z",
+    "peers": [
+      [
+        "W",
+        "online"
+      ],
+      [
+        "A",
+        "offline"
+      ]
+    ],
+    "agents": 4,
+    "workspaces": 3,
+    "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "messages": 34,
+    "tasks": 5,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 8,
+    "unavailable": [
+      {
+        "label": "RC1-A",
+        "serverId": "srv_oj9wenQO_lYT",
+        "reason": "离线"
+      }
+    ],
+    "settings": true,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 98
+  },
+  "op": "pause",
+  "actions": [],
+  "c": [
+    {
+      "at": "2026-12-26T12:37:25.505Z",
+      "peers": [
+        [
+          "W",
+          "offline"
+        ],
+        [
+          "A",
+          "offline"
+        ]
+      ],
+      "agents": 4,
+      "workspaces": 3,
+      "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+      "messages": 34,
+      "tasks": 5,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 4,
+      "unavailable": [
+        {
+          "label": "RC1-W",
+          "serverId": "srv_Yr01tZpbUj6d",
+          "reason": "离线"
+        },
+        {
+          "label": "RC1-A",
+          "serverId": "srv_oj9wenQO_lYT",
+          "reason": "离线"
+        }
+      ],
+      "settings": true,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 98
+    },
+    {
+      "at": "2026-12-26T12:37:28.612Z",
+      "peers": [
+        [
+          "W",
+          "offline"
+        ],
+        [
+          "A",
+          "offline"
+        ]
+      ],
+      "agents": 4,
+      "workspaces": 3,
+      "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+      "messages": 34,
+      "tasks": 5,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 4,
+      "unavailable": [
+        {
+          "label": "RC1-W",
+          "serverId": "srv_Yr01tZpbUj6d",
+          "reason": "离线"
+        },
+        {
+          "label": "RC1-A",
+          "serverId": "srv_oj9wenQO_lYT",
+          "reason": "离线"
+        }
+      ],
+      "settings": true,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 98
+    }
+  ],
+  "mode": "",
+  "net": {
+    "before": {
+      "daemon": {
+        "A": 6,
+        "W": 3
+      },
+      "files": {
+        "A": {
+          "poll": 315,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798287932928,
+          "last": 1798288312422
+        },
+        "W": {
+          "poll": 483,
+          "added": 56,
+          "identical": 3441,
+          "conflict": 0,
+          "first": 1798288063668,
+          "last": 1798288641458
+        }
+      },
+      "at": 1798287898069
+    },
+    "after": {
+      "daemon": {
+        "A": 6,
+        "W": 3
+      },
+      "files": {
+        "A": {
+          "poll": 315,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798287932928,
+          "last": 1798288312422
+        },
+        "W": {
+          "poll": 484,
+          "added": 56,
+          "identical": 3497,
+          "conflict": 0,
+          "first": 1798288063668,
+          "last": 1798288642654
+        }
+      },
+      "at": 1798287898069
+    },
+    "errors": [
+      {
+        "code": "ETIMEDOUT",
+        "time": 1798287998322
+      },
+      {
+        "code": "ETIMEDOUT",
+        "time": 1798288001353
+      }
+    ]
+  },
+  "status": "running"
+}

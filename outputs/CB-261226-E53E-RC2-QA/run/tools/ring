@@ -1,0 +1,32 @@
+
+ if(mode==='grantThree'){
+ assert(t.includes(device)&&t.length===2);const asc=t.replace(device,''),list=s.projects.filter(x=>x.serverId===id&&['qa-shop','qa-blue','qa-green'].includes(x.projectName));assert(list.length===3);for(let f of list)assert.equal(fs.realpathSync(f.rootPath),join(projects,f.projectName));
+ const r=await readset(),v=list.map(x=>ids[asc]+'/'+x.projectId+'/control').join(',');result.old=r.values.executionGrants;result.update=(await write(r,{executionGrants:v})).status;result.now=(await readset()).values.executionGrants;
+ }else if(mode==='x5'){
+ const dest=t.replace(device,''),mark='RX'+device+dest,receive='RX'+dest+device;let requests=[];result.before=await status();
+ let ts=await Promise.all(['qa-shop','qa-blue','qa-green'].map(name=>target(dest,name)));
+ for(let i=0;i<3;i++)requests.push(await task(ts[i],mark+'T'+(i+1),[150,90,60][i]));
+ result.requests=requests;await sleep(1150);result.supplement=await req('补充：第一轮结束后运行 node qa-hold.mjs '+mark+'T1B 0 ，仅回复本轮标记。',{...ts[0],replyToMessageId:requests[0].message});
+ result.progress=await ctl(requests[0].message,'进度');await sleep(3850);
+ let snap=await check(receive,3);result.incoming=snap.tasks;result.files=snap.files;result.observed=snap.at;
+ result.local=(await boot(rpc)).messages.filter(x=>x.text.includes(mark)||x.replyToMessageId===result.progress.message).map(msg).slice(-7);
+ result.stop=[];for(let r of [result.supplement,...requests])if(r.message)result.stop.push(await ctl(r.message));
+ await sleep(2000);result.ending=(await boot(rpc)).tasks.filter(x=>x.mandate.includes(receive)).map(x=>[x.id,x.status,x.workerAgentId,x.turnId])
+ }else if(mode==='i1'){
+ const peer=t.replace(device,''),src='CBX'+device+peer+'X'+tag,received='CBX'+peer+device+'X'+tag,own='CBX'+device+device+'Y'+tag;
+ const dst=await target(peer),here=await target(device);let first=await task(dst,src,5);result.first=first;let begin=Date.now();
+ const waitUntil=async(time)=>sleep(Math.max(0,time-Date.now()));result.markers=[src,received,own];
+ await waitUntil(begin+3600);result.second=await task(here,own,5);await sleep(350);
+ result.pre=(await boot(rpc)).tasks.filter(x=>[received,own].some(s=>x.mandate.includes(s))).map(x=>[x.id,x.status,x.runId,x.workerAgentId,x.createdAt,x.mandate.slice(20,34)]);
+ result.cancel=await ctl(result.second.message);await waitUntil(Date.parse(result.cancel.at)+2600);
+ result.stop=await ctl(first.message);await sleep(2600);result.observed=await check([src,received,own].join('|'),2);
+ result.msg=(await boot(rpc)).messages.filter(x=>[first.message,result.second.message,result.cancel.message,result.stop.message].includes(x.replyToMessageId)).map(msg).slice(-6)
+ }else if(mode==='denied'){
+ const peer=t.replace(device,''),dest=await target(peer);result.before=await status();result.sent=await task(dest,tag+device+peer,6);await sleep(2200);result.outcome=await check(tag,2)
+ }else if(mode==='trace'){
+ result.report=[];let bucket=join(root,'offline-sim2');
+ for(let n of ['v3-inbox','qa2-pause-write']){
+ const f=join(bucket,n+'.tap');if(!fs.existsSync(f))continue;
+ let text=read(f).split(/\r?\n/),z=text.findIndex(x=>x.startsWith('not ok'));result.report.push({name:n,sha:disk(f),first:z<0?'passed':text.slice(z,z+21).filter(x=>!/(token|authorization|key=)/i.test(x)).map(x=>trim(x).replaceAll(root,'<QA>').slice(0,165))})
+ }
+ }else

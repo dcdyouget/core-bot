@@ -1,0 +1,162 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:12:13.284Z",
+  "tag": "postWA",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_6v2pejySoD7k",
+    "at": "2026-12-26T15:12:13.530Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv_6v2pejySoD7k",
+      "at": "2026-12-26T15:12:13.538Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "908e152e-c6d6-4df4-85a0-0e159e8460a7",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 42,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [],
+    "search": [
+      [
+        "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151201.780Z+0000_000232",
+        "QAGAPWAA 离线短句"
+      ],
+      [
+        "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T151150.779Z+0000_000231",
+        "QAGAPWAW 离线短句"
+      ]
+    ],
+    "messages": [
+      [
+        "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T151020.199Z+0000_000215",
+        "RCFORESTW 离线短句",
+        null,
+        "2026-12-26T15:10:20.199Z"
+      ],
+      [
+        "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151030.882Z+0000_000267",
+        "RCFORESTM 离线短句",
+        null,
+        "2026-12-26T15:10:30.882Z"
+      ],
+      [
+        "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151031.131Z+0000_000216",
+        "RCFORESTA 离线短句",
+        null,
+        "2026-12-26T15:10:31.131Z"
+      ],
+      [
+        "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T151150.779Z+0000_000231",
+        "QAGAPWAW 离线短句",
+        null,
+        "2026-12-26T15:11:50.779Z"
+      ],
+      [
+        "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151201.780Z+0000_000232",
+        "QAGAPWAA 离线短句",
+        null,
+        "2026-12-26T15:12:01.780Z"
+      ]
+    ],
+    "noDups": true,
+    "metrics": {
+      "pid": 48406,
+      "at": 1798297932683,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "W-out": 5,
+          "W": 3,
+          "M": 3,
+          "M-out": 3
+        },
+        "files": {
+          "W": {
+            "poll": 33,
+            "added": 367,
+            "identical": 10951,
+            "conflict": 0,
+            "first": 1798297838092,
+            "last": 1798297931910
+          },
+          "M": {
+            "poll": 39,
+            "added": 437,
+            "identical": 15799,
+            "conflict": 0,
+            "first": 1798297838639,
+            "last": 1798297915555
+          }
+        },
+        "at": 1798297135826
+      }
+    },
+    "published": {
+      "AW": [
+        369,
+        "e0a3639446c832da16c56fd1715396d1294f3322b7f2953fee6590e4bfbdac19"
+      ],
+      "WA": [
+        367,
+        "e4ece87e245d7fbb9d755d77c2394dc54f5c62204036d143b01349618742522a"
+      ],
+      "AM": [
+        369,
+        "7e1469fa4e26e09304eef0be72833b743b72902c786b87f4f4e191a4a4956325"
+      ],
+      "MA": [
+        437,
+        "d599fe4fd8f5ab85418faa66d83b4a224a17d40313f69ce55f8d7ed26b7b0208"
+      ]
+    },
+    "end": "2026-12-26T15:12:13.577Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:12:13.659Z"
+}

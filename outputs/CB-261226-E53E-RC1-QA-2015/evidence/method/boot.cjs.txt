@@ -1,0 +1,19 @@
+return await connect(async(client,id,hosts,rpc)=>{
+const defaults=await settings(client),model='codex/gpt-6.2-sol'
+let first=await rpc('bootstrap',{ensureBot:false})
+const check=s=>({at:at(),main:s.botAgentId,workspace:s.botWorkspaceId,provider:s.botProvider,err:s.botInitError,projects:s.projects.length,messages:s.messages.length,tasks:s.tasks.length,parallel:s.parallelInput})
+const out={d,id,empty:check(first),auto:defaults.values.defaultBotProvider,providers:first.availableProviders.map(x=>x.id??x).slice(0,4)}
+const init=async()=>{try{return check(await rpc('bootstrap',{ensureBot:true}))}catch(e){return {at:at(),error:e.message.slice(0,170)}}}
+if(!first.botAgentId&&more[0]==='default'){
+ out.defaultRun=await init()
+ out.repeat=await init()
+}else if(more[0]==='explicit'){
+ await change(client,{defaultBotProvider:model,defaultWorkerProvider:model})
+ out.explicit=await init()
+ out.repeat=await init()
+}
+out.end=await measure(client,rpc)
+out.agents=(await client.fetchAgents()).entries.length
+out.logs=(await client.getPluginLogs('core-bot')).filter(x=>x.message?.match(/error|fail|初始化|身份/i)).map(x=>x.message.slice(0,124)).slice(-3)
+return out
+})

@@ -1,0 +1,202 @@
+{
+  "d": "M",
+  "tag": "arrivedMA",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:35:34.174Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv_R3JFOLOzPJot",
+      "at": "2026-12-26T15:35:34.180Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 37,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [
+      [
+        "mem_d9cfdc026a48de0735dc67bb94b4d9751e10464aba7bbe58bd23876f89df4b8e",
+        "srv__FxDDArynWEt:1902e00c-f58e-4c8d-8dd5-7ab13917bf2f",
+        "纸张颜色改为浅蓝 QAGAPMAA-673ab41a"
+      ],
+      [
+        "mem_c405a4f5a73b5da0363400ed185a1bea5c18236608357ac79805e29ba7fbed77",
+        "srv_R3JFOLOzPJot:af8c94c4-a642-47c0-88d8-cf723a0d54fa",
+        "纸张颜色改为浅蓝 QAGAPMAM-4efc9019"
+      ]
+    ],
+    "search": [
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153524.336Z+0000_000177",
+        "QAGAPMAA-短问乙，请只回答小写 b"
+      ],
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153524.325Z+0000_000176",
+        "QAGAPMAA-短问甲，请只回答小写 a"
+      ],
+      [
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.091Z+0000_000203",
+        "QAGAPMAM-短问乙，请只回答小写 b"
+      ],
+      [
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.079Z+0000_000202",
+        "QAGAPMAM-短问甲，请只回答小写 a"
+      ],
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153523.432Z+0000_000174",
+        "保存一条个人偏好：纸张颜色选浅绿 QAGAPMAA-673ab41a"
+      ],
+      [
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153523.204Z+0000_000200",
+        "保存一条个人偏好：纸张颜色选浅绿 QAGAPMAM-4efc9019"
+      ]
+    ],
+    "messages": [
+      [
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153523.204Z+0000_000200",
+        "保存一条个人偏好：纸张颜色选浅绿 QAGAPMAM-4efc9019",
+        null,
+        "2026-12-26T15:35:23.204Z"
+      ],
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153523.432Z+0000_000174",
+        "保存一条个人偏好：纸张颜色选浅绿 QAGAPMAA-673ab41a",
+        null,
+        "2026-12-26T15:35:23.432Z"
+      ],
+      [
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.079Z+0000_000202",
+        "QAGAPMAM-短问甲，请只回答小写 a",
+        null,
+        "2026-12-26T15:35:24.079Z"
+      ],
+      [
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.091Z+0000_000203",
+        "QAGAPMAM-短问乙，请只回答小写 b",
+        null,
+        "2026-12-26T15:35:24.091Z"
+      ],
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153524.325Z+0000_000176",
+        "QAGAPMAA-短问甲，请只回答小写 a",
+        null,
+        "2026-12-26T15:35:24.325Z"
+      ],
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T153524.336Z+0000_000177",
+        "QAGAPMAA-短问乙，请只回答小写 b",
+        null,
+        "2026-12-26T15:35:24.336Z"
+      ]
+    ],
+    "noDups": true,
+    "metrics": {
+      "pid": 5939,
+      "at": 1798299333928,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [
+        {
+          "code": "EPIPE",
+          "time": 1798298752361
+        },
+        {
+          "code": "EPIPE",
+          "time": 1798299297904
+        },
+        {
+          "code": "EPIPE",
+          "time": 1798299329193
+        }
+      ],
+      "evidence": {
+        "daemon": {
+          "W": 5,
+          "A-in": 5
+        },
+        "files": {
+          "A": {
+            "poll": 29,
+            "added": 346,
+            "identical": 4593,
+            "conflict": 0,
+            "first": 1798298752536,
+            "last": 1798299332950
+          },
+          "W": {
+            "poll": 41,
+            "added": 352,
+            "identical": 9180,
+            "conflict": 0,
+            "first": 1798298753954,
+            "last": 1798299317300
+          }
+        },
+        "at": 1798298460397
+      }
+    },
+    "published": {
+      "MW": [
+        403,
+        "cfc65c5ff4d44d3d204d1bba1696b9b866f53baf3df6bfffc179f0c184e158cb"
+      ],
+      "WM": [
+        352,
+        "c152750dcc9822944a7683c4e11b1dfbf3b4c676113445c9cd7cf2b98f1d4579"
+      ],
+      "MA": [
+        403,
+        "3bac9a5be4b50df89073a944244f4d25180da97155ff0b369a73ec8cafabc0de"
+      ],
+      "AM": [
+        346,
+        "65f8e445efa7ec9081fa4f1dc1ef64b4e984eca7394861e8cc054624523b4d6b"
+      ]
+    },
+    "end": "2026-12-26T15:35:34.217Z"
+  }
+}

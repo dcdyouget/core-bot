@@ -1,0 +1,232 @@
+TAP version 13
+# U08 {"variant":"completed","trial":1,"kind":"card","i":1,"cards":["decision:dec_312a133274bb"],"visible":[],"turnId":"U08","task":"task_6144f240d073","hasCompletedNow":true,"time":"2026-12-26T11:09:09.149Z"}
+# U08 {"variant":"completed","trial":1,"kind":"card","i":2,"cards":["decision:dec_312a133274bb"],"visible":[],"turnId":"U08","task":"task_6144f240d073","hasCompletedNow":true,"time":"2026-12-26T11:09:09.150Z"}
+# Subtest: U08 | completed 1
+ok 1 - U08 | completed 1
+  ---
+  duration_ms: 18.33625
+  type: 'test'
+  ...
+# U08 {"variant":"completed","trial":2,"kind":"card","i":1,"cards":["decision:dec_e5c2c5ba328b"],"visible":[],"turnId":"U08","task":"task_8ca02085e5f6","hasCompletedNow":true,"time":"2026-12-26T11:09:09.158Z"}
+# U08 {"variant":"completed","trial":2,"kind":"card","i":2,"cards":["decision:dec_e5c2c5ba328b"],"visible":[],"turnId":"U08","task":"task_8ca02085e5f6","hasCompletedNow":true,"time":"2026-12-26T11:09:09.158Z"}
+# Subtest: U08 | completed 2
+ok 2 - U08 | completed 2
+  ---
+  duration_ms: 7.568666
+  type: 'test'
+  ...
+# U08 {"variant":"completed","trial":3,"kind":"card","i":1,"cards":["decision:dec_07341e4e6075"],"visible":[],"turnId":"U08","task":"task_efaf49efc152","hasCompletedNow":true,"time":"2026-12-26T11:09:09.163Z"}
+# U08 {"variant":"completed","trial":3,"kind":"card","i":2,"cards":["decision:dec_07341e4e6075"],"visible":[],"turnId":"U08","task":"task_efaf49efc152","hasCompletedNow":true,"time":"2026-12-26T11:09:09.163Z"}
+# Subtest: U08 | completed 3
+ok 3 - U08 | completed 3
+  ---
+  duration_ms: 5.297542
+  type: 'test'
+  ...
+# U08 {"variant":"pluginOnly","trial":1,"kind":"card","i":1,"cards":["decision:dec_ccd9324bd8ea"],"visible":[],"turnId":"U08","task":"task_9dca742a3e14","hasCompletedNow":false,"time":"2026-12-26T11:09:09.168Z"}
+# U08 {"variant":"pluginOnly","trial":1,"kind":"card","i":2,"cards":["decision:dec_ccd9324bd8ea"],"visible":["最终"],"turnId":"U08","task":"task_9dca742a3e14","hasCompletedNow":false,"time":"2026-12-26T11:09:09.169Z"}
+# Subtest: U08 | pluginOnly 1
+not ok 4 - U08 | pluginOnly 1
+  ---
+  duration_ms: 6.085209
+  type: 'test'
+  location: '<isolated>/qa/cards3.mjs:43:117'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards3.mjs:66:192)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"pluginOnly","trial":2,"kind":"card","i":1,"cards":["decision:dec_84a0afb2b4cf"],"visible":[],"turnId":"U08","task":"task_b71b875c4586","hasCompletedNow":false,"time":"2026-12-26T11:09:09.176Z"}
+# U08 {"variant":"pluginOnly","trial":2,"kind":"card","i":2,"cards":["decision:dec_84a0afb2b4cf"],"visible":["最终"],"turnId":"U08","task":"task_b71b875c4586","hasCompletedNow":false,"time":"2026-12-26T11:09:09.177Z"}
+# Subtest: U08 | pluginOnly 2
+not ok 5 - U08 | pluginOnly 2
+  ---
+  duration_ms: 7.235416
+  type: 'test'
+  location: '<isolated>/qa/cards3.mjs:43:117'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards3.mjs:66:192)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"pluginOnly","trial":3,"kind":"card","i":1,"cards":["decision:dec_f04fa16530a1"],"visible":[],"turnId":"U08","task":"task_ec87c43029f8","hasCompletedNow":false,"time":"2026-12-26T11:09:09.182Z"}
+# U08 {"variant":"pluginOnly","trial":3,"kind":"card","i":2,"cards":["decision:dec_f04fa16530a1"],"visible":["最终"],"turnId":"U08","task":"task_ec87c43029f8","hasCompletedNow":false,"time":"2026-12-26T11:09:09.182Z"}
+# Subtest: U08 | pluginOnly 3
+not ok 6 - U08 | pluginOnly 3
+  ---
+  duration_ms: 5.519
+  type: 'test'
+  location: '<isolated>/qa/cards3.mjs:43:117'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards3.mjs:66:192)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"arrivedBeforeRetry","trial":1,"kind":"card","i":1,"cards":["decision:dec_911aa670f144"],"visible":[],"turnId":"U08","task":"task_6f1360aae08e","hasCompletedNow":true,"time":"2026-12-26T11:09:09.187Z"}
+# U08 {"variant":"arrivedBeforeRetry","trial":1,"kind":"card","i":2,"cards":["decision:dec_911aa670f144"],"visible":[],"turnId":"U08","task":"task_6f1360aae08e","hasCompletedNow":true,"time":"2026-12-26T11:09:09.187Z"}
+# Subtest: U08 | arrivedBeforeRetry 1
+ok 7 - U08 | arrivedBeforeRetry 1
+  ---
+  duration_ms: 4.352792
+  type: 'test'
+  ...
+# U08 {"variant":"arrivedBeforeRetry","trial":2,"kind":"card","i":1,"cards":["decision:dec_c13978789637"],"visible":[],"turnId":"U08","task":"task_48ab8a54fcd0","hasCompletedNow":true,"time":"2026-12-26T11:09:09.191Z"}
+# U08 {"variant":"arrivedBeforeRetry","trial":2,"kind":"card","i":2,"cards":["decision:dec_c13978789637"],"visible":[],"turnId":"U08","task":"task_48ab8a54fcd0","hasCompletedNow":true,"time":"2026-12-26T11:09:09.191Z"}
+# Subtest: U08 | arrivedBeforeRetry 2
+ok 8 - U08 | arrivedBeforeRetry 2
+  ---
+  duration_ms: 3.906209
+  type: 'test'
+  ...
+# U08 {"variant":"arrivedBeforeRetry","trial":3,"kind":"card","i":1,"cards":["decision:dec_609c11009c6a"],"visible":[],"turnId":"U08","task":"task_ecec19b15885","hasCompletedNow":true,"time":"2026-12-26T11:09:09.196Z"}
+# U08 {"variant":"arrivedBeforeRetry","trial":3,"kind":"card","i":2,"cards":["decision:dec_609c11009c6a"],"visible":[],"turnId":"U08","task":"task_ecec19b15885","hasCompletedNow":true,"time":"2026-12-26T11:09:09.196Z"}
+# Subtest: U08 | arrivedBeforeRetry 3
+ok 9 - U08 | arrivedBeforeRetry 3
+  ---
+  duration_ms: 4.971833
+  type: 'test'
+  ...
+# U08 {"variant":"arrivedAfterRetry","trial":1,"kind":"card","i":1,"cards":["decision:dec_caf918a9a812"],"visible":[],"turnId":"U08","task":"task_0d134727c7bc","hasCompletedNow":false,"time":"2026-12-26T11:09:09.201Z"}
+# U08 {"variant":"arrivedAfterRetry","trial":1,"kind":"card","i":2,"cards":["decision:dec_caf918a9a812"],"visible":["最终"],"turnId":"U08","task":"task_0d134727c7bc","hasCompletedNow":true,"time":"2026-12-26T11:09:09.201Z"}
+# Subtest: U08 | arrivedAfterRetry 1
+not ok 10 - U08 | arrivedAfterRetry 1
+  ---
+  duration_ms: 5.82675
+  type: 'test'
+  location: '<isolated>/qa/cards3.mjs:43:117'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards3.mjs:66:192)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"arrivedAfterRetry","trial":2,"kind":"card","i":1,"cards":["decision:dec_c8ef838751e1"],"visible":[],"turnId":"U08","task":"task_04afc6eacfcf","hasCompletedNow":false,"time":"2026-12-26T11:09:09.210Z"}
+# U08 {"variant":"arrivedAfterRetry","trial":2,"kind":"card","i":2,"cards":["decision:dec_c8ef838751e1"],"visible":["最终"],"turnId":"U08","task":"task_04afc6eacfcf","hasCompletedNow":true,"time":"2026-12-26T11:09:09.211Z"}
+# Subtest: U08 | arrivedAfterRetry 2
+not ok 11 - U08 | arrivedAfterRetry 2
+  ---
+  duration_ms: 11.699917
+  type: 'test'
+  location: '<isolated>/qa/cards3.mjs:43:117'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards3.mjs:66:192)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"arrivedAfterRetry","trial":3,"kind":"card","i":1,"cards":["decision:dec_29a3abc35415"],"visible":[],"turnId":"U08","task":"task_2d42c8874925","hasCompletedNow":false,"time":"2026-12-26T11:09:09.218Z"}
+# U08 {"variant":"arrivedAfterRetry","trial":3,"kind":"card","i":2,"cards":["decision:dec_29a3abc35415"],"visible":["最终"],"turnId":"U08","task":"task_2d42c8874925","hasCompletedNow":true,"time":"2026-12-26T11:09:09.218Z"}
+# Subtest: U08 | arrivedAfterRetry 3
+not ok 12 - U08 | arrivedAfterRetry 3
+  ---
+  duration_ms: 4.835458
+  type: 'test'
+  location: '<isolated>/qa/cards3.mjs:43:117'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards3.mjs:66:192)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 6
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 337.98125

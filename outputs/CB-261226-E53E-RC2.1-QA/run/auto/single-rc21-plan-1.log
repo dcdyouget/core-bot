@@ -1,0 +1,88 @@
+TAP version 13
+# {"priv":false,"mode":"auto","inLegacy":true,"privatePlan":0,"rows":2,"stages":[]}
+# Subtest: B02 package journal vs legacy control private=false mode=auto
+ok 1 - B02 package journal vs legacy control private=false mode=auto
+  ---
+  duration_ms: 93.098625
+  type: 'test'
+  ...
+# {"priv":true,"mode":"full-access","inLegacy":false,"privatePlan":1,"rows":2,"stages":[]}
+# Subtest: B02 package journal vs legacy control private=true mode=full-access
+ok 2 - B02 package journal vs legacy control private=true mode=full-access
+  ---
+  duration_ms: 80.286333
+  type: 'test'
+  ...
+# {"priv":true,"mode":"auto","inLegacy":false,"privatePlan":1,"rows":2,"stages":[]}
+# Subtest: B02 package journal vs legacy control private=true mode=auto
+ok 3 - B02 package journal vs legacy control private=true mode=auto
+  ---
+  duration_ms: 69.526875
+  type: 'test'
+  ...
+# Subtest: B02 1/2/12 rows with concurrent retries, 13 refused, independent of remote lookup
+ok 4 - B02 1/2/12 rows with concurrent retries, 13 refused, independent of remote lookup
+  ---
+  duration_ms: 298.535583
+  type: 'test'
+  ...
+# [core-bot] plan 登记 TypeError
+# Subtest: B02 before registration fault never re-registers or leaks exception text
+ok 5 - B02 before registration fault never re-registers or leaks exception text
+  ---
+  duration_ms: 78.904584
+  type: 'test'
+  ...
+# [core-bot] plan 登记 TypeError
+# Subtest: B02 after registration fault never re-registers or leaks exception text
+ok 6 - B02 after registration fault never re-registers or leaks exception text
+  ---
+  duration_ms: 79.261667
+  type: 'test'
+  ...
+# [core-bot] plan 启动 TypeError
+# Subtest: B02 launch registration fault never re-registers or leaks exception text
+ok 7 - B02 launch registration fault never re-registers or leaks exception text
+  ---
+  duration_ms: 79.063
+  type: 'test'
+  ...
+# Subtest: B02 parallel plans: group control while running, terminal on reload
+ok 8 - B02 parallel plans: group control while running, terminal on reload
+  ---
+  duration_ms: 228.508625
+  type: 'test'
+  ...
+# Subtest: B02 parallel plans: group control while creating, terminal on reload
+ok 9 - B02 parallel plans: group control while creating, terminal on reload
+  ---
+  duration_ms: 225.917583
+  type: 'test'
+  ...
+# Subtest: B02 identical source and mixed registration denied atomically; legacy plan body never adopted
+ok 10 - B02 identical source and mixed registration denied atomically; legacy plan body never adopted
+  ---
+  duration_ms: 66.280333
+  type: 'test'
+  ...
+# Subtest: B02 same registered directory releases step two only after verified completion
+ok 11 - B02 same registered directory releases step two only after verified completion
+  ---
+  duration_ms: 101.448416
+  type: 'test'
+  ...
+# Subtest: B02 upgrade reads a legacy-only misfiled RC2 plan without adopting or rewriting it
+ok 12 - B02 upgrade reads a legacy-only misfiled RC2 plan without adopting or rewriting it
+  ---
+  duration_ms: 69.903625
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1623.247416

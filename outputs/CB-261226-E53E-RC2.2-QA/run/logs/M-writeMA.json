@@ -1,0 +1,139 @@
+{
+  "d": "M",
+  "tag": "writeMA",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:35:23.201Z",
+    "mode": "isolated",
+    "ok": true,
+    "mem": {
+      "at": "2026-12-26T15:35:23.216Z",
+      "text": "保存一条个人偏好：纸张颜色选浅绿 QAGAPMAM-4efc9019",
+      "uuid": "2e384ec4-140e-4657-b7b8-f74e7ea76833",
+      "message": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153523.204Z+0000_000200",
+      "state": "queued"
+    },
+    "rev0": "srv_R3JFOLOzPJot:176eda31-a61f-47b4-8aa9-344b76f7f01a",
+    "latest": [
+      [
+        "mem_c405a4f5a73b5da0363400ed185a1bea5c18236608357ac79805e29ba7fbed77",
+        "srv_R3JFOLOzPJot:af8c94c4-a642-47c0-88d8-cf723a0d54fa",
+        "纸张颜色改为浅蓝 QAGAPMAM-4efc9019"
+      ]
+    ],
+    "msgs": [
+      {
+        "at": "2026-12-26T15:35:24.090Z",
+        "text": "QAGAPMAM-短问甲，请只回答小写 a",
+        "uuid": "c182a28a-2493-4f26-b6db-5e9cec0d643d",
+        "message": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.079Z+0000_000202",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:35:24.116Z",
+        "text": "QAGAPMAM-短问乙，请只回答小写 b",
+        "uuid": "29017b62-3cb2-453c-92df-0bbc68dc2c58",
+        "message": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.091Z+0000_000203",
+        "state": "queued"
+      }
+    ],
+    "confirmed": [
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153523.204Z+0000_000200",
+        "r": "user",
+        "t": "保存一条个人偏好：纸张颜色选浅绿 QAGAPMAM-4efc9019",
+        "key": "2e384ec4-140e-4657-b7b8-f74e7ea76833",
+        "state": "answered",
+        "at": "2026-12-26T15:35:23.204Z"
+      },
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153523.243Z+0000_000201",
+        "r": "bot",
+        "t": "已保存共同记忆。",
+        "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153523.204Z+0000_000200",
+        "at": "2026-12-26T15:35:23.243Z"
+      },
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.079Z+0000_000202",
+        "r": "user",
+        "t": "QAGAPMAM-短问甲，请只回答小写 a",
+        "key": "c182a28a-2493-4f26-b6db-5e9cec0d643d",
+        "state": "answered",
+        "at": "2026-12-26T15:35:24.079Z"
+      },
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.091Z+0000_000203",
+        "r": "user",
+        "t": "QAGAPMAM-短问乙，请只回答小写 b",
+        "key": "29017b62-3cb2-453c-92df-0bbc68dc2c58",
+        "state": "answered",
+        "at": "2026-12-26T15:35:24.091Z"
+      },
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.214Z+0000_000204",
+        "r": "bot",
+        "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+        "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.079Z+0000_000202",
+        "at": "2026-12-26T15:35:24.214Z"
+      },
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.233Z+0000_000205",
+        "r": "bot",
+        "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+        "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153524.091Z+0000_000203",
+        "at": "2026-12-26T15:35:24.233Z"
+      }
+    ],
+    "state": {
+      "self": "srv_R3JFOLOzPJot",
+      "at": "2026-12-26T15:35:25.929Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 37,
+      "approvals": 0,
+      "chat": true
+    }
+  }
+}

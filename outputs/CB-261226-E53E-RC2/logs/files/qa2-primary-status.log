@@ -1,0 +1,14 @@
+✔ passive primary read corrects only stale closed status, once (6.229458ms)
+✔ passive idle reads reflect a verified closed primary without waking it (5.339291ms)
+✔ idle to closed rejects activity, permissions, conflicting identity and stale responses (5.601625ms)
+✔ native running and error statuses are preserved without starting work (0.645125ms)
+✔ closed, offline, unbound or unauthorized snapshots leave the primary untouched (3.938167ms)
+✔ late idle cannot overwrite newer binding, permission, live update, invalidation or pause (1.043459ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 203.021083

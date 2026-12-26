@@ -1,4 +1,11 @@
 import { Platform, type TextInputProps } from "react-native";
+import {
+  maxImageBytes,
+  maxSide,
+  maxTextBytes,
+  safeQuestionText,
+  type LocalAttachment,
+} from "../shared/attachments";
 import { parseSendShortcut, shouldSubmit } from "./state";
 
 const preference = "core-bot.panel-width";
@@ -161,168 +168,249 @@ export function contextActions(element: unknown, show: () => void) {
   return () => target?.removeEventListener?.("contextmenu", open);
 }
 
-// AgentChat owns its editor, keyboard shortcuts, menus and queue. On Web the
-// host lays out two adjacent regions. Measure their shared edge inside this
-// embed only. Never move the editor, read its value, or intercept input events.
-interface Region {
-  parentElement: Region | null;
-  previousElementSibling: Region | null;
-  inert?: boolean;
-  getBoundingClientRect(): { top: number; bottom: number; height: number; width: number };
-  querySelector(selector: string): Region | null;
-  contains(node: Region): boolean;
+// Only user gestures on our own control. Never inspect the host composer,
+// read the clipboard programmatically, or send a filename, path or URL.
+type PickedFile = { name: string; type: string; size: number; arrayBuffer(): Promise<ArrayBuffer> };
+type Bitmap = { width: number; height: number; close(): void };
+type Picker = {
+  type: string;
+  accept: string;
+  files?: ArrayLike<PickedFile>;
+  click(): void;
+  onchange?: () => void;
+  oncancel?: () => void;
+};
+type Canvas = {
+  width: number;
+  height: number;
+  toDataURL(type: string): string;
+  getContext(type: string): { drawImage(bitmap: Bitmap, x: number, y: number): void } | null;
+};
+const browser =
+  Platform.OS === "web"
+    ? (globalThis as unknown as {
+        document?: { createElement(name: "input"): Picker; createElement(name: "canvas"): Canvas };
+        createImageBitmap?: (file: PickedFile) => Promise<Bitmap>;
+      })
+    : undefined;
+export function canAttach() {
+  return (
+    Platform.OS === "web" &&
+    !!browser?.document?.createElement &&
+    !!globalThis.crypto?.randomUUID &&
+    typeof TextDecoder === "function"
+  );
 }
-interface Observer {
-  observe(target: Region, options?: { childList: boolean; subtree: boolean }): void;
-  disconnect(): void;
+export function pickFile(receive: (files: PickedFile[]) => void) {
+  if (!canAttach() || !browser?.document) return false;
+  try {
+    const picker = browser.document.createElement("input");
+    picker.type = "file";
+    picker.accept = ".txt,.png,.jpg,.jpeg,text/plain,image/png,image/jpeg";
+    picker.onchange = () => receive(Array.from(picker.files ?? []));
+    picker.click();
+    return true;
+  } catch {
+    return false;
+  }
 }
-
-// PluginComposer.focus() opens the standalone agent workspace in Paseo
-// 0.22.4. Only focus the editor in this embed, never another tab or a modal.
-export function focusEmbeddedComposer(view: unknown) {
-  const root = view as Region | null;
-  if (Platform.OS !== "web" || !root?.querySelector) return;
-  const editor = root.querySelector('[data-testid="message-input-root"]') ?? root;
-  const field =
-    editor.querySelector('textarea, [contenteditable="true"], [role="textbox"]') ??
-    root.querySelector('textarea, [contenteditable="true"]');
-  (field as { focus?: (options: { preventScroll: boolean }) => void } | null)?.focus?.({
-    preventScroll: true,
-  });
-}
-
-function composerRegions(root: Region) {
-  const frame = root.getBoundingClientRect();
-  if (frame.height < 1 || frame.width < 1) return;
-  const editor =
-    root.querySelector('[data-testid="message-input-root"]') ?? root.querySelector("textarea");
-  for (let node = editor; node && node !== root; node = node.parentElement) {
-    const stream = node.previousElementSibling;
-    if (!stream) continue;
-    const body = stream.getBoundingClientRect();
-    const dock = node.getBoundingClientRect();
+function smallRaster(bytes: Uint8Array, png: boolean) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
+  const small = (x: number, y: number) => x > 0 && y > 0 && x <= maxSide && y <= maxSide;
+  if (png) {
     if (
-      dock.height > 0 &&
-      Math.abs(body.top - frame.top) < 2 &&
-      Math.abs(body.bottom - dock.top) < 2 &&
-      Math.abs(dock.bottom - frame.bottom) < 2 &&
-      Math.abs(frame.width - dock.width) < 2
-    ) {
-      return { stream, dock: node };
+      view.getUint32(0) !== 0x89504e47 ||
+      view.getUint32(4) !== 0x0d0a1a0a ||
+      view.getUint32(8) !== 13 ||
+      view.getUint32(12) !== 0x49484452 ||
+      !small(view.getUint32(16), view.getUint32(20))
+    )
+      return false;
+    for (let pos = 33; pos + 12 <= bytes.length; ) {
+      const length = view.getUint32(pos),
+        kind = view.getUint32(pos + 4);
+      if (kind === 0x6163544c) return false; // no animations
+      pos += length + 12;
+      if (kind === 0x49454e44) return !length && pos === bytes.length;
     }
+    return false;
   }
+  if (view.getUint16(0) !== 0xffd8 || view.getUint16(bytes.length - 2) !== 0xffd9) return false;
+  for (let pos = 2; pos + 9 < bytes.length; ) {
+    if (bytes[pos++] !== 255) return false;
+    const marker = bytes[pos++],
+      size = view.getUint16(pos);
+    if (size < 2 || pos + size > bytes.length || marker === 0xda) return false;
+    if (marker === 0xc0 || marker === 0xc2)
+      return size >= 8 && small(view.getUint16(pos + 3), view.getUint16(pos + 5));
+    pos += size;
+  }
+  return false;
 }
 
-function composerColumnWidth(root: Region, dock: Region, frame: { width: number }) {
-  const editor = root.querySelector('[data-testid="message-input-root"]');
-  const field =
-    editor?.querySelector?.('textarea, [contenteditable="true"], [role="textbox"]') ??
-    dock.querySelector?.('textarea, [contenteditable="true"], [role="textbox"]') ??
-    editor;
-  let widest: number | undefined;
-  for (let node = field; node && node !== dock && node !== root; node = node.parentElement) {
-    if (typeof node.getBoundingClientRect !== "function") continue;
-    const rect = node.getBoundingClientRect();
-    if (rect.width >= 120 && rect.width <= frame.width - 4 && rect.width > (widest ?? 0)) {
-      widest = Math.round(rect.width);
+export async function readAttachment(files: PickedFile[]): Promise<LocalAttachment | undefined> {
+  if (!canAttach() || files.length !== 1) return;
+  try {
+    const f = files[0];
+    const txt = f.type === "text/plain" && /\.txt$/i.test(f.name);
+    const png = f.type === "image/png" && /\.png$/i.test(f.name);
+    const jpg = f.type === "image/jpeg" && /\.jpe?g$/i.test(f.name);
+    if (!(txt || png || jpg) || !(f.size > 0 && f.size <= (txt ? maxTextBytes : maxImageBytes))) return;
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    if (bytes.byteLength !== f.size) return;
+    if (txt) {
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      if (safeQuestionText(text)) return { kind: "text", text };
+      return;
     }
-  }
-  return widest;
-}
-
-// If a different host version presents a different layout, show its complete
-// AgentChat. The message view remains available independently of this adapter.
-export function observeComposer(
-  view: unknown,
-  onHeight: (height: number | null) => void,
-  onWidth?: (width: number | null) => void,
-) {
-  const root = view as Region | null;
-  const api = globalThis as unknown as {
-    ResizeObserver?: new (fn: () => void) => Observer;
-    MutationObserver?: new (fn: () => void) => Observer;
-    requestAnimationFrame?: (fn: () => void) => number;
-    cancelAnimationFrame?: (id: number) => void;
-  };
-  if (Platform.OS !== "web" || !root?.querySelector || !api.ResizeObserver || !api.MutationObserver) {
-    onHeight(null);
-    onWidth?.(null);
+    if (!browser?.createImageBitmap || !browser.document || !smallRaster(bytes, png)) return;
+    const image = await browser.createImageBitmap(f);
+    try {
+      if (!image.width || !image.height || image.width > maxSide || image.height > maxSide) return;
+      const canvas = browser.document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.drawImage(image, 0, 0);
+      const url = canvas.toDataURL("image/png");
+      const prefix = "data:image/png;base64,";
+      if (!url.startsWith(prefix) || url.length - prefix.length > 4 * Math.ceil(maxImageBytes / 3)) return;
+      return { kind: "png", data: url.slice(prefix.length) };
+    } finally {
+      image.close();
+    }
+  } catch {
     return;
   }
-  let match: ReturnType<typeof composerRegions>;
-  let wasInert = false;
-  let disposed = false;
-  let last: number | null | undefined;
-  let lastWidth: number | null | undefined;
-  let fallback: ReturnType<typeof setTimeout> | undefined;
-  let frameTimer: number | undefined;
-  const cancelFrame = () => {
-    if (frameTimer !== undefined) {
-      api.cancelAnimationFrame?.(frameTimer);
-      frameTimer = undefined;
+}
+
+// Keep plain text paste native, including IME and selection behavior.
+export function protectPaste(field: unknown, receive: (files: PickedFile[]) => void) {
+  if (Platform.OS !== "web") return;
+  type Paste = {
+    clipboardData?: {
+      files?: ArrayLike<PickedFile>;
+      items?: ArrayLike<{ kind: string; getAsFile?(): PickedFile | null }>;
+    };
+    preventDefault(): void;
+    stopPropagation?(): void;
+  };
+  const input = field as {
+    addEventListener?(name: string, cb: (event: Paste) => void): void;
+    removeEventListener?(name: string, cb: (event: Paste) => void): void;
+  } | null;
+  const paste = (event: Paste) => {
+    const files = Array.from(event.clipboardData?.files ?? []);
+    const items = Array.from(event.clipboardData?.items ?? []).filter((i) => i.kind === "file");
+    if (!files.length && !items.length) return;
+    event.preventDefault();
+    event.stopPropagation?.();
+    try {
+      if (!files.length && items.length === 1) {
+        const file = items[0].getAsFile?.();
+        if (file) files.push(file);
+      }
+      receive(items.length > 1 ? [] : files);
+    } catch {
+      receive([]);
     }
   };
-  const reset = () => {
-    if (match) match.stream.inert = wasInert;
-    match = undefined;
-    resize.disconnect();
+  input?.addEventListener?.("paste", paste);
+  return () => input?.removeEventListener?.("paste", paste);
+}
+
+export function watchComposerPage(callbacks: { escape?: () => void; hidden?: () => void }) {
+  if (Platform.OS !== "web") return;
+  type Event = { key?: string; isComposing?: boolean; preventDefault(): void };
+  type Handler = (event: Event) => void;
+  const doc = (
+    globalThis as {
+      document?: {
+        hidden: boolean;
+        addEventListener(name: string, handler: Handler): void;
+        removeEventListener(name: string, handler: Handler): void;
+      };
+    }
+  ).document;
+  if (!doc) return;
+  const key = (event: Event) => {
+    if (!event.isComposing && event.key === "Escape" && callbacks.escape) {
+      event.preventDefault();
+      callbacks.escape();
+    }
   };
-  function measure() {
-    if (disposed || !root) return;
-    const frame = root.getBoundingClientRect();
-    if (!frame.height) return;
-    const next = composerRegions(root);
-    if (match?.dock !== next?.dock || match?.stream !== next?.stream) {
-      reset();
-      match = next;
-      resize.observe(root);
-      if (match) {
-        wasInert = !!match.stream.inert;
-        // The same messages must not appear twice to keyboard or screen reader users.
-        match.stream.inert = true;
-        resize.observe(match.dock);
-      }
-    }
-    // Wait for the async host editor to mount. Do not flash the underlying
-    // session log during a cold start or a provider switch.
-    if (match) {
-      clearTimeout(fallback);
-      fallback = undefined;
-      cancelFrame();
-      const height = Math.ceil(match.dock.getBoundingClientRect().height);
-      if (height !== last) onHeight((last = height));
-      const width = composerColumnWidth(root, match.dock, frame) ?? null;
-      if (width !== lastWidth) onWidth?.((lastWidth = width));
-    } else {
-      if (frameTimer === undefined && api.requestAnimationFrame) {
-        frameTimer = api.requestAnimationFrame(() => {
-          frameTimer = undefined;
-          measure();
-        });
-      }
-      if (last !== null && !fallback) {
-        fallback = setTimeout(() => {
-          fallback = undefined;
-          if (!disposed && !match) {
-            onHeight((last = null));
-            onWidth?.((lastWidth = null));
-          }
-        }, 1000);
-      }
-    }
-  }
-  const resize = new api.ResizeObserver(measure);
-  const changes = new api.MutationObserver(() => {
-    if (!match || !root.contains(match.dock) || !root.contains(match.stream)) measure();
-  });
-  resize.observe(root);
-  changes.observe(root, { childList: true, subtree: true });
-  measure();
+  const visibility = () => {
+    if (doc.hidden) callbacks.hidden?.();
+  };
+  doc.addEventListener("keydown", key);
+  doc.addEventListener("visibilitychange", visibility);
   return () => {
-    disposed = true;
-    clearTimeout(fallback);
-    cancelFrame();
-    changes.disconnect();
-    reset();
+    doc.removeEventListener("keydown", key);
+    doc.removeEventListener("visibilitychange", visibility);
+  };
+}
+
+// Keep focus inside the active popup without changing the toolbar's normal Tab order.
+export function focusComposerMenu(panel: unknown, toolbar: unknown) {
+  if (Platform.OS !== "web") return;
+  type FocusTarget = { focus(): void; contains(node: unknown): boolean };
+  type Key = {
+    key: string;
+    isComposing?: boolean;
+    altKey: boolean;
+    ctrlKey: boolean;
+    metaKey: boolean;
+    shiftKey: boolean;
+    preventDefault(): void;
+  };
+  type Container = FocusTarget & {
+    querySelectorAll(selector: string): ArrayLike<FocusTarget>;
+    ownerDocument: {
+      activeElement: unknown;
+      body: unknown;
+      addEventListener(name: string, handler: (e: Key) => void): void;
+      removeEventListener(name: string, handler: (e: Key) => void): void;
+    };
+  };
+  const list = panel as Container | null;
+  const bar = toolbar as Container | null;
+  if (!list?.querySelectorAll || !bar?.querySelectorAll) return;
+  const doc = list.ownerDocument;
+  const enabled = '[role="button"]:not([aria-disabled="true"]):not(:disabled)';
+  const triggers = Array.from(bar.querySelectorAll(enabled));
+  const trigger =
+    triggers.find((button) => button.contains(doc.activeElement)) ??
+    bar.querySelectorAll(enabled + '[aria-expanded="true"]')[0];
+  const items = () => Array.from(list.querySelectorAll(enabled));
+  const move = (event: Key) => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!list.contains(doc.activeElement) && !trigger?.contains(doc.activeElement)) return;
+    const buttons = items();
+    if (!buttons.length) return;
+    let index = buttons.findIndex((button) => button.contains(doc.activeElement));
+    switch (event.key) {
+      case "Home":
+        index = 0;
+        break;
+      case "End":
+        index = buttons.length - 1;
+        break;
+      case "ArrowDown":
+      case "ArrowUp":
+      case "Tab":
+        index += event.key === "ArrowUp" || (event.key === "Tab" && event.shiftKey) ? -1 : 1;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    buttons[(index + buttons.length) % buttons.length]?.focus();
+  };
+  items()[0]?.focus();
+  doc.addEventListener("keydown", move);
+  return () => {
+    doc.removeEventListener("keydown", move);
+    if (trigger && (list.contains(doc.activeElement) || doc.activeElement === doc.body)) trigger.focus();
   };
 }

@@ -1,0 +1,52 @@
+[
+  {
+    "method": "core-bot.private-question",
+    "seq": 0,
+    "at": 1371.1,
+    "valid": true,
+    "payload": {
+      "op": "submit",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      },
+      "clientMessageId": "08db8b26-79ec-47e7-92ef-c3f74dc21e99",
+      "agentId": "qa2",
+      "hostId": "local",
+      "text": "QA附件参数",
+      "provider": "codex/gpt-6.2-sol",
+      "attachment": {
+        "kind": "text",
+        "bytes": 7
+      }
+    },
+    "finished": 1406.9,
+    "outcome": "rejected"
+  },
+  {
+    "method": "core-bot.private-question",
+    "seq": 1,
+    "at": 1746.6,
+    "valid": true,
+    "payload": {
+      "op": "submit",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      },
+      "clientMessageId": "ef161f68-98d2-4847-8e74-a1391f7e25f6",
+      "agentId": "qa2",
+      "hostId": "local",
+      "text": "QA附件参数",
+      "provider": "codex/gpt-6.2-astra",
+      "attachment": {
+        "kind": "text",
+        "bytes": 7
+      }
+    },
+    "finished": 1923.3,
+    "outcome": "rejected"
+  }
+]

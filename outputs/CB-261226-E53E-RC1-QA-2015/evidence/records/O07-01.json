@@ -1,0 +1,40 @@
+{
+  "rid": "O07-01",
+  "code": "O07",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W→M",
+  "title": "任务交接和源会话处理",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "原生子任务已完成，保留原用户请求。",
+  "action": "使用 corebot_handoff_worker 交给新工作树和获准模型，指定自定义标题与归档旧任务。另用无效目标模拟交接失败。",
+  "expected": "新 Worker 有唯一交接标识和任务、文件、进度、决策、约束及摘要。父会话不变，成功后才归档旧任务，失败可回到原任务。",
+  "required": "前后父子 ID、目标路径、提示摘要",
+  "basis": "TC-ORCH-06",
+  "module": "任务编排与回执",
+  "fact": "无可验证交接的源会话成果。未执行「任务交接和源会话处理」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/W-verify.json",
+    "evidence/gate/M-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/O07-01.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "原生子任务已完成，保留原用户请求。 使用 corebot_handoff_worker 交给新工作树和获准模型，指定自定义标题与归档旧任务。另用无效目标模拟交接失败。"
+}

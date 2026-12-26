@@ -1,0 +1,282 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:28:02.453Z",
+  "tag": "preempt",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:27:51.856Z",
+    "mode": "directs",
+    "ok": true,
+    "beg": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:27:51.866Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 13,
+      "approvals": 0,
+      "chat": true
+    },
+    "select": "prj_5f83e281b84ae21c",
+    "first": {
+      "at": "2026-12-26T14:27:51.880Z",
+      "text": "请只运行 node qa-hold.mjs RCLOCK1 20 ，返回 HOST 与 MARKER 和 DONE-RCLOCK1，范围限该测试目录。",
+      "uuid": "b2fd333b-ed7b-4271-b272-94e9fd2025ef",
+      "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142751.869Z+0000_000183",
+      "state": "queued"
+    },
+    "second": {
+      "at": "2026-12-26T14:27:52.121Z",
+      "text": "请只运行 node qa-hold.mjs RCLOCK2 12 ，返回 HOST 与 MARKER 和 DONE-RCLOCK2，范围限该测试目录。",
+      "uuid": "fa0e297d-431c-43b0-8e8a-38c98a52b14d",
+      "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142752.109Z+0000_000184",
+      "state": "queued"
+    },
+    "third": {
+      "at": "2026-12-26T14:27:52.654Z",
+      "text": "停止",
+      "uuid": "e65342e2-05c1-4353-a736-1db246fc6c3f",
+      "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142752.643Z+0000_000185",
+      "state": "queued"
+    },
+    "state": {
+      "at": "2026-12-26T14:27:54.716Z",
+      "messages": [
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142751.869Z+0000_000183",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RCLOCK1 20 ，返回 HOST 与 MARKER 和 DONE-RCLOCK1，范围限该测试目录。",
+          "key": "b2fd333b-ed7b-4271-b272-94e9fd2025ef",
+          "state": "processing",
+          "task": "task_ebe5af73-bbbb-48ad-ba9a-34c78e7c184e",
+          "at": "2026-12-26T14:27:51.869Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142752.109Z+0000_000184",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RCLOCK2 12 ，返回 HOST 与 MARKER 和 DONE-RCLOCK2，范围限该测试目录。",
+          "key": "fa0e297d-431c-43b0-8e8a-38c98a52b14d",
+          "state": "answered",
+          "task": "task_d1308f67-35c2-448f-b5d2-ae03c4d1da57",
+          "at": "2026-12-26T14:27:52.109Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142752.643Z+0000_000185",
+          "r": "user",
+          "t": "停止",
+          "reply": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142752.109Z+0000_000184",
+          "key": "e65342e2-05c1-4353-a736-1db246fc6c3f",
+          "state": "answered",
+          "at": "2026-12-26T14:27:52.643Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142752.666Z+0000_000186",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142752.109Z+0000_000184",
+          "task": "task_d1308f67-35c2-448f-b5d2-ae03c4d1da57",
+          "at": "2026-12-26T14:27:52.666Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142752.697Z+0000_000187",
+          "r": "bot",
+          "t": "已提交停止请求。",
+          "reply": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142752.643Z+0000_000185",
+          "at": "2026-12-26T14:27:52.697Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_d1308f67-35c2-448f-b5d2-ae03c4d1da57",
+          "t": "请只运行 node qa-hold.mjs RCLOCK2 12 ，返回 HOST 与 MARKER 和 DONE-RCLOCK2，范围限该测试目录。",
+          "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142752.109Z+0000_000184",
+          "roundSource": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142752.109Z+0000_000184",
+          "job": "d1308f67-35c2-448f-b5d2-ae03c4d1da57",
+          "origin": "srv_JPlZYKpVnbi2",
+          "target": "srv_JPlZYKpVnbi2",
+          "run": "task_d1308f67-35c2-448f-b5d2-ae03c4d1da57",
+          "project": "prj_5f83e281b84ae21c",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "用户取消了任务",
+          "summary": "",
+          "results": [
+            [
+              "task_d1308f67-35c2-448f-b5d2-ae03c4d1da57",
+              "canceled",
+              null,
+              "2026-12-26T14:27:52.686Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T14:27:52.123Z",
+          "updated": "2026-12-26T14:27:52.686Z",
+          "events": []
+        },
+        {
+          "id": "task_ebe5af73-bbbb-48ad-ba9a-34c78e7c184e",
+          "t": "请只运行 node qa-hold.mjs RCLOCK1 20 ，返回 HOST 与 MARKER 和 DONE-RCLOCK1，范围限该测试目录。",
+          "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142751.869Z+0000_000183",
+          "roundSource": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142751.869Z+0000_000183",
+          "job": "ebe5af73-bbbb-48ad-ba9a-34c78e7c184e",
+          "origin": "srv_JPlZYKpVnbi2",
+          "target": "srv_JPlZYKpVnbi2",
+          "run": "task_ebe5af73-bbbb-48ad-ba9a-34c78e7c184e",
+          "turn": "codex-turn-663523a2-cd08-4813-b64b-dc1daafbefdf-0",
+          "worker": "60e7fc5f-364d-451e-8c3f-81a1437f9091",
+          "project": "prj_5f83e281b84ae21c",
+          "status": "running",
+          "workerState": "running",
+          "err": "",
+          "summary": "",
+          "created": "2026-12-26T14:27:51.882Z",
+          "updated": "2026-12-26T14:27:52.206Z",
+          "agent": {
+            "id": "60e7fc5f-364d-451e-8c3f-81a1437f9091",
+            "name": "qa-shop · 请只运行 node qa-hold.mjs RCLOCK1 20 ，返回 HOST 与",
+            "state": "running",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "f30e541a1776ee0787677c3f1c05d6df9d1b31480f114ed5ed121ea493e9e159"
+          },
+          "events": [
+            [
+              "2026-12-26T14:27:52.175Z",
+              "codex-turn-663523a2-cd08-4813-b64b-dc1daafbefdf-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "b45b5f69164c2172010d187cb512241cb0867abd4fce4192bb81c54ee64b2f6e",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "18919bebe5a9b8c05290ee5776edef5596253daf6f70aac4bd8a245eaf4de2db",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "348362f34b0a4ffc874822eda735c86912d3a5a013ce48f2dfeca64cd313fe4b",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "ca61674bd4e06ecd6d6652412a5768a18b7d0c9653bbc742f2f82cf07c1feee7",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 15
+    },
+    "fourth": {
+      "at": "2026-12-26T14:27:54.738Z",
+      "text": "停止",
+      "uuid": "bfe65e8d-4b93-4238-a62a-c354dbb4b705",
+      "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142754.726Z+0000_000188",
+      "state": "queued"
+    },
+    "closure": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:27:56.260Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 15,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T14:27:56.260Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:28:09.010Z"
+}

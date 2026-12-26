@@ -1,0 +1,27 @@
+{
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "batch": "CB-261226-E53E",
+  "status": "QA candidate",
+  "sourceSnapshot": "WS-7d673f7ab72c",
+  "baseCommitForReference": "1711464d130096e3bd9678063ad9b83d86cc0798",
+  "baselineManifestSHA256": "7d673f7ab72c63c7838a3a27df4b36d63e294e6b113f2239f819478e28258b11",
+  "sourceManifestSHA256": "6dbbf724f92c3e7703a8ba8ffc375d5370c8d0f1df75e983e1a876331901e8d5",
+  "runtimeManifestSHA256": "5a0d6098c863ee0473838938af73ca3b2936291307e1b5f33456964fc35c09b5",
+  "lockSHA256": "640fffb6bf9561fdbca7a27cf9ba4153c143fd6af1fbd71d5ec6058a5732e221",
+  "sourceFiles": 96,
+  "runtimeFiles": 61,
+  "testFiles": 25,
+  "plugin": "core-bot",
+  "requires": {
+    "paseo": ">=0.22.4"
+  },
+  "archiveRoot": "core-bot",
+  "dependencies": "Use npm ci in a separate test copy. QA installs production dependencies independently per host.",
+  "newFiles": [
+    "shared/project-binding.ts",
+    "tests/v3-archive-entry.test.mjs",
+    "tests/v3-card-delivery.test.mjs",
+    "tests/v3-identity-loss.test.mjs",
+    "tests/v3-read-only-boundary.test.mjs"
+  ]
+}

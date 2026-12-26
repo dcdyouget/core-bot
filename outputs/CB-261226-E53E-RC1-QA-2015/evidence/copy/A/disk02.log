@@ -1,0 +1,54 @@
+TAP version 13
+# H06 {"round":1,"saved":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"current":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"count":3,"idMap":[["仅在副本的消息","7264526e-0439-492a-b043-c33210d46202_20261226T000000.000Z+0001_000002",null,null],["旧问题","7264526e-0439-492a-b043-c33210d46202_20261226T000000.000Z+0002_000003",null,null],["编辑后的唯一答案","7264526e-0439-492a-b043-c33210d46202_20261226T000000.000Z+0003_000004","work","7264526e-0439-492a-b043-c33210d46202_20261226T000000.000Z+0002_000003"]],"jobs":0,"unread":1}
+# H06 {"round":2,"saved":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"current":["1d21d201f7b2701f0db1881140d0f5b92add947566ae089e05d2ad7e76fe7c9d","b48146db56f403917e1953234bde32c3f983d4680557a958f7737f812839d489"],"count":3,"idMap":[["仅在副本的消息","7264526e-0439-492a-b043-c33210d46202_20261226T000000.000Z+0001_000002",null,null],["旧问题","7264526e-0439-492a-b043-c33210d46202_20261226T000000.000Z+0002_000003",null,null],["编辑后的唯一答案","7264526e-0439-492a-b043-c33210d46202_20261226T000000.000Z+0003_000004","work","7264526e-0439-492a-b043-c33210d46202_20261226T000000.000Z+0002_000003"]],"jobs":0,"unread":1}
+# Subtest: H06 | migration stopped after a single record, two reopens and independent downgrade
+not ok 1 - H06 | migration stopped after a single record, two reopens and independent downgrade
+  ---
+  duration_ms: 58.198958
+  type: 'test'
+  location: '<QA>/sandbox/runner/disk02.mjs:42:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find package '@getpaseo/plugin' imported from <QA>/sandbox/old/shared/contracts.ts"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+    packageResolve (node:internal/modules/esm/resolve:768:81)
+    moduleResolve (node:internal/modules/esm/resolve:855:18)
+    defaultResolve (node:internal/modules/esm/resolve:985:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+    nextStep (node:internal/modules/customization_hooks:189:26)
+    resolve (file://<QA>/sandbox/runner/tests/orchestration-harness.mjs:11:12)
+    nextStep (node:internal/modules/customization_hooks:189:26)
+    resolveWithHooks (node:internal/modules/customization_hooks:417:10)
+  ...
+# H07 {"loss":"rename","before":"330526b573b1435b20b8e537c95f17683bb6b60067745b5792f96510cf64abf9","old":["bf8ac145-810a-461f-9671-3d44cc53f063_20261226T122745.270Z+0000_000001","bf8ac145-810a-461f-9671-3d44cc53f063_20261226T122745.275Z+0000_000002"],"readOnly":true,"prior":["bf8ac145-810a-461f-9671-3d44cc53f063_20261226T122745.270Z+0000_000001","bf8ac145-810a-461f-9671-3d44cc53f063_20261226T122745.275Z+0000_000002"],"after":["bf8ac145-810a-461f-9671-3d44cc53f063_20261226T122745.270Z+0000_000001","bf8ac145-810a-461f-9671-3d44cc53f063_20261226T122745.275Z+0000_000002"],"jobs":0,"error":"本机身份或消息记录需要核对，已暂停编号","restored":["bf8ac145-810a-461f-9671-3d44cc53f063_20261226T122745.270Z+0000_000001","bf8ac145-810a-461f-9671-3d44cc53f063_20261226T122745.275Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | rename
+ok 2 - H07 | rename
+  ---
+  duration_ms: 20.857542
+  type: 'test'
+  ...
+# H07 {"loss":"header-only","before":"665c8ea6e268853c4b96656fa8795e57a309193cbb00a0081112ab1cb89709ba","old":["bb9732d4-0c56-4853-ba07-b513712ea7ea_20261226T122745.290Z+0000_000001","bb9732d4-0c56-4853-ba07-b513712ea7ea_20261226T122745.293Z+0000_000002"],"readOnly":true,"prior":["bb9732d4-0c56-4853-ba07-b513712ea7ea_20261226T122745.290Z+0000_000001","bb9732d4-0c56-4853-ba07-b513712ea7ea_20261226T122745.293Z+0000_000002"],"after":["bb9732d4-0c56-4853-ba07-b513712ea7ea_20261226T122745.290Z+0000_000001","bb9732d4-0c56-4853-ba07-b513712ea7ea_20261226T122745.293Z+0000_000002"],"jobs":0,"error":"本机身份或消息记录需要核对，已暂停编号","restored":["bb9732d4-0c56-4853-ba07-b513712ea7ea_20261226T122745.290Z+0000_000001","bb9732d4-0c56-4853-ba07-b513712ea7ea_20261226T122745.293Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | header-only
+ok 3 - H07 | header-only
+  ---
+  duration_ms: 16.979375
+  type: 'test'
+  ...
+# H07 {"loss":"missing-file","before":"de4b695d19ebc4b470d648cdc835666842d4a180ac75c4d6f98567e29c27a2b5","old":["11db0128-6f53-45d4-ab56-e331ecc37092_20261226T122745.306Z+0000_000001","11db0128-6f53-45d4-ab56-e331ecc37092_20261226T122745.310Z+0000_000002"],"readOnly":true,"prior":["11db0128-6f53-45d4-ab56-e331ecc37092_20261226T122745.306Z+0000_000001","11db0128-6f53-45d4-ab56-e331ecc37092_20261226T122745.310Z+0000_000002"],"after":["11db0128-6f53-45d4-ab56-e331ecc37092_20261226T122745.306Z+0000_000001","11db0128-6f53-45d4-ab56-e331ecc37092_20261226T122745.310Z+0000_000002"],"jobs":0,"error":"本机身份或消息记录需要核对，已暂停编号","restored":["11db0128-6f53-45d4-ab56-e331ecc37092_20261226T122745.306Z+0000_000001","11db0128-6f53-45d4-ab56-e331ecc37092_20261226T122745.310Z+0000_000002"],"restoredJobs":0}
+# Subtest: H07 | missing-file
+ok 4 - H07 | missing-file
+  ---
+  duration_ms: 15.725125
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 440.894708

@@ -1,0 +1,181 @@
+{
+  "d": "M",
+  "tag": "copies",
+  "data": {
+    "ok": false,
+    "mode": "copy",
+    "device": "M",
+    "at": "2026-12-26T14:24:19.899Z",
+    "platform": "darwin",
+    "release": "25.4.0",
+    "node": "v24.17.0",
+    "verified": 110,
+    "zip": "01514de9b16413b2ff8761653c1d7f1dffb4704f33b07dbbb7c2848275012112",
+    "tests": [
+      {
+        "file": "v3-identity-loss",
+        "at": "2026-12-26T14:24:20.217Z",
+        "rc": 1,
+        "sha": "f8864237a627120b4c66066b2f65ad49f9ce23fc04a2e9acb92624e635807ee8",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@getpaseo/plugin' imported from",
+          "not ok 1 - tests/v3-identity-loss.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "v3-history",
+        "at": "2026-12-26T14:24:20.365Z",
+        "rc": 1,
+        "sha": "a276a85da1aa7f49234a8233c4f9647587961c8129efd8485308b9dacccc2f3d",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@getpaseo/plugin' imported from",
+          "not ok 1 - tests/v3-history.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "memory",
+        "at": "2026-12-26T14:24:20.516Z",
+        "rc": 1,
+        "sha": "007bd9e5e8a0de6f828b686a30a4c1f7aa8f42214572dbe630717b22a97c20ae",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@getpaseo/plugin' imported from",
+          "not ok 1 - tests/memory.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "v3-archive-entry",
+        "at": "2026-12-26T14:24:20.647Z",
+        "rc": 1,
+        "sha": "c12b8cfbd8d167386023d7fcd47bf62631b76bdaeb65a10888af5df2c6cd47cf",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'typescript' imported from <QA>/",
+          "not ok 1 - tests/v3-archive-entry.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "qa2-archived",
+        "at": "2026-12-26T14:24:20.713Z",
+        "rc": 1,
+        "sha": "18f20f13c8b79adecfed482cc6a072609818e6ce30c5384579dae0f50a9db753",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'typescript' imported from <QA>/",
+          "not ok 1 - tests/qa2-archived.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "qa2-snapshot",
+        "at": "2026-12-26T14:24:20.780Z",
+        "rc": 1,
+        "sha": "765fefaa4955423580f28bdcf4b6ff5bd06f1a68b782077e04a5d63935981e0e",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@getpaseo/plugin' imported from",
+          "not ok 1 - tests/qa2-snapshot.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "qa2-idle",
+        "at": "2026-12-26T14:24:20.929Z",
+        "rc": 1,
+        "sha": "87cee4f5e9ab08423e0aecb7104314020034adb131a6f36bc8428e1b94c573df",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@getpaseo/plugin' imported from",
+          "not ok 1 - tests/qa2-idle.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "v3-read-only-boundary",
+        "at": "2026-12-26T14:24:21.075Z",
+        "rc": 1,
+        "sha": "e7435559ae6dd0703c550aef37f40fbd4dde9a18184329e26c0cfde8eed21116",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@getpaseo/plugin' imported from",
+          "not ok 1 - tests/v3-read-only-boundary.test.mjs",
+          "  error: 'test failed'"
+        ]
+      },
+      {
+        "file": "rc2-terminal",
+        "at": "2026-12-26T14:24:21.225Z",
+        "rc": 1,
+        "sha": "0f87c4b0e968a0c588319c44f9610dd16d2211553ab03090adc78494156c4d5a",
+        "err": "ERR_MODULE_NOT_FOUND,ERR_TEST_FAILURE",
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "first": [
+          "# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@getpaseo/plugin' imported from",
+          "not ok 1 - tests/rc2-terminal.test.mjs",
+          "  error: 'test failed'"
+        ]
+      }
+    ],
+    "verifiedAfter": 110,
+    "end": "2026-12-26T14:24:21.375Z"
+  }
+}

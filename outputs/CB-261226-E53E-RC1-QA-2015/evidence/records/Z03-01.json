@@ -1,0 +1,42 @@
+{
+  "rid": "Z03-01",
+  "code": "Z03",
+  "priority": "P0",
+  "kind": "自动化",
+  "scope": "V3 专项",
+  "title": "V3、QA2、编排及边界复跑",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "已经保存全量原始报告。",
+  "action": "按手册逐条运行专项命令。比对串行和默认并发结果，核实故障桩实际覆盖每个模拟分支。",
+  "expected": "所有专项均有报告。与全量冲突需登记，重跑通过不得抹去首败。重复覆盖不叠加为新增测试数。",
+  "required": "三组报告与差异",
+  "basis": "全量",
+  "module": "自动化与 QA 交接",
+  "result": "失败",
+  "depth": "已证实偏差",
+  "fact": "V3 首次 82/83，history 清理 ENOTEMPTY。三轮复跑失败、通过、失败。",
+  "next": "关闭后台写入和订阅，整套、专项及单文件均须无清理错误并自行退出。",
+  "paths": [
+    "evidence/automation/run.tsv",
+    "evidence/automation/v3.log",
+    "evidence/automation/retest.tsv",
+    "evidence/automation/v3-retest-1.log",
+    "evidence/automation/v3-retest-2.log",
+    "evidence/automation/v3-retest-3.log"
+  ],
+  "tid": "RC1-05",
+  "testIds": [],
+  "ts": "2026-12-26T12:17:58Z",
+  "ref": "evidence/records/Z03-01.json",
+  "assigned": "自动化与持久化负责人",
+  "fixPriority": "P1",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:17:58 +08",
+  "channel": "自动化",
+  "affected": [
+    "RC1-05"
+  ],
+  "ids": [],
+  "steps": "已经保存全量原始报告。 按手册逐条运行专项命令。比对串行和默认并发结果，核实故障桩实际覆盖每个模拟分支。"
+}

@@ -8,7 +8,12 @@ const modules = {
   "@getpaseo/plugin/client": `
     export const useHosts=()=>[{serverId:"mini",status:"online"}];
     export const useRpc=()=>()=>{throw Error("unexpected RPC")};
-    export const getPaseoClient=host=>({agents:{ref:id=>globalThis.fixture.ref(host,id)}});
+    export const getPaseoClient=host=>({
+      agents:{ref:id=>globalThis.fixture.ref(host,id)},
+      hosts:{list:async()=>({self:{serverId:host}})},
+      workspaces:{list:async()=>({entries:[{id:"shared",projectId:"shop",workspaceDirectory:"/shop"}],pageInfo:{}})},
+      projects:{list:async()=>({projects:[{projectId:"shop",projectDisplayName:"Shop",projectRootPath:"/shop"}]})},
+    });
   `,
   "@getpaseo/plugin/client/ui":
     'export const Loading="Loading",ScrollView="ScrollView",AgentChat="AgentChat"',
@@ -25,6 +30,7 @@ const modules = {
 const url = new URL("../client/worker-chat.tsx", import.meta.url);
 const hook = registerHooks({
   resolve(id, ctx, next) {
+    if (id === "../shared/project-binding") return next(id + ".ts", ctx);
     if (ctx.parentURL === url.href && Object.hasOwn(modules, id))
       return { shortCircuit: true, url: "data:text/javascript," + encodeURIComponent(modules[id]) };
     return next(id, ctx);

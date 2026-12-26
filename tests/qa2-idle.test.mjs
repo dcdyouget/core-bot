@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { makeHarness } from "./orchestration-harness.mjs";
+import { makeHarness, makeReadOnlySimulation } from "./orchestration-harness.mjs";
 
 const node = { title: "review", mandate: "inspect", projectId: "proj-econtrol" };
 
 test("N4 review overrides implementation and false", async (t) => {
-  const h = await makeHarness(t);
+  const h = await makeReadOnlySimulation(t);
   for (const extra of [
     { presetId: "review" },
     { orchestrationKind: "advisor" },

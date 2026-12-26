@@ -1,0 +1,56 @@
+return connect(async(client,id,hosts,rpc)=>{
+ const [pair,phase]=more,member=pair.includes(d),t=pair.replace(d,''),key=phase+pair
+ const live=await measure(client,rpc)
+ const chat=p.join(bot,'chat-peers.json'),backup=p.join(cwd,'chat-held.json')
+ const active=async()=>{const st=await rpc('bootstrap',{ensureBot:false});return st.tasks.filter(t=>['running','pending','waiting','queued'].includes(t.status))}
+ if(['share','private','rejoin'].includes(phase)){
+ assert.equal((await active()).length,0)
+ mode(pair,phase==='private'?'':pair)
+ await sleep(1800)
+ const srv=await client.listHosts()
+ for(const x of srv.hosts){assert(group.includes(x.serverId));const needed=member&&pair.includes(nick(x.serverId));if(x.enabled!==needed)await client.updateHost(x.registrationId,{enabled:needed})}
+ if(phase==='private'&&f.existsSync(chat)){assert(!f.existsSync(backup));f.renameSync(chat,backup);await client.reloadPlugin('core-bot')}
+ if(phase!=='private'&&f.existsSync(backup)){assert(!f.existsSync(chat));f.renameSync(backup,chat);await client.reloadPlugin('core-bot')}
+ let last
+ for(let k=0;k<18;k++){await sleep(750);last=await measure(client,rpc);if(last.peers.filter(x=>x[1]==='online').length===(member?pair.length-1:0))break}
+ const snap=await rpc('refresh')
+ await sleep(1000)
+ return {d,at:at(),id,key,member,chat:f.existsSync(chat),peers:last.peers,targets:snap.projects.map(x=>[nick(x.serverId),x.projectName]),main:snap.botAgentId,error:snap.botInitError}
+ }
+ assert(member&&t.length===1)
+ const src=phase+d+t,dstToken=phase+t+d
+ const snap=await rpc('bootstrap',{ensureBot:false}),cfgM=await client.fetchAgent(snap.botAgentId),allowedMode=cfgM?.agent?.currentModeId
+ assert.equal(cfgM?.agent?.provider,'codex');assert.equal(allowedMode,'auto')
+ const prj=(await rpc('list-targets')).projects.find(x=>x.serverId===other(t).id&&x.projectName==='qa-shop')
+ const tag='direction-'+phase+'-'+pair+'.json',time0=at()
+ const result={d,t,src,dstToken,time0,id,phase,pair,agent:snap.botAgentId,actualMode:allowedMode,peers:live.peers,login:exec(codex,['login','status']).rc===0,chat:f.existsSync(chat),auth:(await settings(client)).values.executionGrants}
+ const log=()=>f.readFileSync(p.join(cwd,'projects/qa-shop/qa-runs.ndjson'),'utf8').trim().split('\n').filter(Boolean).map(x=>JSON.parse(x)).filter(x=>[src,dstToken].includes(x.id))
+ const capture=async()=>{const s=await rpc('bootstrap',{ensureBot:false})
+ const matches=s.tasks.filter(v=>v.mandate.includes('mjs '+dstToken+' '))
+ const task=matches[0],worker=task?.workerAgentId,tl=worker?await client.fetchAgentTimeline(worker,{limit:60}).catch(()=>({})):null
+ const events=tl?.entries||tl?.items||[]
+ const msgs=s.messages.filter(x=>x.text?.includes(src)||x.text?.includes(dstToken)||x.replyToMessageId===result.sent?.messageId||x.executionRef===task?.jobId||x.taskId===task?.id&&task)
+ const start=log()
+ return {at:at(),task:task?{id:task.id,origin:task.execution?.originServerId,runId:task.runId,worker,projectId:task.projectId,message:task.sourceMessageId,publisher:task.execution?.publisher,status:task.status,results:task.results,error:task.lastError}:null,count:matches.length,approvals:s.decisions.length,logs:start,events:events.map(e=>[e.timestamp,e.turnId,e.item?.type,e.item?.name,e.item?.type==='notification'?e.item.message?.slice(0,122):e.item?.name==='codex_retry'?e.item.detail?.text?.slice(0,105):null]),messages:msgs.map(x=>[x.id,x.role,x.text.slice(0,140),x.replyToMessageId,x.executionRef]),final:msgs.filter(x=>x.role==='bot'&&x.text.includes('DONE-'+src)).map(x=>x.id)}
+ }
+ if(!prj||!live.peers.some(x=>x[0]===t&&x[1]==='online')||live.peers.some(x=>x[0]!==t&&x[1]==='online')){result.error='peer not isolated or unavailable';put(tag,result);return result}
+ assert(prj.rootPath.includes('CB-RC1-2015-'+t+'-P6SIKVmz'))
+ const send=async(text,reply)=>{const req={text,agentId:snap.botAgentId,clientMessageId:h.randomUUID(),inputMode:'parallel',provider:'codex/gpt-6.2-sol',expectedRoot:prj.rootPath,projectId:prj.projectId,serverId:other(t).id,...(reply?{replyToMessageId:reply,quotedText:result.text}:{})}
+ try{const r=await rpc('send-message',req);return {at:at(),clientKey:req.clientMessageId,messageId:r.messageId}}catch(e){return {at:at(),error:e.message?.slice(0,165)}}}
+ result.text='运行 node qa-hold.mjs '+src+' 120，结束后原样回复 DONE-'+src+' 和机器标记。'
+ result.target=prj.projectId;result.sent=await send(result.text)
+ put(tag,result)
+ await sleep(4500);result.early=await capture();put(tag,result)
+ for(let i=0;i<9;i++){
+ await sleep(3200);const records=log()
+ if(records.some(r=>r.event==='START'))break
+ if(result.early.task?.status==='failed')break
+ }
+ result.before=await capture()
+ put(tag,result)
+ if(result.before.logs.some(x=>x.event==='START'))return {d,t,phase,started:true,key}
+ if(result.sent.messageId)result.stop=await send('停止',result.sent.messageId)
+ await sleep(3600)
+ result.after=await capture();put(tag,result)
+ return {d,t,phase,key,peerTask:result.before.task?.id,worker:result.before.task?.worker,pub:result.before.task?.publisher,started:false,status:result.after.task?.status,error:result.sent.error}
+})

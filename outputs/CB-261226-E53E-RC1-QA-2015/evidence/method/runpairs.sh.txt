@@ -1,0 +1,16 @@
+#!/bin/bash
+set -eu
+export POLL=260
+for pair in "$@"; do
+ for phase in share D01 D02 private D03 D04;do
+ echo "$pair $phase $(date -u +%FT%TZ)"
+ if [[ "$phase" == D* ]];then
+  HOSTS="$pair" TAG="$pair$phase" node "$R/batch.mjs" duo "$pair" "$phase"
+  HOSTS="$pair" node "$R/grab.mjs" "direction-$phase-$pair.json"
+  node -e 'for(let d of process.argv[1]){const x=require(process.env.R+"/"+d+"-duo"+process.argv[1]+process.argv[2]+".json");if(x.started||x.error||x.status==="running")process.exit(7)}' "$pair" "$phase"
+ else
+  TAG="$pair$phase" LEN=213 node "$R/batch.mjs" duo "$pair" "$phase"
+ fi
+ done
+done
+TAG=endgroup node "$R/batch.mjs" duo WMA rejoin

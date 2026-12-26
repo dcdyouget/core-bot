@@ -1,0 +1,37 @@
+{
+  "rid": "U04-03",
+  "code": "U04",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A",
+  "title": "离线重试与新草稿相互隔离",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "准备受控的发送失败，保留一个新引用。",
+  "action": "发消息一使其失败，继续输入消息二并引用其他消息。重试第一条，恢复网络，在旧回执前后离开并返回。",
+  "expected": "第一条仅处理一次。第二条的草稿、引用、项目不被迟到回执覆盖。失败状态可见，能再次输入。",
+  "required": "客户端 ID、气泡、草稿和最终执行次数",
+  "basis": "聊天",
+  "module": "输入、消息与查找",
+  "fact": "缺指定原生界面操作与可核对的前后状态。未执行「离线重试与新草稿相互隔离」完整步骤。",
+  "paths": [
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "未测",
+  "tid": "ENV-03",
+  "depth": "未执行",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/U04-03.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "准备受控的发送失败，保留一个新引用。 发消息一使其失败，继续输入消息二并引用其他消息。重试第一条，恢复网络，在旧回执前后离开并返回。"
+}

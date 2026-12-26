@@ -1,0 +1,86 @@
+TAP version 13
+# Subtest: V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer
+ok 1 - V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer
+  ---
+  duration_ms: 195.551459
+  type: 'test'
+  ...
+# Subtest: V3-09 real temporary directories, symlink and concurrent reservations
+ok 2 - V3-09 real temporary directories, symlink and concurrent reservations
+  ---
+  duration_ms: 2.989708
+  type: 'test'
+  ...
+# Subtest: V3-12 subscription before ACK reconciles the client alias to one canonical bubble
+ok 3 - V3-12 subscription before ACK reconciles the client alias to one canonical bubble
+  ---
+  duration_ms: 0.285541
+  type: 'test'
+  ...
+# Subtest: V3-07/09 three live workers overlap, fourth waits, independent data query unaffected
+not ok 4 - V3-07/09 three live workers overlap, fourth waits, independent data query unaffected
+  ---
+  duration_ms: 149.937958
+  type: 'test'
+  location: '<QA>/src/core-bot/tests/v3-inbox.test.mjs:127:1'
+  failureType: 'hookFailed'
+  error: "ENOTEMPTY: directory not empty, rmdir '<TEMP>/core-bot-orch-0K8a47'"
+  code: 'ENOTEMPTY'
+  ...
+# Subtest: V3-07 selection consumes an ambiguous request once and rechecks the local registration
+ok 5 - V3-07 selection consumes an ambiguous request once and rechecks the local registration
+  ---
+  duration_ms: 41.972125
+  type: 'test'
+  ...
+# Subtest: V3-09 real temporary Git worktrees, plan quota and approval release
+ok 6 - V3-09 real temporary Git worktrees, plan quota and approval release
+  ---
+  duration_ms: 39.168333
+  type: 'test'
+  ...
+# Subtest: V3-11 the mode name alone cannot authorize automated work
+ok 7 - V3-11 the mode name alone cannot authorize automated work
+  ---
+  duration_ms: 1.7815
+  type: 'test'
+  ...
+# Subtest: V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier
+ok 8 - V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier
+  ---
+  duration_ms: 0.987125
+  type: 'test'
+  ...
+# Subtest: V3-12 native fallback matches the canonical ACK and the early subscription on retries
+ok 9 - V3-12 native fallback matches the canonical ACK and the early subscription on retries
+  ---
+  duration_ms: 21.326125
+  type: 'test'
+  ...
+# Subtest: V3-07/11 explicitly read-only requests cannot start a project writer
+ok 10 - V3-07/11 explicitly read-only requests cannot start a project writer
+  ---
+  duration_ms: 57.82525
+  type: 'test'
+  ...
+# Subtest: V3-09 a removed workspace cannot block healthy directories or give up its compute slot
+ok 11 - V3-09 a removed workspace cannot block healthy directories or give up its compute slot
+  ---
+  duration_ms: 2.658834
+  type: 'test'
+  ...
+# Subtest: V3-07/11 an earlier waiting follow-up cannot block status and stop
+ok 12 - V3-07/11 an earlier waiting follow-up cannot block status and stop
+  ---
+  duration_ms: 129.015833
+  type: 'test'
+  ...
+# Subtest: V3-07 a transient worker lock leaves the follow-up queued with its original id
+ok 13 - V3-07 a transient worker lock leaves the follow-up queued with its original id
+  ---
+  duration_ms: 95.313791
+  type: 'test'
+  ...
+
+
+spawnSync <HOME>/.nvm/versions/node/v24.17.0/bin/node ETIMEDOUT

@@ -1,15 +1,18 @@
 import { quotaWarning, errorText, reportId, runOf, sourceOf } from "./execution";
 import { PauseSchema, type ModelPause } from "../shared/contracts";
-import { writeFile, rename } from "node:fs/promises";
+import { writeFile, rename, open, unlink } from "node:fs/promises";
 import type { ChatReplica } from "./chat-replica";
 import { nativeBody, scopeLabel } from "../shared/native-message";
 import { messagePreview } from "../shared/preview";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, appendFile } from "node:fs/promises";
 import path from "node:path";
 import type { PluginTurnOutcome } from "@getpaseo/plugin/server";
 import {
   ChatMessageSchema,
+  CORE_BOT_DECISION_TIMELINE_KIND,
+  CORE_BOT_DECISION_TIMELINE_VERSION,
+  DecisionTimelineDataSchema,
   WorkerLinkSchema,
   type ChatMessage,
   type TargetScope,
@@ -19,11 +22,33 @@ import type { PaseoApi } from "./paseo-types";
 import { verifiedWorker } from "./worker-ownership";
 
 // A private, host-local transcript. The shared task journal must never receive chat bodies.
-type Entry = ChatMessage & { turnId?: string; removed?: boolean; scope?: TargetScope };
+import type { Entry, MessageIdentityLog } from "./message-identity";
+import { messageOrder } from "../shared/message-order";
 type Conversation = Map<string, Entry>;
-const publicMessage = ({ turnId, removed, scope, ...message }: Entry): ChatMessage => message;
+const publicMessage = ({ turnId, removed, scope, inbox, ...message }: Entry): ChatMessage => message;
 
 export class MessageChannel {
+  private readonly identity?: MessageIdentityLog;
+
+  get readOnly() {
+    return !!this.identity && (this.identity.readOnly || !!this.replica?.hasDeviceConflict(this.identity.deviceId));
+  }
+
+  private alias(id: string) { return this.identity?.alias(id) ?? id; }
+  private canonical(id: string) {
+    return this.identity?.lookup(id)?.entry.messageId ?? this.replica?.resolveId(id) ?? id;
+  }
+  private display(entry: Entry): ChatMessage {
+    const message = publicMessage(entry);
+    if (!this.identity) return message;
+    message.id = message.messageId ?? message.id;
+    if (message.replyToMessageId) {
+      const ref = this.canonical(message.replyToMessageId);
+      message.replyToMessageId = ref;
+      if (this.identity.lookup(ref)?.entry.removed || this.replica?.recalled(ref)) message.quotedText = "已撤回";
+    }
+    return message;
+  }
   private readonly directory: string;
   private readonly conversations = new Map<string, Conversation>();
   private readonly revisions = new Map<string, string>();
@@ -45,7 +70,9 @@ export class MessageChannel {
     onChange: (agentId: string) => void,
     replica?: ChatReplica,
     getTask?: (id: string) => TaskRecord | undefined,
+    identity?: MessageIdentityLog,
   ) {
+    this.identity = identity;
     this.getTask = getTask;
     this.replica = replica;
     this.directory = directory;
@@ -145,7 +172,7 @@ export class MessageChannel {
   private linkBatch?: Promise<void>;
 
   refreshWorkerLinks(): Promise<void> {
-    if (!this.replica) return Promise.resolve();
+    if (this.readOnly || !this.replica) return Promise.resolve();
     // Coalesce synchronous store notifications. Each task drains independently
     // so an offline host cannot hold up a later binding on another host.
     this.linkBatch ??= Promise.resolve()
@@ -209,14 +236,42 @@ export class MessageChannel {
     }
   }
 
+  async drain() {
+    do {
+      const writes = this.writes;
+      await Promise.allSettled([writes, this.linkBatch, ...this.linkJobs.values(), ...this.linking.values()]);
+      if (writes === this.writes && !this.linkBatch && !this.linkJobs.size && !this.linking.size) break;
+    } while (true);
+  }
+  private readonly pendingPublication = new Set<string>();
+
+  // The local log is the durable outbox. Always reread its latest revision
+  // before retrying so that an old retry can never undo an edit or a recall.
+  async flushPublications() {
+    if (!this.identity || !this.pendingPublication.size) return;
+    const work = this.writes.then(() => this.share([...this.pendingPublication].flatMap(id => {
+      const value = this.identity?.lookup(id);
+      return value ? [value.entry] : [];
+    })));
+    this.writes = work.catch(() => {});
+    await work;
+  }
+
   private async share(entries: Entry[]) {
-    if (!this.replica) return;
+    if (this.readOnly || !this.replica) return;
     try {
       await this.replica.publish(
-        entries.map((item) => ({ ...item, workerLink: undefined })),
+        entries.map((item) => ({
+          ...item, workerLink: undefined,
+          // A shared reference is only a lookup hint. The executor still has
+          // to prove this exact visible source belongs to its private task.
+          executionRef: item.inbox && ["start", "follow"].includes(item.inbox.action) && item.taskId?.startsWith("task_")
+            ? item.taskId.slice(5) : undefined,
+        })),
         true,
       );
       for (const item of entries) {
+        this.pendingPublication.delete(item.id);
         if (!item.taskId) continue;
         if (item.removed) {
           this.missingLinks.delete(item.id);
@@ -225,6 +280,7 @@ export class MessageChannel {
       }
       if (entries.some((item) => item.taskId && !item.removed)) void this.refreshWorkerLinks();
     } catch {
+      if (this.identity) for (const item of entries) this.pendingPublication.add(item.id);
       console.warn("[core-bot] chat export unavailable");
     }
   }
@@ -275,9 +331,40 @@ export class MessageChannel {
     });
     return PauseSchema.nullable().parse(JSON.parse(raw));
   }
+  // A private create-only receipt survives a lost SDK acknowledgement or reload.
+  async claim(key: string, value: string, retry = false) {
+    await mkdir(this.directory, { recursive: true, mode: 0o700 });
+    const file = this.file("claim-" + createHash("sha256").update(key).digest("hex")) + ".receipt";
+    const fd = await open(file, "wx", 0o600).catch(async e => {
+      if (e.code === "EEXIST" && retry && await readFile(file, "utf8") === value) return;
+      throw Error("操作已受理或回执需核对");
+    });
+    if (!fd) return;
+    try {
+      await fd.writeFile(value);
+      await fd.sync();
+    } finally { await fd.close(); }
+  }
+
+  async hasClaim(key: string, value: string) {
+    const file = this.file("claim-" + createHash("sha256").update(key).digest("hex")) + ".receipt";
+    return (await readFile(file, "utf8").catch(() => undefined)) === value;
+  }
+
   async savePrompt(id: string, text: string) {
     await mkdir(this.directory, { recursive: true });
-    await writeFile(this.file(id) + ".prompt", text, { mode: 0o600 });
+    const file = this.file(id) + ".prompt";
+    const tmp = file + "." + randomUUID();
+    const fd = await open(tmp, "wx", 0o600);
+    try {
+      try {
+        await fd.writeFile(text);
+        await fd.sync();
+      } finally { await fd.close(); }
+      await rename(tmp, file);
+    } finally {
+      await unlink(tmp).catch(() => {});
+    }
   }
   async savedPrompt(id: string) {
     return readFile(this.file(id) + ".prompt", "utf8");
@@ -315,11 +402,17 @@ export class MessageChannel {
       try {
         const entry = JSON.parse(line);
         const parsed = ChatMessageSchema.safeParse(entry);
-        if (parsed.success) conversation.set(parsed.data.id, entry);
+        if (!parsed.success || !Number.isFinite(Date.parse(parsed.data.createdAt))) continue;
+        // The old transport never owned an inbox, a counter or a runnable V3 job.
+        if (this.identity) {
+          for (const key of ["inbox", "jobId", "identity", "changeSeq", "messageId", "executionRef"]) delete entry[key];
+        }
+        conversation.set(parsed.data.id, entry);
       } catch {
         // A crash can leave an incomplete final record.
       }
     }
+    for (const entry of this.identity?.entries(agentId) ?? []) conversation.set(entry.id, entry);
     this.conversations.set(agentId, conversation);
     this.revisions.set(agentId, randomUUID());
   }
@@ -333,6 +426,34 @@ export class MessageChannel {
     await this.load(primary);
     const sources = JSON.stringify([primary, ...ids]);
     if (this.history?.sources === sources) return;
+    if (this.identity) {
+      const legacy: { owner: string; entry: Entry }[] = [];
+      for (const owner of [...ids, primary]) {
+        await this.load(owner);
+        for (const entry of this.conversations.get(owner)!.values())
+          if (!entry.identity) legacy.push({ owner, entry });
+      }
+      const known = new Map(legacy.map(x => [x.entry.id, x.entry]));
+      const localRows = this.replica?.localHistory() ?? [];
+      this.identity.verifyHistory(localRows);
+      for (const row of localRows) {
+        const existing = this.identity.lookup(row.id)?.entry;
+        const item = known.get(row.id);
+        if (!item && !existing && !row.identity && !row.messageId) legacy.push({ owner: "legacy-replica", entry: row });
+        if (item && !item.removed && (row.removed || (row.editedAt ?? "") > (item.editedAt ?? ""))) {
+          item.text = row.removed ? "" : row.text;
+          item.removed = row.removed;
+          item.editedAt = row.editedAt;
+        }
+      }
+      legacy.sort((a,b) => messageOrder(a.entry, b.entry));
+      for (const { owner, entry } of legacy) {
+        if (this.readOnly) break;
+        const mapped = await this.identity.save(owner, entry);
+        this.conversations.get(owner)?.set(entry.id, mapped);
+      }
+      this.identity.observe(this.replica?.observedTime);
+    }
     const records: Conversation = new Map();
     const removed = new Set<string>();
     this.missingLinks.clear();
@@ -352,13 +473,25 @@ export class MessageChannel {
     }
     const replicated = new Map((this.replica?.localHistory?.() ?? []).map((row) => [row.id, row]));
     for (const row of replicated.values()) {
+      const mapped = this.identity?.lookup(row.id)?.entry;
       if (row.removed || removed.has(row.id)) records.delete(row.id);
+      else if (mapped && !records.has(row.id)) records.set(row.id, publicMessage(mapped));
       else if (!records.has(row.id) || (row.editedAt || "") > (records.get(row.id)?.editedAt || ""))
         records.set(row.id, row);
     }
-    await this.repairTaskReplies(primary);
+    for (const entry of this.identity?.recoveredHistory() ?? []) {
+      // Supersede stale legacy aliases even if chat sharing is now disabled.
+      this.conversations.get(primary)!.set(entry.id, entry);
+    }
+    if (!this.readOnly) await this.repairTaskReplies(primary);
     this.history = { primary, records, sources };
-    await this.share(
+    if (this.identity) {
+      const all = [...ids, primary, "legacy-replica"].flatMap(id => this.identity!.entries(id));
+      await this.share(all.filter(item => {
+        const existing = replicated.get(item.id);
+        return !(existing?.removed && !item.removed) && (!existing?.identity || item.changeSeq !== existing.changeSeq);
+      }));
+    } else await this.share(
       [...this.conversations.get(primary)!.values()].filter((item) => {
         const copy = replicated.get(item.id);
         return !copy || (!copy.removed && (item.removed || (item.editedAt || "") > (copy.editedAt || "")));
@@ -382,8 +515,9 @@ export class MessageChannel {
     if (this.history?.primary !== agentId) return [...log.values()];
     const merged = new Map(this.history.records);
     for (const row of this.replica?.remote() ?? []) merged.set(row.id, row);
-    if (!merged.size && !this.replica) return [...log.values()];
+    if (!merged.size && !this.replica && !this.identity) return [...log.values()];
     for (const entry of log.values()) merged.set(entry.id, entry);
+    if (this.identity) return [...merged.values()].sort(messageOrder);
     const key = (id: string) => this.replica?.key(id) ?? id;
     return [...merged.values()].sort((a, b) => {
       if (a.createdAt !== b.createdAt) return a.createdAt < b.createdAt ? -1 : 1;
@@ -402,7 +536,7 @@ export class MessageChannel {
       const start = Math.max(0, at - 25);
       const fragment = entry.text.slice(start);
       results.push({
-        id: entry.id,
+        id: entry.messageId ?? entry.id,
         role: entry.role,
         createdAt: entry.createdAt,
         target: entry.target,
@@ -422,7 +556,15 @@ export class MessageChannel {
     let hasEarlierMessages = false;
     if (agentId) {
       const entries = this.entries(agentId);
-      const end = before ? entries.findIndex((e) => e.id === before) : entries.length;
+      const cursor = before && this.canonical(before);
+      let end = before ? entries.findIndex(e => e.id === before || e.messageId === cursor) : entries.length;
+      if (end < 0 && before) {
+        const recalled = this.replica?.cursor(before);
+        if (recalled?.removed) {
+          end = entries.findIndex(e => messageOrder(e, recalled) >= 0);
+          if (end < 0) end = entries.length;
+        }
+      }
       for (let i = end - 1; i >= 0; i--) {
         const entry = entries[i];
         if (entry.removed) continue;
@@ -430,7 +572,7 @@ export class MessageChannel {
           hasEarlierMessages = true;
           break;
         }
-        const message = publicMessage(entry);
+        const message = this.display(entry);
         if (
           message.delivery === "processing" &&
           entry.turnId &&
@@ -454,10 +596,14 @@ export class MessageChannel {
     const work = this.writes.then(async () => {
       await this.load(agentId);
       const log = this.conversations.get(agentId)!;
-      const entry = build(log);
+      let entry = build(log);
       if (entry === log.get(entry.id)) return publicMessage(entry);
       await mkdir(this.directory, { recursive: true });
-      await appendFile(this.file(agentId), JSON.stringify(entry) + "\n", { mode: 0o600 });
+      if (this.identity) {
+        if (this.replica?.hasDeviceConflict(this.identity.deviceId)) throw Error("设备身份冲突");
+        this.identity.observe(this.replica?.observedTime);
+        entry = await this.identity.save(agentId, entry);
+      } else await appendFile(this.file(agentId), JSON.stringify(entry) + "\n", { mode: 0o600 });
       if (log.has(entry.id)) this.revisions.set(agentId, randomUUID());
       log.set(entry.id, entry);
       // Publish the reply and hide its indicator in the same snapshot. The agent
@@ -478,6 +624,100 @@ export class MessageChannel {
 
   // A disconnected RPC can lose its ACK after the daemon has accepted the
   // prompt. Reconcile with Paseo by ID before replaying any staged record.
+  async acceptIndependent(agentId: string, request: Entry) {
+    await this.write(agentId, log => {
+      const prior = log.get(request.id) ?? this.identity?.lookup(request.id)?.entry;
+      if (prior) {
+        if (!prior.inbox || prior.inbox.fingerprint !== request.inbox?.fingerprint ||
+            !log.has(request.id)) throw Error("请求编号与原消息不一致");
+        return prior;
+      }
+      return request;
+    });
+    return this.display(this.conversations.get(agentId)!.get(request.id)!);
+  }
+
+  jobs(agentId: string) {
+    if (this.readOnly) return [];
+    return [...(this.conversations.get(agentId)?.values() ?? [])].filter(m => m.inbox && !m.removed);
+  }
+
+  local(agentId: string, id: string) {
+    return this.conversations.get(agentId)?.get(this.alias(id));
+  }
+
+  async clarify(agentId: string, id: string, task?: TaskRecord) {
+    return this.write(agentId, log => {
+      const row = log.get(this.alias(id));
+      if (!row?.inbox || row.delivery !== "paused" || row.removed) throw Error("该请求已处理");
+      if (!task) return { ...row, delivery: "stopped" };
+      if (row.inbox.action !== "choose" || !task.jobId || task.botAgentId !== agentId ||
+          task.workerArchivedAt || task.controllerId || task.status === "canceled" ||
+          (row.scope && (row.scope.serverId !== task.targetServerId ||
+          (row.scope.projectId && row.scope.projectId !== task.projectId)))) throw Error("目标已变化");
+      const scope = { serverId: task.targetServerId, hostLabel: task.targetHostLabel,
+        projectId: task.projectId, projectPath: task.projectPath, projectName: task.projectName };
+      const action = /^(停止|取消|终止)(任务|执行)?[。！! ]*$/.test(row.text) ? "stop" : "follow";
+      return { ...row, delivery: "queued", taskId: task.id, scope, target: scopeLabel(scope),
+        inbox: { ...row.inbox, action, remote: task.targetServerId, bound: task.id } };
+    });
+  }
+
+  // A retry after an uncertain RPC may only query the original task.
+  async recheck(agentId: string, id: string) {
+    return this.write(agentId, log => {
+      const row = log.get(this.alias(id));
+      if (!row?.inbox?.attemptedAt || !row.inbox.remote || row.delivery !== "paused" || row.removed)
+        throw Error("该请求已处理");
+      return { ...row, delivery: "processing", inbox: { ...row.inbox, attemptedAt: Date.now() } };
+    });
+  }
+
+  async updateJob(agentId: string, id: string, delivery: ChatMessage["delivery"], taskId?: string, stopTarget?: string) {
+    return this.write(agentId, log => {
+      const row = log.get(this.alias(id));
+      if (!row?.inbox) throw Error("未知请求");
+      if (row.delivery === "stopped" || row.delivery === "answered" ||
+          (row.delivery === delivery && row.taskId === taskId)) return row;
+      const inbox = delivery === "processing" && row.delivery === "queued"
+        ? { ...row.inbox, attemptedAt: Date.now(), ...(stopTarget && { stopTarget }) } : row.inbox;
+      return { ...row, inbox, delivery, taskId: taskId ?? row.taskId };
+    });
+  }
+
+  async linkIndependent(agentId: string, id: string, link: NonNullable<ChatMessage["workerLink"]>) {
+    return this.write(agentId, log => {
+      const row = log.get(this.alias(id));
+      if (!row?.inbox || row.removed || row.taskId !== link.id || row.inbox.remote !== link.targetServerId ||
+          row.delivery !== "processing" || !link.workerAgentId || !link.workspaceId ||
+          link.originServerId !== link.targetServerId) throw Error("无法核对原会话");
+      if (row.workerLink) {
+        const prior = row.workerLink;
+        if (prior.workerAgentId !== link.workerAgentId || prior.workspaceId !== link.workspaceId ||
+            prior.botAgentId !== link.botAgentId) throw Error("原会话已变化");
+        return row;
+      }
+      return { ...row, workerLink: link };
+    });
+  }
+
+  async independentReply(agentId: string, key: string, sourceId: string, text: string, taskId?: string,
+    link?: ChatMessage["workerLink"], quote?: string, settle = true) {
+    const message = await this.write(agentId, log => {
+      const existing = log.get(key);
+      if (existing) return existing;
+      const source = log.get(this.alias(sourceId));
+      if (!source && !quote) throw Error("无法确认原消息");
+      return { role: "bot", id: key, text, taskId, workerLink: link,
+        replyToMessageId: sourceId, quotedText: source?.text.slice(0,140) ?? quote,
+        quotedRole: "user", targetServerId: source?.targetServerId ?? (taskId ? this.getTask?.(taskId)?.targetServerId : undefined),
+        projectId: source?.projectId ?? (taskId ? this.getTask?.(taskId)?.projectId : undefined),
+        createdAt: new Date().toISOString() };
+    });
+    if (settle && this.local(agentId, sourceId)?.inbox) await this.updateJob(agentId, sourceId, "answered", taskId);
+    return message;
+  }
+
   private async accepted(paseo: PaseoApi, agentId: string, id: string) {
     const ref = paseo.agents.ref(agentId);
     const queue = await ref.queue?.list({ timeout: 1500 }).catch(() => undefined);
@@ -513,10 +753,15 @@ export class MessageChannel {
     validate?: () => Promise<void>,
     pauseOnFailure?: (reason: string, id: string) => Promise<boolean>,
   ) {
+    if (request.replyToMessageId) request = { ...request, replyToMessageId: this.alias(request.replyToMessageId) };
     const id = request.clientMessageId ?? randomUUID();
     const accept = async () => {
       await this.load(agentId);
       const log = this.conversations.get(agentId)!;
+      const ack = () => {
+        const message = this.display(log.get(id)!);
+        return { messageId: message.id, message };
+      };
       const prior = log.get(id);
       if (prior) {
         if (
@@ -528,15 +773,15 @@ export class MessageChannel {
           (request.quotedText !== undefined && prior.quotedText !== request.quotedText)
         )
           throw new Error("消息编号已被其他内容使用");
-        if (!prior.removed) return { messageId: id, message: publicMessage(prior) };
+        if (!prior.removed) return ack();
         const delivery = await this.accepted(paseo, agentId, id);
         if (delivery) {
-          const message = await this.write(agentId, (log) => ({
+          await this.write(agentId, (log) => ({
             ...log.get(id)!,
             removed: false,
             delivery: log.get(id)?.delivery ?? delivery,
           }));
-          return { messageId: id, message };
+          return ack();
         }
       }
       await validate?.();
@@ -560,6 +805,7 @@ export class MessageChannel {
       const entry: Entry = {
         role: "user",
         id,
+        ...(request.clientMessageId && { clientMessageId: request.clientMessageId }),
         text,
         scope,
         ...quote,
@@ -581,19 +827,19 @@ export class MessageChannel {
       } catch (err) {
         if (!(await this.accepted(paseo, agentId, id))) {
           if (!(await pauseOnFailure?.(errorText(err), id))) throw err;
-          const message = await this.write(agentId, () => ({ ...entry, delivery: "paused" }));
-          return { messageId: id, message };
+          await this.write(agentId, () => ({ ...entry, delivery: "paused" }));
+          return ack();
         }
       }
       const queue = await ref.queue?.list({ timeout: 1500 }).catch(() => undefined);
       const queued = queue?.items.some((i) => i.id === id || i.text?.startsWith("[Core Bot 消息 " + id));
-      const message = await this.write(agentId, (log) => {
+      await this.write(agentId, (log) => {
         const current = log.get(id);
         return current?.delivery
           ? { ...current, removed: false }
           : { ...entry, delivery: queued ? "queued" : "sent" };
       });
-      return { messageId: id, message };
+      return ack();
     };
     const work = (this.accepting.get(agentId) ?? Promise.resolve()).then(accept, accept);
     this.accepting.set(agentId, work);
@@ -655,7 +901,7 @@ export class MessageChannel {
     await this.load(agentId);
     const log = this.conversations.get(agentId)!;
     const pending = (m: Entry) =>
-      m.role === "user" && (m.delivery === "queued" || m.delivery === "sent" || m.delivery === "processing");
+      !m.inbox && m.role === "user" && (m.delivery === "queued" || m.delivery === "sent" || m.delivery === "processing");
     // Only reconcile known records on startup. A live turn can also come
     // directly from Paseo's built-in composer on the same primary agent.
     const native = !recover && !!turnId && this.nativeAgentId === agentId;
@@ -739,7 +985,7 @@ export class MessageChannel {
         item.messageId,
         /^\[Core Bot 消息 ([\w-]+)/.exec(item.text)?.[1],
       ].find((id) => id && log.get(id)?.role === "user");
-      if (!id || !group) continue;
+      if (!id || !group || log.get(id)?.inbox) continue;
       const ids = groups.get(group) ?? new Set<string>();
       ids.add(id);
       groups.set(group, ids);
@@ -791,6 +1037,7 @@ export class MessageChannel {
   // Resolve the request while the dispatch turn is still active. Multiple
   // native prompts can be batched, so never choose among them by recency.
   async dispatchSource(agentId: string, requestedId?: string) {
+    if (requestedId) requestedId = this.alias(requestedId);
     const key = this.turns.get(agentId);
     if (!key) return;
     await this.linking.get(agentId + "@" + key)?.catch(() => {});
@@ -948,7 +1195,7 @@ export class MessageChannel {
         return;
       id = ack.replyToMessageId;
     }
-    const source = log.get(id);
+    const source = log.get(this.alias(id));
     if (!source || source.role !== "user" || source.removed) return;
     if (owner !== agentId && (this.history?.primary !== agentId || !this.history.records.has(id))) return;
     return source;
@@ -1053,6 +1300,30 @@ export class MessageChannel {
     );
   }
 
+  private readonly posting = new Map<string, Set<Promise<unknown>>>();
+
+  // Capture the source before any asynchronous ownership or timeline checks.
+  // A successful append, not the tool transport's completion, is the receipt.
+  async trackDecision<T>(agentId: string, post: (published: () => Promise<void>) => Promise<T>) {
+    const turn = this.turns.get(agentId);
+    if (!turn) return post(async () => {});
+    const key = JSON.stringify(["decision", agentId, turn]);
+    const pending = this.posting.get(key) ?? new Set<Promise<unknown>>();
+    this.posting.set(key, pending);
+    const work = post(async () => {
+      this.delivered.add(agentId + "@" + turn);
+      this.onChange(agentId);
+      await this.claim(key, "published", true);
+    });
+    pending.add(work);
+    try {
+      return await work;
+    } finally {
+      pending.delete(work);
+      if (!pending.size) this.posting.delete(key);
+    }
+  }
+
   markDelivered(agentId: string) {
     const turnId = this.turns.get(agentId);
     if (turnId && this.awaitingReply(agentId)) {
@@ -1092,7 +1363,10 @@ export class MessageChannel {
   ) {
     const turnId = this.turns.get(agentId);
     await this.linking.get(agentId + "@" + turnId)?.catch(() => {});
+    if (replyToMessageId) replyToMessageId = this.alias(replyToMessageId);
     const task = taskId ? this.getTask?.(taskId) : undefined;
+    if (task?.jobId || (replyToMessageId && this.local(agentId, replyToMessageId)?.inbox))
+      throw Error("独立请求由执行轮次直接回报");
     const results = task?.results ?? [];
     const pending = results.filter((r) => !r.deliveredAt && r.status !== "canceled");
     const unique = pending.length === 1 ? pending[0] : results.length === 1 ? results[0] : undefined;
@@ -1159,6 +1433,7 @@ export class MessageChannel {
   }
 
   async manage(agentId: string, id: string, text?: string) {
+    id = this.alias(id);
     const turnId = this.turns.get(agentId);
     return this.write(agentId, (log) => {
       const item = log.get(id);
@@ -1204,7 +1479,11 @@ export class MessageChannel {
       }
     }
     if (key) this.callbacks.delete(agentId + "@" + key);
-    const delivered = key && this.delivered.delete(agentId + "@" + key);
+    const receipt = JSON.stringify(["decision", agentId, key]);
+    const pending = this.posting.get(receipt);
+    if (pending) await Promise.allSettled(pending);
+    const delivered = key && (this.delivered.delete(agentId + "@" + key) ||
+      await this.hasClaim(receipt, "published"));
     await this.load(agentId);
     const sources = this.sources(agentId, key);
     if (!sources.length) {
@@ -1234,7 +1513,7 @@ export class MessageChannel {
         );
     }
     if (sources.length) this.onChange(agentId);
-    if (paused || mixed || sources.length > 1) return;
+    if (paused || mixed || sources.length > 1 || delivered) return;
     let text = "";
     let role: ChatMessage["role"] = "notice";
     if (outcome.kind === "failed") {
@@ -1244,7 +1523,6 @@ export class MessageChannel {
     } else {
       // One fallback at turn end, never a mirror of the provider stream.
       if (
-        delivered ||
         (key &&
           [...this.conversations.get(agentId)!.values()].some((m) => m.role !== "user" && m.turnId === key))
       )
@@ -1260,12 +1538,20 @@ export class MessageChannel {
       if (lastPrompt >= 0) turn.splice(0, lastPrompt + 1);
       // Reload can land between a tool call and turn.after, with no live delivery marker.
       if (
-        turn.some(
-          ({ item }) =>
-            item.type === "tool_call" &&
-            item.status === "completed" &&
-            /(?:^|[._])corebot_(send_message|manage_message|post_decision)$/.test(item.name),
-        )
+        turn.some(({ item }) => {
+          if (item.type === "plugin" && turnId && item.kind === CORE_BOT_DECISION_TIMELINE_KIND &&
+              item.version === CORE_BOT_DECISION_TIMELINE_VERSION) {
+            const card = DecisionTimelineDataSchema.safeParse(item.data).data;
+            const task = card?.taskId && this.getTask?.(card.taskId);
+            return !!task && card?.status === "pending" && card.sourceType !== "permission" &&
+              item.id === "decision:" + card.decisionId &&
+              (task.controllerId || task.botAgentId) === agentId &&
+              task.targetServerId === card.targetServerId && task.workerAgentId === card.workerAgentId &&
+              sources.some(source => source.id === this.alias(sourceOf(task) ?? ""));
+          }
+          return item.type === "tool_call" && item.status === "completed" &&
+            /(?:^|[._])corebot_(send_message|manage_message)$/.test(item.name);
+        })
       )
         return;
       for (const { item } of turn.reverse()) {
@@ -1278,13 +1564,13 @@ export class MessageChannel {
       }
       if (!text || text === "NO_REPLY") return;
     }
-    await this.write(agentId, () => ({
-      id: randomUUID(),
-      role,
-      text,
-      createdAt: new Date().toISOString(),
-      turnId: key,
-      ...this.reply(agentId, key),
-    }));
+    await this.write(agentId, log => {
+      // Another finish may have fetched the same timeline concurrently.
+      for (const entry of log.values()) {
+        if (entry.turnId === key && entry.role !== "user") return entry;
+      }
+      return { id: randomUUID(), role, text, createdAt: new Date().toISOString(),
+        turnId: key, ...this.reply(agentId, key) };
+    });
   }
 }

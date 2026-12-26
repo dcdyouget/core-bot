@@ -1,0 +1,39 @@
+脚本与日志前缀	开始 UTC+8	结束 UTC+8	退出	测试	通过	失败	跳过	取消	待办	原始未过断言，含补桩前与反复取证
+simulation/cases01	2026-12-26 18:55:21	2026-12-26 18:55:21	1	6	5	1	0	0	0	6 C05 | shared historical command remains data after import and reboot
+simulation/cases01b	2026-12-26 18:55:29	2026-12-26 18:55:29	0	1	1	0	0	0	0	
+copy/disk01	2026-12-26 18:56:11	2026-12-26 18:56:12	1	8	3	5	0	0	0	1 H06 | migration stopped after a single record, two reopens and independent downgrade / 2 H07 | rename / 3 H07 | header-only / 4 H07 | missing-file / 8 F03 | private write and failed publication, persisted result before restart
+copy/disk02	2026-12-26 18:56:28	2026-12-26 18:56:28	1	5	4	1	0	0	0	4 H07 | missing-file
+copy/identity	2026-12-26 18:56:40	2026-12-26 18:56:41	1	3	0	3	0	0	0	1 H07 | replica-v3 present, all identity records unavailable, local test inbox trial 1 / 2 H07 | replica-v3 present, all identity records unavailable, local test inbox trial 2 / 3 H07 | replica-v3 present, all identity records unavailable, local test inbox trial 3
+simulation/cases02	2026-12-26 18:57:12	2026-12-26 18:57:13	0	6	6	0	0	0	0	
+simulation/cases03	2026-12-26 18:58:16	2026-12-26 18:58:16	1	9	6	3	0	0	0	4 A07 | continuous idle 24 / 5 A07 | continuous idle 48 / 7 O06 | cascade canceled
+simulation/cases03b	2026-12-26 18:58:27	2026-12-26 18:58:28	0	6	6	0	0	0	0	
+copy/archive	2026-12-26 18:58:42	2026-12-26 18:58:42	1	2	0	2	0	0	0	1 A05 | saved worker link vs actual project, remote=false / 2 A05 | saved worker link vs actual project, remote=true
+copy/archive2	2026-12-26 18:58:49	2026-12-26 18:58:49	1	2	0	2	0	0	0	1 A05 | saved worker link vs actual project, remote=false / 2 A05 | saved worker link vs actual project, remote=true
+simulation/transit	2026-12-26 18:59:08	2026-12-26 18:59:09	1	6	4	2	0	0	0	1 D05 | start before / 4 D05 | follow before
+simulation/transit2	2026-12-26 18:59:14	2026-12-26 18:59:15	0	6	6	0	0	0	0	
+simulation/binding	2026-12-26 18:59:44	2026-12-26 18:59:44	1	1	0	1	0	0	0	1 V3-11 two callers race one real pending id, stale or elevated bindings fail
+simulation/cases04	2026-12-26 18:59:44	2026-12-26 18:59:44	0	2	2	0	0	0	0	
+simulation/binding2	2026-12-26 18:59:47	2026-12-26 18:59:47	0	1	1	0	0	0	0	
+simulation/review	2026-12-26 19:00:37	2026-12-26 19:00:38	1	4	2	2	0	0	0	1 A09 | full-access / directory / 2 A09 | full-access / worktree
+copy/recovery	2026-12-26 19:00:37	2026-12-26 19:00:37	1	1	0	1	0	0	0	1 Q08 | old session copy, explicit cancel, binding, confirm and snapshot via Recovery
+copy/recovery2	2026-12-26 19:00:53	2026-12-26 19:00:53	0	1	1	0	0	0	0	
+copy/disk03	2026-12-26 19:01:07	2026-12-26 19:01:08	0	1	1	0	0	0	0	
+copy/disk04	2026-12-26 19:01:46	2026-12-26 19:01:47	0	1	1	0	0	0	0	
+simulation/cases05	2026-12-26 19:01:47	2026-12-26 19:01:49	0	2	2	0	0	0	0	
+simulation/cases06	2026-12-26 19:02:28	2026-12-26 19:02:28	0	2	2	0	0	0	0	
+simulation/tools	2026-12-26 19:02:28	2026-12-26 19:02:28	0	1	1	0	0	0	0	
+simulation/cases07	2026-12-26 19:03:03	2026-12-26 19:03:03	0	3	3	0	0	0	0	
+simulation/matrix	2026-12-26 19:06:37	2026-12-26 19:06:37	1	7	2	5	0	0	0	1 O11 | manual / 2 O11 | foreign / 3 O11 | parent / 4 O11 | archived / 5 O11 | host
+simulation/matrix2	2026-12-26 19:06:41	2026-12-26 19:06:41	0	7	7	0	0	0	0	
+simulation/sessions	2026-12-26 19:06:52	2026-12-26 19:06:52	1	1	0	1	0	0	0	1 cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+simulation/sessions2	2026-12-26 19:06:59	2026-12-26 19:06:59	0	1	1	0	0	0	0	
+simulation/decisions	2026-12-26 19:07:09	2026-12-26 19:07:09	0	6	6	0	0	0	0	
+simulation/quota	2026-12-26 19:07:37	2026-12-26 19:07:38	1	22	20	2	0	0	0	21 O14 | report timeout, native=true / 22 O14 | report timeout, native=false
+simulation/reporting	2026-12-26 19:07:53	2026-12-26 19:07:53	0	6	6	0	0	0	0	
+simulation/confirm	2026-12-26 19:08:04	2026-12-26 19:08:05	0	8	8	0	0	0	0	
+simulation/cadence	2026-12-26 19:08:24	2026-12-26 19:08:25	0	6	6	0	0	0	0	
+simulation/cards	2026-12-26 19:08:50	2026-12-26 19:08:50	1	4	3	1	0	0	0	1 U08 | repeated terminal card
+simulation/cards2	2026-12-26 19:09:02	2026-12-26 19:09:03	1	12	3	9	0	0	0	4 U08 | pluginOnly 1 / 5 U08 | pluginOnly 2 / 6 U08 | pluginOnly 3 / 7 U08 | late 1 / 8 U08 | late 2 / 9 U08 | late 3 / 10 U08 | olderPage 1 / 11 U08 | olderPage 2 / 12 U08 | olderPage 3
+simulation/cards3	2026-12-26 19:09:08	2026-12-26 19:09:09	1	12	6	6	0	0	0	4 U08 | pluginOnly 1 / 5 U08 | pluginOnly 2 / 6 U08 | pluginOnly 3 / 10 U08 | arrivedAfterRetry 1 / 11 U08 | arrivedAfterRetry 2 / 12 U08 | arrivedAfterRetry 3
+simulation/reviewTool	2026-12-26 19:09:26	2026-12-26 19:09:26	1	8	6	2	0	0	0	1 A09 | bot-main-source-directory / 2 A09 | bot-main-source-worktree
+simulation/api	2026-12-26 19:17:31	2026-12-26 19:17:31	0	9	9	0	0	0	0	

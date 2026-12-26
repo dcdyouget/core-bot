@@ -1,0 +1,37 @@
+{
+  "rid": "U10-03",
+  "code": "U10",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "A",
+  "title": "待确认操作和关闭提醒",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "创建一条歧义请求和另一条不相关任务。",
+  "action": "展开「需要我关注」，取消选项或关闭提醒，尝试重复点按。切到另一个主机再返回，检查两条任务和侧栏计数。",
+  "expected": "关闭或取消不会派发、停止无关任务或造成新审批。提醒和计数跟随真实状态，切换主机不串用草稿和选择。",
+  "required": "关闭前后任务记录、计数、宿主",
+  "basis": "入口",
+  "module": "输入、消息与查找",
+  "fact": "缺指定原生界面操作与可核对的前后状态。未执行「待确认操作和关闭提醒」完整步骤。",
+  "paths": [
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "未测",
+  "tid": "ENV-03",
+  "depth": "未执行",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/U10-03.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "创建一条歧义请求和另一条不相关任务。 展开「需要我关注」，取消选项或关闭提醒，尝试重复点按。切到另一个主机再返回，检查两条任务和侧栏计数。"
+}

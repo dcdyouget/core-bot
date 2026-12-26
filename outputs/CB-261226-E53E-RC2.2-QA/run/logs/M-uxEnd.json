@@ -1,0 +1,131 @@
+{
+  "d": "M",
+  "tag": "uxEnd",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:23:31.402Z",
+    "mode": "kill",
+    "ok": true,
+    "cmd": [
+      {
+        "at": "2026-12-26T15:23:31.418Z",
+        "text": "停止",
+        "uuid": "9a6b1021-61e1-420f-a45b-f105946701e3",
+        "message": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152331.403Z+0000_000033",
+        "state": "queued"
+      }
+    ],
+    "check": {
+      "at": "2026-12-26T15:23:32.179Z",
+      "messages": [
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152308.388Z+0000_000033",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs UX22WMS 12 ，返回 HOST 和 DONE-UX22WMS，范围限该测试目录。",
+          "ref": "0eceb9c0-35ce-4733-ab2d-24985f5c3aad",
+          "at": "2026-12-26T15:23:08.388Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152331.403Z+0000_000033",
+          "r": "user",
+          "t": "停止",
+          "reply": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152308.388Z+0000_000033",
+          "key": "9a6b1021-61e1-420f-a45b-f105946701e3",
+          "state": "answered",
+          "task": "task_0eceb9c0-35ce-4733-ab2d-24985f5c3aad",
+          "at": "2026-12-26T15:23:31.403Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152331.447Z+0000_000034",
+          "r": "bot",
+          "t": "已提交停止请求，等待执行端确认。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152331.403Z+0000_000033",
+          "at": "2026-12-26T15:23:31.447Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152331.466Z+0000_000035",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152308.388Z+0000_000033",
+          "task": "task_0eceb9c0-35ce-4733-ab2d-24985f5c3aad",
+          "at": "2026-12-26T15:23:31.466Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_0eceb9c0-35ce-4733-ab2d-24985f5c3aad",
+          "t": "请只运行 node qa-hold.mjs UX22WMS 12 ，返回 HOST 和 DONE-UX22WMS，范围限该测试目录。",
+          "source": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152308.388Z+0000_000033",
+          "roundSource": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152308.388Z+0000_000033",
+          "job": "0eceb9c0-35ce-4733-ab2d-24985f5c3aad",
+          "origin": "srv_sxfRHHIE8PLg",
+          "target": "srv_R3JFOLOzPJot",
+          "publisher": "executor",
+          "run": "task_0eceb9c0-35ce-4733-ab2d-24985f5c3aad",
+          "turn": "codex-turn-abaf01d4-6643-4cb3-80ca-ade69369cc9a-0",
+          "worker": "1fe3d6d9-0b8b-4ac5-abed-6ec211439e47",
+          "project": "prj_3fb653447e7dee03",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_0eceb9c0-35ce-4733-ab2d-24985f5c3aad",
+              "canceled",
+              "codex-turn-abaf01d4-6643-4cb3-80ca-ade69369cc9a-0",
+              "2026-12-26T15:23:31.473Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T15:23:19.785Z",
+          "updated": "2026-12-26T15:23:31.473Z",
+          "agent": {
+            "id": "1fe3d6d9-0b8b-4ac5-abed-6ec211439e47",
+            "name": "qa-shop · 请只运行 node qa-hold.mjs UX22WMS 12 ，返回 HOST 和",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "cf49faf1c23dcff268e24c1d9fbb18f113d18b298ea57aec55dbec73f24bfe33"
+          },
+          "events": [
+            [
+              "2026-12-26T15:23:31.438Z",
+              "codex-turn-abaf01d4-6643-4cb3-80ca-ade69369cc9a-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "3594acd60a35f0ce100fc9416b992ec19e941835363f1e003b9c60722f877cd7",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "b98b0bd066672eb53d2604a50f7b0f87468dccde05804a1ed49395a50429c25b",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "f8661f3bbecf3ad8106612aba750abe1854e2ad6d27a59d274ce76d9ab22d36f",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "9b49976c6c05b48172b818c5741a4fab783e36f1ed26d3f9574e4c791f249115",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 1
+    },
+    "end": "2026-12-26T15:23:32.179Z"
+  }
+}

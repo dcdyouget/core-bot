@@ -1,0 +1,43 @@
+{
+  "d": "W",
+  "id": "srv_F_2LjA89xLVt",
+  "tag": "handshake",
+  "at": "2026-12-26T15:59:09.461Z",
+  "script": "handshake",
+  "digest": "bf1bdde8898a568d953b2079e4e0d67c3f1bc070cfb8875f7c425540e5928cc6",
+  "terminal": "CB-live-handshake-W",
+  "data": {
+    "ok": true,
+    "at": "2026-12-26T15:58:58.884Z",
+    "d": "W",
+    "id": "srv_F_2LjA89xLVt",
+    "steps": [
+      {
+        "name": "initialize",
+        "at": "2026-12-26T15:58:59.198Z"
+      },
+      {
+        "name": "account/read",
+        "at": "2026-12-26T15:59:02.108Z",
+        "present": true,
+        "required": true
+      },
+      {
+        "name": "mcpServerStatus/list",
+        "at": "2026-12-26T15:59:02.285Z",
+        "phase": "before",
+        "count": 1,
+        "additionalPages": false
+      }
+    ],
+    "turns": 0,
+    "refreshed": false,
+    "version": "0.179.0",
+    "model": "gpt-6.3-astra",
+    "stage": "nonempty-or-invalid-mcp",
+    "dirRemoved": true,
+    "end": "2026-12-26T15:59:02.308Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:59:15.899Z"
+}

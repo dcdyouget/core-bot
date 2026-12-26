@@ -1,0 +1,8 @@
+#!/bin/bash
+name=$1; shift; file="$R/logs/$name.log"
+start=$(date -u +%FT%TZ)
+"$@" >"$file" 2>&1; code=$?
+printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$start" "$(date -u +%FT%TZ)" "$code" "$*" >> "$R/logs/runs.tsv"
+echo "$name=$code"
+grep -E '^(✖|not ok|ℹ (tests|pass|fail)|# (pass|fail)|.*error TS[0-9])' "$file"|head -14
+exit $code

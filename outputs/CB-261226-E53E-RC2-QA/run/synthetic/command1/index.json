@@ -1,0 +1,76 @@
+{
+  "id": "srv_uLSSbVQxfc_u",
+  "port": 17972,
+  "scope": "offline synthetic loopback",
+  "tag": "command1",
+  "build": "CB-261226-E53E-RC2-f1723382de3e",
+  "start": "2026-12-26T14:30:13.558Z",
+  "steps": [
+    {
+      "at": "2026-12-26T14:30:17.540Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T14:30:19.464Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T14:30:19.733Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:30:19.923Z",
+      "type": "click",
+      "s": "保存共同记忆"
+    },
+    {
+      "at": "2026-12-26T14:30:20.378Z",
+      "type": "click",
+      "s": "Close plugin"
+    },
+    {
+      "at": "2026-12-26T14:30:22.194Z",
+      "type": "host",
+      "labels": [
+        "qa-blue",
+        "qa-blue",
+        "qa-four",
+        "qa-four",
+        "qa-green",
+        "qa-green",
+        "qa-shop",
+        "qa-shop",
+        "qa-blue"
+      ]
+    },
+    {
+      "at": "2026-12-26T14:30:22.196Z",
+      "type": "sessions",
+      "rows": [
+        "Q\nqa-blue",
+        "qa-blue\n7m",
+        "Q\nqa-green",
+        "qa-green\n7m",
+        "Q\nqa-shop",
+        "qa-shop\n7m",
+        "Q\nqa-blue"
+      ]
+    }
+  ],
+  "screens": [
+    "open",
+    "held",
+    "host"
+  ],
+  "first": {
+    "agent": "b17f2fb6-0314-4029-8fe3-ded78485613a",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 100,
+    "projects": 4
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T14:30:22.197Z"
+}

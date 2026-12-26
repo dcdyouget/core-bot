@@ -1,0 +1,149 @@
+✖ RC1-01 during timeline.refetch cancel (26.864917ms)
+✖ RC1-01 during timeline.refetch failed (13.008625ms)
+✔ RC1-01 during timeline.refetch stale (19.152209ms)
+✔ RC1-01 during timeline.refetch next (11.756834ms)
+✖ RC1-01 empty (15.025792ms)
+✖ RC1-01 instructions only (13.522666ms)
+✖ RC1-01 commentary (17.257292ms)
+✔ RC1-01 answer (17.023292ms)
+✖ RC1-02 model catalog must be ready, complete and selectable (1.481958ms)
+✖ RC1-03 reject without a worker does not reveal internals or suggest opening it (0.277834ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 3
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.43525
+
+✖ failing tests:
+
+test at tests/rc2-terminal.test.mjs:28:54
+✖ RC1-01 during timeline.refetch cancel (26.864917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'completed'
+  - 'canceled'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-terminal.test.mjs:44:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'completed',
+    expected: 'canceled',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-terminal.test.mjs:28:54
+✖ RC1-01 during timeline.refetch failed (13.008625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'completed'
+  - 'failed'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-terminal.test.mjs:44:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'completed',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-terminal.test.mjs:50:195
+✖ RC1-01 empty (15.025792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'completed'
+  - 'failed'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-terminal.test.mjs:55:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'completed',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-terminal.test.mjs:50:195
+✖ RC1-01 instructions only (13.522666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'completed'
+  - 'failed'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-terminal.test.mjs:55:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'completed',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-terminal.test.mjs:50:195
+✖ RC1-01 commentary (17.257292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'completed'
+  - 'failed'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-terminal.test.mjs:55:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'completed',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-terminal.test.mjs:61:1
+✖ RC1-02 model catalog must be ready, complete and selectable (1.481958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'codex' !== null
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-terminal.test.mjs:68:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'codex',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-terminal.test.mjs:76:1
+✖ RC1-03 reject without a worker does not reveal internals or suggest opening it (0.277834ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /权限/. Input:
+  
+  '任务未能完成，请查看原会话。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-terminal.test.mjs:78:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '任务未能完成，请查看原会话。',
+    expected: /权限/,
+    operator: 'match',
+    diff: 'simple'
+  }

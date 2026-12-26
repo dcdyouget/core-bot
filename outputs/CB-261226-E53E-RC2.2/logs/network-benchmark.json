@@ -1,0 +1,30 @@
+[
+  {
+    "name": "断路读请求",
+    "before": 20,
+    "after": 8,
+    "better": "lower",
+    "context": "每键 20 个故障周期"
+  },
+  {
+    "name": "回执丢失重试",
+    "before": 20,
+    "after": 8,
+    "better": "lower",
+    "context": "每键 20 个故障周期"
+  },
+  {
+    "name": "回执未送达重试",
+    "before": 20,
+    "after": 8,
+    "better": "lower",
+    "context": "每键 20 个故障周期"
+  },
+  {
+    "name": "离线读请求",
+    "before": 20,
+    "after": 8,
+    "better": "lower",
+    "context": "每键 20 个故障周期"
+  }
+]

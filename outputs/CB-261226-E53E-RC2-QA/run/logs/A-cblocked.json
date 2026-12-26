@@ -1,0 +1,98 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:34:25.874Z",
+  "tag": "cblocked",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:34:26.257Z",
+    "mode": "finishblocked",
+    "ok": true,
+    "pending": [
+      [
+        "task_0ac130703761",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2ARONLY"
+      ],
+      [
+        "task_9318adb5a903",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2ARONLY"
+      ],
+      [
+        "task_735357002c59",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2ARONLY"
+      ]
+    ],
+    "control": [
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      }
+    ],
+    "left": [],
+    "status": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:34:27.202Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 36,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T14:34:27.202Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:34:27.193Z"
+}

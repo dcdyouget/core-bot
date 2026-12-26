@@ -1,0 +1,83 @@
+{
+  "d": "M",
+  "tag": "capfix",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:17:53.611Z",
+    "mode": "qacts",
+    "ok": true,
+    "q": [
+      {
+        "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141729.455Z+0000_000028",
+        "r": "user",
+        "t": "RC2MCAP11 请回答序号",
+        "key": "2bc9909b-df5a-4fd2-acff-48d9d654969e",
+        "state": "queued",
+        "at": "2026-12-26T14:17:29.455Z"
+      }
+    ],
+    "stop": {
+      "at": "2026-12-26T14:17:53.626Z",
+      "text": "停止",
+      "uuid": "e7daf681-284a-4758-a0ad-18ff1903ff74",
+      "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141753.612Z+0000_000031",
+      "state": "queued"
+    },
+    "check": {
+      "at": "2026-12-26T14:17:54.011Z",
+      "messages": [
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141729.455Z+0000_000028",
+          "r": "user",
+          "t": "RC2MCAP11 请回答序号",
+          "key": "2bc9909b-df5a-4fd2-acff-48d9d654969e",
+          "state": "answered",
+          "at": "2026-12-26T14:17:29.455Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141753.612Z+0000_000031",
+          "r": "user",
+          "t": "停止",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141729.455Z+0000_000028",
+          "key": "e7daf681-284a-4758-a0ad-18ff1903ff74",
+          "state": "answered",
+          "at": "2026-12-26T14:17:53.612Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141753.625Z+0000_000032",
+          "r": "bot",
+          "t": "已停止本条问答。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141729.455Z+0000_000028",
+          "at": "2026-12-26T14:17:53.625Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "5f80aa82669b4bd3fb809de232e890a42010439b92c97f395f3adfeb5916bfcc",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "edc76cad7284f6c2bd80ae3601a8f6822650189189b26e53f9db1c76bfdadeec",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "b368133aad99cc14fab1a67eb5b02e970127ec9f67b1408420de5e32c0374db4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "235f4bef2eb11f36f08207ce1570a1ae8e8ba38e7cba2abba9e910508a66f3d4",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 4
+    },
+    "end": "2026-12-26T14:17:54.011Z"
+  }
+}

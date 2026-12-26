@@ -1,0 +1,685 @@
+[
+  {
+    "method": "core-bot.send-message",
+    "seq": 0,
+    "at": 1350.2,
+    "valid": true,
+    "payload": {
+      "agentId": "qa2",
+      "text": "QA长问一",
+      "clientMessageId": "9c956cc8-d081-49c0-b0e6-2ad14c577194",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 1752.6,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 1,
+    "at": 1416.4,
+    "valid": true,
+    "payload": {
+      "agentId": "qa2",
+      "text": "QA短问二",
+      "clientMessageId": "40ea2c33-4de1-41a1-848e-e35d2a5c3fda",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 1688.2,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 2,
+    "at": 3156.8,
+    "valid": true,
+    "payload": {
+      "agentId": "qa3",
+      "text": "QA参数一",
+      "clientMessageId": "2c713c63-426c-4e8c-bb3b-c4060a0d8ce5",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "chat",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      }
+    },
+    "finished": 3759.2,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 3,
+    "at": 3627.4,
+    "valid": true,
+    "payload": {
+      "agentId": "qa3",
+      "text": "QA参数二",
+      "clientMessageId": "ffae51ba-129b-48a0-930f-53ef19503504",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review",
+      "composer": {
+        "fastMode": false
+      }
+    },
+    "finished": 3695.7,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 4,
+    "at": 4471.4,
+    "valid": true,
+    "payload": {
+      "agentId": "qa4",
+      "text": "QA切换",
+      "clientMessageId": "1ecf39f4-5bc3-4a77-8a72-ff52da1caa35",
+      "provider": "codex/gpt-6.2-astra",
+      "mode": "chat",
+      "composer": {
+        "includeContext": false
+      }
+    },
+    "finished": 4540.3,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.private-question",
+    "seq": 5,
+    "at": 5684.8,
+    "valid": true,
+    "payload": {
+      "op": "submit",
+      "clientMessageId": "8c2e40cd-1b09-4b43-80a6-76d89ce0c192",
+      "agentId": "qa7",
+      "hostId": "local",
+      "text": "QA附件",
+      "provider": "codex/gpt-6.2-sol",
+      "attachment": {
+        "kind": "text",
+        "bytes": 7
+      }
+    },
+    "finished": 5966.4,
+    "outcome": "done"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 6,
+    "at": 5831,
+    "valid": true,
+    "payload": {
+      "agentId": "qa7",
+      "text": "QA普通",
+      "clientMessageId": "22eca6c5-d962-40cc-8776-e697ed5e459e",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 5899.5,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.private-question",
+    "seq": 7,
+    "at": 6825.6,
+    "valid": true,
+    "payload": {
+      "op": "submit",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      },
+      "clientMessageId": "e81eacfd-84a1-434a-9acf-560bd83e1cbb",
+      "agentId": "qa8",
+      "hostId": "local",
+      "text": "QA图片",
+      "provider": "codex/gpt-6.2-sol",
+      "attachment": {
+        "kind": "png",
+        "bytes": 136
+      }
+    },
+    "finished": 6893.3,
+    "outcome": "done"
+  },
+  {
+    "method": "core-bot.private-question",
+    "seq": 8,
+    "at": 7658.7,
+    "valid": true,
+    "payload": {
+      "op": "submit",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      },
+      "clientMessageId": "79ccdc99-ed28-47ff-941d-8aecef863456",
+      "agentId": "qa9",
+      "hostId": "local",
+      "text": "QA图片",
+      "provider": "codex/gpt-6.2-sol",
+      "attachment": {
+        "kind": "png",
+        "bytes": 136
+      }
+    },
+    "finished": 7727,
+    "outcome": "done"
+  },
+  {
+    "method": "core-bot.private-question",
+    "seq": 9,
+    "at": 8654.9,
+    "valid": true,
+    "payload": {
+      "op": "submit",
+      "clientMessageId": "7f67b75c-e9a8-490d-b6c1-bb5aac5e7b14",
+      "agentId": "qa11",
+      "hostId": "local",
+      "text": "QA待确认",
+      "provider": "codex/gpt-6.2-sol",
+      "attachment": {
+        "kind": "text",
+        "bytes": 7
+      }
+    },
+    "finished": 8722.4,
+    "outcome": "throw"
+  },
+  {
+    "method": "core-bot.private-question",
+    "seq": 10,
+    "at": 8788.6,
+    "valid": true,
+    "payload": {
+      "op": "read",
+      "clientMessageId": "7f67b75c-e9a8-490d-b6c1-bb5aac5e7b14",
+      "agentId": "qa11",
+      "hostId": "local"
+    },
+    "finished": 8822.8,
+    "outcome": "unknown"
+  },
+  {
+    "method": "core-bot.private-question",
+    "seq": 11,
+    "at": 9438.9,
+    "valid": true,
+    "payload": {
+      "op": "submit",
+      "composer": {
+        "thinkingOptionId": "high",
+        "includeContext": false
+      },
+      "clientMessageId": "e6d50054-2cac-488b-b688-d98f55787e8d",
+      "agentId": "qa12",
+      "hostId": "local",
+      "text": "QA附件取回",
+      "provider": "codex/gpt-6.2-sol",
+      "attachment": {
+        "kind": "text",
+        "bytes": 7
+      }
+    },
+    "finished": 9505.2,
+    "outcome": "rejected"
+  },
+  {
+    "method": "core-bot.private-question",
+    "seq": 12,
+    "at": 10056.4,
+    "valid": true,
+    "payload": {
+      "op": "submit",
+      "clientMessageId": "a157a6b4-c877-4852-875b-229b981d238f",
+      "agentId": "qa13",
+      "hostId": "local",
+      "text": "QA下架",
+      "provider": "codex/gpt-6.2-sol",
+      "attachment": {
+        "kind": "text",
+        "bytes": 7
+      }
+    },
+    "finished": 10124.4,
+    "outcome": "rejected"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 13,
+    "at": 10520,
+    "valid": true,
+    "payload": {
+      "agentId": "qa14",
+      "text": "QA拒绝primary",
+      "clientMessageId": "680e50a9-401b-404c-afaf-cd82685adfab",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 10586.9,
+    "outcome": "refusal"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 14,
+    "at": 10813,
+    "valid": true,
+    "payload": {
+      "agentId": "qa15",
+      "text": "QA拒绝mode",
+      "clientMessageId": "852c9946-e695-4cdb-b2d1-ccc42e461886",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 10881.3,
+    "outcome": "refusal"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 15,
+    "at": 11091,
+    "valid": true,
+    "payload": {
+      "agentId": "qa16",
+      "text": "QA拒绝unknown",
+      "clientMessageId": "c4117057-2934-4f79-b66a-a00942d511ce",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 11159.4,
+    "outcome": "refusal"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 16,
+    "at": 11369.4,
+    "valid": true,
+    "payload": {
+      "agentId": "qa17",
+      "text": "QA拒绝model",
+      "clientMessageId": "f5874050-18cb-4d16-b0e9-edfde8b9f97d",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 11437,
+    "outcome": "refusal"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 17,
+    "at": 11664.1,
+    "valid": true,
+    "payload": {
+      "agentId": "qa18",
+      "text": "QA拒绝effort",
+      "clientMessageId": "a457067e-e83a-46b6-ab27-c60fe98bfa3c",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 11730.9,
+    "outcome": "refusal"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 18,
+    "at": 11944.1,
+    "valid": true,
+    "payload": {
+      "agentId": "qa19",
+      "text": "QA旧",
+      "clientMessageId": "79daeec2-cac7-4261-bfda-aedb4aa2ff56",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 12035.7,
+    "outcome": "refusal"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 19,
+    "at": 12547.8,
+    "valid": true,
+    "payload": {
+      "agentId": "qa20",
+      "text": "QA断线",
+      "clientMessageId": "c8e4aa37-29a8-4f4d-b5b8-1469d83be183",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 12616.3,
+    "outcome": "throw"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 20,
+    "at": 12789,
+    "valid": true,
+    "payload": {
+      "agentId": "qa20",
+      "text": "QA断线",
+      "clientMessageId": "c8e4aa37-29a8-4f4d-b5b8-1469d83be183",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 12826.4,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 21,
+    "at": 15730.7,
+    "valid": true,
+    "payload": {
+      "agentId": "qa23",
+      "text": "QA一\n二",
+      "clientMessageId": "da9fd392-5537-4655-91de-0ce6bccc8c42",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 15759.8,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 22,
+    "at": 15920.1,
+    "valid": true,
+    "payload": {
+      "agentId": "qa23",
+      "text": "QA快捷键",
+      "clientMessageId": "34ff6e1b-f1a5-43f3-90df-0cbfda3a98e2",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 15948.8,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 23,
+    "at": 16495.7,
+    "valid": true,
+    "payload": {
+      "agentId": "qa24",
+      "text": "QA权限",
+      "clientMessageId": "ae5ca7d6-39d3-4878-ab89-38b6c12dc730",
+      "provider": "codex/gpt-6.2-sol"
+    },
+    "finished": 16524.2,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 24,
+    "at": 17132,
+    "valid": true,
+    "payload": {
+      "agentId": "qa25",
+      "text": "QA项目",
+      "clientMessageId": "6be4e838-9e2b-4c5c-a3f9-777076053c3a",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true
+      },
+      "tool": "corebot_dispatch_worker",
+      "serverId": "local",
+      "projectId": "qa-p",
+      "expectedRoot": "/qa-only"
+    },
+    "finished": 17200.6,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.dictation",
+    "seq": 25,
+    "at": 19191.3,
+    "valid": true,
+    "payload": {
+      "hostId": "local",
+      "created": 1798304042693,
+      "id": "8154f063-628f-41fb-ba9d-c8e0b5b91bb9",
+      "audioBytes": 16384
+    },
+    "finished": 19351.4,
+    "outcome": "dictation"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 26,
+    "at": 21052.5,
+    "valid": true,
+    "payload": {
+      "agentId": "qa29",
+      "text": "QA",
+      "clientMessageId": "1e185e78-1635-4854-9fc6-0280d8e2ef98",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "chat",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true
+      }
+    },
+    "finished": 21119.2,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.private-question",
+    "seq": 27,
+    "at": 23100.7,
+    "valid": true,
+    "payload": {
+      "op": "submit",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      },
+      "clientMessageId": "bdbdff6d-447a-4839-89be-519992ad55f6",
+      "agentId": "qa35",
+      "hostId": "local",
+      "text": "QA附件参数",
+      "provider": "codex/gpt-6.2-sol",
+      "attachment": {
+        "kind": "text",
+        "bytes": 7
+      }
+    },
+    "finished": 23169.6,
+    "outcome": "rejected"
+  },
+  {
+    "method": "core-bot.private-question",
+    "seq": 28,
+    "at": 23456.5,
+    "valid": true,
+    "payload": {
+      "op": "submit",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      },
+      "clientMessageId": "56311da3-0296-42da-8ffc-6605179e2de2",
+      "agentId": "qa35",
+      "hostId": "local",
+      "text": "QA附件参数",
+      "provider": "codex/gpt-6.2-sol",
+      "attachment": {
+        "kind": "text",
+        "bytes": 7
+      }
+    },
+    "finished": 23523.6,
+    "outcome": "done"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 29,
+    "at": 23734,
+    "valid": true,
+    "payload": {
+      "agentId": "qa36",
+      "text": "hi",
+      "clientMessageId": "10641e16-f68b-45ca-9534-0f7aa3f7f62e",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 24225.1,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 30,
+    "at": 23784.3,
+    "valid": true,
+    "payload": {
+      "agentId": "qa36",
+      "text": "你好",
+      "clientMessageId": "dd4526d6-a5a8-4283-85da-0c21ed5cdb1e",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 24225.1,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 31,
+    "at": 23835.6,
+    "valid": true,
+    "payload": {
+      "agentId": "qa36",
+      "text": "糯米好",
+      "clientMessageId": "d3db808f-cab6-4db1-a8a4-a9d5cd8814ab",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 24225.1,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 32,
+    "at": 23886.9,
+    "valid": true,
+    "payload": {
+      "agentId": "qa36",
+      "text": "QA3",
+      "clientMessageId": "3abfaf6c-ace3-425e-875f-0052648f98ef",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 24225.1,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 33,
+    "at": 23938.3,
+    "valid": true,
+    "payload": {
+      "agentId": "qa36",
+      "text": "QA4",
+      "clientMessageId": "d5e6467b-fa3d-442d-a6ea-10b4f19ed81d",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 24225.1,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 34,
+    "at": 23989.5,
+    "valid": true,
+    "payload": {
+      "agentId": "qa36",
+      "text": "QA5",
+      "clientMessageId": "91e82fc2-337e-42ab-8a53-00fa10f5bb37",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 24225.1,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 35,
+    "at": 24040.8,
+    "valid": true,
+    "payload": {
+      "agentId": "qa36",
+      "text": "QA6",
+      "clientMessageId": "ff920928-e2d0-4944-81ae-bc4575b0270b",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 24225.1,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 36,
+    "at": 24092.5,
+    "valid": true,
+    "payload": {
+      "agentId": "qa36",
+      "text": "QA7",
+      "clientMessageId": "35e9d57a-ec97-43a7-8219-d8bca5c96377",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 24225.1,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 37,
+    "at": 24144.5,
+    "valid": true,
+    "payload": {
+      "agentId": "qa36",
+      "text": "QA8",
+      "clientMessageId": "3b79178f-5f59-4896-bf11-fedda6aee455",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 24225.1,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 38,
+    "at": 24195.1,
+    "valid": true,
+    "payload": {
+      "agentId": "qa36",
+      "text": "QA9",
+      "clientMessageId": "3ce09fe5-7b3c-4732-805e-4d5c82bd2b47",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    },
+    "finished": 24225.1,
+    "outcome": "ack"
+  },
+  {
+    "method": "core-bot.dictation",
+    "seq": 39,
+    "at": 25607.6,
+    "valid": true,
+    "payload": {
+      "hostId": "local",
+      "created": 1798304049109,
+      "id": "f8a1afea-eb7f-4acf-8193-af590bcd1e98",
+      "audioBytes": 16384
+    },
+    "finished": 25860.3,
+    "outcome": "dictation"
+  }
+]

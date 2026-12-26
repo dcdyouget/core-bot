@@ -1,0 +1,98 @@
+{
+  "d": "M",
+  "tag": "rostop",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:19:24.570Z",
+    "mode": "clear",
+    "ok": true,
+    "cleanup": [
+      {
+        "at": "2026-12-26T14:19:24.580Z",
+        "text": "停止",
+        "uuid": "2ea3aa75-2a14-48b3-855b-16feebd164a5",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141924.572Z+0000_000059",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:19:24.589Z",
+        "text": "停止",
+        "uuid": "7809ae6d-fa68-41a0-97a8-b198ecde285e",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141924.581Z+0000_000060",
+        "state": "queued"
+      }
+    ],
+    "after": {
+      "self": "srv_MQbnvZmnUxNl",
+      "at": "2026-12-26T14:19:26.093Z",
+      "peers": [
+        [
+          "W",
+          "online",
+          true,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ],
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 4,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T14:19:26.094Z"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "rid": "G07-02",
+  "code": "G07",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M",
+  "title": "仅连接本轮三机并防止旧数据回流",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "旧测试分发保持断开，新设备单独配对，数据路径与密钥不复用。",
+  "action": "仅接入新共享根，依次打开文件分发、加密交换和直连。记录各阶段基线，重载一次并观察至少两个实际同步周期。",
+  "expected": "三端均无旧标记、旧记忆和补发。无额外对端或第三方文件进入本批。新编号只来自新身份。",
+  "required": "通道时间线、重载前后基线、对端清单",
+  "basis": "准备",
+  "module": "安装和运行环境",
+  "fact": "仅三机新组，连续三个时点双端在线，消息、任务、记忆、审批为零。缺原旧组标记对照。",
+  "paths": [
+    "evidence/gate/M-cycleshealthy.json",
+    "evidence/gate/M-snapshot-first.json",
+    "evidence/gate/M-cyclesfiles.json",
+    "evidence/gate/M-cyclesgroup.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-01",
+  "depth": "证据不足",
+  "next": "提供三机专用系统账号或快照、旧测试范围及可回退备份，重做全部 G 门槛。",
+  "ref": "evidence/records/G07-02.json",
+  "assigned": "测试环境与主机管理员",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:28:39.105Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:28:39 +08",
+  "channel": "共存环境核对",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "旧测试分发保持断开，新设备单独配对，数据路径与密钥不复用。 仅接入新共享根，依次打开文件分发、加密交换和直连。记录各阶段基线，重载一次并观察至少两个实际同步周期。"
+}

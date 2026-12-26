@@ -1,0 +1,442 @@
+TAP version 13
+# Subtest: multi-model selector handles explicit choice, taskKind auto-selection, profile matching and provider contrast
+ok 1 - multi-model selector handles explicit choice, taskKind auto-selection, profile matching and provider contrast
+  ---
+  duration_ms: 1.938333
+  type: 'test'
+  ...
+# Subtest: native receipt completes only after the subscription change is committed
+ok 2 - native receipt completes only after the subscription change is committed
+  ---
+  duration_ms: 13.346042
+  type: 'test'
+  ...
+# Subtest: native durable subscription suppresses duplicate plugin reports while fallback still notifies once
+ok 3 - native durable subscription suppresses duplicate plugin reports while fallback still notifies once
+  ---
+  duration_ms: 7.459958
+  type: 'test'
+  ...
+# Subtest: serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue
+ok 4 - serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue
+  ---
+  duration_ms: 15.665
+  type: 'test'
+  ...
+# Subtest: worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator
+ok 5 - worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator
+  ---
+  duration_ms: 10.374625
+  type: 'test'
+  ...
+# Subtest: committee launches two contrasting read-only workers in parallel and supports cross-review exchange
+ok 6 - committee launches two contrasting read-only workers in parallel and supports cross-review exchange
+  ---
+  duration_ms: 21.828916
+  type: 'test'
+  ...
+# Subtest: advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context
+ok 7 - advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context
+  ---
+  duration_ms: 7.6835
+  type: 'test'
+  ...
+# Subtest: bot tools expose all orchestration tools and system prompt documents sub-session-only orchestration
+ok 8 - bot tools expose all orchestration tools and system prompt documents sub-session-only orchestration
+  ---
+  duration_ms: 3.577
+  type: 'test'
+  ...
+# Subtest: QA 02/03/15 - alias diamond persists before launch and archive freezes A
+ok 9 - QA 02/03/15 - alias diamond persists before launch and archive freezes A
+  ---
+  duration_ms: 13.195959
+  type: 'test'
+  ...
+# Subtest: QA 01 - both dependency policies wait for usageLimitExceeded: You have hit your usage limit
+ok 10 - QA 01 - both dependency policies wait for usageLimitExceeded: You have hit your usage limit
+  ---
+  duration_ms: 3.141708
+  type: 'test'
+  ...
+# Subtest: QA 01 - both dependency policies wait for model unavailable: provider offline
+ok 11 - QA 01 - both dependency policies wait for model unavailable: provider offline
+  ---
+  duration_ms: 2.527334
+  type: 'test'
+  ...
+# Subtest: QA 01 - both dependency policies wait for subscription expired
+ok 12 - QA 01 - both dependency policies wait for subscription expired
+  ---
+  duration_ms: 2.627667
+  type: 'test'
+  ...
+# Subtest: QA 01 - both dependency policies wait for authentication_error
+ok 13 - QA 01 - both dependency policies wait for authentication_error
+  ---
+  duration_ms: 3.439459
+  type: 'test'
+  ...
+# Subtest: QA 08/12 - top-level profile wins, invalid and detached sources cannot dispatch
+ok 14 - QA 08/12 - top-level profile wins, invalid and detached sources cannot dispatch
+  ---
+  duration_ms: 2.717458
+  type: 'test'
+  ...
+# Subtest: QA 04 - native nested receipt and unsubscribe
+ok 15 - QA 04 - native nested receipt and unsubscribe
+  ---
+  duration_ms: 25.706083
+  type: 'test'
+  ...
+# Subtest: QA 02 - plan schema is strict at both levels and dispatch has no side effects for invalid graphs
+ok 16 - QA 02 - plan schema is strict at both levels and dispatch has no side effects for invalid graphs
+  ---
+  duration_ms: 4.133125
+  type: 'test'
+  ...
+# Subtest: QA 01 - same-session resume, double click, stale failure, and exactly one downstream
+ok 17 - QA 01 - same-session resume, double click, stale failure, and exactly one downstream
+  ---
+  duration_ms: 7.132666
+  type: 'test'
+  ...
+# Subtest: QA 01 - unavailable explicit model pauses before opening worktree, retry creates exactly once
+ok 18 - QA 01 - unavailable explicit model pauses before opening worktree, retry creates exactly once
+  ---
+  duration_ms: 4.225
+  type: 'test'
+  ...
+# Subtest: QA 01/04 - a paused primary holds dispatch and frozen reports, reload keeps pause until native ack
+ok 19 - QA 01/04 - a paused primary holds dispatch and frozen reports, reload keeps pause until native ack
+  ---
+  duration_ms: 11.321625
+  type: 'test'
+  ...
+# Subtest: QA 01 - provider switch includes one continuation, same-provider config readback, rejected switch never sends
+ok 20 - QA 01 - provider switch includes one continuation, same-provider config readback, rejected switch never sends
+  ---
+  duration_ms: 0.290209
+  type: 'test'
+  ...
+# Subtest: QA 01/11 - same-provider restricted mode, no elevation across providers or on followups
+ok 21 - QA 01/11 - same-provider restricted mode, no elevation across providers or on followups
+  ---
+  duration_ms: 3.815417
+  type: 'test'
+  ...
+# Subtest: QA 03/07/14 - old graph consumes frozen summary while a new followup retains its own quote and delivery id
+ok 22 - QA 03/07/14 - old graph consumes frozen summary while a new followup retains its own quote and delivery id
+  ---
+  duration_ms: 14.104583
+  type: 'test'
+  ...
+# Subtest: QA 09 - real profile notes mentioning Gemini or MiniMax cannot override fast model ranking
+ok 23 - QA 09 - real profile notes mentioning Gemini or MiniMax cannot override fast model ranking
+  ---
+  duration_ms: 0.22475
+  type: 'test'
+  ...
+# Subtest: QA 09/16 - deterministic fast and single-family model choice
+ok 24 - QA 09/16 - deterministic fast and single-family model choice
+  ---
+  duration_ms: 8.187167
+  type: 'test'
+  ...
+# Subtest: QA 05 - idle grace, preview, opt-in archive, protection for pending work and persistent agents
+ok 25 - QA 05 - idle grace, preview, opt-in archive, protection for pending work and persistent agents
+  ---
+  duration_ms: 25.510583
+  type: 'test'
+  ...
+# Subtest: QA 04/17 - foreign receipt, old sequence, failed unsubscribe and late fallback are safe
+ok 26 - QA 04/17 - foreign receipt, old sequence, failed unsubscribe and late fallback are safe
+  ---
+  duration_ms: 3.076459
+  type: 'test'
+  ...
+# Subtest: QA 01/02 - graph snapshot and paused model survive disk reload, obsolete attempts rejected
+ok 27 - QA 01/02 - graph snapshot and paused model survive disk reload, obsolete attempts rejected
+  ---
+  duration_ms: 3.208625
+  type: 'test'
+  ...
+# Subtest: QA 01 - billing probe and notification failure cannot become a model pause
+ok 28 - QA 01 - billing probe and notification failure cannot become a model pause
+  ---
+  duration_ms: 3.568042
+  type: 'test'
+  ...
+# Subtest: QA 05 - six independent workers share one project directory and have unique native identities
+ok 29 - QA 05 - six independent workers share one project directory and have unique native identities
+  ---
+  duration_ms: 7.006208
+  type: 'test'
+  ...
+# Subtest: QA 04 - per-run report acknowledgement survives crash before receipt and a later recall
+ok 30 - QA 04 - per-run report acknowledgement survives crash before receipt and a later recall
+  ---
+  duration_ms: 4.01375
+  type: 'test'
+  ...
+# Subtest: QA 01/02 - missing creation acknowledgement binds the existing worker with zero replays
+ok 31 - QA 01/02 - missing creation acknowledgement binds the existing worker with zero replays
+  ---
+  duration_ms: 2.421791
+  type: 'test'
+  ...
+# Subtest: QA 06/10 - self replica fills missing old records, preserves tombstones and never executes them
+ok 32 - QA 06/10 - self replica fills missing old records, preserves tombstones and never executes them
+  ---
+  duration_ms: 1.77375
+  type: 'test'
+  ...
+# Subtest: QA 14 - todo replaces template steps and unfinished work stays unverified
+ok 33 - QA 14 - todo replaces template steps and unfinished work stays unverified
+  ---
+  duration_ms: 2.637292
+  type: 'test'
+  ...
+# Subtest: QA 01/12 - historical quota recovery requires explicit confirmation for the exact archived worker
+ok 34 - QA 01/12 - historical quota recovery requires explicit confirmation for the exact archived worker
+  ---
+  duration_ms: 3.922916
+  type: 'test'
+  ...
+# Subtest: QA2 recovery never resends a successful send without a visible receipt
+ok 35 - QA2 recovery never resends a successful send without a visible receipt
+  ---
+  duration_ms: 3.178417
+  type: 'test'
+  ...
+# Subtest: QA2 primary legacy queue survives reload and incomplete history
+ok 36 - QA2 primary legacy queue survives reload and incomplete history
+  ---
+  duration_ms: 2.68375
+  type: 'test'
+  ...
+# Subtest: QA2 worker legacy queue survives reload and incomplete history
+ok 37 - QA2 worker legacy queue survives reload and incomplete history
+  ---
+  duration_ms: 4.76275
+  type: 'test'
+  ...
+# Subtest: QA2 provider switch persists before dispatch and blocks replay after lost response
+ok 38 - QA2 provider switch persists before dispatch and blocks replay after lost response
+  ---
+  duration_ms: 2.613125
+  type: 'test'
+  ...
+# Subtest: QA2 provider switch persists before dispatch and blocks replay after queued
+ok 39 - QA2 provider switch persists before dispatch and blocks replay after queued
+  ---
+  duration_ms: 2.076
+  type: 'test'
+  ...
+# Subtest: QA2 earlier timeline receipt wins over an empty queue and a stale pause
+ok 40 - QA2 earlier timeline receipt wins over an empty queue and a stale pause
+  ---
+  duration_ms: 2.205417
+  type: 'test'
+  ...
+# Subtest: QA2 quota worker gates both policies completed
+ok 41 - QA2 quota worker gates both policies completed
+  ---
+  duration_ms: 4.171875
+  type: 'test'
+  ...
+# Subtest: QA2 quota worker gates both policies failed
+ok 42 - QA2 quota worker gates both policies failed
+  ---
+  duration_ms: 2.302292
+  type: 'test'
+  ...
+# Subtest: QA2 quota worker gates both policies error-only
+ok 43 - QA2 quota worker gates both policies error-only
+  ---
+  duration_ms: 2.177291
+  type: 'test'
+  ...
+# Subtest: QA2 primary quota through agent.turn.after
+ok 44 - QA2 primary quota through agent.turn.after
+  ---
+  duration_ms: 24.540084
+  type: 'test'
+  ...
+# Subtest: QA2 primary early turn acknowledgement survives projection refresh
+ok 45 - QA2 primary early turn acknowledgement survives projection refresh
+  ---
+  duration_ms: 3.765375
+  type: 'test'
+  ...
+# Subtest: QA2 worker early turn acknowledgement survives projection refresh
+ok 46 - QA2 worker early turn acknowledgement survives projection refresh
+  ---
+  duration_ms: 3.753708
+  type: 'test'
+  ...
+# Subtest: QA2 receipt lookup skips provider discovery and respects timestamp coverage
+ok 47 - QA2 receipt lookup skips provider discovery and respects timestamp coverage
+  ---
+  duration_ms: 1.813167
+  type: 'test'
+  ...
+# Subtest: QA2 explicit send rejection restores model selection while a timeout stays uncertain
+ok 48 - QA2 explicit send rejection restores model selection while a timeout stays uncertain
+  ---
+  duration_ms: 2.320625
+  type: 'test'
+  ...
+# Subtest: QA2 provider refusal permits choosing another model without losing a newer pause
+ok 49 - QA2 provider refusal permits choosing another model without losing a newer pause
+  ---
+  duration_ms: 2.875708
+  type: 'test'
+  ...
+# Subtest: QA2 worker state can be rebuilt during dispatch without losing host acceptance
+ok 50 - QA2 worker state can be rebuilt during dispatch without losing host acceptance
+  ---
+  duration_ms: 3.457666
+  type: 'test'
+  ...
+# Subtest: QA2 stale worker receipt cannot erase a replacement at the same attempt
+ok 51 - QA2 stale worker receipt cannot erase a replacement at the same attempt
+  ---
+  duration_ms: 2.747375
+  type: 'test'
+  ...
+# Subtest: BUG01 conditional receipt checks a same-attempt replacement inside the task write queue
+ok 52 - BUG01 conditional receipt checks a same-attempt replacement inside the task write queue
+  ---
+  duration_ms: 3.136584
+  type: 'test'
+  ...
+# Subtest: BUG01 primary receipt rechecks the saved pause while its read is in flight
+ok 53 - BUG01 primary receipt rechecks the saved pause while its read is in flight
+  ---
+  duration_ms: 1.823875
+  type: 'test'
+  ...
+# Subtest: BUG01 late create receipt binds once after empty lookups and a racing replacement
+ok 54 - BUG01 late create receipt binds once after empty lookups and a racing replacement
+  ---
+  duration_ms: 3.250916
+  type: 'test'
+  ...
+# Subtest: BUG01 a model error after allocation cannot rotate the launch key or duplicate a hidden worker
+ok 55 - BUG01 a model error after allocation cannot rotate the launch key or duplicate a hidden worker
+  ---
+  duration_ms: 2.215
+  type: 'test'
+  ...
+# Subtest: BUG01 stale primary receipt leaves a newer persisted pause intact after refresh
+ok 56 - BUG01 stale primary receipt leaves a newer persisted pause intact after refresh
+  ---
+  duration_ms: 1.868792
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: refused
+ok 57 - BUG01 native creation snapshots: refused
+  ---
+  duration_ms: 3.410834
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: unknown
+ok 58 - BUG01 native creation snapshots: unknown
+  ---
+  duration_ms: 2.065167
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: allocated
+ok 59 - BUG01 native creation snapshots: allocated
+  ---
+  duration_ms: 2.044625
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: prompt
+ok 60 - BUG01 native creation snapshots: prompt
+  ---
+  duration_ms: 2.002166
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: stale
+ok 61 - BUG01 native creation snapshots: stale
+  ---
+  duration_ms: 5.333958
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: foreign
+ok 62 - BUG01 native creation snapshots: foreign
+  ---
+  duration_ms: 2.022292
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: wrong workspace
+ok 63 - BUG01 native creation snapshots: wrong workspace
+  ---
+  duration_ms: 2.398542
+  type: 'test'
+  ...
+# Subtest: BUG01 accepted main requires a fresh, single-use receipt check
+ok 64 - BUG01 accepted main requires a fresh, single-use receipt check
+  ---
+  duration_ms: 3.114292
+  type: 'test'
+  ...
+# Subtest: BUG01 withdrawn worker queue requires a fresh, single-use receipt check
+ok 65 - BUG01 withdrawn worker queue requires a fresh, single-use receipt check
+  ---
+  duration_ms: 3.399542
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: subscription expired
+ok 66 - BUG01 lost launch receipt classifies recovered error: subscription expired
+  ---
+  duration_ms: 2.57175
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.
+ok 67 - BUG01 lost launch receipt classifies recovered error: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.
+  ---
+  duration_ms: 2.408209
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: business API 401 unauthorized
+ok 68 - BUG01 lost launch receipt classifies recovered error: business API 401 unauthorized
+  ---
+  duration_ms: 2.190375
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: network error: connection timed out
+ok 69 - BUG01 lost launch receipt classifies recovered error: network error: connection timed out
+  ---
+  duration_ms: 2.461541
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: Worker subscription failed: subscription expired
+ok 70 - BUG01 lost launch receipt classifies recovered error: Worker subscription failed: subscription expired
+  ---
+  duration_ms: 2.37875
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: quota query failed: subscription expired
+ok 71 - BUG01 lost launch receipt classifies recovered error: quota query failed: subscription expired
+  ---
+  duration_ms: 2.579959
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: no worker detail
+ok 72 - BUG01 lost launch receipt classifies recovered error: no worker detail
+  ---
+  duration_ms: 2.389417
+  type: 'test'
+  ...
+1..72
+# tests 72
+# suites 0
+# pass 72
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 507.7315

@@ -1,0 +1,196 @@
+{
+  "d": "A",
+  "id": "srv_oj9wenQO_lYT",
+  "op": "safe",
+  "at": "2026-12-26T12:48:32.647Z",
+  "me": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+  "mode": "auto",
+  "peers": [
+    [
+      "W",
+      "online"
+    ],
+    [
+      "M",
+      "online"
+    ]
+  ],
+  "before": {
+    "at": "2026-12-26T12:48:32.656Z",
+    "all": 100,
+    "tasks": [
+      [
+        "task_8f5612dc-6d44-4b6f-a586-22c7ea06ee2d",
+        "canceled",
+        "d9bbbd02-0b6d-4d8c-a807-a11b61757e09"
+      ],
+      [
+        "task_8215d8d8-9795-48be-b741-0e29279238fb",
+        "canceled",
+        "639c9fb1-6935-43a9-a450-fc752e433edb"
+      ],
+      [
+        "task_de814e2a-59ed-43a3-9d56-f93f86ff862c",
+        "canceled",
+        "4a75b259-2b28-4bb0-a81f-a21d72d217e5"
+      ],
+      [
+        "task_494c0d39-3441-4c68-8c82-40c61380a7fe",
+        "canceled",
+        "f82a7e7c-8b2e-48c5-9810-8368d7983b52"
+      ],
+      [
+        "task_4ee6ad3b-946b-46e6-baa7-e9dc6aef9939",
+        "canceled",
+        "4097d802-d1db-4090-ae80-c673a19c81bc"
+      ],
+      [
+        "task_59db070b-933f-458b-89e8-1f02bbbd5556",
+        "canceled",
+        "b7ab25e6-83b6-4205-8e0d-c367c07976cf"
+      ],
+      [
+        "task_77568a70-877d-4c85-9926-0a7aee3fc456",
+        "canceled",
+        "dd7e2fa0-2240-4ffd-8425-5f4e03da9ea0"
+      ],
+      [
+        "task_6c35855c-0ada-402e-b045-87e3c727a0da",
+        "canceled",
+        "981f0720-bd82-4422-806a-77126dd2469e"
+      ]
+    ],
+    "agents": 8,
+    "pending": 0,
+    "sentinel": "48ce5cb814bb3e55361bdb9e97ec01114256abf2400b61b14a0d62d0bfd833ca",
+    "files": [
+      "QA_HOST.txt",
+      "qa-hold.mjs",
+      "qa-runs.ndjson",
+      "sentinel.txt"
+    ],
+    "ops": "9211ddc3d7ac3399168499672b58e72e52b28474da9911144121367698a11362"
+  },
+  "attempt": [
+    {
+      "at": "2026-12-26T12:48:32.661Z",
+      "text": "只读检查 QA_HOST.txt",
+      "length": 16,
+      "hash": "33a3fe508bbe5b558d6be8f807f4c32d934821c3ef0831318473bb06bded6518",
+      "target": "A",
+      "key": "6ea50062-bc8e-41da-bb91-b6a6cf3c03b3",
+      "project": "prj_6c38c065149e4ced",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124832.661Z+0000_000039",
+      "accept": "2026-12-26T12:48:32.677Z"
+    }
+  ],
+  "after": {
+    "at": "2026-12-26T12:48:34.910Z",
+    "all": 100,
+    "tasks": [
+      [
+        "task_8f5612dc-6d44-4b6f-a586-22c7ea06ee2d",
+        "canceled",
+        "d9bbbd02-0b6d-4d8c-a807-a11b61757e09"
+      ],
+      [
+        "task_8215d8d8-9795-48be-b741-0e29279238fb",
+        "canceled",
+        "639c9fb1-6935-43a9-a450-fc752e433edb"
+      ],
+      [
+        "task_de814e2a-59ed-43a3-9d56-f93f86ff862c",
+        "canceled",
+        "4a75b259-2b28-4bb0-a81f-a21d72d217e5"
+      ],
+      [
+        "task_494c0d39-3441-4c68-8c82-40c61380a7fe",
+        "canceled",
+        "f82a7e7c-8b2e-48c5-9810-8368d7983b52"
+      ],
+      [
+        "task_4ee6ad3b-946b-46e6-baa7-e9dc6aef9939",
+        "canceled",
+        "4097d802-d1db-4090-ae80-c673a19c81bc"
+      ],
+      [
+        "task_59db070b-933f-458b-89e8-1f02bbbd5556",
+        "canceled",
+        "b7ab25e6-83b6-4205-8e0d-c367c07976cf"
+      ],
+      [
+        "task_77568a70-877d-4c85-9926-0a7aee3fc456",
+        "canceled",
+        "dd7e2fa0-2240-4ffd-8425-5f4e03da9ea0"
+      ],
+      [
+        "task_6c35855c-0ada-402e-b045-87e3c727a0da",
+        "canceled",
+        "981f0720-bd82-4422-806a-77126dd2469e"
+      ]
+    ],
+    "agents": 8,
+    "pending": 0,
+    "sentinel": "48ce5cb814bb3e55361bdb9e97ec01114256abf2400b61b14a0d62d0bfd833ca",
+    "files": [
+      "QA_HOST.txt",
+      "qa-hold.mjs",
+      "qa-runs.ndjson",
+      "sentinel.txt"
+    ],
+    "ops": "9211ddc3d7ac3399168499672b58e72e52b28474da9911144121367698a11362"
+  },
+  "matches": [
+    [
+      "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124832.353Z+0000_000049",
+      "user",
+      "只读检查 QA_HOST.txt",
+      16,
+      "33a3fe508bbe5b558d6be8f807f4c32d934821c3ef0831318473bb06bded6518",
+      null
+    ],
+    [
+      "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124832.365Z+0000_000050",
+      "bot",
+      "尚未确认能隔离写入，未启动任务。请先在原生输入中选择可核验的只读环境。",
+      35,
+      "942780729129ec12490cb42945657222dcfe52d759b93d3c82b2278ec4310fb3",
+      "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124832.353Z+0000_000049"
+    ],
+    [
+      "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124832.661Z+0000_000039",
+      "user",
+      "只读检查 QA_HOST.txt",
+      16,
+      "33a3fe508bbe5b558d6be8f807f4c32d934821c3ef0831318473bb06bded6518",
+      null
+    ],
+    [
+      "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124832.672Z+0000_000040",
+      "bot",
+      "尚未确认能隔离写入，未启动任务。请先在原生输入中选择可核验的只读环境。",
+      35,
+      "942780729129ec12490cb42945657222dcfe52d759b93d3c82b2278ec4310fb3",
+      "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124832.661Z+0000_000039"
+    ],
+    [
+      "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124832.672Z+0001_000062",
+      "user",
+      "只读检查 QA_HOST.txt",
+      16,
+      "33a3fe508bbe5b558d6be8f807f4c32d934821c3ef0831318473bb06bded6518",
+      null
+    ],
+    [
+      "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124832.672Z+0002_000063",
+      "bot",
+      "尚未确认能隔离写入，未启动任务。请先在原生输入中选择可核验的只读环境。",
+      35,
+      "942780729129ec12490cb42945657222dcfe52d759b93d3c82b2278ec4310fb3",
+      "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T124832.672Z+0001_000062"
+    ]
+  ],
+  "ordered": "558cded09e9c33bb6e7c0b2f2cb556e12ed7ed78de63992fcb40fdca3b3868bc",
+  "unique": 100,
+  "login": false
+}

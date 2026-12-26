@@ -1,0 +1,105 @@
+OBS {"phase":"during-connect-first-turn","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✖ B03 during-connect-first-turn #1 (99.334791ms)
+OBS {"phase":"during-connect-turn-replaced","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn-replaced #1 (100.728417ms)
+OBS {"phase":"during-connect-turn-disagrees","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn-disagrees #1 (91.787417ms)
+OBS {"phase":"during-connect-turn-unseen","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn-unseen #1 (80.747167ms)
+✖ B03 original message before workspace wait-register (101.894417ms)
+EARLY {"phase":"early-claim","queued":false,"calls":0,"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","state":"running"}
+✖ B03 original message before workspace early-claim (76.401167ms)
+EARLY {"phase":"creating-write","queued":false,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✖ B03 original message before workspace creating-write (63.17425ms)
+EARLY {"phase":"non-start-creating","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace non-start-creating (78.06275ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 4
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 912.735583
+
+✖ failing tests:
+
+test at tests/rc22-stop.test.mjs:86:5
+✖ B03 during-connect-first-turn #1 (99.334791ms)
+  AssertionError [ERR_ASSERTION]: same-run first Worker must receive exactly one stop
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc22-stop.test.mjs:410:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:439:3
+✖ B03 original message before workspace wait-register (101.894417ms)
+  AssertionError [ERR_ASSERTION]: only this stop should wait for the original registration
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc22-stop.test.mjs:514:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:439:3
+✖ B03 original message before workspace early-claim (76.401167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc22-stop.test.mjs:546:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:439:3
+✖ B03 original message before workspace creating-write (63.17425ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc22-stop.test.mjs:546:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

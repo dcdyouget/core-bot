@@ -1,0 +1,228 @@
+TAP version 13
+# Subtest: CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project
+ok 1 - CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project
+  ---
+  duration_ms: 103.632333
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses workspace conflict before timeline
+ok 2 - CB-02 A05 | task snapshot refuses workspace conflict before timeline
+  ---
+  duration_ms: 46.6665
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses host conflict before timeline
+ok 3 - CB-02 A05 | task snapshot refuses host conflict before timeline
+  ---
+  duration_ms: 39.046291
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses missing conflict before timeline
+ok 4 - CB-02 A05 | task snapshot refuses missing conflict before timeline
+  ---
+  duration_ms: 41.429125
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses same name conflict before timeline
+ok 5 - CB-02 A05 | task snapshot refuses same name conflict before timeline
+  ---
+  duration_ms: 31.313625
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica → message action → archived worker uses verified renamed project
+ok 6 - CB-02 A05 | replica → message action → archived worker uses verified renamed project
+  ---
+  duration_ms: 35.870875
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses workspace conflict before timeline
+ok 7 - CB-02 A05 | replica refuses workspace conflict before timeline
+  ---
+  duration_ms: 44.075667
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses host conflict before timeline
+ok 8 - CB-02 A05 | replica refuses host conflict before timeline
+  ---
+  duration_ms: 36.716791
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses missing conflict before timeline
+ok 9 - CB-02 A05 | replica refuses missing conflict before timeline
+  ---
+  duration_ms: 22.151125
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses same name conflict before timeline
+ok 10 - CB-02 A05 | replica refuses same name conflict before timeline
+  ---
+  duration_ms: 25.104125
+  type: 'test'
+  ...
+# Subtest: CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name
+ok 11 - CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name
+  ---
+  duration_ms: 18.234958
+  type: 'test'
+  ...
+# Subtest: CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck
+ok 12 - CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck
+  ---
+  duration_ms: 19.234
+  type: 'test'
+  ...
+# Subtest: CB-02 | message and authoritative snapshot cannot silently override one another
+ok 13 - CB-02 | message and authoritative snapshot cannot silently override one another
+  ---
+  duration_ms: 21.267833
+  type: 'test'
+  ...
+# Subtest: CB-02 | workspace changes during fetch discard the reply
+ok 14 - CB-02 | workspace changes during fetch discard the reply
+  ---
+  duration_ms: 25.443959
+  type: 'test'
+  ...
+# Subtest: CB-02 | archive agent changes workspace during fetch, no old body survives
+not ok 15 - CB-02 | archive agent changes workspace during fetch, no old body survives
+  ---
+  duration_ms: 18.577417
+  type: 'test'
+  location: '<isolated>/src/tests/v3-archive-entry.test.mjs:192:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file://<isolated>/src/tests/v3-archive-entry.test.mjs:196:3)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID
+not ok 16 - CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID
+  ---
+  duration_ms: 19.266291
+  type: 'test'
+  location: '<isolated>/src/tests/v3-archive-entry.test.mjs:200:1'
+  failureType: 'testCodeFailure'
+  error: '无法核实工作区的项目归属'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    archiveProject (eval at compile (file://<isolated>/src/tests/v3-archive-entry.test.mjs:22:3), <anonymous>:36:23)
+    async Object.queryFn (eval at compile (file://<isolated>/src/tests/v3-archive-entry.test.mjs:22:3), <anonymous>:122:29)
+    async state.load (file://<isolated>/src/tests/v3-archive-entry.test.mjs:114:26)
+    async TestContext.<anonymous> (file://<isolated>/src/tests/v3-archive-entry.test.mjs:208:16)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+ok 17 - CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 55.542125
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+ok 18 - CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 40.985208
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+ok 19 - CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 39.090625
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+ok 20 - CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 41.167584
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+ok 21 - CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 39.971625
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+ok 22 - CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 41.669291
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+ok 23 - CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 39.410959
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+ok 24 - CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 41.943875
+  type: 'test'
+  ...
+# Subtest: CB-01 | private only, losing committed rows without a replica still stops allocation
+ok 25 - CB-01 | private only, losing committed rows without a replica still stops allocation
+  ---
+  duration_ms: 22.588083
+  type: 'test'
+  ...
+# Subtest: CB-01 | blank and legacy-only migration allocate exactly once without replay
+ok 26 - CB-01 | blank and legacy-only migration allocate exactly once without replay
+  ---
+  duration_ms: 22.788208
+  type: 'test'
+  ...
+# Subtest: CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+ok 27 - CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+  ---
+  duration_ms: 21.44825
+  type: 'test'
+  ...
+# Subtest: CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+ok 28 - CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+  ---
+  duration_ms: 34.428167
+  type: 'test'
+  ...
+# Subtest: CB-01 | an interrupted replica and missing identity are not an empty first launch
+ok 29 - CB-01 | an interrupted replica and missing identity are not an empty first launch
+  ---
+  duration_ms: 25.346125
+  type: 'test'
+  ...
+# Subtest: CB-01 | a header alone with pre-checkpoint execution history is not a blank device
+not ok 30 - CB-01 | a header alone with pre-checkpoint execution history is not a blank device
+  ---
+  duration_ms: 21.800125
+  type: 'test'
+  location: '<isolated>/src/tests/v3-identity-loss.test.mjs:159:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-identity-loss.test.mjs:165:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 27
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 802.536125

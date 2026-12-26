@@ -1,0 +1,105 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:14:41.336Z",
+  "tag": "roClosed",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_J_3ogSqrrCTB",
+    "at": "2026-12-26T15:14:30.611Z",
+    "mode": "finishblocked",
+    "ok": true,
+    "pending": [
+      [
+        "task_ba82159af971",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELW"
+      ],
+      [
+        "task_d5fdc9b46ada",
+        "queued",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELW"
+      ],
+      [
+        "task_706e2875c26b",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELW"
+      ]
+    ],
+    "control": [
+      {
+        "ok": true,
+        "stop": "canceled",
+        "pendingStop": false
+      },
+      {
+        "ok": true,
+        "stop": "canceled",
+        "pendingStop": false
+      }
+    ],
+    "left": [
+      [
+        "task_d5fdc9b46ada",
+        "blocked",
+        null
+      ]
+    ],
+    "status": {
+      "self": "srv_J_3ogSqrrCTB",
+      "at": "2026-12-26T15:14:31.618Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "38b6ba24-81d4-4272-a3ea-5f4dd6ccf962",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_03f691160092d973",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_b58432ba3828fc3a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e47f195a078e3489",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_186e4281c79cb549",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 45,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T15:14:31.619Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:14:44.773Z"
+}

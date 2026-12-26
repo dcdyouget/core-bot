@@ -1,0 +1,18 @@
+Chromium DOM present true Chromium fixture exit 2 preview captured false teardown watchdog true
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: browser adapter failed 
+    at browserInputs (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/scripts/rc21-web-input.mjs:78:9)
+    at async file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/scripts/rc2-cli-probe.mjs:30:12
+    at async file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/scripts/rc2-cli-probe.mjs:26:19 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.17.0

@@ -1,6 +1,6 @@
 import type { PluginTheme } from "@getpaseo/plugin";
 import type { PluginScreenProps } from "@getpaseo/plugin/client";
-import { Markdown, copyText, Modal, TextInput, useToast } from "@getpaseo/plugin/client/ui";
+import { ScrollView, Markdown, copyText, Modal, TextInput, useToast } from "@getpaseo/plugin/client/ui";
 import { useEffect, useRef, useState } from "react";
 import { Platform, Pressable, Text, View } from "react-native";
 import type { ChatMessage, WorkerLink } from "../shared/contracts";
@@ -68,7 +68,7 @@ export function Message({
   message: ChatMessage;
   task?: WorkerLink;
   local?: Outgoing;
-  retry: () => void;
+  retry: (model?: string) => void;
   quote: (q: Quote) => void;
   locate: (id: string) => void;
   disabled: boolean;
@@ -95,17 +95,19 @@ export function Message({
   const user = m.role === "user";
   const failed = local?.status === "failed";
   const status = failed
-    ? "发送失败"
-    : local?.status === "sending"
+    ? local?.error || "发送失败"
+    : m.waitReason
+      ? m.waitReason
+      : local?.status === "sending"
       ? "发送中"
       : m.delivery === "queued"
-        ? "排队中"
+        ? "已接收"
         : m.delivery === "processing"
           ? "处理中"
           : m.delivery === "sent"
             ? "已发送"
             : m.delivery === "paused"
-              ? "等待模型恢复"
+              ? m.jobId ? "需要确认" : "等待模型恢复"
               : m.delivery === "stopped"
                 ? "已停止"
                 : "";
@@ -211,14 +213,14 @@ export function Message({
               .join("  ·  ")}
           </Text>
         )}
-        {failed && (
+        {failed && !local.models && (
           <ActionButton
             theme={theme}
             icon="RefreshCw"
-            label="重试"
+            label={local.projectConflict ? "取回原文" : "重试"}
             showLabel
             disabled={disabled}
-            onPress={retry}
+            onPress={() => retry()}
           />
         )}
         {native && !menu && (
@@ -259,6 +261,21 @@ export function Message({
         <Text selectable style={{ color: c.statusDanger, fontSize: sm }}>
           {local.error}
         </Text>
+      )}
+      {failed && local.models && (
+        <ScrollView style={{ maxHeight: 150 }}>
+          {local.models.map((model) => (
+            <View key={model} style={{ alignItems: "flex-start" }}>
+              <ActionButton
+                theme={theme}
+                label={"用 " + model + " 发送原文"}
+                showLabel
+                disabled={disabled}
+                onPress={() => retry(model)}
+              />
+            </View>
+          ))}
+        </ScrollView>
       )}
       {selecting && (
         <Modal open title="选择要引用的文字" onOpenChange={setSelecting}>

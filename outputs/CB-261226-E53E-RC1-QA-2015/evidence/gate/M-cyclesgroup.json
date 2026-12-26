@@ -1,0 +1,234 @@
+{
+  "d": "M",
+  "id": "srv_OQcrMyraKYne",
+  "initial": {
+    "at": "2026-12-26T12:26:11.703Z",
+    "peers": [],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": null,
+    "error": "初始化 Core Bot 会话失败：本机 Paseo 主机标识不匹配",
+    "messages": 0,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 0,
+    "unavailable": [],
+    "settings": false,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 0
+  },
+  "op": "add",
+  "actions": [
+    [
+      "W",
+      null,
+      "connecting"
+    ],
+    [
+      "A",
+      null,
+      "connecting"
+    ],
+    [
+      "reload",
+      "2026-12-26T12:26:14.238Z",
+      "running"
+    ]
+  ],
+  "c": [
+    {
+      "at": "2026-12-26T12:26:15.491Z",
+      "peers": [
+        [
+          "unknown",
+          "connecting"
+        ],
+        [
+          "A",
+          "online"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": null,
+      "error": "初始化 Core Bot 会话失败：本机 Paseo 主机标识不匹配",
+      "messages": 0,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 0,
+      "unavailable": [
+        {
+          "label": "RC1-W",
+          "reason": "连接中"
+        }
+      ],
+      "settings": false,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 0
+    },
+    {
+      "at": "2026-12-26T12:26:19.095Z",
+      "peers": [
+        [
+          "unknown",
+          "connecting"
+        ],
+        [
+          "A",
+          "online"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": null,
+      "error": "初始化 Core Bot 会话失败：本机 Paseo 主机标识不匹配",
+      "messages": 0,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 0,
+      "unavailable": [
+        {
+          "label": "RC1-W",
+          "reason": "连接中"
+        }
+      ],
+      "settings": false,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 0
+    },
+    {
+      "at": "2026-12-26T12:26:22.698Z",
+      "peers": [
+        [
+          "unknown",
+          "offline"
+        ],
+        [
+          "A",
+          "online"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": null,
+      "error": "初始化 Core Bot 会话失败：本机 Paseo 主机标识不匹配",
+      "messages": 0,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 0,
+      "unavailable": [
+        {
+          "label": "RC1-W",
+          "reason": "离线"
+        }
+      ],
+      "settings": false,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 0
+    }
+  ],
+  "mode": "WMA",
+  "net": {
+    "before": {
+      "daemon": {},
+      "files": {
+        "A": {
+          "poll": 32,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798287932928,
+          "last": 1798287970494
+        }
+      },
+      "at": 1798287898069
+    },
+    "after": {
+      "daemon": {
+        "A": 2
+      },
+      "files": {
+        "A": {
+          "poll": 41,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798287932928,
+          "last": 1798287980964
+        }
+      },
+      "at": 1798287898069
+    },
+    "errors": [
+      {
+        "code": "ETIMEDOUT",
+        "time": 1798287981286
+      },
+      {
+        "code": "ETIMEDOUT",
+        "time": 1798287981515
+      }
+    ]
+  },
+  "status": "running"
+}

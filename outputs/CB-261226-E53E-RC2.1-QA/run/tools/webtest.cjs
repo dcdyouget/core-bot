@@ -1,0 +1,127 @@
+// Use only a fresh test browser opened on the new loopback root.
+const fs=require('node:fs'),path=require('node:path'),net=require('node:net'),cp=require('node:child_process'),assert=require('node:assert/strict'),crypto=require('node:crypto'),wait=require('node:timers/promises').setTimeout;
+module.exports=async({root,d:device,id,args})=>{
+const [mode]=args,join=path.join,w=device==='W',port={W:18871,M:18872,A:18873}[device],addr='127.0.0.1:'+port,origin='http://'+addr,home=join(root,'test-home'),ph=join(home,'.paseo'),tmp=join(root,'tmp'),cwd=join(root,'neutral'),folder=join(root,'browser-evidence');
+const output={device,mode,at:new Date().toISOString(),origin,channel:'official self-hosted web, local headless browser, new disposable profile',hasRC2:false};
+const read=f=>fs.readFileSync(f,'utf8').trim(),object=f=>JSON.parse(read(f)),sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+const ensure=()=>{
+ assert.equal(read(join(root,'.qa-marker')),'CB-261226-E53E-RC2.1-QA\n'+device);
+ assert.equal(fs.realpathSync(root),root);
+ const c=object(join(ph,'config.json')),pid=object(join(ph,'paseo.pid'));
+ assert(c.daemon.listen===addr&&c.daemon.relay.enabled===false&&c.features.webUi.enabled===true);
+ assert(pid.serverId===read(join(ph,'server-id'))&&pid.pid>0);
+ assert(!['srv_F_2LjA89xLVt','srv_rh9P8yFjcQL6','srv_JTc5OrjKLTwQ'].includes(pid.serverId));
+ assert.equal(pid.serverId,id);assert(fs.existsSync(join(ph,'core-bot','data')));output.serverId=pid.serverId;
+ fs.mkdirSync(folder,{recursive:true,mode:0o700});assert.equal(fs.realpathSync(folder),folder);
+};
+const env={HOME:home,USERPROFILE:home,TMP:tmp,TEMP:tmp,TMPDIR:tmp,PATH:process.env.PATH,LANG:'en_US.UTF-8',XDG_CONFIG_HOME:join(home,'.config'),XDG_CACHE_HOME:join(home,'.cache')};
+if(w){
+ for(const k of ['SystemRoot','SystemDrive','ComSpec','WINDIR','PATHEXT','OS','ProgramFiles','ProgramFiles(x86)'])if(process.env[k])env[k]=process.env[k];
+ Object.assign(env,{APPDATA:join(home,'AppData','Roaming'),LOCALAPPDATA:join(home,'AppData','Local'),HOMEDRIVE:home.slice(0,2),HOMEPATH:home.slice(2)});
+}
+let proc,ws,call,profile,exited=false;
+async function main(){
+ ensure();
+ if(/^web-get-[a-z0-9]+-\d+$/.test(mode)){
+   const [, ,stamp,offset]=mode.split('-');
+   const file=join(folder,stamp+'.jpg');assert.equal(fs.realpathSync(file),file);
+   const bytes=fs.readFileSync(file);
+   output.fragment=bytes.subarray(+offset,+offset+7200).toString('base64');
+   output.sha=sha(bytes);return;
+ }
+ const browser=(w?[join(env.ProgramFiles,'Google','Chrome','Application','chrome.exe'),join(env['ProgramFiles(x86)'],'Microsoft','Edge','Application','msedge.exe')]:['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge']).find(x=>fs.existsSync(x));
+ assert(browser,'No browser');
+ const stamp=crypto.randomBytes(6).toString('hex');output.stamp=stamp;
+ profile=fs.mkdtempSync(join(tmp,'web-test-'));
+ const debug=await new Promise((res,rej)=>{let v=net.createServer();v.once('error',rej);v.listen(0,'127.0.0.1',()=>{let n=v.address().port;v.close(()=>res(n))})});
+ const url='http://127.0.0.1:'+debug;
+ const opts=['--headless=new','--use-mock-keychain','--disable-gpu','--disable-dev-shm-usage','--disable-background-timer-throttling','--disable-renderer-backgrounding','--user-data-dir='+profile,'--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-extensions','--disable-sync','--no-proxy-server','--disable-component-update','--disable-default-apps','--disable-client-side-phishing-detection','--disable-features=MediaRouter,OptimizationHints','--remote-debugging-address=127.0.0.1','--remote-debugging-port='+debug,'--window-size=1200,820','about:blank'];
+ proc=cp.spawn(browser,opts,{cwd,env,stdio:'ignore',windowsHide:true});
+ proc.on('exit',()=>{exited=true});proc.on('error',e=>{output.processError=e.code});
+ let tab;
+ for(let j=0;j<60&&!exited;j++){
+   try{const tabs=await (await fetch(url+'/json/list',{signal:AbortSignal.timeout(400)})).json();tab=tabs.find(v=>v.type==='page'&&v.url==='about:blank');if(tab)break}catch{}
+   await wait(150)
+ }
+ assert(tab,'no isolated page');
+ ws=new WebSocket(tab.webSocketDebuggerUrl);
+ let rid=0;const callbacks=new Map(),sockets=new Set(),connected=new Set();
+ ws.addEventListener('message',ev=>{
+  const m=JSON.parse(ev.data);
+  if(m.method==='Network.webSocketCreated'&&m.params.url.startsWith('ws://'+addr+'/ws'))sockets.add(m.params.requestId);
+  if(m.method==='Network.webSocketHandshakeResponseReceived'&&sockets.has(m.params.requestId)&&m.params.response.status===101)connected.add(m.params.requestId);
+  if(m.id&&callbacks.has(m.id)){const c=callbacks.get(m.id);callbacks.delete(m.id);clearTimeout(c.timer);if(m.error)c.reject(new Error('browser method '+c.method));else c.resolve(m.result)}
+ });
+ await new Promise((res,rej)=>{ws.onopen=res;ws.onerror=()=>rej(new Error('browser socket'))});
+ call=(method,params={})=>new Promise((resolve,reject)=>{
+  let id=++rid;let timer=setTimeout(()=>{callbacks.delete(id);reject(new Error('timeout '+method))},17500);
+  callbacks.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}));
+ });
+ const get=async expression=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
+ output.browser=(await call('Browser.getVersion')).product;
+ await call('Page.enable');await call('Network.enable');
+ await call('Network.setBlockedURLs',{urls:['*://localhost:6767/*','*://127.0.0.1:6767/*','*://[::1]:6767/*','*://app.paseo.sh/*','*://*.paseo.sh/*']});
+ await call('Emulation.setDeviceMetricsOverride',{width:1240,height:804,deviceScaleFactor:1,mobile:false});
+ await call('Page.navigate',{url:origin+'/'});
+ for(let i=0;i<18;i++){
+   await wait(300);
+   if(i>=6&&await get('document.body.innerText.length>20'))break;
+ }
+ await wait(1650);
+ assert.equal(await get('location.origin'),origin);
+ const items=async()=>await get('Array.from(document.querySelectorAll("button,[role=button],input,textarea")).map(x=>x.getAttribute("aria-label")||x.title||x.placeholder||x.innerText||"").filter(Boolean).map(x=>x.slice(0,55)).slice(0,55)');
+ const click=async (list,selector='button,[role=button]')=>{
+ const r=await get('(()=>{const b=[...document.querySelectorAll('+JSON.stringify(selector)+')].find(x=>[x.innerText,x.getAttribute("aria-label"),x.placeholder,x.title].some(v=>v&&'+JSON.stringify(list)+'.includes(v.trim())));if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
+ if(!r)return false;
+ for(const type of ['mouseMoved','mousePressed','mouseReleased'])await call('Input.dispatchMouseEvent',{type,...r,button:'left',clickCount:1});
+ return true};
+ output.skip=await click(['跳过设置','Skip setup','Skip Setup']);await wait(650);
+ const consent=await get('document.body.innerText');
+ if(consent.includes('Core Bot (core-bot)')&&consent.includes(id)&&consent.includes('允许在此应用中运行此插件')){
+   output.permittedThisTest=await click(['允许']);await wait(2100)
+ }
+ output.homeLabels=await items();
+ output.open=await click(['Core Bot','打开 Core Bot'])||await click(['Core Bot'],'span,div');
+ await wait(3500);
+ const field='[aria-label="给 Core Bot 发消息"]';
+ output.initial=await items();output.focusCount=await get('document.querySelectorAll('+JSON.stringify(field)+').length');
+ const snap=async label=>{
+   const pic=await call('Page.captureScreenshot',{format:'jpeg',quality:56,captureBeyondViewport:false});const data=Buffer.from(pic.data,'base64');let k=stamp+label;
+   const file=join(folder,k+'.jpg');fs.writeFileSync(file,data,{flag:'wx',mode:0o600});return {file,sha:sha(data),size:data.length,stamp:k}
+ };
+ output.screens=[await snap('b')];output.actions=[];
+ if(output.focusCount===1&&mode==='greet'){
+  for(const phrase of ['hi','你好','糯米好']){
+   await click(['给 Core Bot 发消息'],'textarea,input');
+   await call('Input.insertText',{text:phrase});await wait(100);
+   let at=new Date().toISOString();let before=await get('document.querySelector('+JSON.stringify(field)+').value');
+   if(before!==phrase){output.actions.push({at,phrase,mismatch:true});break}
+   const sent=await click(['发送']);await wait(145);
+   output.actions.push({at,phrase,sent,clear:await get('document.querySelector('+JSON.stringify(field)+').value===""'),focused:await get('document.activeElement===document.querySelector('+JSON.stringify(field)+')')});
+  }
+  await wait(2200);
+  output.screens.push(await snap('c'));
+ }
+ output.current=await items();output.visible=await get('document.body.innerText.slice(-650)');output.hasRC2=true;
+ await call('Page.reload',{ignoreCache:true});await wait(2800);
+ if(!await get('!!document.querySelector('+JSON.stringify(field)+')')){await click(['Core Bot','打开 Core Bot'])||await click(['Core Bot'],'span,div');await wait(1600)}
+ output.reopened=await get('document.body.innerText.slice(-600)');output.screens.push(await snap('d'));
+
+}
+
+try{await main();output.ok=true}catch(e){output.ok=false;output.reason=e.code||e.name;output.line=e.stack?.match(/web.cjs:\d+/)?.[0];output.brief=String(e.message).replace(/(https?:|ws:|token|authorization).*/ig,'[removed]').slice(0,90);output.failed=true}
+finally{
+ if(call)await Promise.race([call('Browser.close').catch(()=>{}),wait(900)]);
+ if(ws)ws.close();
+ if(proc){
+  for(let i=0;i<25&&!exited;i++)await wait(120);
+  if(!exited)proc.kill();
+  await wait(750);
+  output.processExited=exited;
+ }
+ if(exited&&profile&&profile.startsWith(join(tmp,'web-test-'))&&fs.realpathSync(profile)===profile){
+  try{fs.rmSync(profile,{recursive:true,maxRetries:2});output.removedFreshProfile=true}catch{output.removedFreshProfile=false}
+ }
+ return output
+ }
+}

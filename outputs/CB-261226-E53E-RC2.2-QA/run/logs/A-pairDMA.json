@@ -1,0 +1,120 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:32:45.816Z",
+  "tag": "pairDMA",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv__FxDDArynWEt",
+    "at": "2026-12-26T15:32:46.047Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv__FxDDArynWEt",
+      "at": "2026-12-26T15:32:49.605Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "online",
+          true,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "224e3f7b-d93c-4961-a7a8-d19df535b004",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_15f695a26866923a",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_9e4196bf9179dd0d",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f587492307f22394",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_bb0ce129c806f1ec",
+          "qa-shop"
+        ],
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 31,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 58912,
+      "at": 1798299168816,
+      "mode": "MA",
+      "sockets": 5,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "W-out": 7,
+          "W": 5,
+          "M": 3,
+          "M-out": 3
+        },
+        "files": {
+          "M": {
+            "poll": 26,
+            "added": 192,
+            "identical": 4775,
+            "conflict": 0,
+            "first": 1798298752469,
+            "last": 1798298782454
+          },
+          "W": {
+            "poll": 25,
+            "added": 157,
+            "identical": 3743,
+            "conflict": 0,
+            "first": 1798298752773,
+            "last": 1798298781877
+          }
+        },
+        "at": 1798298460997
+      }
+    },
+    "end": "2026-12-26T15:32:49.605Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:32:49.822Z"
+}

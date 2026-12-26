@@ -1,0 +1,111 @@
+{
+  "d": "M",
+  "tag": "scan",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:19:57.807Z",
+    "mode": "scan",
+    "ok": true,
+    "state": {
+      "self": "srv_R3JFOLOzPJot",
+      "at": "2026-12-26T15:19:57.809Z",
+      "peers": [],
+      "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 6,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": false
+    },
+    "lines": [
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.074Z+0000_000001",
+        "r": "user",
+        "t": "hi",
+        "key": "4a54bac3-b403-4d74-98fc-73c3cd2f1a27",
+        "state": "answered",
+        "at": "2026-12-26T15:19:27.074Z"
+      },
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.239Z+0000_000002",
+        "r": "bot",
+        "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+        "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.074Z+0000_000001",
+        "at": "2026-12-26T15:19:27.239Z"
+      },
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.367Z+0000_000003",
+        "r": "user",
+        "t": "你好",
+        "key": "b9af6e7a-2b3c-4a48-a969-8b38c2fc154c",
+        "state": "answered",
+        "at": "2026-12-26T15:19:27.367Z"
+      },
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.515Z+0000_000004",
+        "r": "bot",
+        "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+        "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.367Z+0000_000003",
+        "at": "2026-12-26T15:19:27.515Z"
+      },
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.646Z+0000_000005",
+        "r": "user",
+        "t": "糯米好",
+        "key": "44252bc9-b4d1-41da-b0b4-e49ab2126ec8",
+        "state": "answered",
+        "at": "2026-12-26T15:19:27.646Z"
+      },
+      {
+        "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.790Z+0000_000006",
+        "r": "bot",
+        "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+        "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T151927.646Z+0000_000005",
+        "at": "2026-12-26T15:19:27.790Z"
+      }
+    ],
+    "localIps": [
+      "192.168.31.162"
+    ],
+    "keys": [
+      "dataDir",
+      "executionGrants",
+      "archivePolicy",
+      "archiveHours",
+      "botWorkspacePath",
+      "defaultBotProvider",
+      "defaultWorkerProvider",
+      "workspaceMode",
+      "defaultPresetId",
+      "autoNotifyOnFinish",
+      "autoNotifyOnDecision"
+    ],
+    "hosts": null,
+    "end": "2026-12-26T15:19:57.810Z"
+  }
+}

@@ -1,0 +1,7 @@
+工单	结论	首败或基线（相对 logs/）	候选开发证据（相对 logs/）	转测条件
+RC2.1-B03	开发已修复，P0 待三机	assert-cancel.log、matrix.log、before-final.log、qa21-bindings.json	freeze-focus-cases.json、focus-repeat.log、zip-focus.log	按原文和两条回执的完整 ID 核对首停、第二次停止及 Worker 唯一终答，另测同键
+B03 登记前与 queued	开发已修复，待真机	early-before.log、last-edges-red.log	freeze-focus.log、zip-focus-cases.json	0/20/90/370/900 ms，未见任务、登记、写入交错，超时和非启动引用，独立问答不阻塞
+B03 首轮核实	开发已修复，待宿主时序	last-edges-red.log	freeze-focus.log、zip-focus.log	同轮两次活跃读数、缺一次、矛盾、已有轮次改号，旧轮、撤权、暂停重试、丢回执、冷重启
+RC2-UX04	开发已修复，待官方 Web 和移动端	ux04-red.log、before-final.log	freeze-focus.log、zip-focus.log	双向同名不同项目，旧页与新草稿，拒绝无协议串，回原项目明确发送一次
+RC2-UX02	已做有界节流，待实机双向	ux02-red.log、ux02-dev1.log、before-final.log	ux02-summary.json、freeze-qa-ux02.log、zip-focus.log	每键 20 周期，断读、回执前后故障及重连，区分首次受理与恢复，单次交付不影响其它任务
+已有边界	模拟复验通过，真机未验	qa-inputs.sha256、qa21-inputs.sha256	freeze-serial.log、freeze-core.log、zip-all.log、zip-core.log、zip-cli.log	B01 停止与完成、B02 计划、远端选模、问答隔离、审批、附件、权限及历史，按原验收手册执行

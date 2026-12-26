@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: Escape reaches a focused input in capture phase but leaves modal and composition keys alone
+ok 1 - Escape reaches a focused input in capture phase but leaves modal and composition keys alone
+  ---
+  duration_ms: 0.380833
+  type: 'test'
+  ...
+# Subtest: panel is opt-in, remembers width and expansion per host, and resets independently
+ok 2 - panel is opt-in, remembers width and expansion per host, and resets independently
+  ---
+  duration_ms: 0.098209
+  type: 'test'
+  ...
+# Subtest: composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone
+ok 3 - composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone
+  ---
+  duration_ms: 0.209542
+  type: 'test'
+  ...
+# Subtest: native composer layout follows multiline prompts, queue and CLI switch banners without replacing the editor
+ok 4 - native composer layout follows multiline prompts, queue and CLI switch banners without replacing the editor
+  ---
+  duration_ms: 1.048333
+  type: 'test'
+  ...
+# Subtest: non-web or unsupported hosts keep the complete native chat
+ok 5 - non-web or unsupported hosts keep the complete native chat
+  ---
+  duration_ms: 0.055125
+  type: 'test'
+  ...
+# Subtest: observeComposer reports the embedded composer column width on wide screens and resizes
+ok 6 - observeComposer reports the embedded composer column width on wide screens and resizes
+  ---
+  duration_ms: 0.2125
+  type: 'test'
+  ...
+# Subtest: target changes focus only the embedded native editor and never navigate to an agent
+ok 7 - target changes focus only the embedded native editor and never navigate to an agent
+  ---
+  duration_ms: 0.089084
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 78.151334

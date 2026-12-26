@@ -1,0 +1,114 @@
+{
+  "d": "M",
+  "id": "srv_rh9P8yFjcQL6",
+  "tag": "worker",
+  "at": "2026-12-26T16:00:41.722Z",
+  "script": "worker",
+  "digest": "18580fea6c0740a7a042d98e263dbc9b15a23c8a33cf198b82a9f91ab5a5333b",
+  "data": {
+    "d": "M",
+    "id": "srv_rh9P8yFjcQL6",
+    "mode": "run",
+    "at": "2026-12-26T16:00:41.725Z",
+    "ok": true,
+    "mark": "CBL96EBB68CM",
+    "origin": "http://127.0.0.1:6767",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "idMatched": true,
+    "path": "~/Project/core-bot/outputs/CB-RC22-LIVE-INSTALL/stage/core-bot",
+    "loaded": true,
+    "runtime": 66,
+    "runtimeManifest": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+    "status": "running",
+    "links": [
+      {
+        "to": "W",
+        "connection": "online",
+        "controlFrom": 0,
+        "viewFrom": 0
+      },
+      {
+        "to": "A",
+        "connection": "online",
+        "controlFrom": 0,
+        "viewFrom": 0
+      }
+    ],
+    "before": {
+      "primary": true,
+      "provider": "other-or-not-ready",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 44,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "project": "prj_fb62807962c57b91",
+    "pre": "8fbf44240e2e74686ca1026c5f8f0ef4f48f7734028047c5dd3c0398f3293a74",
+    "providerType": "other",
+    "requestModel": "codex/gpt-6.2-sol",
+    "state": {
+      "primary": true,
+      "provider": "other-or-not-ready",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 44,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "mainCodex": false,
+    "restrictedMode": "other",
+    "trial": {
+      "marker": "CBL96EBB68CM",
+      "at": "2026-12-26T16:00:41.903Z",
+      "clientMessageId": "710854cb-ab49-44fe-bb08-793ba1615edb",
+      "input": "【CB实测】CBL96EBB68CM 仅在本次空白测试项目执行一次 node cb-live.cjs。只回复它输出的一行。禁止委派、写入、联网、使用 MCP 或查看其他文件。",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto",
+      "messageId": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T160041.907Z+0000_000159",
+      "accepted": "2026-12-26T16:00:41.928Z"
+    },
+    "samples": [
+      {
+        "at": "2026-12-26T16:00:42.298Z",
+        "key": "answered/1////0/0"
+      }
+    ],
+    "final": {
+      "at": "2026-12-26T16:00:42.855Z",
+      "q": {
+        "userCount": 1,
+        "state": "answered",
+        "at": "2026-12-26T16:00:41.907Z",
+        "replyCount": 1,
+        "replies": [
+          {
+            "id": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T160041.928Z+0000_000160",
+            "reply": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T160041.907Z+0000_000159",
+            "at": "2026-12-26T16:00:41.928Z",
+            "hasMarker": false,
+            "hasSentinel": false,
+            "exact": false,
+            "category": "main_session_unverified"
+          }
+        ]
+      },
+      "tasks": [],
+      "visible": 0,
+      "pending": 0
+    },
+    "post": "8fbf44240e2e74686ca1026c5f8f0ef4f48f7734028047c5dd3c0398f3293a74",
+    "end": "2026-12-26T16:00:42.856Z"
+  },
+  "finish": "2026-12-26T16:00:42.856Z"
+}

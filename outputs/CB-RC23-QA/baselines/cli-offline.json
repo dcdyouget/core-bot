@@ -1,0 +1,238 @@
+{
+  "source": "local-binary \u00b7 offline \u00b7 empty home",
+  "methods": [
+    "initialize",
+    "initialized",
+    "model/list"
+  ],
+  "models": [
+    {
+      "id": "gpt-6.2-sol",
+      "tiers": [
+        "priority"
+      ],
+      "extra": [
+        "fast"
+      ],
+      "isDefault": true,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "defaultEffort": "low",
+      "hasFast": true,
+      "window": null
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "tiers": [
+        "priority"
+      ],
+      "extra": [
+        "fast"
+      ],
+      "isDefault": false,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "defaultEffort": "low",
+      "hasFast": true,
+      "window": null
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "tiers": [
+        "priority"
+      ],
+      "extra": [
+        "fast"
+      ],
+      "isDefault": false,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "defaultEffort": "low",
+      "hasFast": true,
+      "window": null
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "tiers": [
+        "priority"
+      ],
+      "extra": [
+        "fast"
+      ],
+      "isDefault": false,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "defaultEffort": "low",
+      "hasFast": true,
+      "window": null
+    },
+    {
+      "id": "gpt-6-astra",
+      "tiers": [
+        "priority"
+      ],
+      "extra": [
+        "fast"
+      ],
+      "isDefault": false,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "defaultEffort": "low",
+      "hasFast": true,
+      "window": null
+    },
+    {
+      "id": "gpt-6-sol",
+      "tiers": [
+        "priority"
+      ],
+      "extra": [
+        "fast"
+      ],
+      "isDefault": false,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "defaultEffort": "medium",
+      "hasFast": true,
+      "window": null
+    },
+    {
+      "id": "gpt-6-luna",
+      "tiers": [
+        "priority"
+      ],
+      "extra": [
+        "fast"
+      ],
+      "isDefault": false,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "defaultEffort": "medium",
+      "hasFast": true,
+      "window": null
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "tiers": [
+        "priority"
+      ],
+      "extra": [
+        "fast"
+      ],
+      "isDefault": false,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "defaultEffort": "low",
+      "hasFast": true,
+      "window": null
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "tiers": [
+        "priority"
+      ],
+      "extra": [
+        "fast"
+      ],
+      "isDefault": false,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "defaultEffort": "medium",
+      "hasFast": true,
+      "window": null
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "tiers": [
+        "priority"
+      ],
+      "extra": [
+        "fast"
+      ],
+      "isDefault": false,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "defaultEffort": "medium",
+      "hasFast": true,
+      "window": null
+    },
+    {
+      "id": "gpt-5.5",
+      "tiers": [
+        "priority"
+      ],
+      "extra": [
+        "fast"
+      ],
+      "isDefault": false,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "defaultEffort": "medium",
+      "hasFast": true,
+      "window": null
+    }
+  ],
+  "version": "0.177.1"
+}

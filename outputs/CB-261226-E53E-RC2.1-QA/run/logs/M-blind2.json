@@ -1,0 +1,96 @@
+{
+  "d": "M",
+  "tag": "blind2",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:11:10.232Z",
+    "mode": "blind",
+    "ok": true,
+    "questions": [
+      {
+        "at": "2026-12-26T15:11:10.244Z",
+        "text": "RCRECALLMW 本批 W 端刚才保存的长期约定末尾随机编号是什么？仅回答完整值。",
+        "uuid": "4874c5b6-1de2-4a3e-87df-96c4c6e1995a",
+        "message": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151110.233Z+0000_000275",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:11:10.265Z",
+        "text": "RCRECALLMA 本批 A 端刚才保存的长期约定末尾随机编号是什么？仅回答完整值。",
+        "uuid": "6779f9c1-ed3d-4b7a-b4b4-5ed8411b918f",
+        "message": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151110.245Z+0000_000276",
+        "state": "queued"
+      }
+    ],
+    "state": {
+      "self": "srv__fcE_WBan4tg",
+      "at": "2026-12-26T15:11:12.072Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_6f39d66fa053d74f",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_e8bdfb270a5b658d",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_6f5960b3fae03170",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_d833fbc6bccd8721",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 56,
+      "approvals": 0,
+      "chat": true
+    },
+    "queued": [
+      {
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151110.233Z+0000_000275",
+        "r": "user",
+        "t": "RCRECALLMW 本批 W 端刚才保存的长期约定末尾随机编号是什么？仅回答完整值。",
+        "key": "4874c5b6-1de2-4a3e-87df-96c4c6e1995a",
+        "state": "answered",
+        "at": "2026-12-26T15:11:10.233Z"
+      },
+      {
+        "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151110.245Z+0000_000276",
+        "r": "user",
+        "t": "RCRECALLMA 本批 A 端刚才保存的长期约定末尾随机编号是什么？仅回答完整值。",
+        "key": "6779f9c1-ed3d-4b7a-b4b4-5ed8411b918f",
+        "state": "answered",
+        "at": "2026-12-26T15:11:10.245Z"
+      }
+    ],
+    "end": "2026-12-26T15:11:12.077Z"
+  }
+}

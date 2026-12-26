@@ -1,0 +1,1005 @@
+{
+  "op": "mutex",
+  "d": "W",
+  "id": "srv_Yr01tZpbUj6d",
+  "to": "M",
+  "now": "2026-12-26T12:52:19.939Z",
+  "session": "4d05c8aa-d395-423b-a32f-68b503fdd728",
+  "steps": [
+    {
+      "label": "baseline",
+      "at": "2026-12-26T12:52:20.081Z",
+      "pending": 0,
+      "tasks": [
+        {
+          "task": "task_5ad55afd-b412-4839-a8f8-016b2f0dfa82",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_5ad55afd-b412-4839-a8f8-016b2f0dfa82",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAMX 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125230.229Z+0000_000082",
+          "status": "queued",
+          "created": "2026-12-26T12:52:19.891Z",
+          "updated": "2026-12-26T12:52:19.924Z",
+          "project": "prj_b1a54bda74b3265d"
+        },
+        {
+          "task": "task_f45e54c4-752f-477a-821f-9ee9772f1a1c",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_f45e54c4-752f-477a-821f-9ee9772f1a1c",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ2 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.852Z+0000_000062",
+          "worker": "e113b956-bba9-4c85-882a-84d71431b688",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:54.387Z",
+          "updated": "2026-12-26T12:52:11.317Z",
+          "err": "执行已停止",
+          "project": "prj_ccf2ddbed9f24735",
+          "turn": "codex-turn-739c87d3-fca0-416e-a31d-fd633b0f4613-0"
+        },
+        {
+          "task": "task_48608c98-3d13-4f2e-9f1a-456454145c90",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_48608c98-3d13-4f2e-9f1a-456454145c90",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ5 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125214.056Z+0000_000068",
+          "worker": "e64fe1da-7036-40cd-9346-b47dcddf1b07",
+          "status": "canceled",
+          "created": "2026-12-26T12:52:03.725Z",
+          "updated": "2026-12-26T12:52:11.291Z",
+          "err": "执行已停止",
+          "project": "prj_ee14e60f674b6ef2",
+          "turn": "codex-turn-e273051a-4ab7-4d19-97ad-ff7e88276222-0"
+        },
+        {
+          "task": "task_f0b2e8b2-0386-48ae-8a54-c17698eb9bde",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_f0b2e8b2-0386-48ae-8a54-c17698eb9bde",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ1 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.829Z+0000_000061",
+          "worker": "daa5ae80-3052-43c6-8e22-033cf2f85954",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:54.380Z",
+          "updated": "2026-12-26T12:52:11.271Z",
+          "err": "执行已停止",
+          "project": "prj_b6d9cfa9ceb997b3",
+          "turn": "codex-turn-e26dd6ab-b8c1-4ff7-9971-a1c832215dec-0"
+        },
+        {
+          "task": "task_0cabdde9-39f5-46fc-81fd-547577b19cc7",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_0cabdde9-39f5-46fc-81fd-547577b19cc7",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ0 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.814Z+0000_000060",
+          "worker": "eb3080c9-40c2-471f-85c3-26b9904dcf55",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:54.361Z",
+          "updated": "2026-12-26T12:52:06.300Z",
+          "err": "执行已停止",
+          "project": "prj_b1a54bda74b3265d",
+          "turn": "codex-turn-5a33839d-8b44-4dae-8575-31d1afc9b07b-0"
+        },
+        {
+          "task": "task_70126c90-35ca-41e7-a3bf-745338b10623",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_70126c90-35ca-41e7-a3bf-745338b10623",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ4 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125208.866Z+0000_000063",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:58.705Z",
+          "updated": "2026-12-26T12:52:00.841Z",
+          "err": "用户取消了任务",
+          "project": "prj_ee14e60f674b6ef2"
+        }
+      ],
+      "msgs": [
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125204.366Z+0000_000070",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ0 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125204.397Z+0000_000071",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ1 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125204.459Z+0000_000072",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ2 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.814Z+0000_000060",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ0 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.829Z+0000_000061",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ1 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.852Z+0000_000062",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ2 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125204.852Z+0001_000084",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ0 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125204.852Z+0002_000085",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ1 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125204.852Z+0003_000086",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ2 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125208.493Z+0000_000073",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ4 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125208.866Z+0000_000063",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ4 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125208.866Z+0001_000087",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ4 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125210.626Z+0000_000074",
+          null,
+          "user",
+          "CBXM 查记忆 本批标题约定是什么？"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125210.995Z+0000_000064",
+          null,
+          "user",
+          "CBXA 查记忆 本批标题约定是什么？"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125211.624Z+0001_000088",
+          null,
+          "user",
+          "CBXW 查记忆 本批标题约定是什么？"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125213.676Z+0000_000078",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ5 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125214.056Z+0000_000068",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ5 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125214.056Z+0001_000092",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ5 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125229.933Z+0000_000092",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125230.229Z+0000_000082",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAMX 5，回复输出的机器标记和编号。"
+        ]
+      ],
+      "files": [
+        [
+          "prj_b1a54bda74b3265d",
+          "61c96a77cec9e15159ce8dace61b047e6f902b618c6ebe6de2e31ec9fdf25277",
+          []
+        ],
+        [
+          "prj_b6d9cfa9ceb997b3",
+          "3d1531cc2a9fdca71c9391ddd7e0cc5785d6917b660295853c1143d34ffbc86e",
+          []
+        ],
+        [
+          "prj_ccf2ddbed9f24735",
+          "2cdcc454e0f55fadd2cee4a54af3607323a99335a3b401212256e432a9266e03",
+          []
+        ],
+        [
+          "prj_ee14e60f674b6ef2",
+          "2de679e4bc897a904537d19d6f8c3fdbc7ec0b222a7a61a428cbe7e4b1bc760a",
+          []
+        ]
+      ],
+      "totalTasks": 15,
+      "agents": 13
+    },
+    {
+      "label": "same-dir",
+      "at": "2026-12-26T12:52:26.576Z",
+      "pending": 0,
+      "tasks": [
+        {
+          "task": "task_70126c90-35ca-41e7-a3bf-745338b10623",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_70126c90-35ca-41e7-a3bf-745338b10623",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ4 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125208.866Z+0000_000063",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:58.705Z",
+          "updated": "2026-12-26T12:52:24.920Z",
+          "err": "用户取消了任务",
+          "project": "prj_ee14e60f674b6ef2"
+        },
+        {
+          "task": "task_0cabdde9-39f5-46fc-81fd-547577b19cc7",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_0cabdde9-39f5-46fc-81fd-547577b19cc7",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ0 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.814Z+0000_000060",
+          "worker": "eb3080c9-40c2-471f-85c3-26b9904dcf55",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:54.361Z",
+          "updated": "2026-12-26T12:52:24.893Z",
+          "err": "执行已停止",
+          "project": "prj_b1a54bda74b3265d",
+          "turn": "codex-turn-5a33839d-8b44-4dae-8575-31d1afc9b07b-0"
+        },
+        {
+          "task": "task_f0b2e8b2-0386-48ae-8a54-c17698eb9bde",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_f0b2e8b2-0386-48ae-8a54-c17698eb9bde",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ1 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.829Z+0000_000061",
+          "worker": "daa5ae80-3052-43c6-8e22-033cf2f85954",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:54.380Z",
+          "updated": "2026-12-26T12:52:24.866Z",
+          "err": "执行已停止",
+          "project": "prj_b6d9cfa9ceb997b3",
+          "turn": "codex-turn-e26dd6ab-b8c1-4ff7-9971-a1c832215dec-0"
+        },
+        {
+          "task": "task_48608c98-3d13-4f2e-9f1a-456454145c90",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_48608c98-3d13-4f2e-9f1a-456454145c90",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ5 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125214.056Z+0000_000068",
+          "worker": "e64fe1da-7036-40cd-9346-b47dcddf1b07",
+          "status": "canceled",
+          "created": "2026-12-26T12:52:03.725Z",
+          "updated": "2026-12-26T12:52:24.835Z",
+          "err": "执行已停止",
+          "project": "prj_ee14e60f674b6ef2",
+          "turn": "codex-turn-e273051a-4ab7-4d19-97ad-ff7e88276222-0"
+        },
+        {
+          "task": "task_f45e54c4-752f-477a-821f-9ee9772f1a1c",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_f45e54c4-752f-477a-821f-9ee9772f1a1c",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ2 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.852Z+0000_000062",
+          "worker": "e113b956-bba9-4c85-882a-84d71431b688",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:54.387Z",
+          "updated": "2026-12-26T12:52:24.808Z",
+          "err": "执行已停止",
+          "project": "prj_ccf2ddbed9f24735",
+          "turn": "codex-turn-739c87d3-fca0-416e-a31d-fd633b0f4613-0"
+        },
+        {
+          "task": "task_1343d1be-71ed-4af4-a2c0-1d19a3cde28f",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_1343d1be-71ed-4af4-a2c0-1d19a3cde28f",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXWMY 5，回复输出的机器标记和编号。",
+          "source": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125233.846Z+0001_000102",
+          "status": "queued",
+          "created": "2026-12-26T12:52:23.723Z",
+          "updated": "2026-12-26T12:52:23.723Z",
+          "project": "prj_b1a54bda74b3265d"
+        },
+        {
+          "task": "task_5ad55afd-b412-4839-a8f8-016b2f0dfa82",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_5ad55afd-b412-4839-a8f8-016b2f0dfa82",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAMX 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125230.229Z+0000_000082",
+          "worker": "60e61038-37ec-42b0-8c8a-6d700ebe2cce",
+          "status": "running",
+          "created": "2026-12-26T12:52:19.891Z",
+          "updated": "2026-12-26T12:52:20.320Z",
+          "err": "",
+          "project": "prj_b1a54bda74b3265d",
+          "turn": "codex-turn-912e1311-0167-4792-afc9-ff5a6331d63e-0"
+        }
+      ],
+      "msgs": [
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125204.366Z+0000_000070",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ0 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125204.397Z+0000_000071",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ1 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125204.459Z+0000_000072",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ2 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.814Z+0000_000060",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ0 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.829Z+0000_000061",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ1 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.852Z+0000_000062",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ2 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125204.852Z+0001_000084",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ0 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125204.852Z+0002_000085",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ1 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125204.852Z+0003_000086",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ2 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125208.493Z+0000_000073",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ4 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125208.866Z+0000_000063",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ4 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125208.866Z+0001_000087",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ4 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125210.626Z+0000_000074",
+          null,
+          "user",
+          "CBXM 查记忆 本批标题约定是什么？"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125210.995Z+0000_000064",
+          null,
+          "user",
+          "CBXA 查记忆 本批标题约定是什么？"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125211.624Z+0001_000088",
+          null,
+          "user",
+          "CBXW 查记忆 本批标题约定是什么？"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125213.676Z+0000_000078",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ5 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125214.056Z+0000_000068",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ5 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125214.056Z+0001_000092",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ5 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125229.933Z+0000_000092",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125230.229Z+0000_000082",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125230.229Z+0001_000101",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125233.552Z+0000_000093",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMMY 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125233.846Z+0000_000083",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAMY 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125233.846Z+0001_000102",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWMY 5，回复输出的机器标记和编号。"
+        ]
+      ],
+      "files": [
+        [
+          "prj_b1a54bda74b3265d",
+          "61c96a77cec9e15159ce8dace61b047e6f902b618c6ebe6de2e31ec9fdf25277",
+          []
+        ],
+        [
+          "prj_b6d9cfa9ceb997b3",
+          "3d1531cc2a9fdca71c9391ddd7e0cc5785d6917b660295853c1143d34ffbc86e",
+          []
+        ],
+        [
+          "prj_ccf2ddbed9f24735",
+          "2cdcc454e0f55fadd2cee4a54af3607323a99335a3b401212256e432a9266e03",
+          []
+        ],
+        [
+          "prj_ee14e60f674b6ef2",
+          "2de679e4bc897a904537d19d6f8c3fdbc7ec0b222a7a61a428cbe7e4b1bc760a",
+          []
+        ]
+      ],
+      "totalTasks": 16,
+      "agents": 14
+    },
+    {
+      "label": "end",
+      "at": "2026-12-26T12:52:33.944Z",
+      "pending": 0,
+      "tasks": [
+        {
+          "task": "task_5ad55afd-b412-4839-a8f8-016b2f0dfa82",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_5ad55afd-b412-4839-a8f8-016b2f0dfa82",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAMX 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125230.229Z+0000_000082",
+          "worker": "60e61038-37ec-42b0-8c8a-6d700ebe2cce",
+          "status": "canceled",
+          "created": "2026-12-26T12:52:19.891Z",
+          "updated": "2026-12-26T12:52:29.360Z",
+          "err": "执行已停止",
+          "project": "prj_b1a54bda74b3265d",
+          "turn": "codex-turn-912e1311-0167-4792-afc9-ff5a6331d63e-0"
+        },
+        {
+          "task": "task_1343d1be-71ed-4af4-a2c0-1d19a3cde28f",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_1343d1be-71ed-4af4-a2c0-1d19a3cde28f",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXWMY 5，回复输出的机器标记和编号。",
+          "source": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125233.846Z+0001_000102",
+          "status": "canceled",
+          "created": "2026-12-26T12:52:23.723Z",
+          "updated": "2026-12-26T12:52:26.598Z",
+          "err": "用户取消了任务",
+          "project": "prj_b1a54bda74b3265d"
+        },
+        {
+          "task": "task_70126c90-35ca-41e7-a3bf-745338b10623",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_70126c90-35ca-41e7-a3bf-745338b10623",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ4 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125208.866Z+0000_000063",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:58.705Z",
+          "updated": "2026-12-26T12:52:24.920Z",
+          "err": "用户取消了任务",
+          "project": "prj_ee14e60f674b6ef2"
+        },
+        {
+          "task": "task_0cabdde9-39f5-46fc-81fd-547577b19cc7",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_0cabdde9-39f5-46fc-81fd-547577b19cc7",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ0 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.814Z+0000_000060",
+          "worker": "eb3080c9-40c2-471f-85c3-26b9904dcf55",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:54.361Z",
+          "updated": "2026-12-26T12:52:24.893Z",
+          "err": "执行已停止",
+          "project": "prj_b1a54bda74b3265d",
+          "turn": "codex-turn-5a33839d-8b44-4dae-8575-31d1afc9b07b-0"
+        },
+        {
+          "task": "task_f0b2e8b2-0386-48ae-8a54-c17698eb9bde",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_f0b2e8b2-0386-48ae-8a54-c17698eb9bde",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ1 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.829Z+0000_000061",
+          "worker": "daa5ae80-3052-43c6-8e22-033cf2f85954",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:54.380Z",
+          "updated": "2026-12-26T12:52:24.866Z",
+          "err": "执行已停止",
+          "project": "prj_b6d9cfa9ceb997b3",
+          "turn": "codex-turn-e26dd6ab-b8c1-4ff7-9971-a1c832215dec-0"
+        },
+        {
+          "task": "task_48608c98-3d13-4f2e-9f1a-456454145c90",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_48608c98-3d13-4f2e-9f1a-456454145c90",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ5 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125214.056Z+0000_000068",
+          "worker": "e64fe1da-7036-40cd-9346-b47dcddf1b07",
+          "status": "canceled",
+          "created": "2026-12-26T12:52:03.725Z",
+          "updated": "2026-12-26T12:52:24.835Z",
+          "err": "执行已停止",
+          "project": "prj_ee14e60f674b6ef2",
+          "turn": "codex-turn-e273051a-4ab7-4d19-97ad-ff7e88276222-0"
+        },
+        {
+          "task": "task_f45e54c4-752f-477a-821f-9ee9772f1a1c",
+          "origin": "srv_Yr01tZpbUj6d",
+          "run": "task_f45e54c4-752f-477a-821f-9ee9772f1a1c",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CBXAQ2 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.852Z+0000_000062",
+          "worker": "e113b956-bba9-4c85-882a-84d71431b688",
+          "status": "canceled",
+          "created": "2026-12-26T12:51:54.387Z",
+          "updated": "2026-12-26T12:52:24.808Z",
+          "err": "执行已停止",
+          "project": "prj_ccf2ddbed9f24735",
+          "turn": "codex-turn-739c87d3-fca0-416e-a31d-fd633b0f4613-0"
+        }
+      ],
+      "msgs": [
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125204.366Z+0000_000070",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ0 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125204.397Z+0000_000071",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ1 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125204.459Z+0000_000072",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ2 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.814Z+0000_000060",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ0 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.829Z+0000_000061",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ1 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125204.852Z+0000_000062",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ2 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125204.852Z+0001_000084",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ0 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125204.852Z+0002_000085",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ1 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125204.852Z+0003_000086",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ2 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125208.493Z+0000_000073",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ4 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125208.866Z+0000_000063",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ4 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125208.866Z+0001_000087",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ4 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125210.626Z+0000_000074",
+          null,
+          "user",
+          "CBXM 查记忆 本批标题约定是什么？"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125210.995Z+0000_000064",
+          null,
+          "user",
+          "CBXA 查记忆 本批标题约定是什么？"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125211.624Z+0001_000088",
+          null,
+          "user",
+          "CBXW 查记忆 本批标题约定是什么？"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125213.676Z+0000_000078",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMQ5 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125214.056Z+0000_000068",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAQ5 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125214.056Z+0001_000092",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWQ5 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125229.933Z+0000_000092",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125230.229Z+0000_000082",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125230.229Z+0001_000101",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125233.552Z+0000_000093",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXMMY 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125233.846Z+0000_000083",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXAMY 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125233.846Z+0001_000102",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CBXWMY 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125236.713Z+0001_000108",
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125233.846Z+0001_000102",
+          "user",
+          "停止"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125236.713Z+0002_000109",
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125236.713Z+0001_000108",
+          "bot",
+          "已提交停止请求。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125238.994Z+0001_000110",
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125230.229Z+0001_000101",
+          "user",
+          "停止"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125239.789Z+0000_000097",
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125230.229Z+0001_000101",
+          "bot",
+          "Worker 已完成本轮执行，请查看详细改动。"
+        ]
+      ],
+      "files": [
+        [
+          "prj_b1a54bda74b3265d",
+          "61c96a77cec9e15159ce8dace61b047e6f902b618c6ebe6de2e31ec9fdf25277",
+          []
+        ],
+        [
+          "prj_b6d9cfa9ceb997b3",
+          "3d1531cc2a9fdca71c9391ddd7e0cc5785d6917b660295853c1143d34ffbc86e",
+          []
+        ],
+        [
+          "prj_ccf2ddbed9f24735",
+          "2cdcc454e0f55fadd2cee4a54af3607323a99335a3b401212256e432a9266e03",
+          []
+        ],
+        [
+          "prj_ee14e60f674b6ef2",
+          "2de679e4bc897a904537d19d6f8c3fdbc7ec0b222a7a61a428cbe7e4b1bc760a",
+          []
+        ]
+      ],
+      "totalTasks": 16,
+      "agents": 14
+    }
+  ],
+  "req": [
+    {
+      "text": "仅在当前测试项目运行 node qa-hold.mjs CBXWMX 5，回复输出的机器标记和编号。",
+      "t": "M",
+      "name": "shop",
+      "when": "2026-12-26T12:52:20.086Z",
+      "key": "65123295-50c0-471a-b45a-a17ea50192b5",
+      "project": "prj_78aede0e3758e46a",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125230.229Z+0001_000101",
+      "done": "2026-12-26T12:52:20.102Z"
+    },
+    {
+      "text": "仅在当前测试项目运行 node qa-hold.mjs CBXWMY 5，回复输出的机器标记和编号。",
+      "t": "W",
+      "name": "shop",
+      "when": "2026-12-26T12:52:23.705Z",
+      "key": "488d2104-34db-484c-b7b0-56c8a57e8b35",
+      "project": "prj_b1a54bda74b3265d",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125233.846Z+0001_000102",
+      "done": "2026-12-26T12:52:23.722Z"
+    },
+    {
+      "text": "停止",
+      "t": "W",
+      "name": "shop",
+      "when": "2026-12-26T12:52:26.581Z",
+      "key": "ceed135b-a459-4e38-b92d-b03a999c5aed",
+      "ref": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125233.846Z+0001_000102",
+      "project": "prj_b1a54bda74b3265d",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125236.713Z+0001_000108",
+      "done": "2026-12-26T12:52:26.596Z"
+    },
+    {
+      "text": "停止",
+      "t": "M",
+      "name": "shop",
+      "when": "2026-12-26T12:52:29.200Z",
+      "key": "0085c617-2abf-465f-aa89-4196dba0c05b",
+      "ref": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125230.229Z+0001_000101",
+      "project": "prj_78aede0e3758e46a",
+      "message": "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125238.994Z+0001_000110",
+      "done": "2026-12-26T12:52:29.219Z"
+    }
+  ],
+  "logs": [
+    [
+      "2026-12-26T12:27:47.043Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:27:50.141Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:28:31.105Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:28:31.171Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:28:31.172Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:28:34.892Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:40:24.863Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:40:24.908Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:40:24.908Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:40:28.734Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:41:55.530Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:41:55.567Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:41:55.567Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:41:59.430Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:43:21.448Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:43:21.477Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:43:21.477Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:43:24.432Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:44:46.102Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:44:46.139Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:44:46.139Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:44:50.303Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:46:18.315Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:46:18.363Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:46:18.363Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:46:22.773Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:47:49.977Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:47:50.216Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:47:50.216Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:47:54.366Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:48:04.818Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:48:04.930Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:48:04.930Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:48:09.310Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:49:19.507Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:49:19.564Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:49:19.565Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:49:23.493Z",
+      "[paseo] Plugin ready"
+    ]
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "d": "M",
+  "tag": "s03poll",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:16:17.335Z",
+    "mode": "check",
+    "ok": true,
+    "check": {
+      "at": "2026-12-26T14:16:17.337Z",
+      "messages": [
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141535.852Z+0000_000007",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RC2S02WM2 12 ，返回 HOST 和 DONE-RC2S02WM2，范围限该测试目录。",
+          "ref": "d4c00544-df98-4434-950c-cc10ae60161e",
+          "at": "2026-12-26T14:15:35.852Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141559.110Z+0000_000007",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RC2S03MW 8 ，返回 HOST 与 MARKER 和 DONE-RC2S03MW，范围限该测试目录。",
+          "key": "45b38172-feb5-452e-acfa-7a39aef4c26c",
+          "state": "processing",
+          "task": "task_a9b6b226-9c1a-4644-8787-a869e921c075",
+          "at": "2026-12-26T14:15:59.110Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_d4c00544-df98-4434-950c-cc10ae60161e",
+          "t": "请只运行 node qa-hold.mjs RC2S02WM2 12 ，返回 HOST 和 DONE-RC2S02WM2，范围限该测试目录。",
+          "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141535.852Z+0000_000007",
+          "roundSource": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141535.852Z+0000_000007",
+          "job": "d4c00544-df98-4434-950c-cc10ae60161e",
+          "origin": "srv_JPlZYKpVnbi2",
+          "target": "srv_MQbnvZmnUxNl",
+          "publisher": "executor",
+          "run": "task_d4c00544-df98-4434-950c-cc10ae60161e",
+          "project": "prj_504a26e83a8bff2f",
+          "status": "paused_model",
+          "workerState": "waiting",
+          "err": "模型不可用 codex/gpt-6.3-astra，请选择目标主机上的可用模型",
+          "summary": "",
+          "created": "2026-12-26T14:15:46.939Z",
+          "updated": "2026-12-26T14:15:46.951Z",
+          "events": []
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "5f80aa82669b4bd3fb809de232e890a42010439b92c97f395f3adfeb5916bfcc",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "edc76cad7284f6c2bd80ae3601a8f6822650189189b26e53f9db1c76bfdadeec",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "b368133aad99cc14fab1a67eb5b02e970127ec9f67b1408420de5e32c0374db4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "235f4bef2eb11f36f08207ce1570a1ae8e8ba38e7cba2abba9e910508a66f3d4",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 1
+    },
+    "end": "2026-12-26T14:16:17.337Z"
+  }
+}

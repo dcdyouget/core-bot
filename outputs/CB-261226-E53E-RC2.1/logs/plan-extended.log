@@ -1,0 +1,29 @@
+{"priv":false,"mode":"auto","inLegacy":true,"privatePlan":0,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=false mode=auto (77.72875ms)
+{"priv":true,"mode":"full-access","inLegacy":false,"privatePlan":1,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=true mode=full-access (67.305458ms)
+{"priv":true,"mode":"auto","inLegacy":false,"privatePlan":1,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=true mode=auto (67.130667ms)
+✔ B02 1/2/12 rows with concurrent retries, 13 refused, independent of remote lookup (283.359459ms)
+[core-bot] plan 登记 TypeError
+✔ B02 before registration fault never re-registers or leaks exception text (56.509708ms)
+[core-bot] plan 登记 TypeError
+✔ B02 after registration fault never re-registers or leaks exception text (68.249042ms)
+[core-bot] plan 启动 TypeError
+✔ B02 launch registration fault never re-registers or leaks exception text (66.729709ms)
+✔ B02 parallel plans: group control while running, terminal on reload (222.441459ms)
+✔ B02 parallel plans: group control while creating, terminal on reload (215.100375ms)
+✔ B02 identical source and mixed registration denied atomically; legacy plan body never adopted (79.726958ms)
+✔ B02 same registered directory releases step two only after verified completion (99.850208ms)
+✔ Escape reaches a focused input in capture phase but leaves modal and composition keys alone (0.35775ms)
+✔ panel is opt-in, remembers width and expansion per host, and resets independently (0.101958ms)
+✔ composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone (0.202167ms)
+✔ RC2 binary paste is rejected on the custom field without eating text paste (0.156416ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1457.338458

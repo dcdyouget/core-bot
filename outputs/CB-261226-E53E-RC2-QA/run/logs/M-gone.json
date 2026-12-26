@@ -1,0 +1,193 @@
+{
+  "d": "M",
+  "tag": "gone",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:26:56.803Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv_MQbnvZmnUxNl",
+      "at": "2026-12-26T14:26:56.809Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 21,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [],
+    "search": [
+      [
+        "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142604.340Z+0000_000147",
+        "咖啡点单需要燕麦奶RCPREFA-6217b0e2"
+      ],
+      [
+        "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142604.087Z+0000_000205",
+        "海报署名沿用江南笔名RCPREFM-e9265c26"
+      ],
+      [
+        "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142553.506Z+0000_000153",
+        "旅行车票优先挑靠窗座位RCPREFW-f11ae51a"
+      ]
+    ],
+    "messages": [
+      [
+        "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142546.362Z+0000_000145",
+        "RCFORESTAW 离线短句",
+        null,
+        "2026-12-26T14:25:46.362Z"
+      ],
+      [
+        "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142549.912Z+0000_000149",
+        "RCFORESTBW 离线短句",
+        null,
+        "2026-12-26T14:25:49.912Z"
+      ],
+      [
+        "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142553.506Z+0000_000153",
+        "旅行车票优先挑靠窗座位RCPREFW-f11ae51a",
+        null,
+        "2026-12-26T14:25:53.506Z"
+      ],
+      [
+        "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142556.961Z+0000_000197",
+        "RCFORESTAM 离线短句",
+        null,
+        "2026-12-26T14:25:56.961Z"
+      ],
+      [
+        "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142557.211Z+0000_000139",
+        "RCFORESTAA 离线短句",
+        null,
+        "2026-12-26T14:25:57.211Z"
+      ],
+      [
+        "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142600.511Z+0000_000201",
+        "RCFORESTBM 离线短句",
+        null,
+        "2026-12-26T14:26:00.511Z"
+      ],
+      [
+        "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142600.855Z+0000_000143",
+        "RCFORESTBA 离线短句",
+        null,
+        "2026-12-26T14:26:00.855Z"
+      ],
+      [
+        "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142604.087Z+0000_000205",
+        "海报署名沿用江南笔名RCPREFM-e9265c26",
+        null,
+        "2026-12-26T14:26:04.087Z"
+      ],
+      [
+        "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142604.340Z+0000_000147",
+        "咖啡点单需要燕麦奶RCPREFA-6217b0e2",
+        null,
+        "2026-12-26T14:26:04.340Z"
+      ]
+    ],
+    "noDups": true,
+    "metrics": {
+      "pid": 52306,
+      "at": 1798295215924,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [
+        {
+          "code": "EPIPE",
+          "time": 1798295064586
+        },
+        {
+          "code": "EPIPE",
+          "time": 1798295170290
+        }
+      ],
+      "evidence": {
+        "daemon": {
+          "W": 4,
+          "A-in": 6
+        },
+        "files": {
+          "W": {
+            "poll": 86,
+            "added": 283,
+            "identical": 22217,
+            "conflict": 0,
+            "first": 1798295066545,
+            "last": 1798295214929
+          },
+          "A": {
+            "poll": 75,
+            "added": 276,
+            "identical": 19144,
+            "conflict": 0,
+            "first": 1798295100988,
+            "last": 1798295214867
+          }
+        },
+        "at": 1798294847034
+      }
+    },
+    "published": {
+      "MW": [
+        388,
+        "b33010003c033a3e24b5717ecbdf87ad43d13d692019c213900261dc9e674e05"
+      ],
+      "WM": [
+        283,
+        "b4f0b458620ef8e026e69df1b55c94f576f1fb2a12154b74ce851ac2ae8cd686"
+      ],
+      "MA": [
+        388,
+        "95c09da3f57e9764b29ad4df1a6e6c179d6490f41d53515c735eff216fbaa318"
+      ],
+      "AM": [
+        276,
+        "61e52c270e3e6340d8edbcabd0ad60366e5bb5d6d2c357ad0bd022bd19b8bacc"
+      ]
+    },
+    "end": "2026-12-26T14:26:56.838Z"
+  }
+}

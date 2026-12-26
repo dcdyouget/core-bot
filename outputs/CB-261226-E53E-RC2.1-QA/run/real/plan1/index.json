@@ -1,0 +1,89 @@
+{
+  "id": "srv__fcE_WBan4tg",
+  "port": 18872,
+  "scope": "isolated live daemon",
+  "tag": "plan1",
+  "build": "CB-261226-E53E-RC2.1-6df05f15992e",
+  "start": "2026-12-26T14:58:33.497Z",
+  "steps": [
+    {
+      "at": "2026-12-26T14:58:38.567Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T14:58:40.465Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T14:58:41.980Z",
+      "type": "target",
+      "pr": "qa-blue"
+    },
+    {
+      "at": "2026-12-26T14:58:41.995Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:58:42.184Z",
+      "type": "click",
+      "s": "分步计划"
+    },
+    {
+      "at": "2026-12-26T14:58:42.862Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs BLPREAL1A 10\n运行 node qa-hold.mjs BLPREAL1B 3",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:58:45.973Z",
+      "type": "target",
+      "pr": "qa-green"
+    },
+    {
+      "at": "2026-12-26T14:58:45.982Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:58:46.172Z",
+      "type": "click",
+      "s": "分步计划"
+    },
+    {
+      "at": "2026-12-26T14:58:46.880Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs BLPREAL2A 10\n运行 node qa-hold.mjs BLPREAL2B 3",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:58:49.962Z",
+      "type": "target",
+      "pr": "qa-blue"
+    }
+  ],
+  "screens": [
+    "open",
+    "BLPREAL1Draft",
+    "BLPREAL1Sent",
+    "BLPREAL2Draft",
+    "BLPREAL2Sent"
+  ],
+  "first": {
+    "agent": "a423c18d-4675-4abf-853b-dd9a8d471fcb",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 44,
+    "projects": 4
+  },
+  "ok": false,
+  "reason": "locator.hover: Element is not visible\nCall log:\n\u001b[2m  - waiting for getByText('运行 node qa-hold.mjs BLPREAL1A 10').last()\u001b[22m\n\u001b[2m    - locator resolved to <div dir=\"auto\" class=\"css-146c3p1 r-8akbws r-krxsd3 r-dnmrzs r-1qsk4np r-1udbk01\">运行 node qa-hold.mjs BLPREAL1A 10</div>\u001b[22m\n\u001b[2m  - attempting hover action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n",
+  "line": [
+    "planui.cjs:11",
+    "browser.cjs:46"
+  ],
+  "visible": "R 和 DONE-RC21PLM12，范围限该测试目录。\n停止\n巩少杰的Mac mini / qa-green · 22:58\n你请只运行 node qa-hold.mjs RC21PLM11 14 ，返回 HOST 与 MARKER 和 DONE-RC21PLM11，范围限该测试目录。 请只运行 node qa-hold.mjs RC21PLM12 14 ，返回 HOST 与 MARKER 和 DONE-\n\n任务已停止。\n\n22:58\n你停止\n\n已请求停止本计划，请核对仍在运行的步骤。\n\n22:58\n你请只运行 node qa-hold.mjs RC21PLM11 14 ，返回 HOST 与 MARKER 和 DONE-RC21PLM11，范围限该测试目录。 请只运行 node qa-hold.mjs RC21PLM12 14 ，返回 HOST 与 MARKER 和 DONE-\n\n任务已停止。\n\n请只运行 node qa-hold.mjs RC21PLM11 14 ，返回 HOST 与 MARK\n22:58\n运行 node qa-hold.mjs BLPREAL1A 10\n运行 node qa-hold.mjs BLPREAL1B 3\n\n已登记计划，共 2 步。引用本计划发「进度」或「停止」。每步单独核验权限和反馈结果。\n\n22:58\n运行 node qa-hold.mjs BLPREAL2A 10\n运行 node qa-hold.mjs BLPREAL2B 3\n巩少杰的Mac mini / qa-green · 22:58\n\n已登记计划，共 2 步。引用本计划发「进度」或「停止」。每步单独核验权限和反馈结果。\n\n22:58\n工具\ngpt-6.2-sol\n项目 · 受限审批",
+  "end": "2026-12-26T14:58:49.995Z"
+}

@@ -1,0 +1,40 @@
+{
+  "rid": "N02-02",
+  "code": "N02",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "M",
+  "title": "附件、听写和换模可用",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "获准使用原生听写，有内含随机码的无敏感信息附件、两个可用模型。",
+  "action": "从连续输入查看能力提示。转原生输入上传附件让 CLI 回读，听写一句测试词并人工确认发送，再切换模型发新请求。",
+  "expected": "附件随机码准确，听写在确认后只发一次。新请求使用所选模型，既有请求不漂移。不可用能力需提前说明路径。",
+  "required": "附件内容对照、听写前后、模型与请求标识",
+  "basis": "V3-12",
+  "module": "原生入口与回归",
+  "fact": "M 原生入口可输入，模型重试未完成。未验证完整切换、附件和听写。",
+  "paths": [
+    "evidence/ui/M04-before-native.jpg",
+    "evidence/ui/M04-before-native.txt",
+    "evidence/ui/M05-native-result.jpg",
+    "evidence/ui/M05-native-result.txt",
+    "evidence/api/M-preroute.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-03",
+  "depth": "部分实测",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/N02-02.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:31:58.445Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:31:58 +08",
+  "channel": "共存实测，Web 与 API 分列",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "获准使用原生听写，有内含随机码的无敏感信息附件、两个可用模型。 从连续输入查看能力提示。转原生输入上传附件让 CLI 回读，听写一句测试词并人工确认发送，再切换模型发新请求。"
+}

@@ -1,0 +1,27 @@
+const sentinel=get('preclose.json')
+assert(!sentinel.keptCredentials&&!sentinel.login)
+const info=await connect(async(client,id,hosts,rpc)=>{
+ assert.equal(id,sentinel.id)
+ const v=await rpc('bootstrap',{ensureBot:false})
+ assert(v.tasks.every(x=>['completed','failed','canceled'].includes(x.status)))
+ assert(!v.botWorking&&!v.decisions.length)
+ assert((await client.fetchAgents()).entries.every(x=>(x.agent||x).status==='idle'))
+ assert.equal(v.tasks.length,sentinel.tasks.length)
+ const before=await settings(client)
+ const after=await change(client,{executionGrants:'',parallelInput:false,archivePolicy:'preview',archiveHours:24})
+ assert(!after.executionGrants)
+ mode('','')
+ for(const x of hosts){assert(group.includes(x.serverId));if(x.enabled)await client.updateHost(x.registrationId,{enabled:false})}
+ f.writeFileSync('net-stop','ok')
+ await sleep(2600)
+ const plugin=(await client.listPlugins()).find(x=>x.id==='core-bot')
+ assert.equal(plugin.path,dst)
+ const logs=await client.getPluginLogs('core-bot')
+ return {d,id,at:at(),taskCount:v.tasks.length,decisions:v.decisions.length,active:false,profile:plugin.status,oldGrants:before.values.executionGrants.split(',').length,grant:after.executionGrants,parallel:after.parallelInput,transportClosed:f.existsSync('net-stopped'),peers:(await client.listHosts()).hosts.map(x=>[nick(x.serverId),x.enabled,x.status]),logs:logs.length,runtime:verify(p.join(dst,'runtime.sha256'))}
+})
+assert(info.transportClosed);assert.equal(info.id,get('runtime.json').id)
+env.CORE_BOT_LOCAL_PORT=String(port)
+const end=pc('daemon','stop')
+await sleep(1750)
+const reach=async()=>await new Promise(resolve=>{const sock=require('net').createConnection({host:'127.0.0.1',port});sock.on('connect',()=>{sock.destroy();resolve(true)});sock.on('error',()=>resolve(false))})
+return {...info,stop:end.rc,reachable:await reach(),sessionEnd:at(),homeIsolated:f.realpathSync(home)!==f.realpathSync(userHome),loginFile:f.existsSync(p.join(home,'.codex/auth.json'))}

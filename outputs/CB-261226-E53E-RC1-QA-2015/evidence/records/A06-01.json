@@ -1,0 +1,37 @@
+{
+  "rid": "A06-01",
+  "code": "A06",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "W",
+  "title": "临时会话与保留会话",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "有已结束且可操作的普通原生任务，以及运行中、已归档及未核验的对照组。",
+  "action": "从普通 Worker 详情切换设为临时、保留，重开检查。对照组与 V3 只读详情检查入口。",
+  "expected": "按钮仅出现在有权切换的已结束会话，选择持久化。无权和受保护状态不开放控制，不会切换错任务。",
+  "required": "各状态可见入口及重开设置",
+  "basis": "QA2-N7",
+  "module": "审批与归档",
+  "fact": "无正常交付的临时与保留会话对照。未执行「临时会话与保留会话」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/A06-01.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "有已结束且可操作的普通原生任务，以及运行中、已归档及未核验的对照组。 从普通 Worker 详情切换设为临时、保留，重开检查。对照组与 V3 只读详情检查入口。"
+}

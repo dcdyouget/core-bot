@@ -1,0 +1,5 @@
+
+> core-bot@0.0.0 typecheck
+> tsc --noEmit
+
+server/message-inbox.ts(160,84): error TS2741: Property 'quote' is missing in type '{ recent: never[]; notes: never[]; matches: never[]; older: never[]; }' but required in type '{ quote: string | undefined; recent: { role: "user" | "bot" | "notice"; text: string; }[]; matches: string[]; notes: string[]; older: string[]; }'.

@@ -1,0 +1,6 @@
+
+> core-bot@0.0.0 typecheck
+> tsc --noEmit
+
+server/message-inbox.ts(331,66): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.

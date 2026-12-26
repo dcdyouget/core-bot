@@ -1,0 +1,39 @@
+{
+  "rid": "D01-06",
+  "code": "D01",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A→M",
+  "title": "允许执行端发布，发起端在线",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "W 发起，M 执行。双方已授权共享聊天，W 始终在线。",
+  "action": "W 选 M 的 qa-shop 发交付样例 D01。结束后分别刷新、断线重连并核对同一轮回执。",
+  "expected": "M 发布一次，W 核对后不补发。获准两端各看到同一条终答，引用同一原请求，重连无重复。",
+  "required": "发布方 M、交付键、消息 ID、每端终答数",
+  "basis": "V3-10",
+  "module": "终答交付",
+  "fact": "D01AM 已匹配三元键、Worker、轮次。指定执行端发布。未见 START，保持在线。取消后正常终答数无法判定。",
+  "paths": [
+    "evidence/links/A-direction-D01-MA.json",
+    "evidence/links/M-direction-D01-MA.json",
+    "D-24.tsv"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "先取得执行端 START。按指定在线状态查 END、交付键和可见终答 ID，重连后仍为一份。",
+  "ref": "evidence/records/D01-06.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:42:13.873Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:42:13 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "W 发起，M 执行。双方已授权共享聊天，W 始终在线。 W 选 M 的 qa-shop 发交付样例 D01。结束后分别刷新、断线重连并核对同一轮回执。"
+}

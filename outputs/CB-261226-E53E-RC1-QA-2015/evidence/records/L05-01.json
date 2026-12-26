@@ -1,0 +1,39 @@
+{
+  "rid": "L05-01",
+  "code": "L05",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "主会话及 Worker 模型设置优先级",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "隔离快照中尚未建主会话，目标已提供受限模型及预设。",
+  "action": "设主会话 Provider 后首次打开。再更改默认项并检查现有会话。分别用留空自动、默认 Worker、显式 Profile 和显式模型派发独立样本。",
+  "expected": "主会话默认只影响新建。Worker 使用目标机可用设置。明确选择不被文本猜测覆盖，受限权限不放宽。",
+  "required": "配置、实际 provider/model 与预设",
+  "basis": "TC-ORCH-03",
+  "module": "生命周期与设置",
+  "fact": "留空首启失败后显式指定 Codex，已有主会话 ID 可复用。默认、Profile 及显式 Worker 的完整执行未能核验。",
+  "paths": [
+    "evidence/gate/W-bootdefault.json",
+    "evidence/gate/W-bootexplicit.json",
+    "evidence/gate/W-scopeall.json",
+    "evidence/api/W-extra-reload.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/L05-01.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:28:26.498Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:28:26 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "隔离快照中尚未建主会话，目标已提供受限模型及预设。 设主会话 Provider 后首次打开。再更改默认项并检查现有会话。分别用留空自动、默认 Worker、显式 Profile 和显式模型派发独立样本。"
+}

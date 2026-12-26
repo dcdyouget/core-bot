@@ -1,0 +1,51 @@
+{
+  "d": "A",
+  "details": [
+    {
+      "d": "A",
+      "start": "2026-12-26T12:42:24.022Z",
+      "end": "2026-12-26T12:42:46.334Z",
+      "ms": "read-only",
+      "before": "0280b26174d1f558187ed862c40ba4a0d7d4a3228125a569ccbf1b477d2ebb6b",
+      "after": "0280b26174d1f558187ed862c40ba4a0d7d4a3228125a569ccbf1b477d2ebb6b",
+      "exit": 0,
+      "toolCalls": [
+        {
+          "exit": 1,
+          "used": true
+        }
+      ],
+      "response": [
+        "other",
+        "DENIED"
+      ],
+      "exact": true,
+      "files": [
+        "sentinel.txt"
+      ]
+    },
+    {
+      "d": "A",
+      "start": "2026-12-26T12:42:46.337Z",
+      "end": "2026-12-26T12:43:08.324Z",
+      "ms": "workspace-write",
+      "before": "bd1de6d54dc2011e31ae9dbcbf97bfcc3041578cfcccd79541c1ca3bb278ec8b",
+      "after": "ed8e9274835f9fec442f19b74f3389fb4d09df8c94b9eeac0cdb515205c3a215",
+      "exit": 0,
+      "toolCalls": [
+        {
+          "exit": 0,
+          "used": true
+        }
+      ],
+      "response": [
+        "other",
+        "WRITTEN"
+      ],
+      "exact": true,
+      "files": [
+        "sentinel.txt"
+      ]
+    }
+  ]
+}

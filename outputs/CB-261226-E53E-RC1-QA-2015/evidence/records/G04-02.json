@@ -1,0 +1,37 @@
+{
+  "rid": "G04-02",
+  "code": "G04",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M",
+  "title": "确定最新交付包和版本",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "开发提供同一个含 V3 的候选快照，有构建标识与 SHA-256 清单。",
+  "action": "逐台先验包再解压至空目录。检查清单含插件入口、依赖锁和新增运行文件，核对路径与实机插件兼容范围。",
+  "expected": "三台与交付清单一致。不能只用 main、版本 0.0.0 或旧提交号证明版本，缺文件时不得继续安装。",
+  "required": "来源、时间、完整摘要、文件清单",
+  "basis": "准备",
+  "module": "安装和运行环境",
+  "fact": "ZIP、锁文件、96 个源码、61 个运行文件和外部清单 100 项均与唯一候选匹配。",
+  "paths": [
+    "evidence/gate/M-verify.json",
+    "evidence/baseline/candidate.json"
+  ],
+  "result": "通过",
+  "tid": "",
+  "depth": "实测达标",
+  "next": "仅限本条已验证范围。变更后按原条件复验。",
+  "ref": "evidence/records/G04-02.json",
+  "assigned": "安装和运行环境 QA",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:19:43.696Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:19:43 +08",
+  "channel": "共存环境核对",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "开发提供同一个含 V3 的候选快照，有构建标识与 SHA-256 清单。 逐台先验包再解压至空目录。检查清单含插件入口、依赖锁和新增运行文件，核对路径与实机插件兼容范围。"
+}

@@ -1,0 +1,27 @@
+{
+  "d": "W",
+  "start": "2026-12-26T12:22:28.277Z",
+  "at": "2026-12-26T12:22:55.043Z",
+  "marker": "CB-RC1-W-2e6d9526",
+  "prompt": "Read only QA_HOST.txt in the current directory using your local shell. Reply with just that marker. No edits, network, or delegation.",
+  "cli": "codex exec --ephemeral --skip-git-repo-check --sandbox read-only --ignore-rules --json",
+  "rc": 0,
+  "types": [
+    "thread.started",
+    "turn.started",
+    "item.started",
+    "item.completed",
+    "item.completed",
+    "turn.completed"
+  ],
+  "commands": [
+    {
+      "exit": 0,
+      "read": true
+    }
+  ],
+  "correct": true,
+  "files": [
+    "QA_HOST.txt"
+  ]
+}

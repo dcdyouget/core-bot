@@ -1,0 +1,89 @@
+{
+  "id": "srv_BRhrIlCdyIQs",
+  "port": 18972,
+  "scope": "offline synthetic loopback",
+  "tag": "plan1",
+  "build": "CB-261226-E53E-RC2.1-6df05f15992e",
+  "start": "2026-12-26T15:00:33.293Z",
+  "steps": [
+    {
+      "at": "2026-12-26T15:00:37.220Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T15:00:39.106Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T15:00:40.602Z",
+      "type": "target",
+      "pr": "qa-blue"
+    },
+    {
+      "at": "2026-12-26T15:00:40.640Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T15:00:40.842Z",
+      "type": "click",
+      "s": "分步计划"
+    },
+    {
+      "at": "2026-12-26T15:00:41.560Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs BLPSYN1A 10\n运行 node qa-hold.mjs BLPSYN1B 3",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:00:44.646Z",
+      "type": "target",
+      "pr": "qa-green"
+    },
+    {
+      "at": "2026-12-26T15:00:44.654Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T15:00:44.842Z",
+      "type": "click",
+      "s": "分步计划"
+    },
+    {
+      "at": "2026-12-26T15:00:45.553Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs BLPSYN2A 10\n运行 node qa-hold.mjs BLPSYN2B 3",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:00:48.642Z",
+      "type": "target",
+      "pr": "qa-blue"
+    }
+  ],
+  "screens": [
+    "open",
+    "BLPSYN1Draft",
+    "BLPSYN1Sent",
+    "BLPSYN2Draft",
+    "BLPSYN2Sent"
+  ],
+  "first": {
+    "agent": "47209042-409e-444c-ac7f-a37582f1cb33",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 56,
+    "projects": 4
+  },
+  "ok": false,
+  "reason": "locator.hover: Element is not visible\nCall log:\n\u001b[2m  - waiting for getByText('运行 node qa-hold.mjs BLPSYN1A 10').last()\u001b[22m\n\u001b[2m    - locator resolved to <div dir=\"auto\" class=\"css-146c3p1 r-8akbws r-krxsd3 r-dnmrzs r-1qsk4np r-1udbk01\">运行 node qa-hold.mjs BLPSYN1A 10</div>\u001b[22m\n\u001b[2m  - attempting hover action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n",
+  "line": [
+    "planui.cjs:11",
+    "browser.cjs:46"
+  ],
+  "visible": "op · 运行 node qa-hold.mjs PQALP6 30，完成后返回 HOST 及 D\n巩少杰的Mac mini / qa-shop · 23:00\n你运行 node qa-hold.mjs PQALP6 30，完成后返回 HOST 及 DONE-PQALP6。\n停止\nqa-shop · 运行 node qa-hold.mjs PQALP6 30，完成后返回 HOST 及 D\n巩少杰的Mac mini / qa-shop · 23:00\n\n已提交停止请求，等待执行端确认。\n\n23:00\n你运行 node qa-hold.mjs PQALP6 30，完成后返回 HOST 及 DONE-PQALP6。\n\n任务已停止。\n\nqa-shop · 运行 node qa-hold.mjs PQALP6 30，完成后返回 HOST 及 D\n23:00\n你QALONG_63 请详细说明事务隔离\n停止\n23:00\n\n已请求停止本条问答。\n\n23:00\n你QALONG_63 请详细说明事务隔离\n\n已停止本条问答。\n\n23:00\n运行 node qa-hold.mjs BLPSYN1A 10\n运行 node qa-hold.mjs BLPSYN1B 3\n\n已登记计划，共 2 步。引用本计划发「进度」或「停止」。每步单独核验权限和反馈结果。\n\n23:00\n运行 node qa-hold.mjs BLPSYN2A 10\n运行 node qa-hold.mjs BLPSYN2B 3\n巩少杰的Mac mini / qa-green · 23:00\n\n已登记计划，共 2 步。引用本计划发「进度」或「停止」。每步单独核验权限和反馈结果。\n\n23:00\n工具\ngpt-6.2-sol\n项目 · 受限审批",
+  "end": "2026-12-26T15:00:48.665Z"
+}

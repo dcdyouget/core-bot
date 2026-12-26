@@ -1,0 +1,101 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:14:02.546Z",
+  "tag": "isolate3",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:14:02.828Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:14:05.465Z",
+      "peers": [
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [],
+      "messages": 18,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 35734,
+      "at": 1798294444437,
+      "mode": "WM",
+      "sockets": 0,
+      "errors": [
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294399634
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294399634
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294401141
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294401143
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294404146
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294404147
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294410154
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294410156
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294422161
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294422163
+        }
+      ],
+      "evidence": {
+        "daemon": {
+          "M": 2,
+          "W": 2
+        },
+        "files": {},
+        "at": 1798294378339
+      }
+    },
+    "end": "2026-12-26T14:14:05.466Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:14:05.603Z"
+}

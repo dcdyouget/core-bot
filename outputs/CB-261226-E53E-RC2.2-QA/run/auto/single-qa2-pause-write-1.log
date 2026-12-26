@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: BUG01 rejects a stale dispatch when disk changes during the temporary write
+ok 1 - BUG01 rejects a stale dispatch when disk changes during the temporary write
+  ---
+  duration_ms: 10.703833
+  type: 'test'
+  ...
+# Subtest: BUG01 rejects a stale dispatch when memory changes during the temporary write
+ok 2 - BUG01 rejects a stale dispatch when memory changes during the temporary write
+  ---
+  duration_ms: 3.952083
+  type: 'test'
+  ...
+# Subtest: BUG01 rejects a stale dispatch when cleared changes during the temporary write
+ok 3 - BUG01 rejects a stale dispatch when cleared changes during the temporary write
+  ---
+  duration_ms: 3.99625
+  type: 'test'
+  ...
+# Subtest: BUG01 a late timeline receipt cannot clear a newer disk pause during the temporary write
+ok 4 - BUG01 a late timeline receipt cannot clear a newer disk pause during the temporary write
+  ---
+  duration_ms: 3.793709
+  type: 'test'
+  ...
+# Subtest: BUG01 rename failure cleans the temporary file and leaves the save queue usable
+ok 5 - BUG01 rename failure cleans the temporary file and leaves the save queue usable
+  ---
+  duration_ms: 3.821166
+  type: 'test'
+  ...
+# Subtest: BUG01 a corrupt competing write is preserved and blocks dispatch
+ok 6 - BUG01 a corrupt competing write is preserved and blocks dispatch
+  ---
+  duration_ms: 2.207875
+  type: 'test'
+  ...
+# Subtest: BUG01 existing two-argument saves preserve null and legacy JSON contents
+ok 7 - BUG01 existing two-argument saves preserve null and legacy JSON contents
+  ---
+  duration_ms: 2.049416
+  type: 'test'
+  ...
+# Subtest: BUG01 restoreExisting persists the native model pause and the first recovery sends once
+ok 8 - BUG01 restoreExisting persists the native model pause and the first recovery sends once
+  ---
+  duration_ms: 3.448791
+  type: 'test'
+  ...
+# Subtest: BUG01 ensureMainSession persists the native model pause and the first recovery sends once
+ok 9 - BUG01 ensureMainSession persists the native model pause and the first recovery sends once
+  ---
+  duration_ms: 4.492708
+  type: 'test'
+  ...
+# Subtest: BUG01 competing disk pause wins while attach is staging the native error
+ok 10 - BUG01 competing disk pause wins while attach is staging the native error
+  ---
+  duration_ms: 2.293084
+  type: 'test'
+  ...
+# Subtest: BUG01 a queued primary failure takes priority over a synthesized native pause
+ok 11 - BUG01 a queued primary failure takes priority over a synthesized native pause
+  ---
+  duration_ms: 2.545083
+  type: 'test'
+  ...
+# Subtest: BUG01 switching the active primary during attach cancels the obsolete write and binding
+ok 12 - BUG01 switching the active primary during attach cancels the obsolete write and binding
+  ---
+  duration_ms: 1.550333
+  type: 'test'
+  ...
+# Subtest: BUG01 attach leaves closed / subscription expired without a synthesized pause
+ok 13 - BUG01 attach leaves closed / subscription expired without a synthesized pause
+  ---
+  duration_ms: 1.191166
+  type: 'test'
+  ...
+# Subtest: BUG01 attach leaves idle / subscription expired without a synthesized pause
+ok 14 - BUG01 attach leaves idle / subscription expired without a synthesized pause
+  ---
+  duration_ms: 1.042167
+  type: 'test'
+  ...
+# Subtest: BUG01 attach leaves error / network timeout without a synthesized pause
+ok 15 - BUG01 attach leaves error / network timeout without a synthesized pause
+  ---
+  duration_ms: 1.544167
+  type: 'test'
+  ...
+# Subtest: BUG01 attach leaves error / business API 401 unauthorized without a synthesized pause
+ok 16 - BUG01 attach leaves error / business API 401 unauthorized without a synthesized pause
+  ---
+  duration_ms: 1.551459
+  type: 'test'
+  ...
+# Subtest: BUG01 attach leaves error / worker subscription failed: subscription expired without a synthesized pause
+ok 17 - BUG01 attach leaves error / worker subscription failed: subscription expired without a synthesized pause
+  ---
+  duration_ms: 1.1065
+  type: 'test'
+  ...
+# Subtest: BUG01 an explicit clear while reattaching wins even when the old pause was null
+ok 18 - BUG01 an explicit clear while reattaching wins even when the old pause was null
+  ---
+  duration_ms: 2.164084
+  type: 'test'
+  ...
+# Subtest: BUG01 failed native pause persistence does not publish an unusable ID or poison the queue
+ok 19 - BUG01 failed native pause persistence does not publish an unusable ID or poison the queue
+  ---
+  duration_ms: 2.1225
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 193.39525

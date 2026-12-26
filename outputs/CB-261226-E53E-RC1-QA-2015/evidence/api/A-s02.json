@@ -1,0 +1,68 @@
+{
+  "d": "A",
+  "id": "srv_oj9wenQO_lYT",
+  "at": "2026-12-26T12:33:11.806Z",
+  "botAgentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+  "working": false,
+  "provider": "codex/gpt-6.2-sol",
+  "init": null,
+  "messages": [
+    {
+      "messageId": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T123000.992Z+0000_000001",
+      "role": "user",
+      "text": "原样回复 LOCAL-M-CB-RC1-2015",
+      "identity": {
+        "deviceId": "dee64ca9-4fd6-44d3-a608-a2b38c664a48",
+        "timeId": "20261226T123000.992Z+0000",
+        "deviceSeq": 1
+      }
+    }
+  ],
+  "tasks": [],
+  "settings": {
+    "status": "ready",
+    "values": {
+      "dataDir": "",
+      "executionGrants": "",
+      "parallelInput": true,
+      "archivePolicy": "preview",
+      "archiveHours": 24,
+      "botWorkspacePath": "",
+      "defaultBotProvider": "codex/gpt-6.2-sol",
+      "defaultWorkerProvider": "codex/gpt-6.2-sol",
+      "workspaceMode": "directory",
+      "defaultPresetId": "implement",
+      "autoNotifyOnFinish": true,
+      "autoNotifyOnDecision": true
+    },
+    "revision": "ee8fb687a2499007300e855773e496e59e3019db2eb6301826c20260331e5a8c"
+  },
+  "targets": [],
+  "activity": [],
+  "approvals": 0,
+  "files": [],
+  "sessions": [
+    {
+      "agentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+      "timeline": []
+    }
+  ],
+  "sync": {
+    "dataDir": "/private/tmp/CB-RC1-2015-A-P6SIKVmz/test-home/.paseo/core-bot/data",
+    "botWorkspacePath": "/private/tmp/CB-RC1-2015-A-P6SIKVmz/test-home/.paseo/workspaces/wks_efa6e0778c60b1b6",
+    "eventFiles": [],
+    "totalEvents": 0,
+    "lastMergedAt": "2026-12-26T12:31:22.125Z",
+    "memoryVersion": 1,
+    "memoryPeers": [
+      {
+        "serverId": "srv_Yr01tZpbUj6d",
+        "lastExchange": "2026-12-26T12:31:52.864Z"
+      },
+      {
+        "serverId": "srv_OQcrMyraKYne",
+        "lastExchange": "2026-12-26T12:31:52.865Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:17:00.329Z",
+  "tag": "seedprojects",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:17:00.662Z",
+    "mode": "seed",
+    "ok": true,
+    "before": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:17:00.664Z",
+      "peers": [
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [],
+      "messages": 18,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": true
+    },
+    "projects": [
+      {
+        "name": "qa-shop",
+        "setup": 0,
+        "marker": "CHECK_25864ad65c",
+        "rc": 0,
+        "id": "prj_8fe009ced662f87c",
+        "hash": "af7c706c443083a9802d037daa83bd15d3c2de86037123c76d8e7879d800ef37"
+      },
+      {
+        "name": "qa-blue",
+        "setup": 0,
+        "marker": "CHECK_06e6efa2b2",
+        "rc": 0,
+        "id": "prj_81614a053784ef72",
+        "hash": "1c5ad465b935e87f18a65cff1969212064647fb55281c75f69d320ef79114b37"
+      },
+      {
+        "name": "qa-green",
+        "setup": 0,
+        "marker": "CHECK_51165af125",
+        "rc": 0,
+        "id": "prj_6b4dfe6876e24594",
+        "hash": "234ba8c2e3ffbb72d985ccaffa0d9d1d22e712db9d7dea982ab47c170ac2aade"
+      },
+      {
+        "name": "qa-four",
+        "setup": 0,
+        "marker": "CHECK_90c579b717",
+        "rc": 0,
+        "id": "prj_7963d31fe82582f6",
+        "hash": "a2face7c8f543c3c67244dac2677d5ca96fc2c4e9ae99b98f82914ca76c90195"
+      }
+    ],
+    "after": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:17:02.347Z",
+      "peers": [
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 18,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T14:17:02.348Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:17:02.569Z"
+}

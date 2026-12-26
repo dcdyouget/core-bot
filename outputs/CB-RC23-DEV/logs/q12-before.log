@@ -1,0 +1,130 @@
+✖ RC23 Q12 late refusal leaves new selection alone until explicit recovery / model (44.359125ms)
+✖ RC23 Q12 late refusal leaves new selection alone until explicit recovery / options (0.218ms)
+✖ RC23 Q12 late refusal leaves new selection alone until explicit recovery / implicit (0.123084ms)
+✖ RC23 Q12 late refusal leaves new selection alone until explicit recovery / quote (24.499208ms)
+✖ RC23 Q12 implicit model vanished at refusal, pin it and warn instead of falling back (0.599125ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 227.690292
+
+✖ failing tests:
+
+test at tests/rc23-options.test.mjs:94:3
+✖ RC23 Q12 late refusal leaves new selection alone until explicit recovery / model (44.359125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   fastMode: true,
+  +   includeContext: false,
+  +   thinkingOptionId: 'high'
+  -   fastMode: false,
+  -   thinkingOptionId: 'low'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:111:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { thinkingOptionId: 'high', fastMode: true, includeContext: false },
+    expected: { thinkingOptionId: 'low', fastMode: false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc23-options.test.mjs:94:3
+✖ RC23 Q12 late refusal leaves new selection alone until explicit recovery / options (0.218ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   fastMode: true,
+  +   includeContext: false,
+  +   thinkingOptionId: 'high'
+  -   fastMode: false,
+  -   thinkingOptionId: 'low'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:111:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { thinkingOptionId: 'high', fastMode: true, includeContext: false },
+    expected: { thinkingOptionId: 'low', fastMode: false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc23-options.test.mjs:94:3
+✖ RC23 Q12 late refusal leaves new selection alone until explicit recovery / implicit (0.123084ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   fastMode: true,
+  +   includeContext: false,
+  +   thinkingOptionId: 'high'
+  -   fastMode: false,
+  -   thinkingOptionId: 'low'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:111:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { thinkingOptionId: 'high', fastMode: true, includeContext: false },
+    expected: { thinkingOptionId: 'low', fastMode: false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc23-options.test.mjs:94:3
+✖ RC23 Q12 late refusal leaves new selection alone until explicit recovery / quote (24.499208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   fastMode: true,
+  +   includeContext: false,
+  +   thinkingOptionId: 'high'
+  -   fastMode: false,
+  -   thinkingOptionId: 'low'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:111:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { thinkingOptionId: 'high', fastMode: true, includeContext: false },
+    expected: { thinkingOptionId: 'low', fastMode: false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc23-options.test.mjs:134:1
+✖ RC23 Q12 implicit model vanished at refusal, pin it and warn instead of falling back (0.599125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'codex/sample'
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:146:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'codex/sample',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

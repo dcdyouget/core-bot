@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-26T14:34:55.074881+00:00",
+  "kind": "approved ZIP to temporary QA index and extracted test copy only",
+  "steps": [
+    {
+      "command": "git init --bare -q",
+      "code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": "git add -f --",
+      "code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": "git diff --check",
+      "code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": "git diff --name-only",
+      "code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": "git diff --cached --check",
+      "code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "all": 111,
+  "unstaged": "",
+  "extra": [],
+  "allFileWhitespace": 0
+}

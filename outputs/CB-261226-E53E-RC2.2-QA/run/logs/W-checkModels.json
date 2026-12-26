@@ -1,0 +1,83 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:28:28.788Z",
+  "tag": "checkModels",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_sxfRHHIE8PLg",
+    "at": "2026-12-26T15:28:18.071Z",
+    "mode": "models",
+    "ok": true,
+    "status": {
+      "self": "srv_sxfRHHIE8PLg",
+      "at": "2026-12-26T15:28:18.079Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "9deecccb-7600-4f9b-903e-7f1a2265e8b2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_0077308c3d3df147",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_2d134960f9923051",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_7255285de330d108",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_f815ecad13b86949",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 10,
+      "approvals": 0,
+      "chat": true
+    },
+    "choices": [
+      "codex/gpt-6.3-astra",
+      "codex/gpt-6.2-sol",
+      "codex/gpt-6.2-astra",
+      "codex/gpt-6.1-terra",
+      "codex/gpt-6.1-sol",
+      "codex/gpt-6-astra",
+      "codex/gpt-6-sol",
+      "codex/gpt-6-luna",
+      "codex/gpt-5.6-sol",
+      "codex/gpt-5.6-terra",
+      "codex/gpt-5.6-luna",
+      "codex/gpt-5.5"
+    ],
+    "self": "codex/gpt-6.3-astra",
+    "pauses": [],
+    "live": [],
+    "end": "2026-12-26T15:28:18.080Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:28:31.122Z"
+}

@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: QA2 committee keeps reviews private and settles both rounds
+ok 1 - QA2 committee keeps reviews private and settles both rounds
+  ---
+  duration_ms: 74.594416
+  type: 'test'
+  ...
+# Subtest: QA2 fallback upgrades once
+ok 2 - QA2 fallback upgrades once
+  ---
+  duration_ms: 11.037167
+  type: 'test'
+  ...
+# Subtest: QA2 concurrent member finals share a durable message and cannot replay a previous review
+ok 3 - QA2 concurrent member finals share a durable message and cannot replay a previous review
+  ---
+  duration_ms: 33.948833
+  type: 'test'
+  ...
+# Subtest: QA2 committee suppresses plugin wake for failed review
+ok 4 - QA2 committee suppresses plugin wake for failed review
+  ---
+  duration_ms: 23.081833
+  type: 'test'
+  ...
+# Subtest: QA2 committee suppresses plugin wake for different source
+ok 5 - QA2 committee suppresses plugin wake for different source
+  ---
+  duration_ms: 20.5065
+  type: 'test'
+  ...
+# Subtest: QA2 committee suppresses plugin wake for different group
+ok 6 - QA2 committee suppresses plugin wake for different group
+  ---
+  duration_ms: 26.419084
+  type: 'test'
+  ...
+# Subtest: QA2 ten-minute synthesis reminder with native subscriptions A
+ok 7 - QA2 ten-minute synthesis reminder with native subscriptions A
+  ---
+  duration_ms: 25.595125
+  type: 'test'
+  ...
+# Subtest: QA2 ten-minute synthesis reminder with native subscriptions B
+ok 8 - QA2 ten-minute synthesis reminder with native subscriptions B
+  ---
+  duration_ms: 20.234125
+  type: 'test'
+  ...
+# Subtest: QA2 ten-minute synthesis reminder with native subscriptions AB
+ok 9 - QA2 ten-minute synthesis reminder with native subscriptions AB
+  ---
+  duration_ms: 19.372833
+  type: 'test'
+  ...
+# Subtest: QA2 ten-minute synthesis reminder with native subscriptions none
+ok 10 - QA2 ten-minute synthesis reminder with native subscriptions none
+  ---
+  duration_ms: 12.698334
+  type: 'test'
+  ...
+# Subtest: QA2 committee failure is local and terminal: native
+ok 11 - QA2 committee failure is local and terminal: native
+  ---
+  duration_ms: 28.326458
+  type: 'test'
+  ...
+# Subtest: QA2 committee failure is local and terminal: plugin
+ok 12 - QA2 committee failure is local and terminal: plugin
+  ---
+  duration_ms: 26.157584
+  type: 'test'
+  ...
+# Subtest: QA2 committee failure is local and terminal: muted
+ok 13 - QA2 committee failure is local and terminal: muted
+  ---
+  duration_ms: 26.193958
+  type: 'test'
+  ...
+# Subtest: QA2 formal upgrade clears the working indicator and repairs an interrupted replica on reload
+ok 14 - QA2 formal upgrade clears the working indicator and repairs an interrupted replica on reload
+  ---
+  duration_ms: 9.632459
+  type: 'test'
+  ...
+# Subtest: QA2 canceled synthesis stays quiet until explicit consensus
+ok 15 - QA2 canceled synthesis stays quiet until explicit consensus
+  ---
+  duration_ms: 26.742083
+  type: 'test'
+  ...
+# Subtest: QA2 fallback respects prior manual edit
+ok 16 - QA2 fallback respects prior manual edit
+  ---
+  duration_ms: 6.201458
+  type: 'test'
+  ...
+# Subtest: QA2 fallback respects prior recall
+ok 17 - QA2 fallback respects prior recall
+  ---
+  duration_ms: 7.431083
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 656.130834

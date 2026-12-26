@@ -1,0 +1,11 @@
+编号	开发结论	首败或基线	当前开发证据（相对 logs/）	实机关闭条件与未验证范围
+RC2-B02	开发已修复，待三机	qa-plans.json、plan-red.log	plan-green.log、plan-extended.log、zip-core.log	Y05/O04/O06/N06/X06。各机各五轮，单条、1/2/12 步、13 拒绝、并行组停止、断线重开、真实时间线与唯一交付
+RC2-B02 升级	历史不导入、不改写，残留风险	plan-red.log	review-green.log、zip-core.log	保留隔离证据，误入旧日志的计划不可被导入或重放。未证实跨机传播
+停止回执	开发已修复，待真机	stop-links.json、stop-red.log、review-red.log	stop-green2.log、review-green.log、zip-core.log	本机和跨机分别验证事件先到、忙锁未提交、提交后断线、换轮、审批及晚终答
+发起端模型	开发已修复，待跨机	qa-inputs.sha256 中 W-s02ui3、M-common 与 remote-red.log	remote-green.log、zip-core.log	目标端不支持时在未派发气泡选一次，普通问答留本机，旧受理不重发
+未登录提示	实 CLI 空账号通过，其他环境待测	auth-red.log、account.log	auth-green.log、freeze-cli.log、zip-cli.log	W/M/A 实际版本分别验证未登录、登录、免认证、失联、拒绝配置及无令牌读取
+RC2-UR01 临时附件	范围内开发完成，正式 Web 待验证	attach-red.log、review-red.log、all-first.log	review-green.log、zip-core.log、zip-cli.log	N01/N02/X10/X12。桌面 Web 选择及粘贴、预览移除、超限拒绝、断线只查、同键单次、无正文落盘
+RC2-UR01 浏览器	实验性复跑失败，不能判实机通过	web-probe.log、web-probe2.log	web-probe3.log、web-final.log、model-1.log 至 model-8.log	独立脚本曾通过一次，后续超时或退出异常。官方 Web 与 JPEG 经转码后的真实模型链路待测
+RC2-UR01 听写	确认界面已实现，系统输入待测	attach-red.log	attach-green.log、zip-core.log	系统键盘听写、编辑取消、确认后手动发送，禁止自动录音。手机原生附件尚不支持
+权限边界	保持限制	baseline.sha256 位于交付根	freeze-v3.log、freeze-core.log、zip-cli.log	不启用未证实硬隔离的只读项目审查、顾问或委员会，不降低普通授权项目权限
+Z01–Z03	开发通过	all-first.log、remote-type.log、private-type.log	Z02-files.tsv、checks.tsv、freeze-*.log、zip-*.log	QA 同包复跑并独立核对安装哈希和日志。重复套件不累加

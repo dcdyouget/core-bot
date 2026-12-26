@@ -1,0 +1,30 @@
+ if(mode==='observe21'){
+ let rows=await boot(rpc);
+ const local=rows.tasks.filter(x=>x.targetServerId===id&&x.originServerId===id&&x.workerAgentId);
+ result.local=local.slice(0,4).map(x=>[x.id,x.status,x.ownerGroup,x.lifetime,x.workerAgentId,x.execution?.publisher,x.mandate.slice(0,40)]);
+ result.totals=[local.length,local.filter(x=>!!x.ownerGroup).length];result.state=await status();
+ result.observed=(rows.activity?.sessions||[]).map(x=>[x.id,x.kind,x.agentId,x.status,x.taskId,x.projectId]).slice(-10);
+ result.buttons=Object.keys(rows.activity||{});result.count=s.decisions.length;
+ let x=local.find(x=>/^请只运行 node qa-hold.mjs QABIND/.test(x.mandate)&&!x.ownerGroup&&x.status==='canceled');
+ if(x){let doc={agentId:s.botAgentId,taskId:x.id,action:'temporary'};result.notEligible=await protect(()=>rpc('recovery',doc))}
+ result.recheck=await protect(()=>rpc('recovery',{agentId:s.botAgentId,taskId:'task_qa21_invalid',action:'temporary'}))
+ }else if(mode==='privacy21'){
+ const patterns=['QAPRIV21','QAATTACH','QAOFFATCH','QAFILE_','QASLOW_94','SYNTH-QAFILE_','SYNTH-QASLOW_94','SYNTH-QAPRIV21','SYNTH-QAEFFFBAAQUUGEUB26','SYNTH-QaWfzp34'];
+ let logs=await protect(()=>c.getPluginLogs('core-bot'));result.logAvailable=!(logs&&logs.error);result.logHits=patterns.filter(a=>JSON.stringify(logs).includes(a));let examined=0,hit=[];
+ const walk=dir=>{if(!fs.existsSync(dir))return;for(let e of fs.readdirSync(dir,{withFileTypes:true})){
+  if(!/^[a-zA-Z\d_.+-]+$/.test(e.name)||/auth|secret|token|settings|config|peer|key|cred|login|cert|pair|cookie|identity/i.test(e.name))continue;
+  const path=join(dir,e.name);
+  if(e.isDirectory())walk(path);else if(e.isFile()&&/\.(json|jsonl|log|ndjson|txt)$/.test(e.name)&&fs.statSync(path).size<42000000){let z=fs.readFileSync(path,'utf8');examined++;let matched=patterns.filter(a=>z.includes(a));if(matched.length)hit.push([sha(path),matched])}
+ }};
+ walk(join(bot,'data'));result.files=examined;result.fileHits=hit;
+ result.hits=[];for(let query of patterns.slice(0,7)){
+ let a=await rpc('search-messages',{query,agentId:s.botAgentId});let b=await rpc('manage-memory',{op:'search',query,agentId:s.botAgentId});
+ result.hits.push([query,a.length,b.length])}
+ }else if(mode==='trace21'){
+ result.details=[];const source=join(root,'offline-extra');
+ for(const f of ['qa2-pause-write','v3-inbox']){const r=join(source,f+'.tap');if(!fs.existsSync(r))continue;let a=read(r).split(/\r?\n/);for(let [j,x] of a.entries())if(x.startsWith('not ok'))result.details.push([f,disk(r),a.slice(j,j+22).filter(l=>!/(token|credential|authorization|key=)/i.test(l)).map(y=>trim(y).replaceAll(root,'<QA>').slice(0,164))])}
+ }else if(mode==='text21'){
+ const site=await target(device);let q=await req('QATEMP21'+device+' 只是临时想法，什么是项目里的事务？只答概念，不保存。',site);
+ result.question=q;await sleep(1750);result.state=await check('QATEMP21'+device,3);result.saved=(await rpc('manage-memory',{agentId:s.botAgentId,op:'search',query:'QATEMP21'})).map(x=>x.id);
+ result.query=await rpc('search-messages',{agentId:s.botAgentId,query:'QATEMP21'+device}).then(x=>x.map(a=>a.id));
+ }else

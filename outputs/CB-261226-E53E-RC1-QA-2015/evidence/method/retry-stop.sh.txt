@@ -1,0 +1,15 @@
+set -eu
+cd "$R"
+for n in {1..42}; do if [[ -f W-prefsverify.json ]];then break;fi;sleep 1;done
+test -f W-prefsverify.json
+export POLL=150
+node batch.mjs diagnose
+node grab.mjs diagnose.json
+for tag in CXR CYR;do
+ sed "s/CBX/$tag/g;s/extra-/extra-$tag-/g" extra.cjs >"extra$tag.cjs"
+ TAG=$tag node batch.mjs "extra$tag" mutex
+ node grab.mjs "extra-$tag-mutex.json"
+ sed "s/extra-mutex/extra-$tag-mutex/g;s/diagnose.json/diagnose-$tag.json/g" diagnose.cjs > "diagnose$tag.cjs"
+ node batch.mjs "diagnose$tag"
+ node grab.mjs "diagnose-$tag.json"
+done

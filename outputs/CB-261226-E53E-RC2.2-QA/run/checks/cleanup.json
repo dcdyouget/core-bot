@@ -1,0 +1,107 @@
+{
+  "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+  "kept": "仅保留本机 QA 入口、隔离根、脚本、专用登录入口和证据。同批跨机授权为空，主机注册已禁用。",
+  "terminal": "run/logs/W-holdstart.json",
+  "entries": [
+    {
+      "device": "W",
+      "host": "Windows",
+      "id": "srv_sxfRHHIE8PLg",
+      "url": "http://127.0.0.1:19871",
+      "cli": "not_logged_in",
+      "at": "2026-12-26T15:18:01.485Z",
+      "authorized": "仅 QA 目录与专用登录入口。无已确认独立系统测试账户",
+      "login": "node \"C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\qa-tools\\login.cjs\" login",
+      "status": "node \"C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\qa-tools\\login.cjs\" status",
+      "checked": "2026-12-26T15:36:47.281Z",
+      "authChecked": "2026-12-26T15:36:26.911Z",
+      "http": 200,
+      "plugin": "running",
+      "grants": 0,
+      "peers": 0,
+      "bridgeStopped": true,
+      "pending": 0,
+      "approvals": 0,
+      "terminal": {
+        "canceled": 36
+      },
+      "syntheticStopped": true,
+      "evidence": [
+        "run/logs/W-zeroAuth.json",
+        "run/logs/W-standby.json",
+        "run/logs/W-haltmesh.json",
+        "run/logs/W-final22.json",
+        "run/logs/W-webFinal.json",
+        "run/logs/W-accountFinal.json",
+        "run/logs/W-syn-standby.json"
+      ]
+    },
+    {
+      "device": "M",
+      "host": "Mac mini",
+      "id": "srv_R3JFOLOzPJot",
+      "url": "http://127.0.0.1:19872",
+      "cli": "not_logged_in",
+      "at": "2026-12-26T15:18:09.699Z",
+      "authorized": "仅 QA 目录与专用登录入口。无已确认独立系统测试账户",
+      "login": "node \"/private/tmp/CB-261226-E53E-RC2-QA-M.VvrtiODj/qa-tools/login.cjs\" login",
+      "status": "node \"/private/tmp/CB-261226-E53E-RC2-QA-M.VvrtiODj/qa-tools/login.cjs\" status",
+      "checked": "2026-12-26T15:36:58.220Z",
+      "authChecked": "2026-12-26T15:36:38.028Z",
+      "http": 200,
+      "plugin": "running",
+      "grants": 0,
+      "peers": 0,
+      "bridgeStopped": true,
+      "pending": 0,
+      "approvals": 0,
+      "terminal": {
+        "canceled": 37
+      },
+      "syntheticStopped": true,
+      "evidence": [
+        "run/logs/M-zeroAuth.json",
+        "run/logs/M-standby.json",
+        "run/logs/M-haltmesh.json",
+        "run/logs/M-final22.json",
+        "run/logs/M-webFinal.json",
+        "run/logs/M-accountFinal.json",
+        "run/checks/syn-off.json",
+        "run/checks/synstate.log"
+      ]
+    },
+    {
+      "device": "A",
+      "host": "MacBook Air",
+      "id": "srv__FxDDArynWEt",
+      "url": "http://127.0.0.1:19873",
+      "cli": "not_logged_in",
+      "at": "2026-12-26T15:18:12.661Z",
+      "authorized": "仅 QA 目录与专用登录入口。无已确认独立系统测试账户",
+      "login": "node \"/private/tmp/CB-261226-E53E-RC2-QA-A.JHM3xR/qa-tools/login.cjs\" login",
+      "status": "node \"/private/tmp/CB-261226-E53E-RC2-QA-A.JHM3xR/qa-tools/login.cjs\" status",
+      "checked": "2026-12-26T15:36:58.499Z",
+      "authChecked": "2026-12-26T15:36:38.205Z",
+      "http": 200,
+      "plugin": "running",
+      "grants": 0,
+      "peers": 0,
+      "bridgeStopped": true,
+      "pending": 0,
+      "approvals": 0,
+      "terminal": {
+        "canceled": 35
+      },
+      "syntheticStopped": true,
+      "evidence": [
+        "run/logs/A-zeroAuth.json",
+        "run/logs/A-standby.json",
+        "run/logs/A-haltmesh.json",
+        "run/logs/A-final22.json",
+        "run/logs/A-webFinal.json",
+        "run/logs/A-accountFinal.json",
+        "run/logs/A-syn-standby.json"
+      ]
+    }
+  ]
+}

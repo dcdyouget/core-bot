@@ -1,0 +1,136 @@
+TAP version 13
+# API {"name":"corebot_save_memory","args":["content"],"keys":["ok","version","changed","entry"],"id":"mem_1792895339e7454b49448c0382f75b4ff0afe055c2cdc2271dd7f90e16a7724a"}
+# API {"name":"corebot_save_memory","args":["content","distinct"],"keys":["ok","version","changed","entry"],"id":"mem_b0960f0ffc3c988c880bec10297a01700b91a985bcbe6462ede5c71622bea9c3"}
+# API {"name":"corebot_save_digest","args":["summary"],"keys":["ok","version","changed","entry"],"id":"mem_2f7dcf1900ed74055f44165279f2073f5239320226c054b2ed38daacace5be3d"}
+# API {"name":"corebot_compact_memory","args":["combine"],"keys":["ok","version"]}
+# API {"name":"corebot_search_memory","args":["query"],"keys":["version","entries"]}
+# API {"name":"corebot_forget_memory","args":["id","revision","originServerId","updatedAt","kind","removed","content","scope","topic","hostLabel"],"keys":["ok","id","version"],"id":"mem_1792895339e7454b49448c0382f75b4ff0afe055c2cdc2271dd7f90e16a7724a"}
+# Subtest: API | memory tools in isolated directory
+ok 1 - API | memory tools in isolated directory
+  ---
+  duration_ms: 31.830959
+  type: 'test'
+  ...
+# API {"name":"corebot_list_targets","args":["refresh"],"keys":["self","orchestrationEnabled","coverage","hosts","projects","availableProviders","profiles","presets"]}
+# API {"name":"corebot_send_message","args":["text"],"keys":["messageId","sent"],"id":"99aad287-6a83-4408-94dc-1b5f2d887385"}
+# API {"name":"corebot_manage_message","args":["messageId","action","text"],"keys":["ok","messageId"],"id":"99aad287-6a83-4408-94dc-1b5f2d887385"}
+# API {"name":"corebot_list_messages","args":[],"keys":["0","1"]}
+# Subtest: API | basic
+ok 2 - API | basic
+  ---
+  duration_ms: 14.680125
+  type: 'test'
+  ...
+# API {"name":"corebot_dispatch_worker","args":["title","mandate","projectId","messageId"],"keys":["ok","taskId","title","targetHost","targetServerId","projectId","projectName","projectPath","workspaceMode","workspaceId"],"id":"task_c520d4d7011d"}
+# API {"name":"corebot_update_task_steps","args":["taskId","messageId","stepId","stepTitle","stepStatus"],"keys":["id","runId","attempt","runSourceMessageId","dependencyRuns","lifetime","ownerGroup","botAgentId","sourceMessageId","title"],"id":"task_c520d4d7011d"}
+# API {"name":"corebot_list_tasks","args":["status"],"keys":["tasks","pendingDecisions"]}
+# API {"name":"corebot_inspect_worker","args":["taskId"],"keys":["ok","task","liveStatus","pendingPermissions","recentSummary","subscription"],"id":"task_c520d4d7011d"}
+# API {"name":"corebot_send_to_worker","args":["taskId","messageId","action","message"],"keys":["ok","runId"]}
+# Subtest: API | control
+ok 3 - API | control
+  ---
+  duration_ms: 18.818083
+  type: 'test'
+  ...
+# API {"name":"corebot_dispatch_worker","args":["title","mandate","projectId","messageId"],"keys":["ok","taskId","title","targetHost","targetServerId","projectId","projectName","projectPath","workspaceMode","workspaceId"],"id":"task_dd627042844c"}
+# API {"name":"corebot_handoff_worker","args":["messageId","fromTaskId","context","taskDescription","currentState"],"keys":["ok","fromTaskId","task","sourceArchived","subscription"],"id":"task_fa6111715c38"}
+# Subtest: API | handoff
+ok 4 - API | handoff
+  ---
+  duration_ms: 14.819916
+  type: 'test'
+  ...
+# API {"name":"corebot_dispatch_worker","args":["title","mandate","projectId","messageId"],"keys":["ok","taskId","title","targetHost","targetServerId","projectId","projectName","projectPath","workspaceMode","workspaceId"],"id":"task_41dde70d0cf5"}
+# Subtest: API | advice
+not ok 5 - API | advice
+  ---
+  duration_ms: 13.664959
+  type: 'test'
+  location: '<QA>/qa/api.mjs:59:88'
+  failureType: 'testCodeFailure'
+  error: |-
+    {
+      "ok": false,
+      "error": "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。"
+    }
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    file://<QA>/qa/api.mjs:32:201
+    async file://<QA>/qa/api.mjs:44:10
+    async TestContext.<anonymous> (file://<QA>/qa/api.mjs:95:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# API {"name":"corebot_orchestrate_plan","args":["messageId","name","tasks"],"keys":["ok","groupId","name","tasks","launchedCount","queuedCount","subscriptions"],"id":"wf_f5d561e68d"}
+# Subtest: API | plan
+ok 6 - API | plan
+  ---
+  duration_ms: 17.266834
+  type: 'test'
+  ...
+# Subtest: API | committee
+not ok 7 - API | committee
+  ---
+  duration_ms: 13.949208
+  type: 'test'
+  location: '<QA>/qa/api.mjs:59:88'
+  failureType: 'testCodeFailure'
+  error: |-
+    {
+      "ok": false,
+      "error": "启动 Committee 失败：未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。"
+    }
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    file://<QA>/qa/api.mjs:32:201
+    async file://<QA>/qa/api.mjs:44:10
+    async TestContext.<anonymous> (file://<QA>/qa/api.mjs:77:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# API {"name":"corebot_dispatch_worker","args":["title","mandate","projectId","messageId"],"keys":["ok","taskId","title","targetHost","targetServerId","projectId","projectName","projectPath","workspaceMode","workspaceId"],"id":"task_866ee0f0fd0f"}
+# API {"name":"corebot_post_decision","args":["messageId","taskId","title","description","options"],"keys":["ok","decisionId","message"],"id":"dec_7c8951099be6"}
+# API-COVERAGE {"names":["corebot_compact_memory","corebot_dispatch_worker","corebot_forget_memory","corebot_handoff_worker","corebot_inspect_worker","corebot_list_messages","corebot_list_targets","corebot_list_tasks","corebot_manage_message","corebot_orchestrate_plan","corebot_post_decision","corebot_save_digest","corebot_save_memory","corebot_search_memory","corebot_send_message","corebot_send_to_worker","corebot_update_task_steps"],"count":17}
+# Subtest: API | decision
+ok 8 - API | decision
+  ---
+  duration_ms: 13.3045
+  type: 'test'
+  ...
+# Subtest: API | compare against all registered names
+not ok 9 - API | compare against all registered names
+  ---
+  duration_ms: 1.117584
+  type: 'test'
+  location: '<QA>/qa/api.mjs:100:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    17 !== 20
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 20
+  actual: 17
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<QA>/qa/api.mjs:102:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1306:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+    Test.postRun (node:internal/test_runner/test:1447:19)
+    Test.run (node:internal/test_runner/test:1372:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 6
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 431.990875
+
+

@@ -1,0 +1,66 @@
+{
+  "d": "M",
+  "id": "srv_rh9P8yFjcQL6",
+  "tag": "edges",
+  "at": "2026-12-26T15:58:05.184Z",
+  "script": "explicit",
+  "digest": "f3a3ed640b8005cf7abb9f75d07a90c022f749949c6b5bd0ab9a2f576ba0218b",
+  "data": {
+    "d": "M",
+    "id": "srv_rh9P8yFjcQL6",
+    "mode": "target",
+    "at": "2026-12-26T15:58:05.185Z",
+    "ok": true,
+    "mark": "CBL96EBB68CM",
+    "origin": "http://127.0.0.1:6767",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "idMatched": true,
+    "path": "~/Project/core-bot/outputs/CB-RC22-LIVE-INSTALL/stage/core-bot",
+    "loaded": true,
+    "runtime": 66,
+    "runtimeManifest": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+    "status": "running",
+    "links": [
+      {
+        "to": "W",
+        "connection": "online",
+        "controlFrom": 0,
+        "viewFrom": 0
+      },
+      {
+        "to": "A",
+        "connection": "online",
+        "controlFrom": 0,
+        "viewFrom": 0
+      }
+    ],
+    "before": {
+      "primary": true,
+      "provider": "other-or-not-ready",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 26,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "routes": [
+      {
+        "target": "W",
+        "live": "online",
+        "project": 0
+      },
+      {
+        "target": "A",
+        "live": "online",
+        "project": 0
+      }
+    ],
+    "end": "2026-12-26T15:58:05.326Z"
+  },
+  "finish": "2026-12-26T15:58:05.326Z"
+}

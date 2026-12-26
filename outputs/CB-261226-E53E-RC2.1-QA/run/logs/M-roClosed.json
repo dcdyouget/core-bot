@@ -1,0 +1,101 @@
+{
+  "d": "M",
+  "tag": "roClosed",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:14:41.369Z",
+    "mode": "finishblocked",
+    "ok": true,
+    "pending": [
+      [
+        "task_fc688806233d",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELM"
+      ],
+      [
+        "task_9529cbb9eaa8",
+        "queued",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELM"
+      ],
+      [
+        "task_e1be5907967e",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2SENTINELM"
+      ]
+    ],
+    "control": [
+      {
+        "ok": true,
+        "stop": "canceled",
+        "pendingStop": false
+      },
+      {
+        "ok": true,
+        "stop": "canceled",
+        "pendingStop": false
+      }
+    ],
+    "left": [
+      [
+        "task_9529cbb9eaa8",
+        "blocked",
+        null
+      ]
+    ],
+    "status": {
+      "self": "srv__fcE_WBan4tg",
+      "at": "2026-12-26T15:14:42.313Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_6f39d66fa053d74f",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_e8bdfb270a5b658d",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_6f5960b3fae03170",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_d833fbc6bccd8721",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 59,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T15:14:42.314Z"
+  }
+}

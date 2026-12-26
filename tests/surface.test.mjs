@@ -19,12 +19,12 @@ const hook = registerHooks({
   resolve(id, ctx, next) {
     if (id === "react-native")
       return { shortCircuit: true, url: "data:text/javascript,export const Platform={OS:'web'}" };
-    return next(id === "./state" && ctx.parentURL?.endsWith("/client/web.ts") ? "./state.ts" : id, ctx);
+    return next(["./state","../shared/attachments"].includes(id) && ctx.parentURL?.endsWith("/client/web.ts") ? id+".ts" : id, ctx);
   },
 });
 const {
-  observeComposer,
-  focusEmbeddedComposer,
+  protectPaste,
+  readAttachment,
   composerKeyPress,
   onEscape,
   panelOpen,
@@ -112,140 +112,61 @@ test("composer reads Paseo's current shortcut for every Enter and leaves IME and
   saved.delete(key);
 });
 
-test("native composer layout follows multiline prompts, queue and CLI switch banners without replacing the editor", (t) => {
-  let resize, mutate;
-  const observed = new Set();
-  t.after(() => {
-    delete globalThis.ResizeObserver;
-    delete globalThis.MutationObserver;
-  });
-  globalThis.ResizeObserver = class {
-    constructor(fn) {
-      resize = fn;
-    }
-    observe(node) {
-      observed.add(node);
-    }
-    disconnect() {
-      observed.clear();
-    }
-  };
-  globalThis.MutationObserver = class {
-    constructor(fn) {
-      mutate = fn;
-    }
-    observe() {}
-    disconnect() {
-      mutate = undefined;
-    }
-  };
-  const box = (top, bottom) => ({ top, bottom, height: bottom - top, width: 455 });
-  let height = 96;
-  const stream = { inert: false, getBoundingClientRect: () => box(0, 700 - height) };
-  const root = {
-    getBoundingClientRect: () => box(0, 700),
-    querySelector: () => editor,
-    contains: (node) => node === stream || node === dock,
-  };
-  const dock = {
-    parentElement: root,
-    previousElementSibling: stream,
-    getBoundingClientRect: () => box(700 - height, 700),
-  };
-  const editor = { parentElement: dock };
-  const heights = [];
-  const stop = observeComposer(root, (h) => heights.push(h));
-  assert.deepEqual(heights, [96]);
-  assert.ok(observed.has(dock));
-  assert.equal(stream.inert, true);
-  mutate();
-  resize();
-  height = 148.5;
-  resize();
-  height = 195;
-  resize();
-  assert.deepEqual(heights, [96, 149, 195]);
-  stop();
-  assert.equal(observed.size, 0);
-  assert.equal(mutate, undefined);
-  assert.equal(stream.inert, false);
-  resize();
-  assert.deepEqual(heights, [96, 149, 195]);
-});
-
-test("non-web or unsupported hosts keep the complete native chat", () => {
-  const heights = [];
-  const widths = [];
-  observeComposer(
-    {},
-    (h) => heights.push(h),
-    (w) => widths.push(w),
+test("RC2 binary paste is intercepted on the custom field without eating text paste", () => {
+  let paste,
+    n = 0,
+    rejected = 0;
+  const cleanup = protectPaste(
+    {
+      addEventListener: (type, f) => {
+        assert.equal(type, "paste");
+        paste = f;
+      },
+      removeEventListener: (_, f) => {
+        assert.equal(f, paste);
+        paste = null;
+      },
+    },
+    () => n++,
   );
-  assert.deepEqual(heights, [null]);
-  assert.deepEqual(widths, [null]);
+  for (const kind of ["string", "file"])
+    paste({ clipboardData: { items: [{ kind }] }, preventDefault: () => rejected++ });
+  assert.equal(n, 1);
+  assert.equal(rejected, 1);
+  cleanup();
+  assert.equal(paste, null);
 });
 
-test("observeComposer reports the embedded composer column width on wide screens and resizes", (t) => {
-  let resize;
-  t.after(() => {
-    delete globalThis.ResizeObserver;
-    delete globalThis.MutationObserver;
-  });
-  globalThis.ResizeObserver = class {
-    constructor(fn) {
-      resize = fn;
-    }
-    observe() {}
-    disconnect() {}
-  };
-  globalThis.MutationObserver = class {
-    observe() {}
-    disconnect() {}
-  };
-  let frameWidth = 1600;
-  let cardWidth = 920;
-  const box = (top, bottom, width = frameWidth) => ({ top, bottom, height: bottom - top, width });
-  const stream = { inert: false, getBoundingClientRect: () => box(0, 600) };
-  const root = {
-    getBoundingClientRect: () => box(0, 700),
-    querySelector: (s) => (s.includes("message-input-root") ? editor : field),
-    contains: (node) => node === stream || node === dock,
-  };
-  const dock = {
-    parentElement: root,
-    previousElementSibling: stream,
-    getBoundingClientRect: () => box(600, 700),
-    querySelector: () => field,
-  };
-  const editor = {
-    parentElement: dock,
-    getBoundingClientRect: () => box(610, 690, cardWidth),
-    querySelector: () => field,
-  };
-  const field = {
-    parentElement: editor,
-    getBoundingClientRect: () => box(620, 670, cardWidth - 32),
-  };
-  const widths = [];
-  const stop = observeComposer(
-    root,
-    () => {},
-    (w) => widths.push(w),
+test("RC2.1 missing suffix and oversized normalized PNG refuse without replacing the draft", async (t) => {
+  const bytes = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X5XkAAAAASUVORK5CYII=",
+    "base64",
   );
-  assert.deepEqual(widths, [920]);
-  cardWidth = 1568;
-  resize();
-  assert.deepEqual(widths, [920, 1568]);
-  stop();
-});
-
-test("target changes focus only the embedded native editor and never navigate to an agent", () => {
-  const calls = [];
-  const field = { focus: (options) => calls.push(options) };
-  const wrapper = { querySelector: () => field };
-  const root = { querySelector: (s) => (s.includes("message-input-root") ? wrapper : null) };
-  focusEmbeddedComposer(null);
-  focusEmbeddedComposer({ querySelector: () => null });
-  focusEmbeddedComposer(root);
-  assert.deepEqual(calls, [{ preventScroll: true }]);
+  const file = {
+    type: "image/png",
+    name: "small.png",
+    size: bytes.length,
+    arrayBuffer: async () => Uint8Array.from(bytes).buffer,
+  };
+  let disposed = 0;
+  const prev = globalThis.createImageBitmap;
+  t.after(() => {
+    globalThis.createImageBitmap = prev;
+    delete document.createElement;
+  });
+  globalThis.createImageBitmap = async () => ({
+    width: 1,
+    height: 1,
+    close() {
+      disposed++;
+    },
+  });
+  document.createElement = () => ({
+    getContext: () => ({ drawImage() {} }),
+    toDataURL: () => "data:image/png;base64," + "A".repeat(262148),
+  });
+  assert.equal(await readAttachment([{ ...file, name: "clipboard" }]), undefined);
+  assert.equal(disposed, 0);
+  assert.equal(await readAttachment([file]), undefined);
+  assert.equal(disposed, 1);
 });

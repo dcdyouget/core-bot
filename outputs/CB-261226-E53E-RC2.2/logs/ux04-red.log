@@ -1,0 +1,106 @@
+✖ UX04 visible quote conflict A to B preserves draft, same target sends once (61.773959ms)
+✖ UX04 visible quote conflict B to A preserves draft, same target sends once (22.288458ms)
+✖ UX04 wrapped RPC project refusal, newer draft true (20.381167ms)
+✖ UX04 wrapped RPC project refusal, newer draft false (15.695583ms)
+✖ UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings (14.519208ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 418.367583
+
+✖ failing tests:
+
+test at tests/rc2-composer.test.mjs:404:3
+✖ UX04 visible quote conflict A to B preserves draft, same target sends once (61.773959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc2-composer.test.mjs:414:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-composer.test.mjs:404:3
+✖ UX04 visible quote conflict B to A preserves draft, same target sends once (22.288458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc2-composer.test.mjs:414:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-composer.test.mjs:425:35
+✖ UX04 wrapped RPC project refusal, newer draft true (20.381167ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /handler_error|requestType|Request failed/. Input:
+  
+  '[[{"provider":"codex/first","message":{"role":"user","id":"50313757-6e00-499b-9ca0-13df0e330761","text":"补充原文","createdAt":"2026-12-26T14:56:42.808Z","replyToMessageId":"older-page","quotedText":"原始任务","quotedRole":"user"},"target":{"label":"自动选择"},"status":"failed","error":"Request failed: 引用和当前项目不一致，请确认目标 requestType=plugin.rpc.invoke.request code=handler_error"}],[]]'
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc2-composer.test.mjs:435:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '[[{"provider":"codex/first","message":{"role":"user","id":"50313757-6e00-499b-9ca0-13df0e330761","text":"补充原文","createdAt":"2026-12-26T14:56:42.808Z","replyToMessageId":"older-page","quotedText":"原始任务","quotedRole":"user"},"target":{"label":"自动选择"},"status":"failed","error":"Request failed: 引用和当前项目不一致，请确认目标 requestType=plugin.rpc.invoke.request code=handler_error"}],[]]',
+    expected: /handler_error|requestType|Request failed/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests/rc2-composer.test.mjs:425:35
+✖ UX04 wrapped RPC project refusal, newer draft false (15.695583ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /handler_error|requestType|Request failed/. Input:
+  
+  '[[{"provider":"codex/first","message":{"role":"user","id":"85b68dc1-743e-4a57-aac0-a5fd9ad15e69","text":"补充原文","createdAt":"2026-12-26T14:56:42.827Z","replyToMessageId":"older-page","quotedText":"原始任务","quotedRole":"user"},"target":{"label":"自动选择"},"status":"failed","error":"Request failed: 引用和当前项目不一致，请确认目标 requestType=plugin.rpc.invoke.request code=handler_error"}],[]]'
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc2-composer.test.mjs:435:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '[[{"provider":"codex/first","message":{"role":"user","id":"85b68dc1-743e-4a57-aac0-a5fd9ad15e69","text":"补充原文","createdAt":"2026-12-26T14:56:42.827Z","replyToMessageId":"older-page","quotedText":"原始任务","quotedRole":"user"},"target":{"label":"自动选择"},"status":"failed","error":"Request failed: 引用和当前项目不一致，请确认目标 requestType=plugin.rpc.invoke.request code=handler_error"}],[]]',
+    expected: /handler_error|requestType|Request failed/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests/rc2-composer.test.mjs:447:1
+✖ UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings (14.519208ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /opaque|handler_error|requestType|原项目|未派发/. Input:
+  
+  'Request failed: opaque requestType=plugin.rpc.invoke.request code=handler_error'
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc2-composer.test.mjs:452:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Request failed: opaque requestType=plugin.rpc.invoke.request code=handler_error',
+    expected: /opaque|handler_error|requestType|原项目|未派发/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

@@ -1,0 +1,227 @@
+{
+  "d": "M",
+  "tag": "resetcycle",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:34:46.447Z",
+    "mode": "cycle",
+    "ok": true,
+    "start": {
+      "self": "srv_MQbnvZmnUxNl",
+      "at": "2026-12-26T14:34:46.458Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 48,
+      "approvals": 0,
+      "chat": true
+    },
+    "catalog": [
+      [
+        "2026-12-26T14:34:46.466Z",
+        "running",
+        true,
+        "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+        "codex/gpt-6.2-sol",
+        100,
+        48,
+        null,
+        true
+      ],
+      [
+        "2026-12-26T14:34:46.605Z",
+        "running",
+        true,
+        "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+        "codex/gpt-6.2-sol",
+        100,
+        48,
+        null,
+        true
+      ],
+      [
+        "2026-12-26T14:34:46.744Z",
+        "running",
+        true,
+        "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+        "codex/gpt-6.2-sol",
+        100,
+        48,
+        null,
+        true
+      ],
+      [
+        "2026-12-26T14:34:46.882Z",
+        "running",
+        true,
+        "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+        "codex/gpt-6.2-sol",
+        100,
+        48,
+        null,
+        true
+      ],
+      [
+        "2026-12-26T14:34:47.020Z",
+        "running",
+        true,
+        "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+        "codex/gpt-6.2-sol",
+        100,
+        48,
+        null,
+        true
+      ]
+    ],
+    "cycle": [
+      [
+        "2026-12-26T14:34:49.560Z",
+        "running",
+        true,
+        "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+        "codex/gpt-6.2-sol",
+        100,
+        48,
+        null,
+        true
+      ],
+      [
+        "2026-12-26T14:34:51.905Z",
+        "running",
+        true,
+        "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+        "codex/gpt-6.2-sol",
+        100,
+        48,
+        null,
+        true
+      ]
+    ],
+    "disabled": "disabled",
+    "rpcWorking": {
+      "error": "Request failed: Plugin is not available: core-bot requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "active": [
+      "2026-12-26T14:34:55.673Z",
+      "running",
+      true,
+      "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "codex/gpt-6.2-sol",
+      100,
+      48,
+      null,
+      true
+    ],
+    "after": {
+      "self": "srv_MQbnvZmnUxNl",
+      "at": "2026-12-26T14:34:55.681Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 48,
+      "approvals": 0,
+      "chat": true
+    },
+    "settings": {
+      "dataDir": "",
+      "executionGrants": "",
+      "archivePolicy": "preview",
+      "archiveHours": 24,
+      "botWorkspacePath": "",
+      "defaultBotProvider": "",
+      "defaultWorkerProvider": "",
+      "workspaceMode": "directory",
+      "defaultPresetId": "implement",
+      "autoNotifyOnFinish": true,
+      "autoNotifyOnDecision": true
+    },
+    "scope": [
+      "qa-blue",
+      "qa-four",
+      "qa-green",
+      "qa-shop"
+    ],
+    "end": "2026-12-26T14:34:55.684Z"
+  }
+}

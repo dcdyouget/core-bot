@@ -1,0 +1,16 @@
+✔ RC23 provider catalog keeps verified controls, no invented defaults, local Codex fallback only when implicit (19.034083ms)
+✔ RC23 frozen outgoing and same-key retry, safe refusal recovery never overwrites newer text (0.884625ms)
+✔ RC23 independent calls, quote-only context, frozen inbox, dedup and no project dispatch on local Q&A (118.854791ms)
+✔ RC23 private question gets frozen effort/speed but no history, read recovery never resends (14.854417ms)
+✔ RC23 LIVE-02 non-Codex primary allows local chat and refuses new project and plan before local or remote registration (54.141417ms)
+✔ RC23 new local worker config applies frozen supported options, fast=true (48.335666ms)
+✔ RC23 new local worker config applies frozen supported options, fast=false (48.156292ms)
+✔ RC23 options fail before inbox on unsupported scope, invalid model capability or changed permissions (10.574333ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 510.914167

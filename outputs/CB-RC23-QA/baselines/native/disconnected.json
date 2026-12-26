@@ -1,0 +1,161 @@
+{
+  "version": "Chrome/159.0.8154.113",
+  "servedLocally": 1,
+  "denied": 0,
+  "result": {
+    "width": 1160,
+    "height": 780,
+    "profile": "disconnected",
+    "order": [
+      "attachment",
+      "model",
+      "thinking",
+      "permission",
+      "speed",
+      "context",
+      "microphone",
+      "send"
+    ],
+    "buttons": [
+      {
+        "id": "attachment",
+        "name": "添加附件",
+        "role": "button",
+        "tabIndex": -1,
+        "disabled": true,
+        "rect": [
+          19,
+          275,
+          28,
+          28
+        ],
+        "inBounds": true,
+        "hit": true
+      },
+      {
+        "id": "model",
+        "name": "选择模型（QA-A）",
+        "role": "button",
+        "tabIndex": 0,
+        "disabled": false,
+        "rect": [
+          51,
+          275,
+          89,
+          28
+        ],
+        "inBounds": true,
+        "hit": true
+      },
+      {
+        "id": "thinking",
+        "name": "选择思考选项（Low）",
+        "role": "button",
+        "tabIndex": 0,
+        "disabled": false,
+        "rect": [
+          144,
+          275,
+          80,
+          28
+        ],
+        "inBounds": true,
+        "hit": true
+      },
+      {
+        "id": "permission",
+        "name": "选择智能体模式（Read only）",
+        "role": "button",
+        "tabIndex": 0,
+        "disabled": false,
+        "rect": [
+          228,
+          275,
+          117,
+          28
+        ],
+        "inBounds": true,
+        "hit": true
+      },
+      {
+        "id": "speed",
+        "name": "测试速度",
+        "role": "button",
+        "tabIndex": 0,
+        "disabled": false,
+        "rect": [
+          349,
+          275,
+          83,
+          28
+        ],
+        "inBounds": true,
+        "hit": true
+      },
+      {
+        "id": "context",
+        "name": "上下文窗口已使用 25%",
+        "role": "button",
+        "tabIndex": 0,
+        "disabled": false,
+        "rect": [
+          1031,
+          275,
+          46,
+          28
+        ],
+        "inBounds": true,
+        "hit": true
+      },
+      {
+        "id": "microphone",
+        "name": "开始听写",
+        "role": "button",
+        "tabIndex": -1,
+        "disabled": true,
+        "rect": [
+          1081,
+          275,
+          28,
+          28
+        ],
+        "inBounds": true,
+        "hit": true
+      },
+      {
+        "id": "send",
+        "name": "发送消息",
+        "role": "button",
+        "tabIndex": 0,
+        "disabled": false,
+        "rect": [
+          1113,
+          275,
+          28,
+          28
+        ],
+        "inBounds": true,
+        "hit": true
+      }
+    ],
+    "image": "disconnected.png",
+    "tab": [
+      "model",
+      "thinking",
+      "permission",
+      "speed",
+      "context",
+      "send"
+    ],
+    "reverseTab": [
+      "outside",
+      "send",
+      "context",
+      "speed",
+      "permission",
+      "thinking",
+      "model"
+    ],
+    "probes": []
+  }
+}

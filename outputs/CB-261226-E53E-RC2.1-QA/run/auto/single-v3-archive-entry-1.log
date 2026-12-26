@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project
+ok 1 - CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project
+  ---
+  duration_ms: 93.232291
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses workspace conflict before timeline
+ok 2 - CB-02 A05 | task snapshot refuses workspace conflict before timeline
+  ---
+  duration_ms: 37.375083
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses host conflict before timeline
+ok 3 - CB-02 A05 | task snapshot refuses host conflict before timeline
+  ---
+  duration_ms: 31.784458
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses missing conflict before timeline
+ok 4 - CB-02 A05 | task snapshot refuses missing conflict before timeline
+  ---
+  duration_ms: 46.61125
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses same name conflict before timeline
+ok 5 - CB-02 A05 | task snapshot refuses same name conflict before timeline
+  ---
+  duration_ms: 27.86625
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica → message action → archived worker uses verified renamed project
+ok 6 - CB-02 A05 | replica → message action → archived worker uses verified renamed project
+  ---
+  duration_ms: 30.696417
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses workspace conflict before timeline
+ok 7 - CB-02 A05 | replica refuses workspace conflict before timeline
+  ---
+  duration_ms: 23.1145
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses host conflict before timeline
+ok 8 - CB-02 A05 | replica refuses host conflict before timeline
+  ---
+  duration_ms: 29.1975
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses missing conflict before timeline
+ok 9 - CB-02 A05 | replica refuses missing conflict before timeline
+  ---
+  duration_ms: 22.456042
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses same name conflict before timeline
+ok 10 - CB-02 A05 | replica refuses same name conflict before timeline
+  ---
+  duration_ms: 26.11175
+  type: 'test'
+  ...
+# Subtest: CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name
+ok 11 - CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name
+  ---
+  duration_ms: 30.541167
+  type: 'test'
+  ...
+# Subtest: CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck
+ok 12 - CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck
+  ---
+  duration_ms: 23.522041
+  type: 'test'
+  ...
+# Subtest: CB-02 | message and authoritative snapshot cannot silently override one another
+ok 13 - CB-02 | message and authoritative snapshot cannot silently override one another
+  ---
+  duration_ms: 22.448667
+  type: 'test'
+  ...
+# Subtest: CB-02 | workspace changes during fetch discard the reply
+ok 14 - CB-02 | workspace changes during fetch discard the reply
+  ---
+  duration_ms: 27.147083
+  type: 'test'
+  ...
+# Subtest: CB-02 | archive agent changes workspace during fetch, no old body survives
+ok 15 - CB-02 | archive agent changes workspace during fetch, no old body survives
+  ---
+  duration_ms: 19.619291
+  type: 'test'
+  ...
+# Subtest: CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID
+ok 16 - CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID
+  ---
+  duration_ms: 21.037917
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 758.198166

@@ -1,0 +1,37 @@
+{
+  "rid": "M03-02",
+  "code": "M03",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "M",
+  "title": "多语言检索与时间边界",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "准备同主题中英文、唯一标识、无关段落及跨日样本。",
+  "action": "用 corebot_search_memory 搜同义词、标识与无关词。按 kind、项目、月份、UTC 日界、带时区时间过滤。依次指定 1、50、0、51 和缺省条数。",
+  "expected": "相关项排在泛文之前，过滤不跨机串项目。日期边界包含指定日，非法范围或条数被拒，缺省最多 12 条。",
+  "required": "命中顺序、起止时间、边界返回",
+  "basis": "记忆",
+  "module": "记忆与副本",
+  "fact": "没有已核实保存的跨机记忆与项目结果。未执行「多语言检索与时间边界」完整步骤。",
+  "paths": [
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/M-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-05",
+  "depth": "前置阻塞",
+  "next": "在获准的独立测试账户写入可查的随机约定和结果，切机盲答、接续并核对版本。",
+  "ref": "evidence/records/M03-02.json",
+  "assigned": "记忆同步与场景 QA",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "准备同主题中英文、唯一标识、无关段落及跨日样本。 用 corebot_search_memory 搜同义词、标识与无关词。按 kind、项目、月份、UTC 日界、带时区时间过滤。依次指定 1、50、0、51 和缺省条数。"
+}

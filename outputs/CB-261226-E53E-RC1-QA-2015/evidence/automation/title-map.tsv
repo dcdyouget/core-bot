@@ -1,0 +1,300 @@
+旧序号	同名文件	原标题（仅用于映射）	RC1 本次编号
+1	boundaries.test.mjs	the receiving entry loads without a local node_modules or the optional dialer	1
+2	boundaries.test.mjs	native client modules contain no HTML, DOM access or node imports	2
+3	core-bot.test.mjs	visible messages are scoped to the caller, editable in place and durable	3
+4	core-bot.test.mjs	failed sends restore the composer path without leaving phantom messages	4
+5	core-bot.test.mjs	only a final answer can be delivered as fallback, scoped to the finished turn	5
+6	core-bot.test.mjs	concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace	6
+7	core-bot.test.mjs	a new primary never consumes legacy results without explicit adoption	7
+8	core-bot.test.mjs	explicit targets win over the default and private bot paths are excluded	8
+9	core-bot.test.mjs	working indicator stops in the same update as a reply, before the provider finishes	9
+10	core-bot.test.mjs	waiting state is cleared on cancellation, error and normal completion without a message tool	10
+11	core-bot.test.mjs	the main policy only trusts this plugin's exact Paseo chat and query identities	11
+12	core-bot.test.mjs	a new router cannot register its private directory as a project	12
+13	core-bot.test.mjs	new workers use full access even when a profile would ask for every command	13
+14	core-bot.test.mjs	automatic remote dispatch resolves full access on the destination before starting work	14
+15	core-bot.test.mjs	only equivalent unattended modes qualify and Pi receives no mode ID	15
+16	core-bot.test.mjs	an unavailable full access mode stops dispatch before creating a worktree	16
+17	core-bot.test.mjs	E CONTROL resolves through the registry and reuses a matching root workspace on a later page	17
+18	core-bot.test.mjs	missing, ambiguous, removed or contradictory targets never open a workspace or start work	18
+19	core-bot.test.mjs	a new directory or worktree always has a registered owner and an authoritative path	19
+20	core-bot.test.mjs	failed workspace listing or inconsistent ownership does not start a worker	20
+21	core-bot.test.mjs	concurrent tasks share workspace creation and a mid-lookup project removal stops creation	21
+22	core-bot.test.mjs	the installed permission hook skips cards only after a matching request succeeds	22
+23	core-bot.test.mjs	Windows paths match the registered root only and the host's original spelling wins	23
+24	core-bot.test.mjs	manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved	24
+25	core-bot.test.mjs	remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion	25
+26	core-bot.test.mjs	host reconnect replaces the prior remote watch and only one failure is reported	26
+27	core-bot.test.mjs	a worker losing its binding closes only its own cards, with no permission response	27
+28	core-bot.test.mjs	idle between queued turns cannot trigger a premature result, even through the hook	28
+29	core-bot.test.mjs	a completed fast worker can be recovered without observing the initial running transition	29
+30	core-bot.test.mjs	cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host	30
+31	core-bot.test.mjs	duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route	31
+32	core-bot.test.mjs	failed project lists are distinct from an empty project registry and can recover	32
+33	core-bot.test.mjs	losing access to the host directory cannot silently dispatch using stale targets	33
+34	core-bot.test.mjs	a named search cannot reuse a local-only cache after a Windows host connects	34
+35	core-bot.test.mjs	remote project updates refresh the panel automatically and disconnect releases the subscription	35
+36	core-bot.test.mjs	the primary open hook actually exposes all-host search, preserves tool restrictions and checks native input	36
+37	core-bot.test.mjs	a stalled desktop cannot delay startup or refreshing the local project list	37
+38	core-bot.test.mjs	single-machine mode works without terminal, project creation, or a remote connection	38
+39	core-bot.test.mjs	cold passive bootstrap, sessions and sidebar restore the persisted address without opening it	39
+40	core-bot.test.mjs	native dispatch records its originating request before the worker reports in a different turn	40
+41	interaction.test.mjs	Enter consumes one draft synchronously, Shift, repeated and composing keys never submit	41
+42	interaction.test.mjs	RPC failure, retry and late ACK leave newer input and quote untouched	42
+43	interaction.test.mjs	live subscription before RPC ACK cannot recreate an optimistic bubble	43
+44	interaction.test.mjs	five active opens, leave/return and a host switch isolate target, position and draft	44
+45	interaction.test.mjs	scroll-up freezes follow mode, unread counts bot only, history and reduced motion never animate	45
+46	interaction.test.mjs	quote whole message or selection, cancel, forward snapshot to model, retain original link after recall	46
+47	interaction.test.mjs	three sends, duplicate retries, a worker turn and two prompts in a single provider turn	47
+48	interaction.test.mjs	explicit reply IDs can reverse the order within a batch and cannot escape this turn	48
+49	interaction.test.mjs	workspace removal leaves read-only history, a stale agent can never submit	49
+50	interaction.test.mjs	two mounted decision consumers share a synchronous lock, failure unlocks without losing custom text	50
+51	interaction.test.mjs	decision race 1 delivers only one result, including identical retry and conflicting replay	51
+52	interaction.test.mjs	decision race 2 delivers only one result, including identical retry and conflicting replay	52
+53	interaction.test.mjs	decision race 3 delivers only one result, including identical retry and conflicting replay	53
+54	interaction.test.mjs	decision delivery retry after transport and journal errors never double-sends a receipt	54
+55	interaction.test.mjs	a lost daemon ACK with a visible queue item cannot enqueue a duplicate	55
+56	interaction.test.mjs	a late timeline event still links the correct prompt before the reply is published	56
+57	interaction.test.mjs	history and sidebar previews strip formatting, collapse lines and keep emoji intact	57
+58	interaction.test.mjs	simulated permission.after racing custom denial preserves the same refusal on retry	58
+59	interaction.test.mjs	a single main thread searches, pages and quotes legacy messages without editing their source	59
+60	interaction.test.mjs	project groups keep same-named remote projects and legacy paths separate	60
+61	interaction.test.mjs	a synced journal shares memory but cannot transfer ownership or reassign a worker	61
+62	interaction.test.mjs	replying in a native draft retains the exact draft and rejects a forged, ambiguous or missing quote	62
+63	interaction.test.mjs	a native user prompt and a steer share the selected project and bind to separate replies	63
+64	interaction.test.mjs	image-only native prompts remain attributable without copying attachments to history	64
+65	interaction.test.mjs	Paseo's slash command keeps the originating agent separate and preserves Core Bot's unfinished draft	65
+66	interaction.test.mjs	an invalid native destination restores only the originating empty composer	66
+67	interaction.test.mjs	native sends bind exactly once to the live primary turn, without replaying worker reports or history	67
+68	interaction.test.mjs	event files merge in the background without opening a panel or calling refresh	68
+69	interaction.test.mjs	header selection reuses the agent's existing target across auto, host and project choices	69
+70	interaction.test.mjs	target picker nests projects under each host, expands on toggle or search, and caches snapshots	70
+71	interaction.test.mjs	atomic snapshot merges with only a temporary-name event or no notification at all	71
+72	interaction.test.mjs	project lookup errors stay distinct from empty hosts and 本机 matches local targets	72
+73	interaction.test.mjs	preview truncation counts grapheme clusters and respects identifiers and arithmetic	73
+74	interaction.test.mjs	blank message searches never enumerate history	74
+75	interaction.test.mjs	multiple dispatch sources require a matching user ID and an unknown report never borrows another question	75
+76	interaction.test.mjs	old acknowledgements repair mixed and report-only turns exactly once, without editing message bodies	76
+77	interaction.test.mjs	completed question follows up once (custom=true)	77
+78	interaction.test.mjs	completed question follows up once (custom=false)	78
+79	interaction.test.mjs	completed review follows up once (custom=true)	79
+80	interaction.test.mjs	completed review follows up once (custom=false)	80
+81	memory-panel.test.mjs	V3-02/03 only current sessions and pending attention, compact=true	81
+82	memory-panel.test.mjs	V3-02/03 only current sessions and pending attention, compact=false	82
+83	memory-panel.test.mjs	opening a worker checks the exact remote child in a shared workspace and shows a back action	83
+84	memory-panel.test.mjs	a host with no projects can open synced work and return to its mounted draft, compact=false	84
+85	memory-panel.test.mjs	a host with no projects can open synced work and return to its mounted draft, compact=true	85
+86	memory.test.mjs	offline V1 additions rebase on V3, older edits and tombstones survive replay and restart	86
+87	memory.test.mjs	simultaneous V2 compaction and same-time conflicting writes converge regardless of merge order	87
+88	memory.test.mjs	32 nodes converge by neighbor exchanges with pagination and duplicate delivery	88
+89	memory.test.mjs	a mixed or interrupted snapshot is never committed as a full checkpoint	89
+90	memory.test.mjs	history folding, torn tail repair, and refusal to overwrite a broken checkpoint	90
+91	memory.test.mjs	legacy logs stay readable, forgotten rows do not come back after a restart	91
+92	memory.test.mjs	encrypted, pinned links reject third parties, wrong keys and replayed responses	92
+93	memory.test.mjs	tools keep same-named projects separate across hosts and only inject relevant facts	93
+94	memory.test.mjs	tools deduplicate exact notes, suggest similar notes and check revisions on merge, edit and forget	94
+95	memory.test.mjs	interrupted multi-page push cannot publish a partial version, retry starts cleanly	95
+96	memory.test.mjs	old stage transcripts remain readable locally but are never paired automatically	96
+97	memory.test.mjs	Paseo availability pauses all dialing, reconnect exchanges local changes and closes the old link	97
+98	memory.test.mjs	launch selects the exact project before bounding memories and work results	98
+99	memory.test.mjs	memory guards reject embedded credentials in notes, topics, results and merges	99
+100	memory.test.mjs	a write on every continuation still publishes one whole snapshot and catches up next pass	100
+101	memory.test.mjs	negotiated pull and push stay atomic on disconnect and keep encrypted packets bounded	101
+102	memory.test.mjs	new senders negotiate larger pushes but fall back safely with old receivers	102
+103	memory.test.mjs	retrieval handles inflections, paraphrases and multilingual developer vocabulary	103
+104	memory.test.mjs	rare terms and query coverage outrank boilerplate and short fragments	104
+105	memory.test.mjs	two identifier hops recover a bridge without crossing targets or leaking filtered kinds	105
+106	memory.test.mjs	memory tool filters by UTC date/time, kind, target and limit before ranking	106
+107	memory.test.mjs	near-duplicate results request review within the same scope and support distinct	107
+108	memory.test.mjs	encrypted pages honor the wire cap and report completion to passive monitors	108
+109	memory.test.mjs	three local chats can send concurrently, relay links and quote across devices without replay	109
+110	memory.test.mjs	chat sync is opt-in, resumes after a partial page and skips unaccepted prompts	110
+111	orchestration.test.mjs	multi-model selector handles explicit choice, taskKind auto-selection, profile matching and provider contrast	111
+112	orchestration.test.mjs	native durable subscription suppresses duplicate plugin reports while fallback still notifies once	112
+113	orchestration.test.mjs	serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue	113
+114	orchestration.test.mjs	worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator	114
+115	orchestration.test.mjs	committee launches two contrasting read-only workers in parallel and supports cross-review exchange	115
+116	orchestration.test.mjs	advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context	116
+117	orchestration.test.mjs	bot tools expose all orchestration tools and system prompt documents sub-session-only orchestration	117
+118	orchestration.test.mjs	QA 02/03/15 - alias diamond persists before launch and archive freezes A	118
+119	orchestration.test.mjs	QA 01 - both dependency policies wait for usageLimitExceeded: You have hit your usage limit	119
+120	orchestration.test.mjs	QA 01 - both dependency policies wait for model unavailable: provider offline	120
+121	orchestration.test.mjs	QA 01 - both dependency policies wait for subscription expired	121
+122	orchestration.test.mjs	QA 01 - both dependency policies wait for authentication_error	122
+123	orchestration.test.mjs	QA 08/12 - top-level profile wins, invalid and detached sources cannot dispatch	123
+124	orchestration.test.mjs	QA 04 - native nested receipt and unsubscribe	124
+125	orchestration.test.mjs	QA 02 - plan schema is strict at both levels and dispatch has no side effects for invalid graphs	125
+126	orchestration.test.mjs	QA 01 - same-session resume, double click, stale failure, and exactly one downstream	126
+127	orchestration.test.mjs	QA 01 - unavailable explicit model pauses before opening worktree, retry creates exactly once	127
+128	orchestration.test.mjs	QA 01/04 - a paused primary holds dispatch and frozen reports, reload keeps pause until native ack	128
+129	orchestration.test.mjs	QA 01 - provider switch includes one continuation, same-provider config readback, rejected switch never sends	129
+130	orchestration.test.mjs	QA 01/11 - same-provider restricted mode, no elevation across providers or on followups	130
+131	orchestration.test.mjs	QA 03/07/14 - old graph consumes frozen summary while a new followup retains its own quote and delivery id	131
+132	orchestration.test.mjs	QA 09 - real profile notes mentioning Gemini or MiniMax cannot override fast model ranking	132
+133	orchestration.test.mjs	QA 09/16 - deterministic fast and single-family model choice	133
+134	orchestration.test.mjs	QA 05 - idle grace, preview, opt-in archive, protection for pending work and persistent agents	134
+135	orchestration.test.mjs	QA 04/17 - foreign receipt, old sequence, failed unsubscribe and late fallback are safe	135
+136	orchestration.test.mjs	QA 01/02 - graph snapshot and paused model survive disk reload, obsolete attempts rejected	136
+137	orchestration.test.mjs	QA 01 - billing probe and notification failure cannot become a model pause	137
+138	orchestration.test.mjs	QA 05 - six independent workers share one project directory and have unique native identities	138
+139	orchestration.test.mjs	QA 04 - per-run report acknowledgement survives crash before receipt and a later recall	139
+140	orchestration.test.mjs	QA 01/02 - missing creation acknowledgement binds the existing worker with zero replays	140
+141	orchestration.test.mjs	QA 06/10 - self replica fills missing old records, preserves tombstones and never executes them	141
+142	orchestration.test.mjs	QA 14 - todo replaces template steps and unfinished work stays unverified	142
+143	orchestration.test.mjs	QA 01/12 - historical quota recovery requires explicit confirmation for the exact archived worker	143
+144	orchestration.test.mjs	QA2 recovery never resends a successful send without a visible receipt	144
+145	orchestration.test.mjs	QA2 primary legacy queue survives reload and incomplete history	145
+146	orchestration.test.mjs	QA2 worker legacy queue survives reload and incomplete history	146
+147	orchestration.test.mjs	QA2 provider switch persists before dispatch and blocks replay after lost response	147
+148	orchestration.test.mjs	QA2 provider switch persists before dispatch and blocks replay after queued	148
+149	orchestration.test.mjs	QA2 earlier timeline receipt wins over an empty queue and a stale pause	149
+150	orchestration.test.mjs	QA2 quota worker gates both policies completed	150
+151	orchestration.test.mjs	QA2 quota worker gates both policies failed	151
+152	orchestration.test.mjs	QA2 quota worker gates both policies error-only	152
+153	orchestration.test.mjs	QA2 primary quota through agent.turn.after	153
+154	orchestration.test.mjs	QA2 primary early turn acknowledgement survives projection refresh	154
+155	orchestration.test.mjs	QA2 worker early turn acknowledgement survives projection refresh	155
+156	orchestration.test.mjs	QA2 receipt lookup skips provider discovery and respects timestamp coverage	156
+157	orchestration.test.mjs	QA2 explicit send rejection restores model selection while a timeout stays uncertain	157
+158	orchestration.test.mjs	QA2 provider refusal permits choosing another model without losing a newer pause	158
+159	orchestration.test.mjs	QA2 worker state can be rebuilt during dispatch without losing host acceptance	159
+160	orchestration.test.mjs	QA2 stale worker receipt cannot erase a replacement at the same attempt	160
+161	orchestration.test.mjs	BUG01 conditional receipt checks a same-attempt replacement inside the task write queue	161
+162	orchestration.test.mjs	BUG01 primary receipt rechecks the saved pause while its read is in flight	162
+163	orchestration.test.mjs	BUG01 late create receipt binds once after empty lookups and a racing replacement	163
+164	orchestration.test.mjs	BUG01 a model error after allocation cannot rotate the launch key or duplicate a hidden worker	164
+165	orchestration.test.mjs	BUG01 stale primary receipt leaves a newer persisted pause intact after refresh	165
+166	orchestration.test.mjs	BUG01 native creation snapshots: refused	166
+167	orchestration.test.mjs	BUG01 native creation snapshots: unknown	167
+168	orchestration.test.mjs	BUG01 native creation snapshots: allocated	168
+169	orchestration.test.mjs	BUG01 native creation snapshots: prompt	169
+170	orchestration.test.mjs	BUG01 native creation snapshots: stale	170
+171	orchestration.test.mjs	BUG01 native creation snapshots: foreign	171
+172	orchestration.test.mjs	BUG01 native creation snapshots: wrong workspace	172
+173	orchestration.test.mjs	BUG01 accepted main requires a fresh, single-use receipt check	173
+174	orchestration.test.mjs	BUG01 withdrawn worker queue requires a fresh, single-use receipt check	174
+175	orchestration.test.mjs	BUG01 lost launch receipt classifies recovered error: subscription expired	175
+176	orchestration.test.mjs	BUG01 lost launch receipt classifies recovered error: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.	176
+177	orchestration.test.mjs	BUG01 lost launch receipt classifies recovered error: business API 401 unauthorized	177
+178	orchestration.test.mjs	BUG01 lost launch receipt classifies recovered error: network error: connection timed out	178
+179	orchestration.test.mjs	BUG01 lost launch receipt classifies recovered error: Worker subscription failed: subscription expired	179
+180	orchestration.test.mjs	BUG01 lost launch receipt classifies recovered error: quota query failed: subscription expired	180
+181	orchestration.test.mjs	BUG01 lost launch receipt classifies recovered error: no worker detail	181
+182	qa2-archived.test.mjs	BUG-03 validates the exact archived child before reading assistant replies	182
+183	qa2-decisions.test.mjs	completed review double click starts one same-worker run and preserves dependency and quote	183
+184	qa2-decisions.test.mjs	unconfirmed delivery blocks replay	184
+185	qa2-decisions.test.mjs	a new run wins while the router is checking ownership	185
+186	qa2-decisions.test.mjs	follow-up settles before send acknowledges the pending review	186
+187	qa2-delivery.test.mjs	QA2 committee keeps reviews private and settles both rounds	187
+188	qa2-delivery.test.mjs	QA2 fallback upgrades once	188
+189	qa2-delivery.test.mjs	QA2 concurrent member finals share a durable message and cannot replay a previous review	189
+190	qa2-delivery.test.mjs	QA2 committee suppresses plugin wake for failed review	190
+191	qa2-delivery.test.mjs	QA2 committee suppresses plugin wake for different source	191
+192	qa2-delivery.test.mjs	QA2 committee suppresses plugin wake for different group	192
+193	qa2-delivery.test.mjs	QA2 ten-minute synthesis reminder with native subscriptions A	193
+194	qa2-delivery.test.mjs	QA2 ten-minute synthesis reminder with native subscriptions B	194
+195	qa2-delivery.test.mjs	QA2 ten-minute synthesis reminder with native subscriptions AB	195
+196	qa2-delivery.test.mjs	QA2 ten-minute synthesis reminder with native subscriptions none	196
+197	qa2-delivery.test.mjs	QA2 committee failure is local and terminal: native	197
+198	qa2-delivery.test.mjs	QA2 committee failure is local and terminal: plugin	198
+199	qa2-delivery.test.mjs	QA2 committee failure is local and terminal: muted	199
+200	qa2-delivery.test.mjs	QA2 formal upgrade clears the working indicator and repairs an interrupted replica on reload	200
+201	qa2-delivery.test.mjs	QA2 canceled synthesis stays quiet until explicit consensus	201
+202	qa2-delivery.test.mjs	QA2 fallback respects prior manual edit	202
+203	qa2-delivery.test.mjs	QA2 fallback respects prior recall	203
+204	qa2-idle.test.mjs	N4 review overrides implementation and false	204
+205	qa2-idle.test.mjs	N7 opened and busy transitions survive replay	205
+206	qa2-links.test.mjs	late worker binding survives relays, restart and removal	206
+207	qa2-links.test.mjs	slow modern Worker verification leaves startup and delivery available	207
+208	qa2-links.test.mjs	task verification survives first removal, missing rows and explicit detach	208
+209	qa2-pause-write.test.mjs	BUG01 rejects a stale dispatch when disk changes during the temporary write	209
+210	qa2-pause-write.test.mjs	BUG01 rejects a stale dispatch when memory changes during the temporary write	210
+211	qa2-pause-write.test.mjs	BUG01 rejects a stale dispatch when cleared changes during the temporary write	211
+212	qa2-pause-write.test.mjs	BUG01 a late timeline receipt cannot clear a newer disk pause during the temporary write	212
+213	qa2-pause-write.test.mjs	BUG01 rename failure cleans the temporary file and leaves the save queue usable	213
+214	qa2-pause-write.test.mjs	BUG01 a corrupt competing write is preserved and blocks dispatch	214
+215	qa2-pause-write.test.mjs	BUG01 existing two-argument saves preserve null and legacy JSON contents	215
+216	qa2-pause-write.test.mjs	BUG01 restoreExisting persists the native model pause and the first recovery sends once	216
+217	qa2-pause-write.test.mjs	BUG01 ensureMainSession persists the native model pause and the first recovery sends once	217
+218	qa2-pause-write.test.mjs	BUG01 competing disk pause wins while attach is staging the native error	218
+219	qa2-pause-write.test.mjs	BUG01 a queued primary failure takes priority over a synthesized native pause	219
+220	qa2-pause-write.test.mjs	BUG01 switching the active primary during attach cancels the obsolete write and binding	220
+221	qa2-pause-write.test.mjs	BUG01 attach leaves closed / subscription expired without a synthesized pause	221
+222	qa2-pause-write.test.mjs	BUG01 attach leaves idle / subscription expired without a synthesized pause	222
+223	qa2-pause-write.test.mjs	BUG01 attach leaves error / network timeout without a synthesized pause	223
+224	qa2-pause-write.test.mjs	BUG01 attach leaves error / business API 401 unauthorized without a synthesized pause	224
+225	qa2-pause-write.test.mjs	BUG01 attach leaves error / worker subscription failed: subscription expired without a synthesized pause	225
+226	qa2-pause-write.test.mjs	BUG01 an explicit clear while reattaching wins even when the old pause was null	226
+227	qa2-pause-write.test.mjs	BUG01 failed native pause persistence does not publish an unusable ID or poison the queue	227
+228	qa2-primary-status.test.mjs	passive primary read corrects only stale closed status, once	228
+229	qa2-primary-status.test.mjs	passive idle reads reflect a verified closed primary without waking it	229
+230	qa2-primary-status.test.mjs	idle to closed rejects activity, permissions, conflicting identity and stale responses	230
+231	qa2-primary-status.test.mjs	native running and error statuses are preserved without starting work	231
+232	qa2-primary-status.test.mjs	closed, offline, unbound or unauthorized snapshots leave the primary untouched	232
+233	qa2-primary-status.test.mjs	late idle cannot overwrite newer binding, permission, live update, invalidation or pause	233
+234	qa2-quota.test.mjs	worker quota completed	234
+235	qa2-quota.test.mjs	worker quota failed	235
+236	qa2-quota.test.mjs	main channel checks the exact turn and local user source	236
+237	qa2-quota.test.mjs	quotes, echoes, tool output and diagnostics	237
+238	qa2-quota.test.mjs	original request recovery send	238
+239	qa2-quota.test.mjs	original request recovery completed	239
+240	qa2-quota.test.mjs	original request recovery failed	240
+241	qa2-quota.test.mjs	original request recovery canceled	241
+242	qa2-quota.test.mjs	coded failure alone requires trusted error context	242
+243	qa2-quota.test.mjs	trusted worker failure without turn	243
+244	qa2-quota.test.mjs	trusted worker failure offline	244
+245	qa2-quota.test.mjs	trusted worker failure provider_error without turn	245
+246	qa2-quota.test.mjs	trusted worker failure provider_error offline	246
+247	qa2-quota.test.mjs	trusted worker failure 429 without turn	247
+248	qa2-quota.test.mjs	trusted worker failure 429 offline	248
+249	qa2-quota.test.mjs	trusted worker failure provider_error: 429 without turn	249
+250	qa2-quota.test.mjs	trusted worker failure provider_error: 429 offline	250
+251	qa2-quota.test.mjs	execution fallback rejects quoted warnings and unrelated services	251
+252	qa2-quota.test.mjs	primary agent.turn.after handles exact host failures with offline timeline	252
+253	qa2-snapshot.test.mjs	P1-12 snapshot validates the local result before dispatch	253
+254	qa2-source.test.mjs	N3 stopped request cannot authorize a subscription turn or a new native batch	254
+255	surface.test.mjs	Escape reaches a focused input in capture phase but leaves modal and composition keys alone	255
+256	surface.test.mjs	panel is opt-in, remembers width and expansion per host, and resets independently	256
+257	surface.test.mjs	composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone	257
+258	surface.test.mjs	native composer layout follows multiline prompts, queue and CLI switch banners without replacing the editor	258
+259	surface.test.mjs	non-web or unsupported hosts keep the complete native chat	259
+260	surface.test.mjs	observeComposer reports the embedded composer column width on wide screens and resizes	260
+261	surface.test.mjs	target changes focus only the embedded native editor and never navigate to an agent	261
+262	v3-execution.test.mjs	V3-01/10 authenticated execution and one publisher, share=true offline=true	284
+263	v3-execution.test.mjs	V3-01/10 authenticated execution and one publisher, share=true offline=false	285
+264	v3-execution.test.mjs	V3-01/10 authenticated execution and one publisher, share=false offline=true	286
+265	v3-execution.test.mjs	V3-01/10 authenticated execution and one publisher, share=false offline=false	287
+266	v3-execution.test.mjs	V3-11 two callers race one real pending id, stale or elevated bindings fail	288
+267	v3-execution.test.mjs	V3-10 revoke publish permission while executor finishes	289
+268	v3-execution.test.mjs	V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch	290
+269	v3-execution.test.mjs	V3-05/11 shared task edits never authorize a private execution and registrations survive reopen	291
+270	v3-execution.test.mjs	V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker	292
+271	v3-execution.test.mjs	V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker	293
+272	v3-execution.test.mjs	V3-11 only deny and stop remain available on mode drift with the same live bindings	294
+273	v3-execution.test.mjs	V3-10 lost request before acceptance pauses with a read-only recheck	295
+274	v3-execution.test.mjs	V3-01/10 unavailable shared event directory preserves local registration and settlement	296
+275	v3-execution.test.mjs	V3-09/11 an independent caller queues on the same directory and can stop only its pending run	297
+276	v3-execution.test.mjs	V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full	298
+277	v3-execution.test.mjs	V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial	299
+278	v3-history.test.mjs	V3-04 durable device clock, rollback, cut tail, clone and causal merge	300
+279	v3-history.test.mjs	V3-05 old messages, links, edits and aliases survive restart without rewriting the source	301
+280	v3-history.test.mjs	V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall	302
+281	v3-history.test.mjs	V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded	303
+282	v3-history.test.mjs	V3-04/05 a migration mapping arriving before the legacy body still closes the gap	304
+283	v3-history.test.mjs	V3-04 publication retry reads the newest local revision and restarts without replay	305
+284	v3-inbox.test.mjs	V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer	320
+285	v3-inbox.test.mjs	V3-09 real temporary directories, symlink and concurrent reservations	321
+286	v3-inbox.test.mjs	V3-12 subscription before ACK reconciles the client alias to one canonical bubble	322
+287	v3-inbox.test.mjs	V3-07/09 three live workers overlap, fourth waits, independent data query unaffected	323
+288	v3-inbox.test.mjs	V3-07 selection consumes an ambiguous request once and rechecks the local registration	324
+289	v3-inbox.test.mjs	V3-09 real temporary Git worktrees, plan quota and approval release	325
+290	v3-inbox.test.mjs	V3-11 the mode name alone cannot authorize automated work	326
+291	v3-inbox.test.mjs	V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier	327
+292	v3-inbox.test.mjs	V3-12 native fallback matches the canonical ACK and the early subscription on retries	328
+293	v3-inbox.test.mjs	V3-07/11 explicitly read-only requests cannot start a project writer	329
+294	v3-inbox.test.mjs	V3-09 a removed workspace cannot block healthy directories or give up its compute slot	330
+295	v3-inbox.test.mjs	V3-07/11 an earlier waiting follow-up cannot block status and stop	331
+296	v3-inbox.test.mjs	V3-07 a transient worker lock leaves the follow-up queued with its original id	332
+297	v3-observer.test.mjs	V3-03 paged snapshots, slow host, same names, expiring approvals and offline	333
+298	v3-observer.test.mjs	V3-02/03 native subscribe changes state immediately and disconnect releases the stream	334
+299	v3-observer.test.mjs	V3-04 unread anchors follow the logical clock even after recall and physical clock rollback	335

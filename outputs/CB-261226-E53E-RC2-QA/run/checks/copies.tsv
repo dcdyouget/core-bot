@@ -1,0 +1,62 @@
+﻿端	层	来源	时间	版本	文件	用例	通过	失败	取消	跳过	待办	退出	TAP摘要	首错
+W	copy4	run/logs/W-copy4.json	2026-12-26T14:29:41.704Z	v24.14.0	v3-identity-loss	14	14	0	0	0	0	0	33a8e74d7b09e1e3e071fc9620dcdc5f0a639444a7e40dffa068e370f79d2df8	
+W	copy4	run/logs/W-copy4.json	2026-12-26T14:29:43.076Z	v24.14.0	v3-history	6	6	0	0	0	0	0	63b4fc861e94479b3ee845eeac54744b9e894ec5f9311f43537c30ca5abbaaa2	
+W	copy4	run/logs/W-copy4.json	2026-12-26T14:29:44.401Z	v24.14.0	memory	25	25	0	0	0	0	0	b87fee850724a0e86489d0ff031f4e03278f02cea11492663b30319bfef6704b	
+W	copy4	run/logs/W-copy4.json	2026-12-26T14:29:47.873Z	v24.14.0	v3-archive-entry	16	16	0	0	0	0	0	c008bb6f8090dd4db7412217d0764842f9acac987b6d79cb58b5f8745de985bc	
+W	copy4	run/logs/W-copy4.json	2026-12-26T14:29:49.691Z	v24.14.0	qa2-archived	1	1	0	0	0	0	0	e6a3ccc1aad46aef7a19d4e9bd0789f4b086ff198710dacd2a56a5bcaefe57b5	
+W	copy4	run/logs/W-copy4.json	2026-12-26T14:29:50.190Z	v24.14.0	qa2-snapshot	1	1	0	0	0	0	0	2a8887d2114590cfbd56c6ba95e0ded3a1a9d00e1db8b6a62f1bce9d11317732	
+W	copy4	run/logs/W-copy4.json	2026-12-26T14:29:50.942Z	v24.14.0	qa2-idle	2	2	0	0	0	0	0	d4ba429637c93d54c9defbccc9239986a3683725f4995cb041ea3e3a3a9a1fb6	
+W	copy4	run/logs/W-copy4.json	2026-12-26T14:29:51.701Z	v24.14.0	v3-read-only-boundary	9	9	0	0	0	0	0	14bfa357112e208c4c6e1503e1c89bd1163c085814fd2f9aab03f12346ed288e	
+W	copy4	run/logs/W-copy4.json	2026-12-26T14:29:52.908Z	v24.14.0	rc2-terminal	10	10	0	0	0	0	0	0242f261b1057676246eb6c5ee4706eaafb7d64872e49a85afe3851a6441730a	
+W	sim2	run/logs/W-simfull.json	2026-12-26T14:28:16.883Z	v24.14.0	rc2-cli	20	20	0	0	0	0	0	6ea79c19a5762bc4a197e56f171a826eaab05dbff8712999c1d9c401a1409fc3	
+W	sim2	run/logs/W-simfull.json	2026-12-26T14:28:17.299Z	v24.14.0	rc2-composer	7	7	0	0	0	0	0	cfb8f1e59a50c0a3b058e84cf921419ea6e9a694d031c0d8a5de612f0b94338a	
+W	sim2	run/logs/W-simfull.json	2026-12-26T14:28:18.228Z	v24.14.0	rc2-inbox	19	19	0	0	0	0	0	ad85b17326d5e9f1ff7b50af6fc6877a93f00bec05c7630b7485fb897da2fb95	
+W	sim2	run/logs/W-simfull.json	2026-12-26T14:28:24.519Z	v24.14.0	v3-execution	19	19	0	0	0	0	0	74c16b412e050c3072051849c8b7bc17754e38bb2bb62650b0d510604ded2531	
+W	sim2	run/logs/W-simfull.json	2026-12-26T14:28:27.184Z	v24.14.0	v3-card-delivery	6	6	0	0	0	0	0	3f401975c3a66980de16a1441ad6fe62fa949b63edd74025d4c944c4780e7073	
+W	sim2	run/logs/W-simfull.json	2026-12-26T14:28:27.856Z	v24.14.0	v3-inbox	14	13	1	0	0	0	1	25bf3220d416c0d868529b0d86d42c11f0e85c9a8735d7d6fd94adebf429b3dd	not ok 2 - V3-09 real temporary directories, symlink and concurrent reservations
+W	sim2	run/logs/W-simfull.json	2026-12-26T14:28:29.815Z	v24.14.0	qa2-delivery	17	17	0	0	0	0	0	3c75b594fe6915749c449c8902a06af27d0381095552066d2167616735a42eb2	
+W	sim2	run/logs/W-simfull.json	2026-12-26T14:28:31.356Z	v24.14.0	qa2-decisions	4	4	0	0	0	0	0	4b7296d5f93cb4e2a8b6be4ebcba35c26b4d852e8ec36b25cbc10f66ff0dc94d	
+W	sim2	run/logs/W-simfull.json	2026-12-26T14:28:32.146Z	v24.14.0	qa2-quota	19	19	0	0	0	0	0	71e4688b7c13a6824e034d1bce77f789c0a23eb95b70fdf5f935940bdec2aada	
+W	sim2	run/logs/W-simfull.json	2026-12-26T14:28:32.908Z	v24.14.0	qa2-pause-write	19	18	1	0	0	0	1	eea15fbd6f33e867e920a93b4921e5e4829c2b85e7394266fb2205924747759b	not ok 5 - BUG01 rename failure cleans the temporary file and leaves the save queue 
+W	sim4	run/logs/W-sim4.json	2026-12-26T14:30:08.269Z	v24.14.0	v3-inbox	14	13	1	0	0	0	1	b5a8c3527e6d9d5772c3abcc7890f5dad280f63fd8683a36c0528c0d34cbe779	not ok 2 - V3-09 real temporary directories, symlink and concurrent reservations
+W	sim4	run/logs/W-sim4.json	2026-12-26T14:30:10.279Z	v24.14.0	qa2-pause-write	19	18	1	0	0	0	1	4caee7cfb1f2744667c93bbf4d4d493b3f5a6f9086dbf3b61574d91bd10b4a01	not ok 5 - BUG01 rename failure cleans the temporary file and leaves the save queue 
+M	copy2	run/logs/M-copyfull.json	2026-12-26T14:24:46.439Z	v24.17.0	v3-identity-loss	14	14	0	0	0	0	0	6edf644454c18b6dab7a34250d03647d51c555f2b9d89ed1aff0f64b3432ae58	
+M	copy2	run/logs/M-copyfull.json	2026-12-26T14:24:47.091Z	v24.17.0	v3-history	6	6	0	0	0	0	0	76be6014021ec4455e18c1d1f926cefa41f8a330b77233712dadeeb3e5367b2d	
+M	copy2	run/logs/M-copyfull.json	2026-12-26T14:24:47.545Z	v24.17.0	memory	25	25	0	0	0	0	0	ab95d6eedb3ef7c59c16ca8354b950be0b6731ffab8b93de7223395c2425accd	
+M	copy2	run/logs/M-copyfull.json	2026-12-26T14:24:50.310Z	v24.17.0	v3-archive-entry	16	16	0	0	0	0	0	07f87ec3f3eda9943168af180743980de48db41cd81ffc2502fe65acd3acea96	
+M	copy2	run/logs/M-copyfull.json	2026-12-26T14:24:51.041Z	v24.17.0	qa2-archived	1	1	0	0	0	0	0	103980ad8630faf6311b4098914aec368014900153769308224ccb2c11766773	
+M	copy2	run/logs/M-copyfull.json	2026-12-26T14:24:51.285Z	v24.17.0	qa2-snapshot	1	1	0	0	0	0	0	112f2511425434f275c33892c04d98a92b20a4e692350b5c10edb0335ac11ac0	
+M	copy2	run/logs/M-copyfull.json	2026-12-26T14:24:51.511Z	v24.17.0	qa2-idle	2	2	0	0	0	0	0	e12656c438c9712902aaf068c2cf1a06549c4c281ac9d0fafcd14653df36051a	
+M	copy2	run/logs/M-copyfull.json	2026-12-26T14:24:51.714Z	v24.17.0	v3-read-only-boundary	9	9	0	0	0	0	0	e266350be345dc12d56bfed7309a2b8fcaff7503b21a4b59b17341ff9825c864	
+M	copy2	run/logs/M-copyfull.json	2026-12-26T14:24:51.953Z	v24.17.0	rc2-terminal	10	10	0	0	0	0	0	724ed7af98080951ec3f769b27b2524d331c6204e5ff2d6b08f43c0f9902bc43	
+M	sim2	run/logs/M-simfull.json	2026-12-26T14:27:21.963Z	v24.17.0	rc2-cli	20	20	0	0	0	0	0	fa3c497f5f8f349e9bfa0635d0d3716723b1e5eb573297789a52d0a5e61baddb	
+M	sim2	run/logs/M-simfull.json	2026-12-26T14:27:22.107Z	v24.17.0	rc2-composer	7	7	0	0	0	0	0	7e543b3a3751dd07e1781ffc333120b31b138ac1f32ee05cf77bdb9dac8598f4	
+M	sim2	run/logs/M-simfull.json	2026-12-26T14:27:22.486Z	v24.17.0	rc2-inbox	19	19	0	0	0	0	0	202695706518e1158bb231ce623f406ddd41d7dd626ba81c36f53d58d9b15e27	
+M	sim2	run/logs/M-simfull.json	2026-12-26T14:27:26.903Z	v24.17.0	v3-execution	19	19	0	0	0	0	0	23ae78f4453835b15f8be09c3862b66f0d3180ad70d62f6c8958571826081f51	
+M	sim2	run/logs/M-simfull.json	2026-12-26T14:27:28.360Z	v24.17.0	v3-card-delivery	6	6	0	0	0	0	0	3cad882b32ea94aacec0d53b5cd84678ce9f36dcc6c1e59e14971bfa1dac0577	
+M	sim2	run/logs/M-simfull.json	2026-12-26T14:27:28.601Z	v24.17.0	v3-inbox	14	14	0	0	0	0	0	c50e9fea870786d62015ffd738a0dad539d21cd243b26db78d23923f796080b3	
+M	sim2	run/logs/M-simfull.json	2026-12-26T14:27:29.804Z	v24.17.0	qa2-delivery	17	17	0	0	0	0	0	a38da72c4f6f002acd3a2c96e2245abe1595452757ecf7a2bf7934f46361a6f5	
+M	sim2	run/logs/M-simfull.json	2026-12-26T14:27:30.277Z	v24.17.0	qa2-decisions	4	4	0	0	0	0	0	397e2debb766102b2a69e5fb115aae3ac600c763edd1e54b119236b8623035d1	
+M	sim2	run/logs/M-simfull.json	2026-12-26T14:27:30.508Z	v24.17.0	qa2-quota	19	19	0	0	0	0	0	63c32cd565ea0c96c1de65622f82ef297cdfae188eac1a0c68ffdfee482a479e	
+M	sim2	run/logs/M-simfull.json	2026-12-26T14:27:30.778Z	v24.17.0	qa2-pause-write	19	19	0	0	0	0	0	713ae8d4a726a0d6afa113dc86c73bd3b4cdfbe659140080a4da7554512db6fc	
+A	copy4	run/logs/A-copy4.json	2026-12-26T14:29:42.094Z	v22.23.1	v3-identity-loss	14	14	0	0	0	0	0	3b44e98b4b2d2594ca95d4ca4a12858b61b13ad234b83e86656d9d0cb3ba8e5c	
+A	copy4	run/logs/A-copy4.json	2026-12-26T14:29:42.637Z	v22.23.1	v3-history	6	6	0	0	0	0	0	dcd36c6edf5eff2a8ca06ebeb6fe80cc7f31ed974aa41bbbba8ad0cc4b5a2b3b	
+A	copy4	run/logs/A-copy4.json	2026-12-26T14:29:43.055Z	v22.23.1	memory	25	25	0	0	0	0	0	8108774e8ca55cca5a63ca2a89ac04c8fe8c896b777d0ea27d1aecc87f7a2e76	
+A	copy4	run/logs/A-copy4.json	2026-12-26T14:29:45.619Z	v22.23.1	v3-archive-entry	16	16	0	0	0	0	0	31bb31d46e57576284e86c09421547c0d9bc15aa8b9ff68adf3eddfbf506150a	
+A	copy4	run/logs/A-copy4.json	2026-12-26T14:29:46.744Z	v22.23.1	qa2-archived	1	1	0	0	0	0	0	77100832200f83cfbc8bb2f2a9df5c2a10207ab0c59b3c92b7b0a49a6d3c4f26	
+A	copy4	run/logs/A-copy4.json	2026-12-26T14:29:47.089Z	v22.23.1	qa2-snapshot	1	1	0	0	0	0	0	ea15d6c342afc74610757cce81276863499ff7d266490833120240ffb1bff134	
+A	copy4	run/logs/A-copy4.json	2026-12-26T14:29:47.299Z	v22.23.1	qa2-idle	2	2	0	0	0	0	0	9d242226ded68db918f393162df39f60874fe9aff943f4b3cd067fab2321065d	
+A	copy4	run/logs/A-copy4.json	2026-12-26T14:29:47.579Z	v22.23.1	v3-read-only-boundary	9	9	0	0	0	0	0	2f74b9c6cb42910d432f06e6ae3e10c03ae1dcaeb94c5ce64249c9d4f5db6c3b	
+A	copy4	run/logs/A-copy4.json	2026-12-26T14:29:48.037Z	v22.23.1	rc2-terminal	10	10	0	0	0	0	0	d7c976ba2fff9298f6425ebd8ef2c7e531d29a917b81f8067da97e6f42d17dcd	
+A	sim2	run/logs/A-simfull.json	2026-12-26T14:27:38.141Z	v22.23.1	rc2-cli	20	20	0	0	0	0	0	41055d1f10fdfe495a88c6b1b5c1d0643e2bc46b8da9d4f136938fec53457391	
+A	sim2	run/logs/A-simfull.json	2026-12-26T14:27:38.291Z	v22.23.1	rc2-composer	7	7	0	0	0	0	0	079383e39ca59fc7524e40186ab9495bce7e01f087ce7fb42a6bd2756fb75d17	
+A	sim2	run/logs/A-simfull.json	2026-12-26T14:27:38.819Z	v22.23.1	rc2-inbox	19	19	0	0	0	0	0	ca671d7765526b2565a40b3709224ef9248dbc96ef1af2ffba01cd3907941481	
+A	sim2	run/logs/A-simfull.json	2026-12-26T14:27:43.088Z	v22.23.1	v3-execution	19	19	0	0	0	0	0	81a12867ed55682320405a478a9db0162b6044c75abd581d94e8fd900defa7f5	
+A	sim2	run/logs/A-simfull.json	2026-12-26T14:27:44.492Z	v22.23.1	v3-card-delivery	6	6	0	0	0	0	0	394b5f2ffb03be25ff37c56529c9a3bf6684ac5e61a1e60d514b61a9a2bf99da	
+A	sim2	run/logs/A-simfull.json	2026-12-26T14:27:44.743Z	v22.23.1	v3-inbox	14	13	1	0	0	0	1	478c96bf82693a80d538e135cf6197593bee7d65f4b13bbd1bac2554b5acaa0b	not ok 6 - V3-09 real temporary Git worktrees, plan quota and approval release
+A	sim2	run/logs/A-simfull.json	2026-12-26T14:27:45.666Z	v22.23.1	qa2-delivery	17	17	0	0	0	0	0	ea2ade3242093b21245ce34a2bdae1214ad86c3d98f93bda503b836d66c7dbb9	
+A	sim2	run/logs/A-simfull.json	2026-12-26T14:27:46.122Z	v22.23.1	qa2-decisions	4	4	0	0	0	0	0	0ab84303a612086caa7fae92ff82d0aeefaff4a1b5f750d442a00c50a5a00479	
+A	sim2	run/logs/A-simfull.json	2026-12-26T14:27:46.366Z	v22.23.1	qa2-quota	19	19	0	0	0	0	0	2f3c9c4a790b63f967ef4e5951a81c7bfbd03255101171325f9ce9b9c8c4cb74	
+A	sim2	run/logs/A-simfull.json	2026-12-26T14:27:46.621Z	v22.23.1	qa2-pause-write	19	19	0	0	0	0	0	2c01957f945ee0258be94930081d9c562888dea9f4f08b1f609e92849e1c1566	
+A	sim4	run/logs/A-sim4.json	2026-12-26T14:30:09.821Z	v22.23.1	v3-inbox	14	13	1	0	0	0	1	bee1133f35e669a997886001262c8f330210fa3d22ebad52417e6bffca0a9d0d	not ok 6 - V3-09 real temporary Git worktrees, plan quota and approval release
+A	sim4	run/logs/A-sim4.json	2026-12-26T14:30:10.738Z	v22.23.1	qa2-pause-write	19	19	0	0	0	0	0	2d5a1d5c3acf03320fecdbf9700aa8a7a487d1df5cc28143c03d6dcd2ad8d41a	

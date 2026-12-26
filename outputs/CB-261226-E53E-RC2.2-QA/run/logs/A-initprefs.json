@@ -1,0 +1,123 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:25:49.397Z",
+  "tag": "initprefs",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv__FxDDArynWEt",
+    "at": "2026-12-26T15:25:49.624Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv__FxDDArynWEt",
+      "at": "2026-12-26T15:25:49.630Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "224e3f7b-d93c-4961-a7a8-d19df535b004",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_15f695a26866923a",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_9e4196bf9179dd0d",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f587492307f22394",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_bb0ce129c806f1ec",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 6,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [
+      [
+        "mem_2525c4134230437b8d051c496c31857f3a5f4825ba5e2f7b0dff1866bd66c969",
+        "srv__FxDDArynWEt:84794d62-90df-45f5-8241-fb3f2b6ea6e7",
+        "咖啡点单需要燕麦奶RCPREFA-29a20f4c"
+      ]
+    ],
+    "search": [
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152545.832Z+0000_000073",
+        "咖啡点单需要燕麦奶RCPREFA-29a20f4c"
+      ]
+    ],
+    "messages": [
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152545.832Z+0000_000073",
+        "咖啡点单需要燕麦奶RCPREFA-29a20f4c",
+        null,
+        "2026-12-26T15:25:45.832Z"
+      ]
+    ],
+    "noDups": true,
+    "metrics": {
+      "pid": 58912,
+      "at": 1798298749415,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "W-out": 2,
+          "W": 2,
+          "M": 2,
+          "M-out": 2
+        },
+        "files": {},
+        "at": 1798298460997
+      }
+    },
+    "published": {
+      "AW": [
+        149,
+        "a3c9c2da2d82f925139d6bf769f5be02e8a06d29e9392fdcb10d5128fb59c297"
+      ],
+      "WA": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "AM": [
+        149,
+        "5d606bcd7f0d5a74f54229bf385d1ab2a1f81dcf08ddd51a482e7194a256e110"
+      ],
+      "MA": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    },
+    "end": "2026-12-26T15:25:49.656Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:25:49.796Z"
+}

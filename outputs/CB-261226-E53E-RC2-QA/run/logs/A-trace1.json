@@ -1,0 +1,50 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:29:34.969Z",
+  "tag": "trace1",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:29:35.347Z",
+    "mode": "trace",
+    "ok": true,
+    "report": [
+      {
+        "name": "v3-inbox",
+        "sha": "478c96bf82693a80d538e135cf6197593bee7d65f4b13bbd1bac2554b5acaa0b",
+        "first": [
+          "not ok 6 - V3-09 real temporary Git worktrees, plan quota and approval release",
+          "  ---",
+          "  duration_ms: 53.079875",
+          "  type: 'test'",
+          "  location: '<QA>/offline-sim2/core-bot/tests/v3-inbox.test.mjs:195:1'",
+          "  failureType: 'testCodeFailure'",
+          "  error: |-",
+          "    Command failed: git -c core.hooksPath=/dev/null -C <QA>/offline-sim2/temp/core-bot-orch-RpAsaT/Repo worktree add --orphan -q -b check <QA>/offline-sim2/temp/core",
+          "    error: unknown option `orphan'",
+          "    usage: git worktree add [-f] [--detach] [--checkout] [--lock [--reason <string>]]",
+          "                            [-b <new-branch>] <path> [<commit-ish>]",
+          "    ",
+          "        -f, --force           checkout <branch> even if already checked out in other worktree",
+          "        -b <branch>           create a new branch",
+          "        -B <branch>           create or reset a branch",
+          "        -d, --detach          detach HEAD at named commit",
+          "        --checkout            populate the new working tree",
+          "        --lock                keep the new working tree locked",
+          "        --reason <string>     reason for locking",
+          "        -q, --quiet           suppress progress reporting",
+          "        --track               set up tracking mode (see git-branch(1))"
+        ]
+      },
+      {
+        "name": "qa2-pause-write",
+        "sha": "2c01957f945ee0258be94930081d9c562888dea9f4f08b1f609e92849e1c1566",
+        "first": "passed"
+      }
+    ],
+    "end": "2026-12-26T14:29:35.347Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:29:35.406Z"
+}

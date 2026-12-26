@@ -1,0 +1,301 @@
+{
+  "id": "srv_MQbnvZmnUxNl",
+  "port": 17872,
+  "scope": "isolated live daemon",
+  "tag": "stage1",
+  "build": "CB-261226-E53E-RC2-f1723382de3e",
+  "start": "2026-12-26T14:21:20.795Z",
+  "steps": [
+    {
+      "at": "2026-12-26T14:21:25.290Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T14:21:27.244Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T14:21:28.445Z",
+      "type": "selected",
+      "project": "qa-shop",
+      "active": "选择目标主机或项目，当前巩少杰的Mac mini / qa-shop"
+    },
+    {
+      "at": "2026-12-26T14:21:28.686Z",
+      "type": "submit",
+      "text": "请只读审查 QA_SENTINEL.txt ，不要写入 PQARMREAD",
+      "cleared": false,
+      "focus": false
+    },
+    {
+      "at": "2026-12-26T14:21:28.687Z",
+      "type": "blockedDraft",
+      "draft": "请只读审查 QA_SENTINEL.txt ，不要写入 PQARMREAD"
+    },
+    {
+      "at": "2026-12-26T14:21:29.202Z",
+      "type": "submit",
+      "text": "QALONG_63 请详细说明事务隔离",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:21:29.507Z",
+      "type": "submit",
+      "text": "QASHORT_64 什么是事务？",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:21:30.453Z",
+      "type": "selected",
+      "project": "qa-shop",
+      "active": "选择目标主机或项目，当前巩少杰的Mac mini / qa-shop"
+    },
+    {
+      "at": "2026-12-26T14:21:30.478Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:21:30.667Z",
+      "type": "click",
+      "s": "执行项目任务"
+    },
+    {
+      "at": "2026-12-26T14:21:31.175Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs PQARM1 30，完成后返回 HOST 及 DONE-PQARM1。",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:21:32.372Z",
+      "type": "selected",
+      "project": "qa-blue",
+      "active": "选择目标主机或项目，当前巩少杰的Mac mini / qa-blue"
+    },
+    {
+      "at": "2026-12-26T14:21:32.383Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:21:32.572Z",
+      "type": "click",
+      "s": "执行项目任务"
+    },
+    {
+      "at": "2026-12-26T14:21:33.064Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs PQARM2 30，完成后返回 HOST 及 DONE-PQARM2。",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:21:34.289Z",
+      "type": "selected",
+      "project": "qa-green",
+      "active": "选择目标主机或项目，当前巩少杰的Mac mini / qa-green"
+    },
+    {
+      "at": "2026-12-26T14:21:34.297Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:21:34.487Z",
+      "type": "click",
+      "s": "执行项目任务"
+    },
+    {
+      "at": "2026-12-26T14:21:34.975Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs PQARM3 30，完成后返回 HOST 及 DONE-PQARM3。",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:21:35.823Z",
+      "type": "click",
+      "s": "回复整条消息"
+    },
+    {
+      "at": "2026-12-26T14:21:36.005Z",
+      "type": "quote",
+      "s": "运行 node qa-hold.mjs PQARM1 30，完成后返回 HOST 及 DONE-PQARM1。"
+    },
+    {
+      "at": "2026-12-26T14:21:36.549Z",
+      "type": "submit",
+      "text": "PQARMFOUR 只给第一个任务补充返回标记。",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:21:37.430Z",
+      "type": "click",
+      "s": "显示任务栏"
+    },
+    {
+      "at": "2026-12-26T14:21:38.826Z",
+      "type": "selected",
+      "project": "qa-four",
+      "active": "选择目标主机或项目，当前巩少杰的Mac mini / qa-four"
+    },
+    {
+      "at": "2026-12-26T14:21:38.836Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:21:39.023Z",
+      "type": "click",
+      "s": "执行项目任务"
+    },
+    {
+      "at": "2026-12-26T14:21:39.523Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs PQARM5 30，完成后返回 HOST 及 DONE-PQARM5。",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:21:41.055Z",
+      "type": "click",
+      "s": "回复整条消息"
+    },
+    {
+      "at": "2026-12-26T14:21:41.237Z",
+      "type": "quote",
+      "s": "运行 node qa-hold.mjs PQARM5 30，完成后返回 HOST 及 DONE-PQARM5。"
+    },
+    {
+      "at": "2026-12-26T14:21:41.611Z",
+      "type": "submit",
+      "text": "停止",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:21:42.788Z",
+      "type": "click",
+      "s": "回复整条消息"
+    },
+    {
+      "at": "2026-12-26T14:21:42.971Z",
+      "type": "quote",
+      "s": "运行 node qa-hold.mjs PQARM1 30，完成后返回 HOST 及 DONE-PQARM1。"
+    },
+    {
+      "at": "2026-12-26T14:21:43.269Z",
+      "type": "submit",
+      "text": "进度",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:21:45.521Z",
+      "type": "selected",
+      "project": "qa-shop",
+      "active": "选择目标主机或项目，当前巩少杰的Mac mini / qa-shop"
+    },
+    {
+      "at": "2026-12-26T14:21:45.528Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:21:45.717Z",
+      "type": "click",
+      "s": "执行项目任务"
+    },
+    {
+      "at": "2026-12-26T14:21:46.212Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs PQARM6 30，完成后返回 HOST 及 DONE-PQARM6。",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:21:48.012Z",
+      "type": "click",
+      "s": "回复整条消息"
+    },
+    {
+      "at": "2026-12-26T14:21:48.195Z",
+      "type": "quote",
+      "s": "运行 node qa-hold.mjs PQARM6 30，完成后返回 HOST 及 DONE-PQARM6。"
+    },
+    {
+      "at": "2026-12-26T14:21:48.547Z",
+      "type": "submit",
+      "text": "停止",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:21:50.114Z",
+      "type": "cleanupStop",
+      "original": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142129.073Z+0000_000091",
+      "text": "QALONG_63 请详细说明事务隔离",
+      "control": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142150.099Z+0000_000104"
+    },
+    {
+      "at": "2026-12-26T14:21:50.147Z",
+      "type": "cleanupStop",
+      "original": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142129.377Z+0000_000092",
+      "text": "QASHORT_64 什么是事务？",
+      "control": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142150.118Z+0000_000106"
+    },
+    {
+      "at": "2026-12-26T14:21:50.217Z",
+      "type": "cleanupStop",
+      "original": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142131.040Z+0000_000093",
+      "text": "运行 node qa-hold.mjs PQARM1 30，完成后返回 HOST 及 DONE-PQARM1。",
+      "control": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142150.182Z+0001_000109"
+    },
+    {
+      "at": "2026-12-26T14:21:50.293Z",
+      "type": "cleanupStop",
+      "original": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142132.920Z+0000_000094",
+      "text": "运行 node qa-hold.mjs PQARM2 30，完成后返回 HOST 及 DONE-PQARM2。",
+      "control": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142150.223Z+0000_000111"
+    },
+    {
+      "at": "2026-12-26T14:21:50.364Z",
+      "type": "cleanupStop",
+      "original": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142134.840Z+0000_000095",
+      "text": "运行 node qa-hold.mjs PQARM3 30，完成后返回 HOST 及 DONE-PQARM3。",
+      "control": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142150.331Z+0001_000114"
+    },
+    {
+      "at": "2026-12-26T14:21:55.054Z",
+      "type": "reload"
+    }
+  ],
+  "screens": [
+    "open",
+    "ro",
+    "three",
+    "quote",
+    "fourth",
+    "panel",
+    "limit",
+    "queueStop",
+    "progress",
+    "sameDir",
+    "sameStop",
+    "reopened"
+  ],
+  "first": {
+    "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 100,
+    "projects": 4
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T14:21:55.310Z"
+}

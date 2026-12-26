@@ -1,0 +1,39 @@
+{
+  "rid": "D03-04",
+  "code": "D03",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A→W",
+  "title": "由发起端领取，发起端在线",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "保留配对和控制授权，关闭 W、M 间聊天共享，确认协商发布方为 W。",
+  "action": "W 选 M 发 D03。M 完成后，检查 M 本地保留结果、W 领取发布和确认的顺序。重连检查。",
+  "expected": "M 只留执行结果和回执，不越权写入共享聊天。W 经授权领取并可见一次，未获授权的设备看不到正文。",
+  "required": "发布方 W、领取确认、各端可见范围",
+  "basis": "V3-10",
+  "module": "终答交付",
+  "fact": "D03AW 已匹配三元键、Worker、轮次。指定发起端发布。未见 START，保持在线。取消后正常终答数无法判定。",
+  "paths": [
+    "evidence/links/A-direction-D03-AW.json",
+    "evidence/links/W-direction-D03-AW.json",
+    "D-24.tsv"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "先取得执行端 START。按指定在线状态查 END、交付键和可见终答 ID，重连后仍为一份。",
+  "ref": "evidence/records/D03-04.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:46:37.330Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:46:37 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "保留配对和控制授权，关闭 W、M 间聊天共享，确认协商发布方为 W。 W 选 M 发 D03。M 完成后，检查 M 本地保留结果、W 领取发布和确认的顺序。重连检查。"
+}

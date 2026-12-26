@@ -1,0 +1,60 @@
+{
+  "d": "A",
+  "at": "2026-12-26T12:38:26.870Z",
+  "ageMs": 869,
+  "pid": 20772,
+  "sockets": 16,
+  "errors": [
+    {
+      "code": "ETIMEDOUT",
+      "time": 1798288048767
+    },
+    {
+      "code": "ETIMEDOUT",
+      "time": 1798288060268
+    }
+  ],
+  "direct": "WMA",
+  "peers": {
+    "daemon": {
+      "M": 8,
+      "W": 5
+    },
+    "files": {
+      "M": {
+        "poll": 355,
+        "added": 30,
+        "identical": 1225,
+        "conflict": 0,
+        "first": 1798287932076,
+        "last": 1798288705240
+      },
+      "W": {
+        "poll": 244,
+        "added": 65,
+        "identical": 2499,
+        "conflict": 0,
+        "first": 1798288065267,
+        "last": 1798288705248
+      }
+    },
+    "at": 1798287898378
+  },
+  "log": "",
+  "alive": true,
+  "st": {
+    "peers": [
+      [
+        "RC1-W",
+        "online",
+        null
+      ],
+      [
+        "RC1-M",
+        "online",
+        null
+      ]
+    ],
+    "bot": "79cd7ba4-bc25-4328-84a2-72c90e7b444f"
+  }
+}

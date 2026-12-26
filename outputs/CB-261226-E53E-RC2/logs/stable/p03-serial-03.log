@@ -1,0 +1,51 @@
+✔ Escape reaches a focused input in capture phase but leaves modal and composition keys alone (0.37775ms)
+✔ panel is opt-in, remembers width and expansion per host, and resets independently (0.108625ms)
+✔ composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone (0.2145ms)
+✔ RC2 binary paste is rejected on the custom field without eating text paste (0.102417ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=true (173.799583ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=false (133.830958ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=true (144.297625ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=false (109.500375ms)
+✔ V3-11 two callers race one real pending id, stale or elevated bindings fail (116.635667ms)
+✔ V3-10 revoke publish permission while executor finishes (78.332666ms)
+✔ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (320.847875ms)
+✔ V3-05/11 shared task edits never authorize a private execution and registrations survive reopen (105.4305ms)
+✔ V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker (374.842458ms)
+✔ V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker (75.821083ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-execution.test.mjs:473:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ V3-11 only deny and stop remain available on mode drift with the same live bindings (110.354958ms)
+✔ V3-10 lost request before acceptance pauses with a read-only recheck (112.793666ms)
+✔ V3-01/10 unavailable shared event directory preserves local registration and settlement (91.135708ms)
+✔ V3-09/11 an independent caller queues on the same directory and can stop only its pending run (192.047333ms)
+✔ V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full (99.1875ms)
+✔ V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial (61.834709ms)
+✔ RC1-03 remote mode unknown never opens a worker or directs the user to a missing session (42.825792ms)
+✔ RC2 executor checks cold named policy on start and follow, keeping read and stop (54.7565ms)
+✔ RC2 remote authenticated stop can reach creating before a worker is allocated (30.347417ms)
+✔ V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer (218.692584ms)
+✔ V3-09 real temporary directories, symlink and concurrent reservations (3.324ms)
+✔ V3-12 subscription before ACK reconciles the client alias to one canonical bubble (0.284667ms)
+✔ V3-07/09 three live workers overlap, fourth waits, independent data query unaffected (182.236458ms)
+✔ V3-07 selection consumes an ambiguous request once and rechecks the local registration (45.124292ms)
+✔ V3-09 real temporary Git worktrees, plan quota and approval release (117.033291ms)
+✔ V3-11 the mode name alone cannot authorize automated work (2.29175ms)
+✔ V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier (1.004792ms)
+✔ V3-12 legacy receipt compatibility matches the canonical ACK and the early subscription on retries (43.3805ms)
+✔ V3-07/11 explicitly read-only requests cannot start a project writer (77.116875ms)
+✔ V3-09 a removed workspace cannot block healthy directories or give up its compute slot (20.138917ms)
+✔ V3-07/11 an earlier waiting follow-up cannot block status and stop (301.658209ms)
+✔ V3-07 a transient worker lock leaves the follow-up queued with its original id (167.188833ms)
+✔ RC2 receipted is distinct from waiting and a recheck keeps the last verified reason (3.78975ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4038.172333

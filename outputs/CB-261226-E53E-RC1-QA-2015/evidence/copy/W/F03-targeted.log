@@ -1,0 +1,20 @@
+TAP version 13
+# F03 {}
+# [core-bot] chat export unavailable
+# F03 {"ids":["05a00d88-5181-42a2-8421-b3488ef98d94_20261226T124113.549Z+0000_000001","05a00d88-5181-42a2-8421-b3488ef98d94_20261226T124113.615Z+0000_000002"],"len":[6,3508],"publications":2,"jobs":0}
+# F03 {"ids":["05a00d88-5181-42a2-8421-b3488ef98d94_20261226T124113.549Z+0000_000001","05a00d88-5181-42a2-8421-b3488ef98d94_20261226T124113.615Z+0000_000002"],"len":[6,3508],"publications":2,"jobs":0}
+# Subtest: F03 | private write and failed publication, persisted result before restart
+ok 1 - F03 | private write and failed publication, persisted result before restart
+  ---
+  duration_ms: 162.3843
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1186.5992

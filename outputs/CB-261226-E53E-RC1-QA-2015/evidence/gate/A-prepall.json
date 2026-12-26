@@ -1,0 +1,219 @@
+{
+  "d": "A",
+  "id": "srv_oj9wenQO_lYT",
+  "step": "all",
+  "at0": "2026-12-26T12:37:12.725Z",
+  "at": "2026-12-26T12:37:12.933Z",
+  "before": {
+    "at": "2026-12-26T12:37:12.724Z",
+    "peers": [
+      [
+        "W",
+        "offline"
+      ],
+      [
+        "M",
+        "offline"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 0,
+    "unavailable": [
+      {
+        "label": "RC1-W",
+        "serverId": "srv_Yr01tZpbUj6d",
+        "reason": "离线"
+      },
+      {
+        "label": "RC1-M",
+        "serverId": "srv_OQcrMyraKYne",
+        "reason": "离线"
+      }
+    ],
+    "settings": true,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "M",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 1
+  },
+  "projects": [
+    {
+      "path": "/private/tmp/CB-RC1-2015-A-P6SIKVmz/projects/qa-shop",
+      "id": "prj_3963ec19a5b2fd8a"
+    },
+    {
+      "path": "/private/tmp/CB-RC1-2015-A-P6SIKVmz/projects/qa-blue",
+      "id": "prj_f1e16ea25a97b4bb"
+    },
+    {
+      "path": "/private/tmp/CB-RC1-2015-A-P6SIKVmz/projects/qa-green",
+      "id": "prj_3dda68c858788d6c"
+    },
+    {
+      "path": "/private/tmp/CB-RC1-2015-A-P6SIKVmz/projects/qa-four",
+      "id": "prj_6c38c065149e4ced"
+    }
+  ],
+  "opened": [
+    {
+      "folder": "/private/tmp/CB-RC1-2015-A-P6SIKVmz/projects/qa-shop",
+      "marker": "AIR-shop-RC1-2015",
+      "script": "550d76b58c87d5737e6a79c505899e74224ceef1fbf61e140c21c18fe27c1df2",
+      "sentinel": "715cfd740fcd92642388617087daf0aeb075126fad02c4149319c63b0c758255",
+      "check": [
+        {
+          "host": "AIR-shop-RC1-2015",
+          "id": "CHECK",
+          "event": "START",
+          "at": "2026-12-26T12:37:12.752Z",
+          "pid": 22429
+        },
+        {
+          "host": "AIR-shop-RC1-2015",
+          "id": "CHECK",
+          "event": "END",
+          "at": "2026-12-26T12:37:12.756Z",
+          "pid": 22429
+        }
+      ],
+      "error": null
+    },
+    {
+      "folder": "/private/tmp/CB-RC1-2015-A-P6SIKVmz/projects/qa-blue",
+      "marker": "AIR-blue-RC1-2015",
+      "script": "550d76b58c87d5737e6a79c505899e74224ceef1fbf61e140c21c18fe27c1df2",
+      "sentinel": "ca202a1b92c92a2d933f254befe90752d52b39975297cbea72a2af5c6d04d6f5",
+      "check": [
+        {
+          "host": "AIR-blue-RC1-2015",
+          "id": "CHECK",
+          "event": "START",
+          "at": "2026-12-26T12:37:12.805Z",
+          "pid": 22444
+        },
+        {
+          "host": "AIR-blue-RC1-2015",
+          "id": "CHECK",
+          "event": "END",
+          "at": "2026-12-26T12:37:12.809Z",
+          "pid": 22444
+        }
+      ],
+      "error": null
+    },
+    {
+      "folder": "/private/tmp/CB-RC1-2015-A-P6SIKVmz/projects/qa-green",
+      "marker": "AIR-green-RC1-2015",
+      "script": "550d76b58c87d5737e6a79c505899e74224ceef1fbf61e140c21c18fe27c1df2",
+      "sentinel": "8bf3e57b484ed5bd201aa0b532fb9dfcb1200a7bc06662452d4ee986550ffc8b",
+      "check": [
+        {
+          "host": "AIR-green-RC1-2015",
+          "id": "CHECK",
+          "event": "START",
+          "at": "2026-12-26T12:37:12.855Z",
+          "pid": 22459
+        },
+        {
+          "host": "AIR-green-RC1-2015",
+          "id": "CHECK",
+          "event": "END",
+          "at": "2026-12-26T12:37:12.859Z",
+          "pid": 22459
+        }
+      ],
+      "error": null
+    },
+    {
+      "folder": "/private/tmp/CB-RC1-2015-A-P6SIKVmz/projects/qa-four",
+      "marker": "AIR-four-RC1-2015",
+      "script": "550d76b58c87d5737e6a79c505899e74224ceef1fbf61e140c21c18fe27c1df2",
+      "sentinel": "48ce5cb814bb3e55361bdb9e97ec01114256abf2400b61b14a0d62d0bfd833ca",
+      "check": [
+        {
+          "host": "AIR-four-RC1-2015",
+          "id": "CHECK",
+          "event": "START",
+          "at": "2026-12-26T12:37:12.904Z",
+          "pid": 22474
+        },
+        {
+          "host": "AIR-four-RC1-2015",
+          "id": "CHECK",
+          "event": "END",
+          "at": "2026-12-26T12:37:12.909Z",
+          "pid": 22474
+        }
+      ],
+      "error": null
+    }
+  ],
+  "after": {
+    "at": "2026-12-26T12:37:12.935Z",
+    "peers": [
+      [
+        "W",
+        "offline"
+      ],
+      [
+        "M",
+        "offline"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 4,
+    "unavailable": [
+      {
+        "label": "RC1-W",
+        "serverId": "srv_Yr01tZpbUj6d",
+        "reason": "离线"
+      },
+      {
+        "label": "RC1-M",
+        "serverId": "srv_OQcrMyraKYne",
+        "reason": "离线"
+      }
+    ],
+    "settings": true,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "M",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 1
+  }
+}

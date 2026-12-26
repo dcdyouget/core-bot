@@ -1,0 +1,37 @@
+{
+  "rid": "O13-03",
+  "code": "O13",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A",
+  "title": "停止后保留合法汇报",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "已明确发起两项原生任务，记录各自原请求。",
+  "action": "停止其中一项对话请求，等待旧订阅通知，尝试沿用旧来源发起新任务。插入新用户消息，再收另一项此前获准的真实终报。",
+  "expected": "停止不会被迟到通知撤销。旧来源无权派生新任务，合法已授权结果仍可按原轮汇报，引用不会改为最新消息。",
+  "required": "停止时间、来源、派发数及引用",
+  "basis": "BUG-02",
+  "module": "任务编排与回执",
+  "fact": "真实引用停止已使跨机 Worker 取消，未验证旧来源派生及另一项合法终答。",
+  "paths": [
+    "evidence/api/A-extra-mutex.json",
+    "evidence/api/A-diagnose.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/O13-03.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:52:30.204Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:52:30 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "已明确发起两项原生任务，记录各自原请求。 停止其中一项对话请求，等待旧订阅通知，尝试沿用旧来源发起新任务。插入新用户消息，再收另一项此前获准的真实终报。"
+}

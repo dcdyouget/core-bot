@@ -1,0 +1,186 @@
+{
+  "d": "W",
+  "id": "srv_Yr01tZpbUj6d",
+  "step": "all",
+  "at0": "2026-12-26T12:37:02.585Z",
+  "at": "2026-12-26T12:37:03.168Z",
+  "before": {
+    "at": "2026-12-26T12:37:02.584Z",
+    "peers": [
+      [
+        "M",
+        "online"
+      ],
+      [
+        "A",
+        "offline"
+      ]
+    ],
+    "agents": 1,
+    "workspaces": 1,
+    "botAgentId": "4d05c8aa-d395-423b-a32f-68b503fdd728",
+    "messages": 34,
+    "tasks": 1,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 5,
+    "unavailable": [
+      {
+        "label": "RC1-A",
+        "serverId": "srv_oj9wenQO_lYT",
+        "reason": "离线"
+      }
+    ],
+    "settings": true,
+    "memory": [
+      [
+        "M",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 133
+  },
+  "projects": [
+    {
+      "path": "C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\projects\\qa-shop",
+      "id": "prj_b1a54bda74b3265d"
+    },
+    {
+      "path": "C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\projects\\qa-blue",
+      "id": "prj_b6d9cfa9ceb997b3"
+    },
+    {
+      "path": "C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\projects\\qa-green",
+      "id": "prj_ccf2ddbed9f24735"
+    },
+    {
+      "path": "C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\projects\\qa-four",
+      "id": "prj_ee14e60f674b6ef2"
+    }
+  ],
+  "opened": [
+    {
+      "folder": "C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\projects\\qa-blue",
+      "marker": "WIN-blue-RC1-2015",
+      "script": "550d76b58c87d5737e6a79c505899e74224ceef1fbf61e140c21c18fe27c1df2",
+      "sentinel": "3d1531cc2a9fdca71c9391ddd7e0cc5785d6917b660295853c1143d34ffbc86e",
+      "check": [
+        {
+          "host": "WIN-blue-RC1-2015",
+          "id": "CHECK",
+          "event": "START",
+          "at": "2026-12-26T12:37:02.659Z",
+          "pid": 37556
+        },
+        {
+          "host": "WIN-blue-RC1-2015",
+          "id": "CHECK",
+          "event": "END",
+          "at": "2026-12-26T12:37:02.668Z",
+          "pid": 37556
+        }
+      ],
+      "error": null
+    },
+    {
+      "folder": "C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\projects\\qa-green",
+      "marker": "WIN-green-RC1-2015",
+      "script": "550d76b58c87d5737e6a79c505899e74224ceef1fbf61e140c21c18fe27c1df2",
+      "sentinel": "2cdcc454e0f55fadd2cee4a54af3607323a99335a3b401212256e432a9266e03",
+      "check": [
+        {
+          "host": "WIN-green-RC1-2015",
+          "id": "CHECK",
+          "event": "START",
+          "at": "2026-12-26T12:37:02.865Z",
+          "pid": 19156
+        },
+        {
+          "host": "WIN-green-RC1-2015",
+          "id": "CHECK",
+          "event": "END",
+          "at": "2026-12-26T12:37:02.884Z",
+          "pid": 19156
+        }
+      ],
+      "error": null
+    },
+    {
+      "folder": "C:\\Users\\<W-user>\\AppData\\Local\\Temp\\CB-RC1-2015-W-P6SIKVmz\\projects\\qa-four",
+      "marker": "WIN-four-RC1-2015",
+      "script": "550d76b58c87d5737e6a79c505899e74224ceef1fbf61e140c21c18fe27c1df2",
+      "sentinel": "2de679e4bc897a904537d19d6f8c3fdbc7ec0b222a7a61a428cbe7e4b1bc760a",
+      "check": [
+        {
+          "host": "WIN-four-RC1-2015",
+          "id": "CHECK",
+          "event": "START",
+          "at": "2026-12-26T12:37:03.054Z",
+          "pid": 35736
+        },
+        {
+          "host": "WIN-four-RC1-2015",
+          "id": "CHECK",
+          "event": "END",
+          "at": "2026-12-26T12:37:03.069Z",
+          "pid": 35736
+        }
+      ],
+      "error": null
+    }
+  ],
+  "after": {
+    "at": "2026-12-26T12:37:03.199Z",
+    "peers": [
+      [
+        "M",
+        "online"
+      ],
+      [
+        "A",
+        "offline"
+      ]
+    ],
+    "agents": 1,
+    "workspaces": 1,
+    "botAgentId": "4d05c8aa-d395-423b-a32f-68b503fdd728",
+    "messages": 34,
+    "tasks": 1,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 8,
+    "unavailable": [
+      {
+        "label": "RC1-A",
+        "serverId": "srv_oj9wenQO_lYT",
+        "reason": "离线"
+      }
+    ],
+    "settings": true,
+    "memory": [
+      [
+        "M",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 133
+  }
+}

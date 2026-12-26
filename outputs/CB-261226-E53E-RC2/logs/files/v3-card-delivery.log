@@ -1,0 +1,14 @@
+✔ CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn (176.227625ms)
+✔ CB-04 U08 | completed tool transport cannot stand in for a failed card (115.150833ms)
+✔ CB-04 U08 | finish during append cannot steal next turn or create fallback (159.183125ms)
+✔ CB-04 | ordinary completion is single even with concurrent re-entry and reload (129.64725ms)
+✔ CB-04 | a real plugin card alone survives reload even if the private receipt is lost (97.247917ms)
+✔ CB-04 | a card for another task cannot suppress an ordinary answer after reload (143.427958ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1015.935292

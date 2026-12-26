@@ -1,0 +1,96 @@
+{
+  "d": "M",
+  "tag": "loopplan",
+  "data": {
+    "device": "M",
+    "id": "srv_uLSSbVQxfc_u",
+    "at": "2026-12-26T14:28:07.960Z",
+    "mode": "plan",
+    "ok": true,
+    "a": {
+      "at": "2026-12-26T14:28:07.973Z",
+      "text": "请只运行 node qa-hold.mjs PLANLOOP1 16 ，返回 HOST 与 MARKER 和 DONE-PLANLOOP1，范围限该测试目录。\n请只运行 node qa-hold.mjs PLANLOOP2 16 ，返回 HOST 与 MARKER 和 DONE-PLANLOOP2，范围限该测试目录。\n请只运行 node qa-hold.mjs PLANLOOP3 16 ，返回 HOST 与 MARKER 和 DONE-PLANLOOP3，范围限该测试目录。",
+      "uuid": "6b938155-ec46-47da-aa27-3bcbb75ea47d",
+      "message": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T142807.964Z+0000_000089",
+      "state": "queued"
+    },
+    "progress": {
+      "at": "2026-12-26T14:28:09.687Z",
+      "text": "进度",
+      "uuid": "ed009f8b-ef06-41ea-bb13-3a5aa5ed91f8",
+      "message": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T142809.677Z+0000_000091",
+      "state": "queued"
+    },
+    "stop": {
+      "at": "2026-12-26T14:28:09.702Z",
+      "text": "停止",
+      "uuid": "83a09011-236d-406b-b2d5-94c50aebef12",
+      "message": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T142809.688Z+0000_000093",
+      "state": "queued"
+    },
+    "check": {
+      "at": "2026-12-26T14:28:11.857Z",
+      "messages": [
+        {
+          "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T142807.964Z+0000_000089",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs PLANLOOP1 16 ，返回 HOST 与 MARKER 和 DONE-PLANLOOP1，范围限该测试目录。\n请只运行 node qa-hold.mjs PLANLOOP2 16 ，返回 HOST 与 MARKER 和 DONE-PLANLOOP2，范围限该",
+          "key": "6b938155-ec46-47da-aa27-3bcbb75ea47d",
+          "state": "answered",
+          "at": "2026-12-26T14:28:07.964Z"
+        },
+        {
+          "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T142808.007Z+0000_000090",
+          "r": "bot",
+          "t": "未能核实工具操作结果，请检查目标和权限。",
+          "reply": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T142807.964Z+0000_000089",
+          "at": "2026-12-26T14:28:08.007Z"
+        },
+        {
+          "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T142809.677Z+0000_000091",
+          "r": "user",
+          "t": "进度",
+          "reply": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T142807.964Z+0000_000089",
+          "key": "ed009f8b-ef06-41ea-bb13-3a5aa5ed91f8",
+          "state": "answered",
+          "at": "2026-12-26T14:28:09.677Z"
+        },
+        {
+          "id": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T142809.688Z+0000_000093",
+          "r": "user",
+          "t": "停止",
+          "reply": "d668c94f-0d14-4768-bb61-26086d33b659_20261226T142807.964Z+0000_000089",
+          "key": "83a09011-236d-406b-b2d5-94c50aebef12",
+          "state": "answered",
+          "at": "2026-12-26T14:28:09.688Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "33d85c134009302e8d734e12874a13938182193401979a7a44477066831441c0",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "295cac5604996019a0e13d7126e1cf3a5be5e2872ccba9883d259a6cd553ed05",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "be66c119811e72838f723214065309db4e84b1a940034bfb8c30cb9643698bf1",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "dba066cbc4530436bfcc89fc24b14c0701ea0a2e340087e801e543a2e143538f",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 10
+    },
+    "end": "2026-12-26T14:28:11.857Z"
+  }
+}

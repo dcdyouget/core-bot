@@ -1,0 +1,24 @@
+TAP version 13
+# {"broken":"origin-offline","log":[[1,{"offer":1,"read":2,"start":1},1,"processing"],[2,{"offer":1,"read":3,"start":1},1,"processing"],[3,{"offer":1,"read":3,"start":1},1,"processing"],[4,{"offer":1,"read":3,"start":1},1,"processing"],[5,{"offer":1,"read":4,"start":1},1,"processing"],[6,{"offer":1,"read":4,"start":1},1,"processing"],[7,{"offer":1,"read":4,"start":1},1,"processing"],[8,{"offer":1,"read":5,"start":1},1,"processing"],[9,{"offer":1,"read":5,"start":1},1,"processing"],[10,{"offer":1,"read":5,"start":1},1,"processing"],[11,{"offer":1,"read":6,"start":1},1,"processing"],[12,{"offer":1,"read":6,"start":1},1,"processing"],[13,{"offer":1,"read":6,"start":1},1,"processing"],[14,{"offer":1,"read":7,"start":1},1,"processing"],[15,{"offer":1,"read":7,"start":1},1,"processing"],[16,{"offer":1,"read":7,"start":1},1,"processing"],[17,{"offer":1,"read":8,"start":1},1,"processing"],[18,{"offer":1,"read":8,"start":1},1,"processing"],[19,{"offer":1,"read":8,"start":1},1,"processing"],[20,{"offer":1,"read":9,"start":1},1,"processing"]],"attempts":{"offer":1,"read":10,"start":1,"receipt":1},"task":"task_8bea9f76-e62a-4620-8e38-b3aadf6c25bd","run":"task_8bea9f76-e62a-4620-8e38-b3aadf6c25bd","origin":"pc","message":"86f242ed-4436-47c0-9008-20cfe268c586_20261226T151904.743Z+0000_000001","finals":["86f242ed-4436-47c0-9008-20cfe268c586_20261226T151905.035Z+0000_000002"],"sessions":1,"state":"answered"}
+# Subtest: RC2.2 I07 origin-offline 20 cycles
+ok 1 - RC2.2 I07 origin-offline 20 cycles
+  ---
+  duration_ms: 380.2865
+  type: 'test'
+  ...
+# {"broken":"receipt-lost","log":[[1,{"offer":1,"read":2,"start":1,"receipt":1},2,"processing"],[2,{"offer":1,"read":3,"start":1,"receipt":2},2,"processing"],[3,{"offer":1,"read":3,"start":1,"receipt":2},2,"processing"],[4,{"offer":1,"read":3,"start":1,"receipt":2},2,"processing"],[5,{"offer":1,"read":4,"start":1,"receipt":3},2,"processing"],[6,{"offer":1,"read":4,"start":1,"receipt":3},2,"processing"],[7,{"offer":1,"read":4,"start":1,"receipt":3},2,"processing"],[8,{"offer":1,"read":5,"start":1,"receipt":4},2,"processing"],[9,{"offer":1,"read":5,"start":1,"receipt":4},2,"processing"],[10,{"offer":1,"read":5,"start":1,"receipt":4},2,"processing"],[11,{"offer":1,"read":6,"start":1,"receipt":5},2,"processing"],[12,{"offer":1,"read":6,"start":1,"receipt":5},2,"processing"],[13,{"offer":1,"read":6,"start":1,"receipt":5},2,"processing"],[14,{"offer":1,"read":7,"start":1,"receipt":6},2,"processing"],[15,{"offer":1,"read":7,"start":1,"receipt":6},2,"processing"],[16,{"offer":1,"read":7,"start":1,"receipt":6},2,"processing"],[17,{"offer":1,"read":8,"start":1,"receipt":7},2,"processing"],[18,{"offer":1,"read":8,"start":1,"receipt":7},2,"processing"],[19,{"offer":1,"read":8,"start":1,"receipt":7},2,"processing"],[20,{"offer":1,"read":9,"start":1,"receipt":8},2,"processing"]],"attempts":{"offer":1,"read":10,"start":1,"receipt":9},"task":"task_d47d95ed-cb35-4394-aaac-a9a48c98e6a5","run":"task_d47d95ed-cb35-4394-aaac-a9a48c98e6a5","origin":"pc","message":"84e0acb7-bed7-480c-89cb-6254bd53f5e8_20261226T151905.116Z+0000_000001","finals":["84e0acb7-bed7-480c-89cb-6254bd53f5e8_20261226T151905.201Z+0000_000002"],"sessions":1,"state":"answered"}
+# Subtest: RC2.2 I07 receipt-lost 20 cycles
+ok 2 - RC2.2 I07 receipt-lost 20 cycles
+  ---
+  duration_ms: 372.64825
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 909.099084

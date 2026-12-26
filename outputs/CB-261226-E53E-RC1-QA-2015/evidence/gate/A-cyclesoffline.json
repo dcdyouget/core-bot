@@ -1,0 +1,222 @@
+{
+  "d": "A",
+  "id": "srv_oj9wenQO_lYT",
+  "initial": {
+    "at": "2026-12-26T12:37:23.880Z",
+    "peers": [
+      [
+        "W",
+        "offline"
+      ],
+      [
+        "M",
+        "offline"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 4,
+    "unavailable": [
+      {
+        "label": "RC1-W",
+        "serverId": "srv_Yr01tZpbUj6d",
+        "reason": "离线"
+      },
+      {
+        "label": "RC1-M",
+        "serverId": "srv_OQcrMyraKYne",
+        "reason": "离线"
+      }
+    ],
+    "settings": true,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "M",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 1
+  },
+  "op": "pause",
+  "actions": [],
+  "c": [
+    {
+      "at": "2026-12-26T12:37:25.696Z",
+      "peers": [
+        [
+          "W",
+          "offline"
+        ],
+        [
+          "M",
+          "offline"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+      "messages": 1,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 4,
+      "unavailable": [
+        {
+          "label": "RC1-W",
+          "serverId": "srv_Yr01tZpbUj6d",
+          "reason": "离线"
+        },
+        {
+          "label": "RC1-M",
+          "serverId": "srv_OQcrMyraKYne",
+          "reason": "离线"
+        }
+      ],
+      "settings": true,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "M",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 1
+    },
+    {
+      "at": "2026-12-26T12:37:28.808Z",
+      "peers": [
+        [
+          "W",
+          "offline"
+        ],
+        [
+          "M",
+          "offline"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+      "messages": 1,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 4,
+      "unavailable": [
+        {
+          "label": "RC1-W",
+          "serverId": "srv_Yr01tZpbUj6d",
+          "reason": "离线"
+        },
+        {
+          "label": "RC1-M",
+          "serverId": "srv_OQcrMyraKYne",
+          "reason": "离线"
+        }
+      ],
+      "settings": true,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "M",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 1
+    }
+  ],
+  "mode": "",
+  "net": {
+    "before": {
+      "daemon": {
+        "M": 6,
+        "W": 3
+      },
+      "files": {
+        "M": {
+          "poll": 315,
+          "added": 1,
+          "identical": 90,
+          "conflict": 0,
+          "first": 1798287932076,
+          "last": 1798288311814
+        },
+        "W": {
+          "poll": 204,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798288065267,
+          "last": 1798288311820
+        }
+      },
+      "at": 1798287898378
+    },
+    "after": {
+      "daemon": {
+        "M": 6,
+        "W": 3
+      },
+      "files": {
+        "M": {
+          "poll": 315,
+          "added": 1,
+          "identical": 90,
+          "conflict": 0,
+          "first": 1798287932076,
+          "last": 1798288311814
+        },
+        "W": {
+          "poll": 204,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798288065267,
+          "last": 1798288311820
+        }
+      },
+      "at": 1798287898378
+    },
+    "errors": [
+      {
+        "code": "ETIMEDOUT",
+        "time": 1798288048767
+      },
+      {
+        "code": "ETIMEDOUT",
+        "time": 1798288060268
+      }
+    ]
+  },
+  "status": "running"
+}

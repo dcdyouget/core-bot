@@ -1,0 +1,31 @@
+
+ if(mode==='plan21'){
+ const re=new RegExp('PLN21'+device);let pr=await target(device,'qa-blue');result.suite=[];
+ const known=async()=>{const b=await boot(rpc);return b.tasks.filter(x=>re.test(x.mandate)).map(t=>({id:t.id,state:t.status,group:t.orchestrationGroupId,task:t.mandate.slice(0,48),worker:t.workerAgentId,run:t.runId,turn:t.turnId,depends:t.dependsOn,source:t.sourceMessageId,results:t.results?.map(x=>[x.runId,x.status])}))};
+ const reply=async (ids)=>{const x=await boot(rpc);return x.messages.filter(m=>ids.includes(m.replyToMessageId)&&m.role==='bot').map(msg)};
+ for(let count of [1,2,12,13]){
+  const mark='PLN21'+device+'N'+count+'X';
+  const text=Array.from({length:count},(_,i)=>'运行 node qa-hold.mjs '+mark+(i+1)+' 6').join('\n');
+  const v=await req(text,{...pr,tool:'corebot_orchestrate_plan'});await sleep(1260);
+  const select=async()=>(await known()).filter(z=>z.task.includes(mark));
+  let before=await select(),progress,stop,again;if(v.message&&before.length){progress=await ctl(v.message,'进度');await sleep(410);stop=await ctl(v.message);await sleep(1440);again=await ctl(v.message);await sleep(580)}
+  result.suite.push({count,when:v.at,key:v.uuid,id:v.message,error:v.error,original:await reply([v.message]),before:before.map(x=>[x.id,x.state,x.group,x.depends,x.worker]),progress:progress?.message,stop:stop?.message,again:again?.message,controls:await reply([progress,stop,again].filter(Boolean).map(v=>v.message)),after:(await select()).map(x=>[x.id,x.state,x.worker])});
+ }
+ const all=await known();result.count=all.length;result.active=all.filter(t=>!['completed','failed','canceled'].includes(t.state));result.hashBefore=sha(JSON.stringify(all));if(!result.active.length&&!s.tasks.some(t=>['running','queued'].includes(t.status))){
+ await c.reloadPlugin('core-bot');await sleep(2100);const again=await known();result.reloaded=again.length;result.hashAfter=sha(JSON.stringify(again));result.replayed=again.filter(t=>t.state==='running'||t.state==='queued').length}
+ }else if(mode==='bind21'){
+ let a=await target(device);result.each=[];
+ for(let delay of [0,20,90,370,900]){
+  let name='QABIND'+device+delay+'Y',u=await task(a,name,20);if(!u.message){result.each.push({name,error:u.error});continue}
+  await sleep(delay);let b=await boot(rpc),job=b.tasks.find(x=>x.mandate.includes(name));let snap=x=>x?[x.id,x.runId,x.status,x.workerStatus,x.workerAgentId,x.attempt]:null;
+  let f=await ctl(u.message);await sleep(1400);let g=await ctl(u.message);await sleep(650);let snapshot=await boot(rpc),matched=snapshot.messages.filter(x=>[f.message,u.message,g.message].includes(x.replyToMessageId)&&x.role==='bot').map(msg);
+  let after=snapshot.tasks.find(x=>x.mandate.includes(name));result.each.push({name,u,delay,before:snap(job),stop:f,repeat:g,results:matched,after:snap(after)});
+  if(after&&['running','queued','blocked'].includes(after.status)){await ctl(u.message);await sleep(1100)}
+ }
+ result.files=(await check('QABIND',8)).files
+ }else if(mode==='facts21'){
+ let txt=t||'.';result.agent=s.botAgentId;result.history=s.messages.filter(x=>RegExp(txt).test(x.text)).slice(-12).map(msg);
+ result.tasks=s.tasks.filter(x=>new RegExp(txt).test(x.mandate)).slice(-15).map(x=>[x.mandate.slice(0,60),x.id,x.workerAgentId,x.sourceMessageId,x.runId,x.turnId,x.status,x.workerStatus]);
+ result.traces=s.messages.filter(x=>x.role==='user'&&new RegExp(txt).test(x.text)).map(u=>[u.id,u.text.slice(0,72),u.createdAt,u.delivery,u.replyToMessageId,s.messages.filter(x=>x.role==='bot'&&x.replyToMessageId===u.id).map(x=>[x.id,x.text.slice(0,96),x.createdAt])]).slice(-17);
+ result.open=s.tasks.filter(t=>!['failed','canceled','completed'].includes(t.status)).map(t=>[t.id,t.mandate.slice(0,45),t.status,t.workerAgentId])
+ }else

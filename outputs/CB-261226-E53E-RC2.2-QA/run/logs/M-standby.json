@@ -1,0 +1,107 @@
+{
+  "d": "M",
+  "tag": "standby",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:36:32.934Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv_R3JFOLOzPJot",
+      "at": "2026-12-26T15:36:35.555Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 37,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 5939,
+      "at": 1798299395213,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [
+        {
+          "code": "EPIPE",
+          "time": 1798298752361
+        },
+        {
+          "code": "EPIPE",
+          "time": 1798299297904
+        },
+        {
+          "code": "EPIPE",
+          "time": 1798299329193
+        }
+      ],
+      "evidence": {
+        "daemon": {
+          "W": 5,
+          "A-in": 5
+        },
+        "files": {
+          "A": {
+            "poll": 45,
+            "added": 360,
+            "identical": 10227,
+            "conflict": 0,
+            "first": 1798298752536,
+            "last": 1798299391754
+          },
+          "W": {
+            "poll": 49,
+            "added": 366,
+            "identical": 12094,
+            "conflict": 0,
+            "first": 1798298753954,
+            "last": 1798299391783
+          }
+        },
+        "at": 1798298460397
+      }
+    },
+    "end": "2026-12-26T15:36:35.555Z"
+  }
+}

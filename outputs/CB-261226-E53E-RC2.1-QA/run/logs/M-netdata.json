@@ -1,0 +1,95 @@
+{
+  "d": "M",
+  "tag": "netdata",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:08:21.260Z",
+    "mode": "audit",
+    "ok": true,
+    "stats": {
+      "when": "2026-12-26T15:08:21.262Z",
+      "tasks": {
+        "canceled": 43
+      },
+      "decisions": 0,
+      "jobs": [],
+      "total": 196
+    },
+    "matched": [],
+    "events": [
+      [
+        "qa-blue",
+        "53d5d5230bd267275f59ed6f80a2995694b258e4f84388bb62cf7ec5bffbc471",
+        []
+      ],
+      [
+        "qa-four",
+        "92d005a7a9eedfc433b8ebd783f5846c263761ad68825b3f526224f9c605118e",
+        []
+      ],
+      [
+        "qa-green",
+        "5bb4e3a38ef4dea1d8c8de5d87ccd206651c69b51c6ef9059c79bfffcf79efa4",
+        []
+      ],
+      [
+        "qa-shop",
+        "a1cb6519c563f3539bec16c132d5074556c5435ee3c95fe52ea52d3c0a277aae",
+        []
+      ]
+    ],
+    "active": {
+      "self": "srv__fcE_WBan4tg",
+      "at": "2026-12-26T15:08:21.276Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          null,
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_6f39d66fa053d74f",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_e8bdfb270a5b658d",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_6f5960b3fae03170",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_d833fbc6bccd8721",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 43,
+      "approvals": 0,
+      "chat": false
+    },
+    "grants": "",
+    "end": "2026-12-26T15:08:21.277Z"
+  }
+}

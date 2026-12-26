@@ -1,0 +1,40 @@
+{
+  "rid": "G03-01",
+  "code": "G03",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "清空旧消息、任务、记忆与会话",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "G02 通过。已分配独立空白测试账户或可恢复的整机空白快照。",
+  "action": "按清场清单切换到新测试环境。清除活动范围内的旧历史、记忆、缓存、待办、宿主原生会话、旧项目副本及终端残留。新建隔离的共享根。",
+  "expected": "旧数据不在任何活动路径，系统中无旧主会话与 Worker 挂接。新环境无待发布片段、旧队列或测试标记。",
+  "required": "新旧根隔离记录、各类残留数",
+  "basis": "准备",
+  "module": "安装和运行环境",
+  "fact": "独立根启动前为空。未清理真实账号下已有历史、私有文件和记忆，无旧测试专属清空证据。",
+  "paths": [
+    "evidence/gate/W-probe.json",
+    "evidence/gate/W-observed.json",
+    "evidence/gate/W-stage.json",
+    "evidence/gate/W-load.json",
+    "evidence/gate/W-verify.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-01",
+  "depth": "部分实测",
+  "next": "提供三机专用系统账号或快照、旧测试范围及可回退备份，重做全部 G 门槛。",
+  "ref": "evidence/records/G03-01.json",
+  "assigned": "测试环境与主机管理员",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:18:28.223Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:18:28 +08",
+  "channel": "共存环境核对",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "G02 通过。已分配独立空白测试账户或可恢复的整机空白快照。 按清场清单切换到新测试环境。清除活动范围内的旧历史、记忆、缓存、待办、宿主原生会话、旧项目副本及终端残留。新建隔离的共享根。"
+}

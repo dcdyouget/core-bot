@@ -1,0 +1,109 @@
+TAP version 13
+# Subtest: V3-04 durable device clock, rollback, cut tail, clone and causal merge
+ok 1 - V3-04 durable device clock, rollback, cut tail, clone and causal merge
+  ---
+  duration_ms: 79.732041
+  type: 'test'
+  ...
+# Subtest: V3-05 old messages, links, edits and aliases survive restart without rewriting the source
+ok 2 - V3-05 old messages, links, edits and aliases survive restart without rewriting the source
+  ---
+  duration_ms: 51.379958
+  type: 'test'
+  ...
+# Subtest: V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall
+ok 3 - V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall
+  ---
+  duration_ms: 241.229125
+  type: 'test'
+  ...
+# Subtest: V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded
+ok 4 - V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded
+  ---
+  duration_ms: 39.172125
+  type: 'test'
+  ...
+# Subtest: V3-04/05 a migration mapping arriving before the legacy body still closes the gap
+ok 5 - V3-04/05 a migration mapping arriving before the legacy body still closes the gap
+  ---
+  duration_ms: 35.36875
+  type: 'test'
+  ...
+# [core-bot] chat export unavailable
+# [core-bot] chat export unavailable
+# [core-bot] chat export unavailable
+# Subtest: V3-04 publication retry reads the newest local revision and restarts without replay
+ok 6 - V3-04 publication retry reads the newest local revision and restarts without replay
+  ---
+  duration_ms: 46.775
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+ok 7 - CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 94.808459
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+ok 8 - CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 77.237416
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+ok 9 - CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 90.927792
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+ok 10 - CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 72.146083
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+ok 11 - CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 54.576083
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+ok 12 - CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 61.118125
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+ok 13 - CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 59.769959
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+ok 14 - CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 30.533917
+  type: 'test'
+  ...
+# Subtest: CB-01 | private only, losing committed rows without a replica still stops allocation
+ok 15 - CB-01 | private only, losing committed rows without a replica still stops allocation
+  ---
+  duration_ms: 21.376916
+  type: 'test'
+  ...
+# Subtest: CB-01 | blank and legacy-only migration allocate exactly once without replay
+ok 16 - CB-01 | blank and legacy-only migration allocate exactly once without replay
+  ---
+  duration_ms: 18.382542
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 778.493208

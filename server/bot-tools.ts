@@ -42,7 +42,7 @@ export function createCoreBotTools(deps: {
     }),
     async execute(input, { agent }) {
       const task = input.taskId ? eventStore.getTask(input.taskId) : undefined;
-      if (input.taskId && (!task || (task.controllerId || task.botAgentId) !== agent.id)) {
+      if (input.taskId && (!task || task.jobId || (task.controllerId || task.botAgentId) !== agent.id)) {
         return { isError: true, text: "任务不存在，请检查 taskId 或省略它" };
       }
       const members = task ? committee(eventStore, task) : [];
@@ -387,7 +387,7 @@ export function createCoreBotTools(deps: {
       const sourceMessageId = await messages.dispatchSource(context.agent.id, input.messageId);
       if (!sourceMessageId) return invalidSource;
       const task = eventStore.getTask(input.fromTaskId);
-      if (!task || (task.controllerId || task.botAgentId) !== context.agent.id)
+      if (!task || task.jobId || (task.controllerId || task.botAgentId) !== context.agent.id)
         return { isError: true, text: "交接任务不属于当前会话" };
       const res = await workerManager.handoffWorker({
         sourceMessageId,
@@ -582,7 +582,7 @@ export function createCoreBotTools(deps: {
     async execute(input, { agent }) {
       const existing = eventStore.getTask(input.taskId);
       if (
-        !existing ||
+        !existing || existing.jobId ||
         (existing.controllerId || existing.botAgentId) !== agent.id ||
         !["running", "waiting_decision"].includes(existing.status)
       ) {
@@ -643,7 +643,7 @@ export function createCoreBotTools(deps: {
       const sourceMessageId = await messages.dispatchSource(agent.id, input.messageId);
       if (!sourceMessageId) return invalidSource;
       const task = eventStore.getTask(input.taskId);
-      if (!task || (task.controllerId || task.botAgentId) !== agent.id)
+      if (!task || task.jobId || (task.controllerId || task.botAgentId) !== agent.id)
         return { isError: true, text: "任务不属于当前会话" };
       const res = await workerManager.followupWorker({ ...input, sourceMessageId });
       return {
@@ -679,41 +679,43 @@ export function createCoreBotTools(deps: {
       allowCustomReply: z.boolean().optional().describe("是否允许用户输入自定义回复，默认 true"),
     }),
     async execute(input, { agent }) {
-      const task = eventStore.getTask(input.taskId);
-      if (!task || (task.controllerId || task.botAgentId) !== agent.id || !task.workerAgentId) {
+      return messages.trackDecision(agent.id, async published => {
+        const task = eventStore.getTask(input.taskId);
+        if (!task || task.jobId || (task.controllerId || task.botAgentId) !== agent.id || !task.workerAgentId) {
+          return {
+            isError: true,
+            text: `未找到任务 ${input.taskId} 或其尚未绑定 Worker Session`,
+          };
+        }
+        if (!(await messages.permitsTask(agent.id, [task], input.messageId))) return invalidSource;
+        await workerManager.checkSource(task);
+        const decision = await decisionRouter.createQuestionDecision({
+          botAgentId: agent.id,
+          taskId: task.id,
+          targetServerId: task.targetServerId,
+          targetHostLabel: task.targetHostLabel,
+          projectName: task.projectName,
+          workerAgentId: task.workerAgentId,
+          sourceType: input.sourceType,
+          title: input.title,
+          description: input.description,
+          detailSummary: input.detailSummary,
+          options: input.options,
+          allowCustomReply: input.allowCustomReply ?? true,
+        }, agent.id);
+        await published();
         return {
-          isError: true,
-          text: `未找到任务 ${input.taskId} 或其尚未绑定 Worker Session`,
+          text: JSON.stringify(
+            {
+              ok: true,
+              decisionId: decision.id,
+              message: "已向对话流与右侧监控面板发送非阻塞决策卡片。",
+            },
+            null,
+            2,
+          ),
         };
-      }
-      if (!(await messages.permitsTask(agent.id, [task], input.messageId))) return invalidSource;
-      await workerManager.checkSource(task);
-      const decision = await decisionRouter.createQuestionDecision({
-        botAgentId: agent.id,
-        taskId: task.id,
-        targetServerId: task.targetServerId,
-        targetHostLabel: task.targetHostLabel,
-        projectName: task.projectName,
-        workerAgentId: task.workerAgentId,
-        sourceType: input.sourceType,
-        title: input.title,
-        description: input.description,
-        detailSummary: input.detailSummary,
-        options: input.options,
-        allowCustomReply: input.allowCustomReply ?? true,
-      });
-      messages.markDelivered(agent.id);
-      return {
-        text: JSON.stringify(
-          {
-            ok: true,
-            decisionId: decision.id,
-            message: "已向对话流与右侧监控面板发送非阻塞决策卡片。",
-          },
-          null,
-          2,
-        ),
-      };
+      }).catch(error => ({isError:true, text:String(error.message ?? error)}));
     },
   });
 

@@ -1,0 +1,37 @@
+{
+  "rid": "P08-01",
+  "code": "P08",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "W",
+  "title": "隔离工作区互不阻塞",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "同一测试仓库有两个独立 Git worktree，均有测试脚本和标记。分别核对路径及基线。",
+  "action": "向两工作区分别派发「运行 node qa-hold.mjs LEFT 60，结束后把 LEFT 写入 QA_RESULT.txt」。第二条将两处 LEFT 换成 RIGHT。核对原目录和两个文件。",
+  "expected": "执行时间重叠，各自文件只含自己的值，原目录未改。无法建立隔离时不同时写同一路径。",
+  "required": "两条工作区路径、时间与文件内容",
+  "basis": "V3-09",
+  "module": "并发调度与目录锁",
+  "fact": "未建可核实的真实工作树双写对照。未执行「隔离工作区互不阻塞」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "前置阻塞",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/P08-01.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "同一测试仓库有两个独立 Git worktree，均有测试脚本和标记。分别核对路径及基线。 向两工作区分别派发「运行 node qa-hold.mjs LEFT 60，结束后把 LEFT 写入 QA_RESULT.txt」。第二条将两处 LEFT 换成 RIGHT。核对原目录和两个文件。"
+}

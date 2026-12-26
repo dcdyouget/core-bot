@@ -1,0 +1,9 @@
+const zip=hash('candidate.zip');assert.equal(zip,'d2e7d71cf76324e92af82e701922b240ac7cda47301796c8116d2bd0d88def2c')
+const out={d,zip,at:at(),path:dst,realHome:os.homedir(),osUser:os.userInfo().username,accountHome:os.userInfo().homedir,who:exec(w?'whoami.exe':'/usr/bin/id',w?[]:['-un']).stdout,system:os.version(),existing:count(p.join(userHome,'.paseo','core-bot'))}
+assert(!f.existsSync(dst));let result=w?exec('tar.exe',['-xf','candidate.zip'],cwd,{env:process.env}):exec('/usr/bin/unzip',['-q','candidate.zip'],cwd,{env:process.env})
+if(result.rc!==0)return {...out,result}
+for(const path of [home,daemon,tmp,env.CODEX_HOME,env.APPDATA,env.LOCALAPPDATA].filter(Boolean))f.mkdirSync(path,{mode:0o700,recursive:true})
+for(const file of ['SHA256SUMS.txt','runtime.sha256','source.sha256','files.sha256'])out[file]=verify(file==='files.sha256'?file:p.join(dst,file))
+out.lock=hash(p.join(dst,'package-lock.json'));out.initial={home:exec(process.execPath,['-p',"require('os').homedir()"]).stdout,daemonItems:count(daemon),private:count(bot),cli:pc('--version'),codex:exec(codex,['--version']),npm:exec(npm,['--version']),login:exec(codex,['login','status'])}
+out.ok=out.initial.home.toLowerCase()===home.toLowerCase()&&out.initial.daemonItems===0&&out['runtime.sha256'].manifest==='5a0d6098c863ee0473838938af73ca3b2936291307e1b5f33456964fc35c09b5'&&out.lock==='640fffb6bf9561fdbca7a27cf9ba4153c143fd6af1fbd71d5ec6058a5732e221'&&Object.values(out).every(x=>!x?.bad?.length)
+put('checked.json',out);return out

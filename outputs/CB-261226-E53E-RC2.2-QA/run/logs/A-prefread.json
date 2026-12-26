@@ -1,0 +1,170 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:25:57.085Z",
+  "tag": "prefread",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv__FxDDArynWEt",
+    "at": "2026-12-26T15:25:57.369Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv__FxDDArynWEt",
+      "at": "2026-12-26T15:25:57.374Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "224e3f7b-d93c-4961-a7a8-d19df535b004",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_15f695a26866923a",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_9e4196bf9179dd0d",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f587492307f22394",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_bb0ce129c806f1ec",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 6,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [
+      [
+        "mem_2525c4134230437b8d051c496c31857f3a5f4825ba5e2f7b0dff1866bd66c969",
+        "srv__FxDDArynWEt:84794d62-90df-45f5-8241-fb3f2b6ea6e7",
+        "咖啡点单需要燕麦奶RCPREFA-29a20f4c"
+      ],
+      [
+        "mem_53d331f63d8d44cd198f8a4077deaf6aca29194e7197a69cfca2f1d1741656bf",
+        "srv_R3JFOLOzPJot:cb146ce2-4b34-4a1b-bc02-510f95eda9cc",
+        "海报署名沿用江南笔名RCPREFM-1b0923ba"
+      ],
+      [
+        "mem_b08cb5abe6cfaeb7adced1b6e860d2bba9bfd834ac4f8ba02cb521506b530cd2",
+        "srv_sxfRHHIE8PLg:06cb20bf-9232-4b93-8ddc-c830f4117d7a",
+        "旅行车票优先挑靠窗座位RCPREFW-fde736c9"
+      ]
+    ],
+    "search": [
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152545.832Z+0000_000073",
+        "咖啡点单需要燕麦奶RCPREFA-29a20f4c"
+      ],
+      [
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152545.513Z+0000_000091",
+        "海报署名沿用江南笔名RCPREFM-1b0923ba"
+      ],
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152534.681Z+0000_000075",
+        "旅行车票优先挑靠窗座位RCPREFW-fde736c9"
+      ]
+    ],
+    "messages": [
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152534.681Z+0000_000075",
+        "旅行车票优先挑靠窗座位RCPREFW-fde736c9",
+        null,
+        "2026-12-26T15:25:34.681Z"
+      ],
+      [
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152545.513Z+0000_000091",
+        "海报署名沿用江南笔名RCPREFM-1b0923ba",
+        null,
+        "2026-12-26T15:25:45.513Z"
+      ],
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152545.832Z+0000_000073",
+        "咖啡点单需要燕麦奶RCPREFA-29a20f4c",
+        null,
+        "2026-12-26T15:25:45.832Z"
+      ]
+    ],
+    "noDups": true,
+    "metrics": {
+      "pid": 58912,
+      "at": 1798298756627,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "W-out": 2,
+          "W": 2,
+          "M": 2,
+          "M-out": 2
+        },
+        "files": {
+          "M": {
+            "poll": 4,
+            "added": 190,
+            "identical": 570,
+            "conflict": 0,
+            "first": 1798298752469,
+            "last": 1798298756102
+          },
+          "W": {
+            "poll": 4,
+            "added": 155,
+            "identical": 465,
+            "conflict": 0,
+            "first": 1798298752773,
+            "last": 1798298756483
+          }
+        },
+        "at": 1798298460997
+      }
+    },
+    "published": {
+      "AW": [
+        149,
+        "a3c9c2da2d82f925139d6bf769f5be02e8a06d29e9392fdcb10d5128fb59c297"
+      ],
+      "WA": [
+        155,
+        "b2b1d409099bd241e3091fde268de9f7f1fe50f462c0b2634fa71236053ad860"
+      ],
+      "AM": [
+        149,
+        "5d606bcd7f0d5a74f54229bf385d1ab2a1f81dcf08ddd51a482e7194a256e110"
+      ],
+      "MA": [
+        190,
+        "0b3782386b62e28c3e40450f62d1d3ef4535a90ab39f9335ae0e2fd6252247a9"
+      ]
+    },
+    "end": "2026-12-26T15:25:57.391Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:25:57.512Z"
+}

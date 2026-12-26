@@ -1,0 +1,118 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:32:02.354Z",
+  "tag": "nocWA",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_sxfRHHIE8PLg",
+    "at": "2026-12-26T15:31:51.504Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv_sxfRHHIE8PLg",
+      "at": "2026-12-26T15:31:57.108Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "9deecccb-7600-4f9b-903e-7f1a2265e8b2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_0077308c3d3df147",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_2d134960f9923051",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_7255285de330d108",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_f815ecad13b86949",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_15f695a26866923a",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_9e4196bf9179dd0d",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f587492307f22394",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_bb0ce129c806f1ec",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 34,
+      "approvals": 0,
+      "chat": false
+    },
+    "metrics": {
+      "pid": 68684,
+      "at": 1798299116039,
+      "mode": "WA",
+      "sockets": 7,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "M": 6,
+          "A-in": 6
+        },
+        "files": {
+          "A": {
+            "poll": 25,
+            "added": 151,
+            "identical": 3599,
+            "conflict": 0,
+            "first": 1798298741596,
+            "last": 1798298770574
+          },
+          "M": {
+            "poll": 25,
+            "added": 192,
+            "identical": 4585,
+            "conflict": 0,
+            "first": 1798298742226,
+            "last": 1798298771065
+          }
+        },
+        "at": 1798298450002
+      }
+    },
+    "end": "2026-12-26T15:31:57.109Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:32:10.453Z"
+}

@@ -1,0 +1,82 @@
+{
+  "d": "W",
+  "id": "srv_F_2LjA89xLVt",
+  "tag": "web",
+  "at": "2026-12-26T16:02:15.395Z",
+  "script": "view",
+  "digest": "53641ce8664059072528329e81d022fdd6e1799587818c4d270861732056365c",
+  "terminal": "CB-live-web-W",
+  "data": {
+    "d": "W",
+    "id": "srv_F_2LjA89xLVt",
+    "mode": "submit",
+    "at": "2026-12-26T16:02:05.515Z",
+    "ok": false,
+    "mark": "CBL96EBB68CW",
+    "origin": "http://127.0.0.1:6767",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "idMatched": true,
+    "path": "~\\PaseoPlugins\\CB-live-25c40410e4b8\\core-bot",
+    "loaded": true,
+    "runtime": 66,
+    "runtimeManifest": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+    "status": "running",
+    "links": [
+      {
+        "to": "M",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      },
+      {
+        "to": "A",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      }
+    ],
+    "before": {
+      "primary": true,
+      "provider": "codex/gpt-6.3-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 50,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "asset": "3137ce9a60b960488a88bf94fe08c3c4aa830632aef6ae6c97ac307ef163db80",
+    "providerType": "qualified",
+    "requestModel": "codex/gpt-6.3-astra",
+    "state": {
+      "primary": true,
+      "provider": "codex/gpt-6.3-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 50,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "channel": "installed official app-dist · local only · temporary browser profile",
+    "viewAt": "2026-12-26T16:02:06.209Z",
+    "closed": true,
+    "webStopped": true,
+    "clean": true,
+    "error": "cdp_timeout_Browser.getVersion",
+    "loc": [
+      "liveQA:65"
+    ],
+    "end": "2026-12-26T16:02:12.835Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T16:02:26.356Z"
+}

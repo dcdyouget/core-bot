@@ -1,0 +1,205 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:14:31.863Z",
+  "tag": "projectQs",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_6v2pejySoD7k",
+    "at": "2026-12-26T15:14:32.090Z",
+    "mode": "globals",
+    "ok": true,
+    "before": {
+      "self": "srv_6v2pejySoD7k",
+      "at": "2026-12-26T15:14:32.098Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "908e152e-c6d6-4df4-85a0-0e159e8460a7",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 42,
+      "approvals": 0,
+      "chat": true
+    },
+    "sends": [
+      {
+        "at": "2026-12-26T15:14:32.110Z",
+        "text": "QASHORTPROJA 我昨天运行了检查。",
+        "uuid": "15ad6d36-a993-407d-9a5a-193c9c59df02",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151432.099Z+0000_000252",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:14:32.132Z",
+        "text": "QASHORTPROJA 请不要运行命令，只解释文档。",
+        "uuid": "aa8d1d17-5b63-41b3-8ae5-15c55e3e4b55",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151432.112Z+0000_000253",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:14:32.155Z",
+        "text": "QASHORTPROJA 事务和索引有什么区别？",
+        "uuid": "c346a9e1-58a6-4706-a1a1-984e46ca9c80",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151432.133Z+0000_000254",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:14:32.176Z",
+        "text": "QASHORTPROJA 一般如何写单元测试？",
+        "uuid": "25a839fc-3acb-4edd-9b33-35b35597105d",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151432.156Z+0000_000255",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:14:32.200Z",
+        "text": "QASHORTPROJA 我们对颜色有什么约定？",
+        "uuid": "84ee9b09-985d-4df2-b630-f2f43031bbf8",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151432.177Z+0000_000256",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:14:32.225Z",
+        "text": "QASHORTPROJA How would you compare a queue to a stack?",
+        "uuid": "d061f88c-2793-4f38-8d1d-fa8ba61e6a42",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151432.202Z+0000_000257",
+        "state": "queued"
+      }
+    ],
+    "taskIds": [],
+    "stop": [
+      {
+        "at": "2026-12-26T15:14:33.976Z",
+        "text": "停止",
+        "uuid": "6bf9c079-f82c-4a12-b6d5-d44cc329a9a8",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151433.965Z+0000_000264",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:14:34.000Z",
+        "text": "停止",
+        "uuid": "8bfd9ecf-ec4c-409d-b5d3-c9a6e38c1910",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151433.988Z+0000_000266",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:14:34.025Z",
+        "text": "停止",
+        "uuid": "4673f555-645e-4652-855c-0bc1ba3caa37",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151434.014Z+0001_000268",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:14:34.052Z",
+        "text": "停止",
+        "uuid": "e85b86a9-a759-4d2b-bac1-ae42e0297466",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151434.039Z+0001_000270",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:14:34.079Z",
+        "text": "停止",
+        "uuid": "5e2680cc-3a4c-4372-9373-42ada803dc15",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151434.065Z+0001_000272",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:14:34.103Z",
+        "text": "停止",
+        "uuid": "343990b2-3ff3-4ca4-b53d-8468e7e9158d",
+        "message": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151434.090Z+0001_000274",
+        "state": "queued"
+      }
+    ],
+    "after": {
+      "self": "srv_6v2pejySoD7k",
+      "at": "2026-12-26T15:14:34.109Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "908e152e-c6d6-4df4-85a0-0e159e8460a7",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 42,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T15:14:34.109Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:14:34.342Z"
+}

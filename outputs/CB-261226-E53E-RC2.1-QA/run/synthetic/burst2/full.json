@@ -1,0 +1,251 @@
+{
+  "at": "2026-12-26T14:59:24.168Z",
+  "id": "srv_BRhrIlCdyIQs",
+  "agent": "47209042-409e-444c-ac7f-a37582f1cb33",
+  "provider": "codex/gpt-6.2-sol",
+  "status": "idle",
+  "initError": null,
+  "projects": [
+    {
+      "id": "prj_8ca32940fac6cf2d",
+      "host": "srv_BRhrIlCdyIQs",
+      "name": "qa-blue"
+    },
+    {
+      "id": "prj_96c9834f0078f95d",
+      "host": "srv_BRhrIlCdyIQs",
+      "name": "qa-four"
+    },
+    {
+      "id": "prj_ef78691e6bf68953",
+      "host": "srv_BRhrIlCdyIQs",
+      "name": "qa-green"
+    },
+    {
+      "id": "prj_3ae2c03267263f0b",
+      "host": "srv_BRhrIlCdyIQs",
+      "name": "qa-shop"
+    }
+  ],
+  "tasks": [],
+  "messages": [
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145849.568Z+0000_000001",
+      "clientMessageId": "cfc5f071-7aa4-41bb-848d-b0f4c7311e69",
+      "role": "user",
+      "text": "hi",
+      "createdAt": "2026-12-26T14:58:49.568Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145849.863Z+0000_000002",
+      "clientMessageId": "47201823-ffb7-4045-86b3-22d2706d0136",
+      "role": "user",
+      "text": "你好",
+      "createdAt": "2026-12-26T14:58:49.863Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145850.147Z+0000_000003",
+      "clientMessageId": "10d3438a-159b-4d10-9ce3-af29f95dd84b",
+      "role": "user",
+      "text": "糯米好",
+      "createdAt": "2026-12-26T14:58:50.147Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145858.323Z+0000_000004",
+      "text": "SYNTH-糯米好-3",
+      "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145850.147Z+0000_000003",
+      "quotedText": "糯米好",
+      "createdAt": "2026-12-26T14:58:58.323Z"
+    },
+    {
+      "role": "bot",
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145900.833Z+0000_000005",
+      "text": "SYNTH-你好-2",
+      "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145849.863Z+0000_000002",
+      "quotedText": "你好",
+      "createdAt": "2026-12-26T14:59:00.833Z"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145901.880Z+0000_000006",
+      "clientMessageId": "55d987ad-9006-42ca-a8bb-4d5aeaa3bd8f",
+      "role": "user",
+      "text": "QALONG_01 请写一个长回答",
+      "createdAt": "2026-12-26T14:59:01.880Z",
+      "delivery": "answered"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145902.162Z+0000_000007",
+      "clientMessageId": "32353e06-699a-4409-9209-865cc964d051",
+      "role": "user",
+      "text": "QASHORT_01 简答",
+      "createdAt": "2026-12-26T14:59:02.162Z",
+      "delivery": "answered"
+    },
+    {
+      "role": "bot",
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145903.871Z+0000_000008",
+      "text": "SYNTH-hi-1",
+      "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145849.568Z+0000_000001",
+      "quotedText": "hi",
+      "createdAt": "2026-12-26T14:59:03.871Z"
+    },
+    {
+      "role": "bot",
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145910.066Z+0000_000009",
+      "text": "SYNTH-QASHORT_01-5",
+      "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145902.162Z+0000_000007",
+      "quotedText": "QASHORT_01 简答",
+      "createdAt": "2026-12-26T14:59:10.066Z"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145919.897Z+0000_000010",
+      "clientMessageId": "23ef94f7-3ff2-477a-a949-edee8e265d35",
+      "role": "user",
+      "text": "QACAP_01",
+      "createdAt": "2026-12-26T14:59:19.897Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145920.178Z+0000_000011",
+      "clientMessageId": "0e64d74e-9eed-40ea-bf99-d7f2737bd595",
+      "role": "user",
+      "text": "QACAP_02",
+      "createdAt": "2026-12-26T14:59:20.178Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145920.468Z+0000_000012",
+      "clientMessageId": "429d5fc4-a76c-4786-a4c2-98333692e04f",
+      "role": "user",
+      "text": "QACAP_03",
+      "createdAt": "2026-12-26T14:59:20.468Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145920.762Z+0000_000013",
+      "clientMessageId": "34b259b7-6993-4f44-bfdc-5042b079d184",
+      "role": "user",
+      "text": "QACAP_04",
+      "createdAt": "2026-12-26T14:59:20.762Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145921.047Z+0000_000014",
+      "clientMessageId": "f3da4ae7-2fa2-46b8-a702-29f1a4ff3b28",
+      "role": "user",
+      "text": "QACAP_05",
+      "createdAt": "2026-12-26T14:59:21.047Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145921.328Z+0000_000015",
+      "clientMessageId": "55b1a544-f4e5-4c5a-acd9-f40ee5f1990f",
+      "role": "user",
+      "text": "QACAP_06",
+      "createdAt": "2026-12-26T14:59:21.328Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145921.611Z+0000_000016",
+      "clientMessageId": "ee61531d-747e-497c-8b65-df084b87a281",
+      "role": "user",
+      "text": "QACAP_07",
+      "createdAt": "2026-12-26T14:59:21.611Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145921.894Z+0000_000017",
+      "clientMessageId": "5783efec-4049-45b9-9ead-b58cebde010b",
+      "role": "user",
+      "text": "QACAP_08",
+      "createdAt": "2026-12-26T14:59:21.894Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145922.179Z+0000_000018",
+      "clientMessageId": "949be504-8d48-4e2a-8d63-80f0d5c52953",
+      "role": "user",
+      "text": "QACAP_09",
+      "createdAt": "2026-12-26T14:59:22.179Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145922.462Z+0000_000019",
+      "clientMessageId": "256e91e8-a716-4ef5-aea1-06186c15e455",
+      "role": "user",
+      "text": "QACAP_10",
+      "createdAt": "2026-12-26T14:59:22.462Z",
+      "delivery": "processing"
+    },
+    {
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145922.745Z+0000_000020",
+      "clientMessageId": "5aae52c2-3ac1-4f8b-8765-d1c1b7616f25",
+      "role": "user",
+      "text": "QACAP_11",
+      "createdAt": "2026-12-26T14:59:22.745Z",
+      "delivery": "queued",
+      "waitReason": "等待本机问答空位"
+    },
+    {
+      "role": "bot",
+      "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145923.466Z+0000_000021",
+      "text": "SYNTH-QALONG_01-4",
+      "replyToMessageId": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T145901.880Z+0000_000006",
+      "quotedText": "QALONG_01 请写一个长回答",
+      "createdAt": "2026-12-26T14:59:23.466Z"
+    }
+  ],
+  "visible": "Core Bot\nSYNTH-QALONG_01-4\n工作区\nQ\nqa-blue\n新建工作区\nQ\nqa-four\n新建工作区\nQ\nqa-green\n新建工作区\nQ\nqa-shop\n新建工作区\n使用情况\nCore Bot\n消息\n巩少杰的Mac mini\n自动选择\nhi\n22:58\n你好\n22:58\n糯米好\n22:58\n\nSYNTH-糯米好-3\n\n22:58\n你你好\n\nSYNTH-你好-2\n\n22:59\nQALONG_01 请写一个长回答\n22:59\nQASHORT_01 简答\n22:59\n你hi\n\nSYNTH-hi-1\n\n22:59\n你QASHORT_01 简答\n\nSYNTH-QASHORT_01-5\n\n22:59\nQACAP_01\n22:59 · 处理中\nQACAP_02\n22:59 · 处理中\nQACAP_03\n22:59 · 处理中\nQACAP_04\n22:59 · 处理中\nQACAP_05\n22:59 · 处理中\nQACAP_06\n22:59 · 处理中\nQACAP_07\n22:59 · 处理中\nQACAP_08\n22:59 · 处理中\nQACAP_09\n22:59 · 处理中\nQACAP_10\n22:59 · 处理中\nQACAP_11\n22:59 · 等待本机问答空位\n你QALONG_01 请写一个长回答\n\nSYNTH-QALONG_01-4\n\n22:59\n工具\ngpt-6.2-sol\n只读问答",
+  "fields": [
+    [
+      "给 Core Bot 发消息",
+      0,
+      true
+    ]
+  ],
+  "controls": [
+    "关闭菜单",
+    "搜索",
+    "新建工作区",
+    "Core Bot",
+    "工作区",
+    "显示偏好",
+    "qa-blue",
+    "为 qa-blue 新建工作区",
+    "为 qa-blue 新建工作区",
+    "qa-four",
+    "为 qa-four 新建工作区",
+    "为 qa-four 新建工作区",
+    "qa-green",
+    "为 qa-green 新建工作区",
+    "为 qa-green 新建工作区",
+    "qa-shop",
+    "为 qa-shop 新建工作区",
+    "为 qa-shop 新建工作区",
+    "使用情况",
+    "添加项目",
+    "主机",
+    "计划",
+    "已归档",
+    "帮助与支持",
+    "设置",
+    "Close plugin",
+    "选择目标主机或项目，当前自动选择",
+    "搜索消息",
+    "显示任务栏",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "定位原消息",
+    "给 Core Bot 发消息",
+    "工具",
+    "添加本机问答附件",
+    "听写确认",
+    "gpt-6.2-sol",
+    "发送"
+  ]
+}

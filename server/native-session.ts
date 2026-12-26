@@ -41,8 +41,15 @@ async function withHost<T>(origin: string, target: string, fn: (client: Client) 
   }
 }
 
-export const stopAgent = (origin: string, target: string, id: string) =>
-  withHost(origin, target, (c) => c.cancelAgent(id));
+export const invokePeer = (origin: string, target: string, method: string, input: unknown) =>
+  withHost(origin, target, client => client.invokePluginRpc("core-bot", method, input));
+
+export const stopAgent = (
+  origin: string,
+  target: string,
+  id: string,
+  verified: (send: () => Promise<unknown>) => Promise<boolean>,
+) => withHost(origin, target, (client) => verified(() => client.cancelAgent(id)));
 export const restoreAgent = (origin: string, target: string, id: string) =>
   withHost(origin, target, (c) => c.unarchiveAgent(id));
 

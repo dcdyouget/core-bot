@@ -1,0 +1,37 @@
+{
+  "rid": "O12-03",
+  "code": "O12",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "A",
+  "title": "步骤更新、状态筛选与真实进度",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "原生任务处于运行或待决策状态。",
+  "action": "用 corebot_list_tasks 查全部和各状态。用 corebot_update_task_steps 更新单步和摘要，让 Worker 回报自己的待办。完成后再提交旧更新。",
+  "expected": "状态筛选可信，实际待办能更新进度，未验证步骤不自动标成功。终态和非所属任务拒绝旧更新。",
+  "required": "步骤 ID、状态和前后摘要",
+  "basis": "任务",
+  "module": "任务编排与回执",
+  "fact": "缺可安全触发的真实审批、工具、模型恢复或已交付会话。未执行「步骤更新、状态筛选与真实进度」完整步骤。",
+  "paths": [
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/O12-03.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "原生任务处于运行或待决策状态。 用 corebot_list_tasks 查全部和各状态。用 corebot_update_task_steps 更新单步和摘要，让 Worker 回报自己的待办。完成后再提交旧更新。"
+}

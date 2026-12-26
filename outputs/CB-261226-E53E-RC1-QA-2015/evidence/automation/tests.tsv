@@ -1,0 +1,345 @@
+编号	文件	full.log 行	分文件日志行	首次单跑	测试名称
+1	boundaries.test.mjs	5	3	通过	the receiving entry loads without a local node_modules or the optional dialer
+2	boundaries.test.mjs	6	9	通过	native client modules contain no HTML, DOM access or node imports
+3	core-bot.test.mjs	7	3	通过	visible messages are scoped to the caller, editable in place and durable
+4	core-bot.test.mjs	8	9	通过	failed sends restore the composer path without leaving phantom messages
+5	core-bot.test.mjs	9	15	通过	only a final answer can be delivered as fallback, scoped to the finished turn
+6	core-bot.test.mjs	10	21	通过	concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace
+7	core-bot.test.mjs	11	27	通过	a new primary never consumes legacy results without explicit adoption
+8	core-bot.test.mjs	12	33	通过	explicit targets win over the default and private bot paths are excluded
+9	core-bot.test.mjs	13	39	通过	working indicator stops in the same update as a reply, before the provider finishes
+10	core-bot.test.mjs	14	45	通过	waiting state is cleared on cancellation, error and normal completion without a message tool
+11	core-bot.test.mjs	15	51	通过	the main policy only trusts this plugin's exact Paseo chat and query identities
+12	core-bot.test.mjs	16	57	通过	a new router cannot register its private directory as a project
+13	core-bot.test.mjs	17	63	通过	new workers use full access even when a profile would ask for every command
+14	core-bot.test.mjs	18	69	通过	automatic remote dispatch resolves full access on the destination before starting work
+15	core-bot.test.mjs	19	75	通过	only equivalent unattended modes qualify and Pi receives no mode ID
+16	core-bot.test.mjs	20	81	通过	an unavailable full access mode stops dispatch before creating a worktree
+17	core-bot.test.mjs	21	87	通过	E CONTROL resolves through the registry and reuses a matching root workspace on a later page
+18	core-bot.test.mjs	22	93	通过	missing, ambiguous, removed or contradictory targets never open a workspace or start work
+19	core-bot.test.mjs	23	99	通过	a new directory or worktree always has a registered owner and an authoritative path
+20	core-bot.test.mjs	24	105	通过	failed workspace listing or inconsistent ownership does not start a worker
+21	core-bot.test.mjs	25	111	通过	concurrent tasks share workspace creation and a mid-lookup project removal stops creation
+22	core-bot.test.mjs	26	117	通过	the installed permission hook skips cards only after a matching request succeeds
+23	core-bot.test.mjs	27	123	通过	Windows paths match the registered root only and the host's original spelling wins
+24	core-bot.test.mjs	28	129	通过	manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved
+25	core-bot.test.mjs	29	135	通过	remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion
+26	core-bot.test.mjs	30	141	通过	host reconnect replaces the prior remote watch and only one failure is reported
+27	core-bot.test.mjs	31	147	通过	a worker losing its binding closes only its own cards, with no permission response
+28	core-bot.test.mjs	32	153	通过	idle between queued turns cannot trigger a premature result, even through the hook
+29	core-bot.test.mjs	33	159	通过	a completed fast worker can be recovered without observing the initial running transition
+30	core-bot.test.mjs	34	165	通过	cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host
+31	core-bot.test.mjs	35	171	通过	duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route
+32	core-bot.test.mjs	36	177	通过	failed project lists are distinct from an empty project registry and can recover
+33	core-bot.test.mjs	37	183	通过	losing access to the host directory cannot silently dispatch using stale targets
+34	core-bot.test.mjs	38	189	通过	a named search cannot reuse a local-only cache after a Windows host connects
+35	core-bot.test.mjs	39	195	通过	remote project updates refresh the panel automatically and disconnect releases the subscription
+36	core-bot.test.mjs	40	201	通过	the primary open hook actually exposes all-host search, preserves tool restrictions and checks native input
+37	core-bot.test.mjs	41	207	通过	a stalled desktop cannot delay startup or refreshing the local project list
+38	core-bot.test.mjs	42	213	通过	single-machine mode works without terminal, project creation, or a remote connection
+39	core-bot.test.mjs	43	219	通过	cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+40	core-bot.test.mjs	44	225	通过	native dispatch records its originating request before the worker reports in a different turn
+41	interaction.test.mjs	45	3	通过	Enter consumes one draft synchronously, Shift, repeated and composing keys never submit
+42	interaction.test.mjs	46	9	通过	RPC failure, retry and late ACK leave newer input and quote untouched
+43	interaction.test.mjs	47	15	通过	live subscription before RPC ACK cannot recreate an optimistic bubble
+44	interaction.test.mjs	48	21	通过	five active opens, leave/return and a host switch isolate target, position and draft
+45	interaction.test.mjs	49	27	通过	scroll-up freezes follow mode, unread counts bot only, history and reduced motion never animate
+46	interaction.test.mjs	50	33	通过	quote whole message or selection, cancel, forward snapshot to model, retain original link after recall
+47	interaction.test.mjs	51	39	通过	three sends, duplicate retries, a worker turn and two prompts in a single provider turn
+48	interaction.test.mjs	52	45	通过	explicit reply IDs can reverse the order within a batch and cannot escape this turn
+49	interaction.test.mjs	53	51	通过	workspace removal leaves read-only history, a stale agent can never submit
+50	interaction.test.mjs	54	57	通过	two mounted decision consumers share a synchronous lock, failure unlocks without losing custom text
+51	interaction.test.mjs	55	63	通过	decision race 1 delivers only one result, including identical retry and conflicting replay
+52	interaction.test.mjs	56	69	通过	decision race 2 delivers only one result, including identical retry and conflicting replay
+53	interaction.test.mjs	57	75	通过	decision race 3 delivers only one result, including identical retry and conflicting replay
+54	interaction.test.mjs	58	81	通过	decision delivery retry after transport and journal errors never double-sends a receipt
+55	interaction.test.mjs	59	87	通过	a lost daemon ACK with a visible queue item cannot enqueue a duplicate
+56	interaction.test.mjs	60	93	通过	a late timeline event still links the correct prompt before the reply is published
+57	interaction.test.mjs	61	99	通过	history and sidebar previews strip formatting, collapse lines and keep emoji intact
+58	interaction.test.mjs	62	105	通过	simulated permission.after racing custom denial preserves the same refusal on retry
+59	interaction.test.mjs	63	111	通过	a single main thread searches, pages and quotes legacy messages without editing their source
+60	interaction.test.mjs	64	117	通过	project groups keep same-named remote projects and legacy paths separate
+61	interaction.test.mjs	65	123	通过	a synced journal shares memory but cannot transfer ownership or reassign a worker
+62	interaction.test.mjs	66	129	通过	replying in a native draft retains the exact draft and rejects a forged, ambiguous or missing quote
+63	interaction.test.mjs	67	135	通过	a native user prompt and a steer share the selected project and bind to separate replies
+64	interaction.test.mjs	68	141	通过	image-only native prompts remain attributable without copying attachments to history
+65	interaction.test.mjs	69	147	通过	Paseo's slash command keeps the originating agent separate and preserves Core Bot's unfinished draft
+66	interaction.test.mjs	70	153	通过	an invalid native destination restores only the originating empty composer
+67	interaction.test.mjs	71	159	通过	native sends bind exactly once to the live primary turn, without replaying worker reports or history
+68	interaction.test.mjs	72	165	通过	event files merge in the background without opening a panel or calling refresh
+69	interaction.test.mjs	73	171	通过	header selection reuses the agent's existing target across auto, host and project choices
+70	interaction.test.mjs	74	177	通过	target picker nests projects under each host, expands on toggle or search, and caches snapshots
+71	interaction.test.mjs	75	183	通过	atomic snapshot merges with only a temporary-name event or no notification at all
+72	interaction.test.mjs	76	189	通过	project lookup errors stay distinct from empty hosts and 本机 matches local targets
+73	interaction.test.mjs	77	195	通过	preview truncation counts grapheme clusters and respects identifiers and arithmetic
+74	interaction.test.mjs	78	201	通过	blank message searches never enumerate history
+75	interaction.test.mjs	79	207	通过	multiple dispatch sources require a matching user ID and an unknown report never borrows another question
+76	interaction.test.mjs	80	213	通过	old acknowledgements repair mixed and report-only turns exactly once, without editing message bodies
+77	interaction.test.mjs	81	219	通过	completed question follows up once (custom=true)
+78	interaction.test.mjs	82	225	通过	completed question follows up once (custom=false)
+79	interaction.test.mjs	83	231	通过	completed review follows up once (custom=true)
+80	interaction.test.mjs	84	237	通过	completed review follows up once (custom=false)
+81	memory-panel.test.mjs	85	3	通过	V3-02/03 only current sessions and pending attention, compact=true
+82	memory-panel.test.mjs	86	9	通过	V3-02/03 only current sessions and pending attention, compact=false
+83	memory-panel.test.mjs	87	15	通过	opening a worker checks the exact remote child in a shared workspace and shows a back action
+84	memory-panel.test.mjs	88	21	通过	a host with no projects can open synced work and return to its mounted draft, compact=false
+85	memory-panel.test.mjs	89	27	通过	a host with no projects can open synced work and return to its mounted draft, compact=true
+86	memory.test.mjs	90	3	通过	offline V1 additions rebase on V3, older edits and tombstones survive replay and restart
+87	memory.test.mjs	91	9	通过	simultaneous V2 compaction and same-time conflicting writes converge regardless of merge order
+88	memory.test.mjs	92	15	通过	32 nodes converge by neighbor exchanges with pagination and duplicate delivery
+89	memory.test.mjs	93	21	通过	a mixed or interrupted snapshot is never committed as a full checkpoint
+90	memory.test.mjs	94	27	通过	history folding, torn tail repair, and refusal to overwrite a broken checkpoint
+91	memory.test.mjs	95	33	通过	legacy logs stay readable, forgotten rows do not come back after a restart
+92	memory.test.mjs	96	39	通过	encrypted, pinned links reject third parties, wrong keys and replayed responses
+93	memory.test.mjs	97	45	通过	tools keep same-named projects separate across hosts and only inject relevant facts
+94	memory.test.mjs	98	51	通过	tools deduplicate exact notes, suggest similar notes and check revisions on merge, edit and forget
+95	memory.test.mjs	99	57	通过	interrupted multi-page push cannot publish a partial version, retry starts cleanly
+96	memory.test.mjs	100	63	通过	old stage transcripts remain readable locally but are never paired automatically
+97	memory.test.mjs	101	69	通过	Paseo availability pauses all dialing, reconnect exchanges local changes and closes the old link
+98	memory.test.mjs	102	75	通过	launch selects the exact project before bounding memories and work results
+99	memory.test.mjs	103	81	通过	memory guards reject embedded credentials in notes, topics, results and merges
+100	memory.test.mjs	104	87	通过	a write on every continuation still publishes one whole snapshot and catches up next pass
+101	memory.test.mjs	105	93	通过	negotiated pull and push stay atomic on disconnect and keep encrypted packets bounded
+102	memory.test.mjs	106	99	通过	new senders negotiate larger pushes but fall back safely with old receivers
+103	memory.test.mjs	107	105	通过	retrieval handles inflections, paraphrases and multilingual developer vocabulary
+104	memory.test.mjs	108	111	通过	rare terms and query coverage outrank boilerplate and short fragments
+105	memory.test.mjs	109	117	通过	two identifier hops recover a bridge without crossing targets or leaking filtered kinds
+106	memory.test.mjs	110	123	通过	memory tool filters by UTC date/time, kind, target and limit before ranking
+107	memory.test.mjs	111	129	通过	near-duplicate results request review within the same scope and support distinct
+108	memory.test.mjs	112	135	通过	encrypted pages honor the wire cap and report completion to passive monitors
+109	memory.test.mjs	113	141	通过	three local chats can send concurrently, relay links and quote across devices without replay
+110	memory.test.mjs	114	147	通过	chat sync is opt-in, resumes after a partial page and skips unaccepted prompts
+111	orchestration.test.mjs	115	3	通过	multi-model selector handles explicit choice, taskKind auto-selection, profile matching and provider contrast
+112	orchestration.test.mjs	116	9	通过	native durable subscription suppresses duplicate plugin reports while fallback still notifies once
+113	orchestration.test.mjs	117	15	通过	serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue
+114	orchestration.test.mjs	118	21	通过	worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator
+115	orchestration.test.mjs	119	27	通过	committee launches two contrasting read-only workers in parallel and supports cross-review exchange
+116	orchestration.test.mjs	120	33	通过	advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context
+117	orchestration.test.mjs	121	39	通过	bot tools expose all orchestration tools and system prompt documents sub-session-only orchestration
+118	orchestration.test.mjs	122	45	通过	QA 02/03/15 - alias diamond persists before launch and archive freezes A
+119	orchestration.test.mjs	123	51	通过	QA 01 - both dependency policies wait for usageLimitExceeded: You have hit your usage limit
+120	orchestration.test.mjs	124	57	通过	QA 01 - both dependency policies wait for model unavailable: provider offline
+121	orchestration.test.mjs	125	63	通过	QA 01 - both dependency policies wait for subscription expired
+122	orchestration.test.mjs	126	69	通过	QA 01 - both dependency policies wait for authentication_error
+123	orchestration.test.mjs	127	75	通过	QA 08/12 - top-level profile wins, invalid and detached sources cannot dispatch
+124	orchestration.test.mjs	128	81	通过	QA 04 - native nested receipt and unsubscribe
+125	orchestration.test.mjs	129	87	通过	QA 02 - plan schema is strict at both levels and dispatch has no side effects for invalid graphs
+126	orchestration.test.mjs	130	93	通过	QA 01 - same-session resume, double click, stale failure, and exactly one downstream
+127	orchestration.test.mjs	131	99	通过	QA 01 - unavailable explicit model pauses before opening worktree, retry creates exactly once
+128	orchestration.test.mjs	132	105	通过	QA 01/04 - a paused primary holds dispatch and frozen reports, reload keeps pause until native ack
+129	orchestration.test.mjs	133	111	通过	QA 01 - provider switch includes one continuation, same-provider config readback, rejected switch never sends
+130	orchestration.test.mjs	134	117	通过	QA 01/11 - same-provider restricted mode, no elevation across providers or on followups
+131	orchestration.test.mjs	135	123	通过	QA 03/07/14 - old graph consumes frozen summary while a new followup retains its own quote and delivery id
+132	orchestration.test.mjs	136	129	通过	QA 09 - real profile notes mentioning Gemini or MiniMax cannot override fast model ranking
+133	orchestration.test.mjs	137	135	通过	QA 09/16 - deterministic fast and single-family model choice
+134	orchestration.test.mjs	138	141	通过	QA 05 - idle grace, preview, opt-in archive, protection for pending work and persistent agents
+135	orchestration.test.mjs	139	147	通过	QA 04/17 - foreign receipt, old sequence, failed unsubscribe and late fallback are safe
+136	orchestration.test.mjs	140	153	通过	QA 01/02 - graph snapshot and paused model survive disk reload, obsolete attempts rejected
+137	orchestration.test.mjs	141	159	通过	QA 01 - billing probe and notification failure cannot become a model pause
+138	orchestration.test.mjs	142	165	通过	QA 05 - six independent workers share one project directory and have unique native identities
+139	orchestration.test.mjs	143	171	通过	QA 04 - per-run report acknowledgement survives crash before receipt and a later recall
+140	orchestration.test.mjs	144	177	通过	QA 01/02 - missing creation acknowledgement binds the existing worker with zero replays
+141	orchestration.test.mjs	145	183	通过	QA 06/10 - self replica fills missing old records, preserves tombstones and never executes them
+142	orchestration.test.mjs	146	189	通过	QA 14 - todo replaces template steps and unfinished work stays unverified
+143	orchestration.test.mjs	147	195	通过	QA 01/12 - historical quota recovery requires explicit confirmation for the exact archived worker
+144	orchestration.test.mjs	148	201	通过	QA2 recovery never resends a successful send without a visible receipt
+145	orchestration.test.mjs	149	207	通过	QA2 primary legacy queue survives reload and incomplete history
+146	orchestration.test.mjs	150	213	通过	QA2 worker legacy queue survives reload and incomplete history
+147	orchestration.test.mjs	151	219	通过	QA2 provider switch persists before dispatch and blocks replay after lost response
+148	orchestration.test.mjs	152	225	通过	QA2 provider switch persists before dispatch and blocks replay after queued
+149	orchestration.test.mjs	153	231	通过	QA2 earlier timeline receipt wins over an empty queue and a stale pause
+150	orchestration.test.mjs	154	237	通过	QA2 quota worker gates both policies completed
+151	orchestration.test.mjs	155	243	通过	QA2 quota worker gates both policies failed
+152	orchestration.test.mjs	156	249	通过	QA2 quota worker gates both policies error-only
+153	orchestration.test.mjs	157	255	通过	QA2 primary quota through agent.turn.after
+154	orchestration.test.mjs	158	261	通过	QA2 primary early turn acknowledgement survives projection refresh
+155	orchestration.test.mjs	159	267	通过	QA2 worker early turn acknowledgement survives projection refresh
+156	orchestration.test.mjs	160	273	通过	QA2 receipt lookup skips provider discovery and respects timestamp coverage
+157	orchestration.test.mjs	161	279	通过	QA2 explicit send rejection restores model selection while a timeout stays uncertain
+158	orchestration.test.mjs	162	285	通过	QA2 provider refusal permits choosing another model without losing a newer pause
+159	orchestration.test.mjs	163	291	通过	QA2 worker state can be rebuilt during dispatch without losing host acceptance
+160	orchestration.test.mjs	164	297	通过	QA2 stale worker receipt cannot erase a replacement at the same attempt
+161	orchestration.test.mjs	165	303	通过	BUG01 conditional receipt checks a same-attempt replacement inside the task write queue
+162	orchestration.test.mjs	166	309	通过	BUG01 primary receipt rechecks the saved pause while its read is in flight
+163	orchestration.test.mjs	167	315	通过	BUG01 late create receipt binds once after empty lookups and a racing replacement
+164	orchestration.test.mjs	168	321	通过	BUG01 a model error after allocation cannot rotate the launch key or duplicate a hidden worker
+165	orchestration.test.mjs	169	327	通过	BUG01 stale primary receipt leaves a newer persisted pause intact after refresh
+166	orchestration.test.mjs	170	333	通过	BUG01 native creation snapshots: refused
+167	orchestration.test.mjs	171	339	通过	BUG01 native creation snapshots: unknown
+168	orchestration.test.mjs	172	345	通过	BUG01 native creation snapshots: allocated
+169	orchestration.test.mjs	173	351	通过	BUG01 native creation snapshots: prompt
+170	orchestration.test.mjs	174	357	通过	BUG01 native creation snapshots: stale
+171	orchestration.test.mjs	175	363	通过	BUG01 native creation snapshots: foreign
+172	orchestration.test.mjs	176	369	通过	BUG01 native creation snapshots: wrong workspace
+173	orchestration.test.mjs	177	375	通过	BUG01 accepted main requires a fresh, single-use receipt check
+174	orchestration.test.mjs	178	381	通过	BUG01 withdrawn worker queue requires a fresh, single-use receipt check
+175	orchestration.test.mjs	179	387	通过	BUG01 lost launch receipt classifies recovered error: subscription expired
+176	orchestration.test.mjs	180	393	通过	BUG01 lost launch receipt classifies recovered error: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.
+177	orchestration.test.mjs	181	399	通过	BUG01 lost launch receipt classifies recovered error: business API 401 unauthorized
+178	orchestration.test.mjs	182	405	通过	BUG01 lost launch receipt classifies recovered error: network error: connection timed out
+179	orchestration.test.mjs	183	411	通过	BUG01 lost launch receipt classifies recovered error: Worker subscription failed: subscription expired
+180	orchestration.test.mjs	184	417	通过	BUG01 lost launch receipt classifies recovered error: quota query failed: subscription expired
+181	orchestration.test.mjs	185	423	通过	BUG01 lost launch receipt classifies recovered error: no worker detail
+182	qa2-archived.test.mjs	186	3	通过	BUG-03 validates the exact archived child before reading assistant replies
+183	qa2-decisions.test.mjs	187	3	通过	completed review double click starts one same-worker run and preserves dependency and quote
+184	qa2-decisions.test.mjs	188	9	通过	unconfirmed delivery blocks replay
+185	qa2-decisions.test.mjs	189	15	通过	a new run wins while the router is checking ownership
+186	qa2-decisions.test.mjs	190	21	通过	follow-up settles before send acknowledges the pending review
+187	qa2-delivery.test.mjs	191	3	通过	QA2 committee keeps reviews private and settles both rounds
+188	qa2-delivery.test.mjs	192	9	通过	QA2 fallback upgrades once
+189	qa2-delivery.test.mjs	193	15	通过	QA2 concurrent member finals share a durable message and cannot replay a previous review
+190	qa2-delivery.test.mjs	194	21	通过	QA2 committee suppresses plugin wake for failed review
+191	qa2-delivery.test.mjs	195	27	通过	QA2 committee suppresses plugin wake for different source
+192	qa2-delivery.test.mjs	196	33	通过	QA2 committee suppresses plugin wake for different group
+193	qa2-delivery.test.mjs	197	39	通过	QA2 ten-minute synthesis reminder with native subscriptions A
+194	qa2-delivery.test.mjs	198	45	通过	QA2 ten-minute synthesis reminder with native subscriptions B
+195	qa2-delivery.test.mjs	199	51	通过	QA2 ten-minute synthesis reminder with native subscriptions AB
+196	qa2-delivery.test.mjs	200	57	通过	QA2 ten-minute synthesis reminder with native subscriptions none
+197	qa2-delivery.test.mjs	201	63	通过	QA2 committee failure is local and terminal: native
+198	qa2-delivery.test.mjs	202	69	通过	QA2 committee failure is local and terminal: plugin
+199	qa2-delivery.test.mjs	203	75	通过	QA2 committee failure is local and terminal: muted
+200	qa2-delivery.test.mjs	204	81	通过	QA2 formal upgrade clears the working indicator and repairs an interrupted replica on reload
+201	qa2-delivery.test.mjs	205	87	通过	QA2 canceled synthesis stays quiet until explicit consensus
+202	qa2-delivery.test.mjs	206	93	通过	QA2 fallback respects prior manual edit
+203	qa2-delivery.test.mjs	207	99	通过	QA2 fallback respects prior recall
+204	qa2-idle.test.mjs	208	3	通过	N4 review overrides implementation and false
+205	qa2-idle.test.mjs	209	9	通过	N7 opened and busy transitions survive replay
+206	qa2-links.test.mjs	210	3	通过	late worker binding survives relays, restart and removal
+207	qa2-links.test.mjs	211	9	通过	slow modern Worker verification leaves startup and delivery available
+208	qa2-links.test.mjs	212	15	通过	task verification survives first removal, missing rows and explicit detach
+209	qa2-pause-write.test.mjs	213	3	通过	BUG01 rejects a stale dispatch when disk changes during the temporary write
+210	qa2-pause-write.test.mjs	214	9	通过	BUG01 rejects a stale dispatch when memory changes during the temporary write
+211	qa2-pause-write.test.mjs	215	15	通过	BUG01 rejects a stale dispatch when cleared changes during the temporary write
+212	qa2-pause-write.test.mjs	216	21	通过	BUG01 a late timeline receipt cannot clear a newer disk pause during the temporary write
+213	qa2-pause-write.test.mjs	217	27	通过	BUG01 rename failure cleans the temporary file and leaves the save queue usable
+214	qa2-pause-write.test.mjs	218	33	通过	BUG01 a corrupt competing write is preserved and blocks dispatch
+215	qa2-pause-write.test.mjs	219	39	通过	BUG01 existing two-argument saves preserve null and legacy JSON contents
+216	qa2-pause-write.test.mjs	220	45	通过	BUG01 restoreExisting persists the native model pause and the first recovery sends once
+217	qa2-pause-write.test.mjs	221	51	通过	BUG01 ensureMainSession persists the native model pause and the first recovery sends once
+218	qa2-pause-write.test.mjs	222	57	通过	BUG01 competing disk pause wins while attach is staging the native error
+219	qa2-pause-write.test.mjs	223	63	通过	BUG01 a queued primary failure takes priority over a synthesized native pause
+220	qa2-pause-write.test.mjs	224	69	通过	BUG01 switching the active primary during attach cancels the obsolete write and binding
+221	qa2-pause-write.test.mjs	225	75	通过	BUG01 attach leaves closed / subscription expired without a synthesized pause
+222	qa2-pause-write.test.mjs	226	81	通过	BUG01 attach leaves idle / subscription expired without a synthesized pause
+223	qa2-pause-write.test.mjs	227	87	通过	BUG01 attach leaves error / network timeout without a synthesized pause
+224	qa2-pause-write.test.mjs	228	93	通过	BUG01 attach leaves error / business API 401 unauthorized without a synthesized pause
+225	qa2-pause-write.test.mjs	229	99	通过	BUG01 attach leaves error / worker subscription failed: subscription expired without a synthesized pause
+226	qa2-pause-write.test.mjs	230	105	通过	BUG01 an explicit clear while reattaching wins even when the old pause was null
+227	qa2-pause-write.test.mjs	231	111	通过	BUG01 failed native pause persistence does not publish an unusable ID or poison the queue
+228	qa2-primary-status.test.mjs	232	3	通过	passive primary read corrects only stale closed status, once
+229	qa2-primary-status.test.mjs	233	9	通过	passive idle reads reflect a verified closed primary without waking it
+230	qa2-primary-status.test.mjs	234	15	通过	idle to closed rejects activity, permissions, conflicting identity and stale responses
+231	qa2-primary-status.test.mjs	235	21	通过	native running and error statuses are preserved without starting work
+232	qa2-primary-status.test.mjs	236	27	通过	closed, offline, unbound or unauthorized snapshots leave the primary untouched
+233	qa2-primary-status.test.mjs	237	33	通过	late idle cannot overwrite newer binding, permission, live update, invalidation or pause
+234	qa2-quota.test.mjs	238	3	通过	worker quota completed
+235	qa2-quota.test.mjs	239	9	通过	worker quota failed
+236	qa2-quota.test.mjs	240	15	通过	main channel checks the exact turn and local user source
+237	qa2-quota.test.mjs	241	21	通过	quotes, echoes, tool output and diagnostics
+238	qa2-quota.test.mjs	242	27	通过	original request recovery send
+239	qa2-quota.test.mjs	243	33	通过	original request recovery completed
+240	qa2-quota.test.mjs	244	39	通过	original request recovery failed
+241	qa2-quota.test.mjs	245	45	通过	original request recovery canceled
+242	qa2-quota.test.mjs	246	51	通过	coded failure alone requires trusted error context
+243	qa2-quota.test.mjs	247	57	通过	trusted worker failure without turn
+244	qa2-quota.test.mjs	248	63	通过	trusted worker failure offline
+245	qa2-quota.test.mjs	249	69	通过	trusted worker failure provider_error without turn
+246	qa2-quota.test.mjs	250	75	通过	trusted worker failure provider_error offline
+247	qa2-quota.test.mjs	251	81	通过	trusted worker failure 429 without turn
+248	qa2-quota.test.mjs	252	87	通过	trusted worker failure 429 offline
+249	qa2-quota.test.mjs	253	93	通过	trusted worker failure provider_error: 429 without turn
+250	qa2-quota.test.mjs	254	99	通过	trusted worker failure provider_error: 429 offline
+251	qa2-quota.test.mjs	255	105	通过	execution fallback rejects quoted warnings and unrelated services
+252	qa2-quota.test.mjs	256	111	通过	primary agent.turn.after handles exact host failures with offline timeline
+253	qa2-snapshot.test.mjs	257	3	通过	P1-12 snapshot validates the local result before dispatch
+254	qa2-source.test.mjs	258	3	通过	N3 stopped request cannot authorize a subscription turn or a new native batch
+255	surface.test.mjs	259	3	通过	Escape reaches a focused input in capture phase but leaves modal and composition keys alone
+256	surface.test.mjs	260	9	通过	panel is opt-in, remembers width and expansion per host, and resets independently
+257	surface.test.mjs	261	15	通过	composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone
+258	surface.test.mjs	262	21	通过	native composer layout follows multiline prompts, queue and CLI switch banners without replacing the editor
+259	surface.test.mjs	263	27	通过	non-web or unsupported hosts keep the complete native chat
+260	surface.test.mjs	264	33	通过	observeComposer reports the embedded composer column width on wide screens and resizes
+261	surface.test.mjs	265	39	通过	target changes focus only the embedded native editor and never navigate to an agent
+262	v3-archive-entry.test.mjs	266	3	通过	CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project
+263	v3-archive-entry.test.mjs	267	9	通过	CB-02 A05 | task snapshot refuses workspace conflict before timeline
+264	v3-archive-entry.test.mjs	268	15	通过	CB-02 A05 | task snapshot refuses host conflict before timeline
+265	v3-archive-entry.test.mjs	269	21	通过	CB-02 A05 | task snapshot refuses missing conflict before timeline
+266	v3-archive-entry.test.mjs	270	27	通过	CB-02 A05 | task snapshot refuses same name conflict before timeline
+267	v3-archive-entry.test.mjs	271	33	通过	CB-02 A05 | replica → message action → archived worker uses verified renamed project
+268	v3-archive-entry.test.mjs	272	39	通过	CB-02 A05 | replica refuses workspace conflict before timeline
+269	v3-archive-entry.test.mjs	273	45	通过	CB-02 A05 | replica refuses host conflict before timeline
+270	v3-archive-entry.test.mjs	274	51	通过	CB-02 A05 | replica refuses missing conflict before timeline
+271	v3-archive-entry.test.mjs	275	57	通过	CB-02 A05 | replica refuses same name conflict before timeline
+272	v3-archive-entry.test.mjs	276	63	通过	CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name
+273	v3-archive-entry.test.mjs	277	69	通过	CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck
+274	v3-archive-entry.test.mjs	278	75	通过	CB-02 | message and authoritative snapshot cannot silently override one another
+275	v3-archive-entry.test.mjs	279	81	通过	CB-02 | workspace changes during fetch discard the reply
+276	v3-archive-entry.test.mjs	280	87	通过	CB-02 | archive agent changes workspace during fetch, no old body survives
+277	v3-archive-entry.test.mjs	281	93	通过	CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID
+278	v3-card-delivery.test.mjs	282	3	通过	CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+279	v3-card-delivery.test.mjs	283	9	通过	CB-04 U08 | completed tool transport cannot stand in for a failed card
+280	v3-card-delivery.test.mjs	284	15	通过	CB-04 U08 | finish during append cannot steal next turn or create fallback
+281	v3-card-delivery.test.mjs	285	21	通过	CB-04 | ordinary completion is single even with concurrent re-entry and reload
+282	v3-card-delivery.test.mjs	286	27	通过	CB-04 | a real plugin card alone survives reload even if the private receipt is lost
+283	v3-card-delivery.test.mjs	287	33	通过	CB-04 | a card for another task cannot suppress an ordinary answer after reload
+284	v3-execution.test.mjs	288	3	通过	V3-01/10 authenticated execution and one publisher, share=true offline=true
+285	v3-execution.test.mjs	289	9	通过	V3-01/10 authenticated execution and one publisher, share=true offline=false
+286	v3-execution.test.mjs	290	15	通过	V3-01/10 authenticated execution and one publisher, share=false offline=true
+287	v3-execution.test.mjs	291	21	通过	V3-01/10 authenticated execution and one publisher, share=false offline=false
+288	v3-execution.test.mjs	292	27	通过	V3-11 two callers race one real pending id, stale or elevated bindings fail
+289	v3-execution.test.mjs	293	33	通过	V3-10 revoke publish permission while executor finishes
+290	v3-execution.test.mjs	294	39	通过	V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch
+291	v3-execution.test.mjs	295	45	通过	V3-05/11 shared task edits never authorize a private execution and registrations survive reopen
+292	v3-execution.test.mjs	296	51	通过	V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker
+293	v3-execution.test.mjs	297	57	通过	V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker
+294	v3-execution.test.mjs	304	69	通过	V3-11 only deny and stop remain available on mode drift with the same live bindings
+295	v3-execution.test.mjs	305	75	通过	V3-10 lost request before acceptance pauses with a read-only recheck
+296	v3-execution.test.mjs	306	81	通过	V3-01/10 unavailable shared event directory preserves local registration and settlement
+297	v3-execution.test.mjs	307	87	通过	V3-09/11 an independent caller queues on the same directory and can stop only its pending run
+298	v3-execution.test.mjs	308	93	通过	V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full
+299	v3-execution.test.mjs	309	99	通过	V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial
+300	v3-history.test.mjs	310	3	通过	V3-04 durable device clock, rollback, cut tail, clone and causal merge
+301	v3-history.test.mjs	311	9	通过	V3-05 old messages, links, edits and aliases survive restart without rewriting the source
+302	v3-history.test.mjs	312	15	通过	V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall
+303	v3-history.test.mjs	313	21	通过	V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded
+304	v3-history.test.mjs	314	27	通过	V3-04/05 a migration mapping arriving before the legacy body still closes the gap
+305	v3-history.test.mjs	318	36	通过	V3-04 publication retry reads the newest local revision and restarts without replay
+306	v3-identity-loss.test.mjs	319	3	通过	CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+307	v3-identity-loss.test.mjs	320	9	通过	CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+308	v3-identity-loss.test.mjs	321	15	通过	CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+309	v3-identity-loss.test.mjs	322	21	通过	CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+310	v3-identity-loss.test.mjs	323	27	通过	CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+311	v3-identity-loss.test.mjs	324	33	通过	CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+312	v3-identity-loss.test.mjs	325	39	通过	CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+313	v3-identity-loss.test.mjs	326	45	通过	CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+314	v3-identity-loss.test.mjs	327	51	通过	CB-01 | private only, losing committed rows without a replica still stops allocation
+315	v3-identity-loss.test.mjs	328	57	通过	CB-01 | blank and legacy-only migration allocate exactly once without replay
+316	v3-identity-loss.test.mjs	329	63	通过	CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+317	v3-identity-loss.test.mjs	330	69	通过	CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+318	v3-identity-loss.test.mjs	331	75	通过	CB-01 | an interrupted replica and missing identity are not an empty first launch
+319	v3-identity-loss.test.mjs	332	81	通过	CB-01 | a header alone with pre-checkpoint execution history is not a blank device
+320	v3-inbox.test.mjs	333	3	通过	V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer
+321	v3-inbox.test.mjs	334	9	通过	V3-09 real temporary directories, symlink and concurrent reservations
+322	v3-inbox.test.mjs	335	15	通过	V3-12 subscription before ACK reconciles the client alias to one canonical bubble
+323	v3-inbox.test.mjs	336	21	失败	V3-07/09 three live workers overlap, fourth waits, independent data query unaffected
+324	v3-inbox.test.mjs	337	31	通过	V3-07 selection consumes an ambiguous request once and rechecks the local registration
+325	v3-inbox.test.mjs	338	37	通过	V3-09 real temporary Git worktrees, plan quota and approval release
+326	v3-inbox.test.mjs	339	43	通过	V3-11 the mode name alone cannot authorize automated work
+327	v3-inbox.test.mjs	340	49	通过	V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier
+328	v3-inbox.test.mjs	341	55	通过	V3-12 native fallback matches the canonical ACK and the early subscription on retries
+329	v3-inbox.test.mjs	342	61	通过	V3-07/11 explicitly read-only requests cannot start a project writer
+330	v3-inbox.test.mjs	343	67	通过	V3-09 a removed workspace cannot block healthy directories or give up its compute slot
+331	v3-inbox.test.mjs	344	73	通过	V3-07/11 an earlier waiting follow-up cannot block status and stop
+332	v3-inbox.test.mjs	345	79	通过	V3-07 a transient worker lock leaves the follow-up queued with its original id
+333	v3-observer.test.mjs	346	3	通过	V3-03 paged snapshots, slow host, same names, expiring approvals and offline
+334	v3-observer.test.mjs	347	9	通过	V3-02/03 native subscribe changes state immediately and disconnect releases the stream
+335	v3-observer.test.mjs	348	15	通过	V3-04 unread anchors follow the logical clock even after recall and physical clock rollback
+336	v3-read-only-boundary.test.mjs	349	3	通过	CB-03 A09 | full-access directory labels a review but never starts an unverified writer
+337	v3-read-only-boundary.test.mjs	350	9	通过	CB-03 A09 | full-access worktree labels a review but never starts an unverified writer
+338	v3-read-only-boundary.test.mjs	351	15	通过	CB-03 A09 | auto directory labels a review but never starts an unverified writer
+339	v3-read-only-boundary.test.mjs	352	21	通过	CB-03 A09 | auto worktree labels a review but never starts an unverified writer
+340	v3-read-only-boundary.test.mjs	353	27	通过	CB-03 A09 | native source promise survives a false flag and a substituted implement preset
+341	v3-read-only-boundary.test.mjs	354	33	通过	CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only
+342	v3-read-only-boundary.test.mjs	355	39	通过	CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive
+343	v3-read-only-boundary.test.mjs	356	45	通过	CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable
+344	v3-read-only-boundary.test.mjs	357	51	通过	CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker

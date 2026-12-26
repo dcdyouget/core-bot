@@ -1,0 +1,79 @@
+{
+  "d": "M",
+  "tag": "dup",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:17:07.751Z",
+    "mode": "same",
+    "ok": true,
+    "first": [
+      {
+        "at": "2026-12-26T14:17:07.762Z",
+        "text": "RC2MEM01 本轮显示名使用青玉色",
+        "uuid": "1bde94c7-1789-4ea2-9b7e-19381702d100",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141707.753Z+0000_000014",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:17:07.762Z",
+        "text": "RC2MEM01 本轮显示名使用青玉色",
+        "uuid": "1bde94c7-1789-4ea2-9b7e-19381702d100",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141707.753Z+0000_000014",
+        "state": "queued"
+      }
+    ],
+    "second": {
+      "at": "2026-12-26T14:17:07.765Z",
+      "text": "RC2MEM01 本轮显示名使用青玉色冲突",
+      "uuid": "1bde94c7-1789-4ea2-9b7e-19381702d100",
+      "error": "Request failed: 请求编号与原消息不一致 requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "idx": {
+      "at": "2026-12-26T14:17:08.490Z",
+      "messages": [
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141707.753Z+0000_000014",
+          "r": "user",
+          "t": "RC2MEM01 本轮显示名使用青玉色",
+          "key": "1bde94c7-1789-4ea2-9b7e-19381702d100",
+          "state": "answered",
+          "at": "2026-12-26T14:17:07.753Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141707.782Z+0000_000015",
+          "r": "bot",
+          "t": "已保存共同记忆。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141707.753Z+0000_000014",
+          "at": "2026-12-26T14:17:07.782Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "5f80aa82669b4bd3fb809de232e890a42010439b92c97f395f3adfeb5916bfcc",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "edc76cad7284f6c2bd80ae3601a8f6822650189189b26e53f9db1c76bfdadeec",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "b368133aad99cc14fab1a67eb5b02e970127ec9f67b1408420de5e32c0374db4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "235f4bef2eb11f36f08207ce1570a1ae8e8ba38e7cba2abba9e910508a66f3d4",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 4
+    },
+    "end": "2026-12-26T14:17:08.490Z"
+  }
+}

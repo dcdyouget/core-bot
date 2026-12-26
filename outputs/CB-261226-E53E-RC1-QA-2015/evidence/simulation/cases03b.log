@@ -1,0 +1,62 @@
+TAP version 13
+# A07 {"hours":24,"n":20,"policy":"off","candidates":0,"archived":0}
+# A07 {"hours":24,"n":23.99,"policy":"preview","candidates":0,"archived":0}
+# A07 {"hours":24,"n":24.1,"policy":"preview","candidates":1,"archived":0}
+# A07 {"hours":24,"n":26,"policy":"auto","candidates":0,"archived":0}
+# A07 {"hours":24,"n":50,"policy":"auto","candidates":0,"archived":1}
+# Subtest: A07 | continuous idle 24
+ok 1 - A07 | continuous idle 24
+  ---
+  duration_ms: 16.57725
+  type: 'test'
+  ...
+# A07 {"hours":48,"n":20,"policy":"off","candidates":0,"archived":0}
+# A07 {"hours":48,"n":47.99,"policy":"preview","candidates":0,"archived":0}
+# A07 {"hours":48,"n":48.1,"policy":"preview","candidates":1,"archived":0}
+# A07 {"hours":48,"n":50,"policy":"auto","candidates":0,"archived":0}
+# A07 {"hours":48,"n":98,"policy":"auto","candidates":0,"archived":1}
+# Subtest: A07 | continuous idle 48
+ok 2 - A07 | continuous idle 48
+  ---
+  duration_ms: 5.821209
+  type: 'test'
+  ...
+# O06 {"kind":"failed","states":["failed","canceled","running","canceled"],"sessions":2,"diagnostics":["前置任务「x」(task_3c79b19d69f1) 已失败，已按 fail_fast 策略取消后续任务。","","前置任务「y」(task_a88922e5d272) 已取消，已按 fail_fast 策略取消后续任务。"]}
+# Subtest: O06 | cascade failed
+ok 3 - O06 | cascade failed
+  ---
+  duration_ms: 48.787166
+  type: 'test'
+  ...
+# O06 {"kind":"canceled","states":["canceled","canceled","running","canceled"],"sessions":2,"diagnostics":["前置任务「x」(task_dd253a37c26b) 已取消，已按 fail_fast 策略取消后续任务。","","前置任务「y」(task_9431bd9e434a) 已取消，已按 fail_fast 策略取消后续任务。"]}
+# Subtest: O06 | cascade canceled
+ok 4 - O06 | cascade canceled
+  ---
+  duration_ms: 48.642792
+  type: 'test'
+  ...
+# O06 {"kind":"blocked","states":["blocked","queued","queued","queued"],"sessions":1,"diagnostics":[null,null,null]}
+# Subtest: O06 | cascade blocked
+ok 5 - O06 | cascade blocked
+  ---
+  duration_ms: 44.867625
+  type: 'test'
+  ...
+# O06 {"kind":"paused_model","states":["paused_model","queued","queued","queued"],"sessions":1,"diagnostics":[null,null,null]}
+# Subtest: O06 | cascade paused_model
+ok 6 - O06 | cascade paused_model
+  ---
+  duration_ms: 45.68875
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 458.145292
+
+

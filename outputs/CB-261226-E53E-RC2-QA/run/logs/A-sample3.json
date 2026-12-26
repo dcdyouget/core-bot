@@ -1,0 +1,131 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:18:12.761Z",
+  "tag": "sample3",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:18:13.063Z",
+    "mode": "observe",
+    "ok": true,
+    "state": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:18:13.065Z",
+      "peers": [
+        [
+          null,
+          "offline",
+          true,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          null,
+          "offline",
+          true,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 89,
+      "tasks": 3,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 35734,
+      "at": 1798294691988,
+      "mode": "WMA",
+      "sockets": 8,
+      "errors": [
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294399634
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294399634
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294401141
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294401143
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294404146
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294404147
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294410154
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294410156
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294422161
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294422163
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294689621
+        },
+        {
+          "code": "EHOSTUNREACH",
+          "time": 1798294689626
+        }
+      ],
+      "evidence": {
+        "daemon": {
+          "M": 4,
+          "W": 4
+        },
+        "files": {},
+        "at": 1798294378339
+      }
+    },
+    "finger": "f07f5ea61f24a44b0fe16ce3f60cd4501988066cd7fe0286d3effedb34c70ea2",
+    "end": "2026-12-26T14:18:13.065Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:18:13.238Z"
+}

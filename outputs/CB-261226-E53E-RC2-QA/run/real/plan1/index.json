@@ -1,0 +1,120 @@
+{
+  "id": "srv_MQbnvZmnUxNl",
+  "port": 17872,
+  "scope": "isolated live daemon",
+  "tag": "plan1",
+  "build": "CB-261226-E53E-RC2-f1723382de3e",
+  "start": "2026-12-26T14:28:18.267Z",
+  "steps": [
+    {
+      "at": "2026-12-26T14:28:22.933Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T14:28:24.871Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T14:28:26.400Z",
+      "type": "target",
+      "pr": "qa-blue"
+    },
+    {
+      "at": "2026-12-26T14:28:26.413Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:28:26.603Z",
+      "type": "click",
+      "s": "分步计划"
+    },
+    {
+      "at": "2026-12-26T14:28:27.432Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs BLPREAL1A 10\n运行 node qa-hold.mjs BLPREAL1B 3",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:28:30.537Z",
+      "type": "target",
+      "pr": "qa-green"
+    },
+    {
+      "at": "2026-12-26T14:28:30.545Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:28:30.732Z",
+      "type": "click",
+      "s": "分步计划"
+    },
+    {
+      "at": "2026-12-26T14:28:31.477Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs BLPREAL2A 10\n运行 node qa-hold.mjs BLPREAL2B 3",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:28:34.585Z",
+      "type": "target",
+      "pr": "qa-blue"
+    },
+    {
+      "at": "2026-12-26T14:28:35.006Z",
+      "type": "click",
+      "s": "回复整条消息"
+    },
+    {
+      "at": "2026-12-26T14:28:35.469Z",
+      "type": "submit",
+      "text": "进度",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:28:37.478Z",
+      "type": "click",
+      "s": "回复整条消息"
+    },
+    {
+      "at": "2026-12-26T14:28:37.915Z",
+      "type": "submit",
+      "text": "停止",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:28:40.767Z",
+      "type": "target",
+      "pr": "qa-green"
+    },
+    {
+      "at": "2026-12-26T14:28:45.776Z",
+      "type": "reload"
+    }
+  ],
+  "screens": [
+    "open",
+    "BLPREAL1Draft",
+    "BLPREAL1Sent",
+    "BLPREAL2Draft",
+    "BLPREAL2Sent",
+    "progress",
+    "stop",
+    "final"
+  ],
+  "first": {
+    "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 100,
+    "projects": 4
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T14:28:46.030Z"
+}

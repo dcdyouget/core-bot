@@ -1,0 +1,235 @@
+TAP version 13
+# Subtest: CB-03 A09 | full-access directory labels a review but never starts an unverified writer
+not ok 1 - CB-03 A09 | full-access directory labels a review but never starts an unverified writer
+  ---
+  duration_ms: 11.71225
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:14:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'full-access'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'full-access'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:21:14)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: CB-03 A09 | full-access worktree labels a review but never starts an unverified writer
+not ok 2 - CB-03 A09 | full-access worktree labels a review but never starts an unverified writer
+  ---
+  duration_ms: 4.303291
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:14:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'full-access'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'full-access'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:21:14)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-03 A09 | auto directory labels a review but never starts an unverified writer
+not ok 3 - CB-03 A09 | auto directory labels a review but never starts an unverified writer
+  ---
+  duration_ms: 2.931709
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:14:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'auto'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'auto'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:21:14)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-03 A09 | auto worktree labels a review but never starts an unverified writer
+not ok 4 - CB-03 A09 | auto worktree labels a review but never starts an unverified writer
+  ---
+  duration_ms: 2.826417
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:14:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'auto'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'auto'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:21:14)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-03 A09 | native source promise survives a false flag and a substituted implement preset
+not ok 5 - CB-03 A09 | native source promise survives a false flag and a substituted implement preset
+  ---
+  duration_ms: 7.553458
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:41:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only
+not ok 6 - CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only
+  ---
+  duration_ms: 2.857834
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:53:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive
+not ok 7 - CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive
+  ---
+  duration_ms: 6.5375
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:70:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable
+not ok 8 - CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable
+  ---
+  duration_ms: 6.066875
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:85:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:93:5)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# [core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+#     at DecisionRouter.publishDecisionCard (file://<isolated>/baseline/server/decision-router.ts:164:88)
+#     at DecisionRouter.createQuestionDecision (file://<isolated>/baseline/server/decision-router.ts:310:16)
+#     at async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:111:16)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+#     at DecisionRouter.publishDecisionCard (file://<isolated>/baseline/server/decision-router.ts:164:88)
+#     at DecisionRouter.submitDecision (file://<isolated>/baseline/server/decision-router.ts:542:16)
+#     at async TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:113:20)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# Subtest: CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker
+not ok 9 - CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker
+  ---
+  duration_ms: 5.0745
+  type: 'test'
+  location: '<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:107:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/baseline/tests/v3-read-only-boundary.test.mjs:114:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 0
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 192.335708

@@ -1,0 +1,207 @@
+{
+  "d": "W",
+  "id": "srv_Yr01tZpbUj6d",
+  "initial": {
+    "at": "2026-12-26T12:31:42.562Z",
+    "peers": [
+      [
+        "M",
+        "online"
+      ],
+      [
+        "A",
+        "offline"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "4d05c8aa-d395-423b-a32f-68b503fdd728",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 5,
+    "unavailable": [
+      {
+        "label": "RC1-A",
+        "serverId": "srv_oj9wenQO_lYT",
+        "reason": "离线"
+      }
+    ],
+    "settings": true,
+    "memory": [
+      [
+        "M",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 1
+  },
+  "op": "isolate",
+  "actions": [],
+  "c": [
+    {
+      "at": "2026-12-26T12:31:44.382Z",
+      "peers": [
+        [
+          "M",
+          "online"
+        ],
+        [
+          "A",
+          "offline"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": "4d05c8aa-d395-423b-a32f-68b503fdd728",
+      "messages": 1,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 5,
+      "unavailable": [
+        {
+          "label": "RC1-A",
+          "serverId": "srv_oj9wenQO_lYT",
+          "reason": "离线"
+        }
+      ],
+      "settings": true,
+      "memory": [
+        [
+          "M",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 1
+    },
+    {
+      "at": "2026-12-26T12:31:46.894Z",
+      "peers": [
+        [
+          "M",
+          "online"
+        ],
+        [
+          "A",
+          "offline"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": "4d05c8aa-d395-423b-a32f-68b503fdd728",
+      "messages": 1,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 5,
+      "unavailable": [
+        {
+          "label": "RC1-A",
+          "serverId": "srv_oj9wenQO_lYT",
+          "reason": "离线"
+        }
+      ],
+      "settings": true,
+      "memory": [
+        [
+          "M",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 1
+    }
+  ],
+  "mode": "WM",
+  "net": {
+    "before": {
+      "daemon": {
+        "M": 10,
+        "A": 11
+      },
+      "files": {
+        "M": {
+          "poll": 206,
+          "added": 1,
+          "identical": 90,
+          "conflict": 0,
+          "first": 1798288052906,
+          "last": 1798288300176
+        },
+        "A": {
+          "poll": 202,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798288052954,
+          "last": 1798288300195
+        }
+      },
+      "at": 1798288052863
+    },
+    "after": {
+      "daemon": {
+        "M": 10,
+        "A": 11
+      },
+      "files": {
+        "M": {
+          "poll": 210,
+          "added": 1,
+          "identical": 94,
+          "conflict": 0,
+          "first": 1798288052906,
+          "last": 1798288305006
+        },
+        "A": {
+          "poll": 203,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798288052954,
+          "last": 1798288301404
+        }
+      },
+      "at": 1798288052863
+    },
+    "errors": [
+      {
+        "code": "ECONNREFUSED",
+        "time": 1798288062306
+      },
+      {
+        "code": "ECONNREFUSED",
+        "time": 1798288062733
+      }
+    ]
+  },
+  "status": "running"
+}

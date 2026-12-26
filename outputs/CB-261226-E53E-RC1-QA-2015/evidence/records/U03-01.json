@@ -1,0 +1,37 @@
+{
+  "rid": "U03-01",
+  "code": "U03",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "W",
+  "title": "未读、自动滚动与消息预览",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "有多页聊天和多条历史。",
+  "action": "向上滚动，连续收到两条 Bot 回复和一条本机输入，加载旧页，再点新消息提示回底部。切换减少动态效果与深浅色。",
+  "expected": "阅读位置稳定，新消息数只计应计回复，回到底部后清零。侧栏预览去除多余格式，保留表情和标识符。",
+  "required": "滚动录像、未读计数、两种主题",
+  "basis": "聊天",
+  "module": "输入、消息与查找",
+  "fact": "缺指定原生界面操作与可核对的前后状态。未执行「未读、自动滚动与消息预览」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "未测",
+  "tid": "ENV-03",
+  "depth": "未执行",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/U03-01.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "有多页聊天和多条历史。 向上滚动，连续收到两条 Bot 回复和一条本机输入，加载旧页，再点新消息提示回底部。切换减少动态效果与深浅色。"
+}

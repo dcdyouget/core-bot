@@ -1,0 +1,20 @@
+TAP version 13
+# F03 {"write":"EISDIR"}
+# [core-bot] chat export unavailable
+# F03 {"ids":["3aa970b4-5914-4c9e-b335-2812024812fc_20261226T124122.968Z+0000_000001","3aa970b4-5914-4c9e-b335-2812024812fc_20261226T124122.978Z+0000_000002"],"len":[6,3508],"publications":2,"jobs":0}
+# F03 {"ids":["3aa970b4-5914-4c9e-b335-2812024812fc_20261226T124122.968Z+0000_000001","3aa970b4-5914-4c9e-b335-2812024812fc_20261226T124122.978Z+0000_000002"],"len":[6,3508],"publications":2,"jobs":0}
+# Subtest: F03 | private write and failed publication, persisted result before restart
+ok 1 - F03 | private write and failed publication, persisted result before restart
+  ---
+  duration_ms: 26.950875
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 408.92775

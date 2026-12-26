@@ -1,0 +1,180 @@
+{
+  "id": "srv_BRhrIlCdyIQs",
+  "port": 18972,
+  "scope": "offline synthetic loopback",
+  "tag": "burst2",
+  "build": "CB-261226-E53E-RC2.1-6df05f15992e",
+  "start": "2026-12-26T14:58:43.161Z",
+  "steps": [
+    {
+      "at": "2026-12-26T14:58:47.086Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T14:58:49.183Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T14:58:49.694Z",
+      "type": "submit",
+      "text": "hi",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:58:49.980Z",
+      "type": "submit",
+      "text": "你好",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:58:50.265Z",
+      "type": "submit",
+      "text": "糯米好",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:02.005Z",
+      "type": "submit",
+      "text": "QALONG_01 请写一个长回答",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:02.281Z",
+      "type": "submit",
+      "text": "QASHORT_01 简答",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:20.015Z",
+      "type": "submit",
+      "text": "QACAP_01",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:20.299Z",
+      "type": "submit",
+      "text": "QACAP_02",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:20.589Z",
+      "type": "submit",
+      "text": "QACAP_03",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:20.878Z",
+      "type": "submit",
+      "text": "QACAP_04",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:21.165Z",
+      "type": "submit",
+      "text": "QACAP_05",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:21.445Z",
+      "type": "submit",
+      "text": "QACAP_06",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:21.729Z",
+      "type": "submit",
+      "text": "QACAP_07",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:22.012Z",
+      "type": "submit",
+      "text": "QACAP_08",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:22.296Z",
+      "type": "submit",
+      "text": "QACAP_09",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:22.580Z",
+      "type": "submit",
+      "text": "QACAP_10",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:22.862Z",
+      "type": "submit",
+      "text": "QACAP_11",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:24.564Z",
+      "type": "click",
+      "s": "回复整条消息"
+    },
+    {
+      "at": "2026-12-26T14:59:24.747Z",
+      "type": "quote",
+      "s": "QACAP_11"
+    },
+    {
+      "at": "2026-12-26T14:59:24.995Z",
+      "type": "submit",
+      "text": "停止",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:53.169Z",
+      "type": "submit",
+      "text": "QACAPNEXT_12",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T14:59:59.564Z",
+      "type": "reload"
+    }
+  ],
+  "screens": [
+    "open",
+    "greet",
+    "answers",
+    "short",
+    "long",
+    "full",
+    "canceled",
+    "free",
+    "positive",
+    "reopen"
+  ],
+  "first": {
+    "agent": null,
+    "model": null,
+    "messages": 0,
+    "projects": 4
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T14:59:59.800Z"
+}

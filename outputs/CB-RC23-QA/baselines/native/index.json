@@ -1,0 +1,666 @@
+{
+  "scope": "official-web-component-only",
+  "syntheticProps": true,
+  "applicationStarted": false,
+  "accountUsed": false,
+  "microphonePolicy": "blocked",
+  "outboundSend": false,
+  "views": [
+    {
+      "version": "Chrome/159.0.8154.113",
+      "servedLocally": 1,
+      "denied": 0,
+      "result": {
+        "width": 1160,
+        "height": 780,
+        "profile": "disconnected",
+        "order": [
+          "attachment",
+          "model",
+          "thinking",
+          "permission",
+          "speed",
+          "context",
+          "microphone",
+          "send"
+        ],
+        "buttons": [
+          {
+            "id": "attachment",
+            "name": "添加附件",
+            "role": "button",
+            "tabIndex": -1,
+            "disabled": true,
+            "rect": [
+              19,
+              275,
+              28,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "model",
+            "name": "选择模型（QA-A）",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              51,
+              275,
+              89,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "thinking",
+            "name": "选择思考选项（Low）",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              144,
+              275,
+              80,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "permission",
+            "name": "选择智能体模式（Read only）",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              228,
+              275,
+              117,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "name": "测试速度",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              349,
+              275,
+              83,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "context",
+            "name": "上下文窗口已使用 25%",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              1031,
+              275,
+              46,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "microphone",
+            "name": "开始听写",
+            "role": "button",
+            "tabIndex": -1,
+            "disabled": true,
+            "rect": [
+              1081,
+              275,
+              28,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "send",
+            "name": "发送消息",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              1113,
+              275,
+              28,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          }
+        ],
+        "image": "disconnected.png",
+        "tab": [
+          "model",
+          "thinking",
+          "permission",
+          "speed",
+          "context",
+          "send"
+        ],
+        "reverseTab": [
+          "outside",
+          "send",
+          "context",
+          "speed",
+          "permission",
+          "thinking",
+          "model"
+        ],
+        "probes": []
+      }
+    },
+    {
+      "version": "Chrome/159.0.8154.113",
+      "servedLocally": 1,
+      "denied": 0,
+      "result": {
+        "width": 390,
+        "height": 844,
+        "profile": "narrow",
+        "order": [
+          "attachment",
+          "model",
+          "context",
+          "microphone",
+          "send"
+        ],
+        "buttons": [
+          {
+            "id": "attachment",
+            "name": "添加附件",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              14,
+              273,
+              36,
+              36
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "model",
+            "name": "选择模型（QA-A）",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              48,
+              273,
+              105,
+              36
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "context",
+            "name": "上下文窗口已使用 25%",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              249,
+              273,
+              46,
+              36
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "microphone",
+            "name": "开始听写",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              295,
+              273,
+              36,
+              36
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "send",
+            "name": "发送消息",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              337,
+              273,
+              36,
+              36
+            ],
+            "inBounds": true,
+            "hit": true
+          }
+        ],
+        "image": "narrow.png",
+        "tab": [
+          "attachment",
+          "model",
+          "context",
+          "microphone",
+          "send"
+        ],
+        "reverseTab": [
+          "outside",
+          "send",
+          "microphone",
+          "context",
+          "model",
+          "attachment"
+        ],
+        "probes": []
+      }
+    },
+    {
+      "version": "Chrome/159.0.8154.113",
+      "servedLocally": 1,
+      "denied": 0,
+      "result": {
+        "width": 1160,
+        "height": 780,
+        "profile": "wide",
+        "order": [
+          "attachment",
+          "model",
+          "thinking",
+          "permission",
+          "speed",
+          "context",
+          "microphone",
+          "send"
+        ],
+        "buttons": [
+          {
+            "id": "attachment",
+            "name": "添加附件",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              19,
+              275,
+              28,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "model",
+            "name": "选择模型（QA-A）",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              51,
+              275,
+              89,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "thinking",
+            "name": "选择思考选项（Low）",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              144,
+              275,
+              80,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "permission",
+            "name": "选择智能体模式（Read only）",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              228,
+              275,
+              117,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "speed",
+            "name": "测试速度",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              349,
+              275,
+              83,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "context",
+            "name": "上下文窗口已使用 25%",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              1031,
+              275,
+              46,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "microphone",
+            "name": "开始听写",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              1081,
+              275,
+              28,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          },
+          {
+            "id": "send",
+            "name": "发送消息",
+            "role": "button",
+            "tabIndex": 0,
+            "disabled": false,
+            "rect": [
+              1113,
+              275,
+              28,
+              28
+            ],
+            "inBounds": true,
+            "hit": true
+          }
+        ],
+        "image": "wide.png",
+        "tab": [
+          "attachment",
+          "model",
+          "thinking",
+          "permission",
+          "speed",
+          "context",
+          "microphone",
+          "send"
+        ],
+        "reverseTab": [
+          "outside",
+          "send",
+          "microphone",
+          "context",
+          "speed",
+          "permission",
+          "thinking",
+          "model",
+          "attachment"
+        ],
+        "probes": [
+          {
+            "id": "attachment",
+            "mode": "pointer",
+            "hit": true,
+            "callbacks": [],
+            "panelVisible": true,
+            "afterChoice": [
+              "attach"
+            ],
+            "focusReturned": true
+          },
+          {
+            "id": "model",
+            "mode": "pointer",
+            "hit": true,
+            "callbacks": [
+              "openModel"
+            ],
+            "panelVisible": true,
+            "afterChoice": [
+              "openModel",
+              "model"
+            ],
+            "focusReturned": true
+          },
+          {
+            "id": "thinking",
+            "mode": "pointer",
+            "hit": true,
+            "callbacks": [],
+            "panelVisible": true,
+            "afterChoice": [
+              "effort",
+              "error"
+            ],
+            "focusReturned": false
+          },
+          {
+            "id": "permission",
+            "mode": "pointer",
+            "hit": true,
+            "callbacks": [],
+            "panelVisible": true,
+            "afterChoice": [
+              "mode"
+            ],
+            "focusReturned": true
+          },
+          {
+            "id": "speed",
+            "mode": "pointer",
+            "hit": true,
+            "callbacks": [],
+            "panelVisible": true,
+            "afterChoice": [
+              "speed",
+              "error"
+            ],
+            "focusReturned": false
+          },
+          {
+            "id": "context",
+            "mode": "pointer",
+            "hit": true,
+            "callbacks": [],
+            "panelVisible": true,
+            "focusReturned": true
+          },
+          {
+            "id": "microphone",
+            "mode": "pointer",
+            "hit": true,
+            "callbacks": [],
+            "denialVisible": true,
+            "focusReturned": true
+          },
+          {
+            "id": "send",
+            "mode": "pointer",
+            "hit": true,
+            "callbacks": [
+              "submit"
+            ],
+            "submitLocalOnly": true,
+            "focusReturned": false
+          },
+          {
+            "id": "attachment",
+            "mode": "Enter",
+            "focused": true,
+            "callbacks": [],
+            "panelVisible": false,
+            "focusReturned": true
+          },
+          {
+            "id": "model",
+            "mode": "Enter",
+            "focused": true,
+            "callbacks": [],
+            "panelVisible": false,
+            "focusReturned": true
+          },
+          {
+            "id": "thinking",
+            "mode": "Enter",
+            "focused": true,
+            "callbacks": [],
+            "panelVisible": false,
+            "focusReturned": true
+          },
+          {
+            "id": "permission",
+            "mode": "Enter",
+            "focused": true,
+            "callbacks": [],
+            "panelVisible": false,
+            "focusReturned": true
+          },
+          {
+            "id": "speed",
+            "mode": "Enter",
+            "focused": true,
+            "callbacks": [],
+            "panelVisible": false,
+            "focusReturned": true
+          },
+          {
+            "id": "context",
+            "mode": "Enter",
+            "focused": true,
+            "callbacks": [],
+            "panelVisible": true,
+            "focusReturned": true
+          },
+          {
+            "id": "microphone",
+            "mode": "Enter",
+            "focused": true,
+            "callbacks": [],
+            "denialVisible": false,
+            "focusReturned": true
+          },
+          {
+            "id": "send",
+            "mode": "Enter",
+            "focused": true,
+            "callbacks": [],
+            "submitLocalOnly": false,
+            "focusReturned": true
+          },
+          {
+            "id": "attachment",
+            "mode": "Space",
+            "focused": true,
+            "callbacks": [],
+            "panelVisible": true,
+            "focusReturned": true
+          },
+          {
+            "id": "model",
+            "mode": "Space",
+            "focused": true,
+            "callbacks": [
+              "openModel"
+            ],
+            "panelVisible": true,
+            "focusReturned": true
+          },
+          {
+            "id": "thinking",
+            "mode": "Space",
+            "focused": true,
+            "callbacks": [],
+            "panelVisible": true,
+            "focusReturned": true
+          },
+          {
+            "id": "permission",
+            "mode": "Space",
+            "focused": true,
+            "callbacks": [],
+            "panelVisible": true,
+            "focusReturned": true
+          },
+          {
+            "id": "speed",
+            "mode": "Space",
+            "focused": true,
+            "callbacks": [],
+            "panelVisible": true,
+            "focusReturned": true
+          },
+          {
+            "id": "context",
+            "mode": "Space",
+            "focused": true,
+            "callbacks": [],
+            "panelVisible": true,
+            "focusReturned": true
+          },
+          {
+            "id": "microphone",
+            "mode": "Space",
+            "focused": true,
+            "callbacks": [],
+            "denialVisible": true,
+            "focusReturned": true
+          },
+          {
+            "id": "send",
+            "mode": "Space",
+            "focused": true,
+            "callbacks": [
+              "submit"
+            ],
+            "submitLocalOnly": true,
+            "focusReturned": false
+          }
+        ]
+      }
+    }
+  ]
+}

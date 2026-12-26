@@ -1,0 +1,4 @@
+ready [ 'core-bot.bootstrap', 'core-bot.dictation' ]
+before initialization: rejected inside adapter
+foreign host: rejected inside adapter
+local host: routed via actual ready catalog + runtime.invoke + worker + adapter, mock SDK only

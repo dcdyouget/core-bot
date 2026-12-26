@@ -1,0 +1,67 @@
+run	exit	command (paths and environment shortened)	log
+remote-red	1	node --experimental-strip-types --test --test-name-pattern RC2.1 tests/rc2-inbox.test.mjs tests/rc2-composer.test.mjs	logs/remote-red.log
+remote-green	0	node --experimental-strip-types --test tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/interaction.test.mjs	logs/remote-green.log
+remote-type	2	npm run typecheck	logs/remote-type.log
+remote-type2	2	npm run typecheck	logs/remote-type2.log
+account	0	env -i <isolated> account/read isolated probe	logs/account.log
+remote-type3	0	npm run typecheck	logs/remote-type3.log
+stop-links	0	node ../stop-links.mjs	logs/stop-links.log
+stop-red	1	node --experimental-strip-types --test --test-name-pattern RC2.1 (stop|cross-host) tests/rc2-inbox.test.mjs tests/v3-execution.test.mjs	logs/stop-red.log
+stop-green	1	node --experimental-strip-types --test tests/rc2-inbox.test.mjs tests/v3-inbox.test.mjs tests/v3-execution.test.mjs tests/rc2-terminal.test.mjs	logs/stop-green.log
+stop-type	0	npm run typecheck	logs/stop-type.log
+stop-green2	0	node --experimental-strip-types --test tests/rc2-inbox.test.mjs tests/v3-inbox.test.mjs tests/v3-execution.test.mjs tests/rc2-terminal.test.mjs	logs/stop-green2.log
+stop-type2	0	npm run typecheck	logs/stop-type2.log
+auth-red	1	node --experimental-strip-types --test --test-name-pattern account|anonymous provider tests/rc2-cli.test.mjs	logs/auth-red.log
+auth-green	0	node --experimental-strip-types --test tests/rc2-cli.test.mjs	logs/auth-green.log
+auth-probe	0	env -i <isolated> node --experimental-strip-types scripts/rc2-cli-probe.mjs	logs/auth-probe.log
+attach-red	1	node --experimental-strip-types --test --test-name-pattern RC2.1 (confirm dictation|private question) tests/rc2-inbox.test.mjs tests/rc2-composer.test.mjs	logs/attach-red.log
+private-test	0	node --experimental-strip-types --test --test-name-pattern private question tests/rc2-inbox.test.mjs	logs/private-test.log
+private-type	2	npm run typecheck	logs/private-type.log
+web-probe	1	isolated Chromium browserInputs (experimental)	logs/web-probe.log
+web-probe2	1	isolated Chromium browserInputs (experimental)	logs/web-probe2.log
+web-probe3	0	isolated Chromium browserInputs (experimental)	logs/web-probe3.log
+attach-green	0	node --experimental-strip-types --test tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-cli.test.mjs	logs/attach-green.log
+attach-type	0	npm run typecheck	logs/attach-type.log
+model-1	1	env -i <isolated> node --experimental-strip-types scripts/rc2-cli-probe.mjs <browser>	logs/model-1.log
+all-first	1	env CORE_BOT_LOCAL_PORT=0 npm test	logs/all-first.log
+model-2	1	env -i <isolated> node --experimental-strip-types scripts/rc2-cli-probe.mjs <browser>	logs/model-2.log
+plan-red	1	node --experimental-strip-types --test tests/rc21-plan.test.mjs	logs/plan-red.log
+plan-green	0	node --experimental-strip-types --test tests/rc21-plan.test.mjs	logs/plan-green.log
+plan-type	0	npm run typecheck	logs/plan-type.log
+model-3	1	env -i <isolated> node --experimental-strip-types scripts/rc2-cli-probe.mjs <browser>	logs/model-3.log
+plan-extended	0	node --experimental-strip-types --test tests/rc21-plan.test.mjs tests/surface.test.mjs	logs/plan-extended.log
+all-second	0	env CORE_BOT_LOCAL_PORT=0 npm test	logs/all-second.log
+model-4	1	env -i <isolated> node --experimental-strip-types scripts/rc2-cli-probe.mjs <browser>	logs/model-4.log
+model-5	1	node --experimental-strip-types scripts/rc2-cli-probe.mjs <browser>	logs/model-5.log
+model-fixtures	0	env -i <isolated> node --experimental-strip-types scripts/rc2-cli-probe.mjs --fixtures	logs/model-fixtures.log
+review-red	1	node --experimental-strip-types --test --test-name-pattern busy.*before stop|private ACK loss|upgrade reads tests/rc2-inbox.test.mjs tests/rc2-composer.test.mjs tests/rc21-plan.test.mjs tests/v3-execution.test.mjs	logs/review-red.log
+model-6	1	env -i <isolated> node --experimental-strip-types scripts/rc2-cli-probe.mjs <browser>	logs/model-6.log
+review-green	0	node --experimental-strip-types --test --test-name-pattern busy.*before stop|private ACK loss|upgrade reads tests/rc2-inbox.test.mjs tests/rc2-composer.test.mjs tests/rc21-plan.test.mjs tests/v3-execution.test.mjs	logs/review-green.log
+review-type	0	npm run typecheck	logs/review-type.log
+web-final	1	isolated Chromium browserInputs (experimental)	logs/web-final.log
+model-7	1	env -i <isolated> node --experimental-strip-types scripts/rc2-cli-probe.mjs <browser>	logs/model-7.log
+edge	0	node --experimental-strip-types --test tests/rc2-composer.test.mjs tests/surface.test.mjs	logs/edge.log
+model-8	1	env -i <isolated> node --experimental-strip-types scripts/rc2-cli-probe.mjs <browser>	logs/model-8.log
+final-type	0	npm run typecheck	logs/final-type.log
+final-all	0	env CORE_BOT_LOCAL_PORT=0 npm test	logs/final-all.log
+freeze-type	0	npm run typecheck	logs/freeze-type.log
+freeze-v3	0	node --experimental-strip-types --test tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs	logs/freeze-v3.log
+freeze-all	0	npm test	logs/freeze-all.log
+freeze-qa2	0	node --experimental-strip-types --test --test-concurrency=1 tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/orchestration.test.mjs	logs/freeze-qa2.log
+freeze-boundaries	0	node --experimental-strip-types --test tests/boundaries.test.mjs tests/memory.test.mjs	logs/freeze-boundaries.log
+freeze-core	0	node --experimental-strip-types --test tests/rc21-plan.test.mjs tests/rc2-cli.test.mjs tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-terminal.test.mjs tests/v3-execution.test.mjs tests/v3-inbox.test.mjs tests/surface.test.mjs	logs/freeze-core.log
+freeze-cli	0	env -i <isolated> node --experimental-strip-types scripts/rc2-cli-probe.mjs --fixtures	logs/freeze-cli.log
+freeze-serial	0	node --experimental-strip-types --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=../report.mjs --test-reporter-destination=../evidence/TEST_RESULTS.json tests/boundaries.test.mjs tests/core-bot.test.mjs tests/interaction.test.mjs tests/memory-panel.test.mjs tests/memory.test.mjs tests/orchestration.test.mjs tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/rc2-cli.test.mjs tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-terminal.test.mjs tests/rc21-plan.test.mjs tests/surface.test.mjs tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs	logs/freeze-serial.log
+sync	0	python3 -B ../release.py sync	logs/sync.log
+pack	0	python3 -B ../release.py pack	logs/pack.log
+zip-type	0	npm run typecheck	logs/zip-type.log
+zip-all	0	npm test	logs/zip-all.log
+zip-core	0	node --experimental-strip-types --test tests/rc21-plan.test.mjs tests/rc2-cli.test.mjs tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-terminal.test.mjs tests/v3-execution.test.mjs tests/v3-inbox.test.mjs tests/surface.test.mjs	logs/zip-core.log
+zip-cli	0	bash <isolation>/delivery/run-isolated-cli.sh	logs/zip-cli.log
+freeze-diff	0	git diff --check	logs/freeze-diff.log
+root-diff	0	git -C <root> diff --check	logs/root-diff.log
+reverse-diff	0	git -C <root> apply --check -R <isolation>/delivery/changes.patch	logs/reverse-diff.log
+zip-hashes	0	shasum -a 256 -c <isolation>/delivery/files.sha256	logs/zip-hashes.log
+zip-internal	0	shasum -a 256 -c SHA256SUMS.txt	logs/zip-internal.log
+zip-digest	0	shasum -a 256 -c core-bot-CB-261226-E53E-RC2.1-6df05f15992e.zip.sha256	logs/zip-digest.log
+tree-manifests	0	shasum -a 256 -c <isolation>/delivery/source.sha256 <isolation>/delivery/runtime.sha256 <isolation>/delivery/tests.sha256 <isolation>/delivery/lock.sha256	logs/tree-manifests.log

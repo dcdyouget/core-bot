@@ -1,0 +1,56 @@
+{
+  "d": "M",
+  "at": "2026-12-26T12:27:22.378Z",
+  "ageMs": 198,
+  "pid": 87456,
+  "sockets": 8,
+  "errors": [
+    {
+      "code": "ETIMEDOUT",
+      "time": 1798287990570
+    },
+    {
+      "code": "ETIMEDOUT",
+      "time": 1798287998322
+    },
+    {
+      "code": "ETIMEDOUT",
+      "time": 1798288001353
+    }
+  ],
+  "direct": "WMA",
+  "peers": {
+    "daemon": {
+      "A": 2
+    },
+    "files": {
+      "A": {
+        "poll": 91,
+        "added": 0,
+        "identical": 0,
+        "conflict": 0,
+        "first": 1798287932928,
+        "last": 1798288041006
+      }
+    },
+    "at": 1798287898069
+  },
+  "log": "",
+  "alive": true,
+  "st": {
+    "peers": [
+      [
+        "RC1-W",
+        "offline",
+        "Cannot reach host. Check the connection; retrying automatically."
+      ],
+      [
+        "RC1-A",
+        "online",
+        null
+      ]
+    ],
+    "bot": null,
+    "init": "初始化 Core Bot 会话失败：本机 Paseo 主机标识不匹配"
+  }
+}

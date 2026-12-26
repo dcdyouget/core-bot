@@ -1,0 +1,171 @@
+{
+  "d": "M",
+  "t": "A",
+  "src": "D04MA",
+  "dstToken": "D04AM",
+  "time0": "2026-12-26T12:44:16.287Z",
+  "id": "srv_OQcrMyraKYne",
+  "phase": "D04",
+  "pair": "MA",
+  "agent": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+  "actualMode": "auto",
+  "peers": [
+    [
+      "W",
+      "disabled"
+    ],
+    [
+      "A",
+      "online"
+    ]
+  ],
+  "login": false,
+  "chat": false,
+  "auth": "srv_Yr01tZpbUj6d/prj_78aede0e3758e46a/control,srv_oj9wenQO_lYT/prj_78aede0e3758e46a/control,srv_Yr01tZpbUj6d/prj_f3c64ed803a7a260/control,srv_oj9wenQO_lYT/prj_f3c64ed803a7a260/control,srv_Yr01tZpbUj6d/prj_210cb14c6a9a4cee/control,srv_oj9wenQO_lYT/prj_210cb14c6a9a4cee/control,srv_Yr01tZpbUj6d/prj_adb5df3ae0c519d8/control,srv_oj9wenQO_lYT/prj_adb5df3ae0c519d8/control",
+  "text": "运行 node qa-hold.mjs D04MA 120，结束后原样回复 DONE-D04MA 和机器标记。",
+  "target": "prj_3963ec19a5b2fd8a",
+  "sent": {
+    "at": "2026-12-26T12:44:16.314Z",
+    "clientKey": "3e786ab3-c5d1-41a4-b11d-e402324e4fed",
+    "messageId": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124416.303Z+0000_000044"
+  },
+  "early": {
+    "at": "2026-12-26T12:44:20.822Z",
+    "task": {
+      "id": "task_851fdc7d-6bae-4f5a-b0ce-fc22150620db",
+      "origin": "srv_oj9wenQO_lYT",
+      "runId": "task_851fdc7d-6bae-4f5a-b0ce-fc22150620db",
+      "worker": "8f46096f-2a8f-4c9c-b32b-dfa5d6249222",
+      "projectId": "prj_78aede0e3758e46a",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124416.636Z+0000_000018",
+      "publisher": "origin",
+      "status": "running",
+      "error": ""
+    },
+    "count": 1,
+    "approvals": 0,
+    "logs": [],
+    "events": [
+      [
+        "2026-12-26T12:44:16.744Z",
+        "codex-turn-b1b50d7d-49c7-4c0c-b8e2-38e808592eb0-0",
+        "tool_call",
+        "agent_message",
+        null
+      ]
+    ],
+    "messages": [
+      [
+        "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124416.303Z+0000_000044",
+        "user",
+        "运行 node qa-hold.mjs D04MA 120，结束后原样回复 DONE-D04MA 和机器标记。",
+        null,
+        null
+      ]
+    ],
+    "final": []
+  },
+  "before": {
+    "at": "2026-12-26T12:44:49.642Z",
+    "task": {
+      "id": "task_851fdc7d-6bae-4f5a-b0ce-fc22150620db",
+      "origin": "srv_oj9wenQO_lYT",
+      "runId": "task_851fdc7d-6bae-4f5a-b0ce-fc22150620db",
+      "worker": "8f46096f-2a8f-4c9c-b32b-dfa5d6249222",
+      "projectId": "prj_78aede0e3758e46a",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124416.636Z+0000_000018",
+      "publisher": "origin",
+      "status": "running",
+      "error": ""
+    },
+    "count": 1,
+    "approvals": 0,
+    "logs": [],
+    "events": [
+      [
+        "2026-12-26T12:44:31.624Z",
+        "codex-turn-b1b50d7d-49c7-4c0c-b8e2-38e808592eb0-0",
+        "tool_call",
+        "agent_message",
+        null
+      ]
+    ],
+    "messages": [
+      [
+        "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124416.303Z+0000_000044",
+        "user",
+        "运行 node qa-hold.mjs D04MA 120，结束后原样回复 DONE-D04MA 和机器标记。",
+        null,
+        null
+      ]
+    ],
+    "final": []
+  },
+  "stop": {
+    "at": "2026-12-26T12:44:49.652Z",
+    "clientKey": "3a77e1fa-e31b-4fd9-be0c-a4d4bc93ed24",
+    "messageId": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124449.643Z+0000_000045"
+  },
+  "after": {
+    "at": "2026-12-26T12:44:53.258Z",
+    "task": {
+      "id": "task_851fdc7d-6bae-4f5a-b0ce-fc22150620db",
+      "origin": "srv_oj9wenQO_lYT",
+      "runId": "task_851fdc7d-6bae-4f5a-b0ce-fc22150620db",
+      "worker": "8f46096f-2a8f-4c9c-b32b-dfa5d6249222",
+      "projectId": "prj_78aede0e3758e46a",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124416.636Z+0000_000018",
+      "publisher": "origin",
+      "status": "canceled",
+      "results": [
+        {
+          "runId": "task_851fdc7d-6bae-4f5a-b0ce-fc22150620db",
+          "status": "canceled",
+          "at": "2026-12-26T12:44:49.925Z",
+          "provider": "codex/gpt-6.2-sol",
+          "sourceMessageId": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T124416.636Z+0000_000018",
+          "turnId": "codex-turn-b1b50d7d-49c7-4c0c-b8e2-38e808592eb0-0",
+          "lastError": "执行已停止",
+          "deliveredAt": "2026-12-26T12:44:50.761Z"
+        }
+      ],
+      "error": "执行已停止"
+    },
+    "count": 1,
+    "approvals": 0,
+    "logs": [],
+    "events": [
+      [
+        "2026-12-26T12:44:31.624Z",
+        "codex-turn-b1b50d7d-49c7-4c0c-b8e2-38e808592eb0-0",
+        "tool_call",
+        "agent_message",
+        null
+      ]
+    ],
+    "messages": [
+      [
+        "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124416.303Z+0000_000044",
+        "user",
+        "运行 node qa-hold.mjs D04MA 120，结束后原样回复 DONE-D04MA 和机器标记。",
+        null,
+        null
+      ],
+      [
+        "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124449.643Z+0000_000045",
+        "user",
+        "停止",
+        "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124416.303Z+0000_000044",
+        null
+      ],
+      [
+        "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124450.175Z+0000_000046",
+        "bot",
+        "任务已停止。",
+        "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T124416.303Z+0000_000044",
+        null
+      ]
+    ],
+    "final": []
+  }
+}

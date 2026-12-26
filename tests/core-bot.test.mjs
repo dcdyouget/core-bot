@@ -23,9 +23,12 @@ const { HostRegistry } = await import("../server/host-registry.ts");
 const { WorkerManager } = await import("../server/worker-manager.ts");
 const { mainToolPolicy } = await import("../server/tool-policy.ts");
 
-async function fixture(t) {
+async function fixture(t, cleanup) {
   const dir = await mkdtemp(join(tmpdir(), "core-bot-test-"));
-  t.after(() => rm(dir, { recursive: true, force: true }));
+  t.after(async () => {
+    await cleanup?.();
+    await rm(dir, { recursive: true, force: true });
+  });
   const sent = [];
   const changed = [];
   const messages = new MessageChannel(dir, (id) => changed.push(id));
@@ -185,9 +188,10 @@ test("concurrent opens, legacy resets and reloads reuse the same primary and hid
     return { entries: agents.map((agent) => ({ agent })), pageInfo: {} };
   };
   const create = () =>
-    new BotSessionManager({ paseo, messages, eventStore: { getBotWorkspacePath: () => dir } });
+    new BotSessionManager({ paseo, messages, eventStore: { getBotWorkspacePath: () => dir },
+      hostRegistry:{getSelf:()=>({serverId:"mini"}),fetchProvidersForHost:async()=>[{provider:"test",model:"available",id:"test/available"}]} });
   const manager = create();
-  const settings = { defaultBotProvider: "test" };
+  const settings = { defaultBotProvider: "test/available" };
   const [a, b] = await Promise.all([
     manager.ensureMainSession(settings),
     manager.ensureMainSession(settings),
@@ -476,14 +480,14 @@ function dispatchFixture(defaultWorkerProvider = "codex") {
         ),
     },
     getSettings: () => ({
-      defaultPresetId: "investigate",
+      defaultPresetId: "implement",
       defaultWorkerProvider,
       workspaceMode: "directory",
     }),
   });
   manager.startTracking = async () => {};
   const dispatch = (opts = {}) =>
-    manager.dispatchWorker({ title: "了解项目", mandate: "只读", ...opts });
+    manager.dispatchWorker({ title: "实现需求", mandate: "实现获准的修改", ...opts });
   return { api, registry, calls, dispatch, projects, root, manager };
 }
 
@@ -672,7 +676,7 @@ test("concurrent tasks share workspace creation and a mid-lookup project removal
 
 test("the installed permission hook skips cards only after a matching request succeeds", async (t) => {
   const { default: contribute } = await import("../index.server.ts");
-  const { dir } = await fixture(t);
+  const { dir } = await fixture(t,()=>stop());
   t.mock.method(os, "homedir", () => dir);
   const cards = [],
     answers = [],
@@ -693,7 +697,7 @@ test("the installed permission hook skips cards only after a matching request su
       };
     },
   });
-  t.after(stop);
+
   const paseo = {
     hosts: {
       list: async () => ({ self: { serverId: "test", label: "Test" }, hosts: [] }),
@@ -1143,10 +1147,10 @@ test("remote project updates refresh the panel automatically and disconnect rele
   assert.equal(listeners.size, 0);
 });
 
-test("the primary open hook actually exposes all-host search, preserves tool restrictions and checks native input", async (t) => {
+test("the primary open hook actually exposes all-host search, preserves tool restrictions and checks independent inbox input", async (t) => {
   const { default: contribute } = await import("../index.server.ts");
-  const { nativeComposerRpc, BOT_WORKSPACE_TITLE } = await import("../shared/contracts.ts");
-  const { dir } = await fixture(t);
+  const { sendMessageRpc, BOT_WORKSPACE_TITLE } = await import("../shared/contracts.ts");
+  const { dir } = await fixture(t,()=>stop());
   t.mock.method(os, "homedir", () => dir);
   const { local: paseo, directory, windows, localProjects } = connectedFixture(t);
   const hooks = new Map(),
@@ -1164,7 +1168,7 @@ test("the primary open hook actually exposes all-host search, preserves tool res
       subscribe: () => () => {},
     }),
   });
-  t.after(stop);
+
   const agent = {
     id: "primary",
     workspaceId: "w",
@@ -1234,8 +1238,10 @@ test("the primary open hook actually exposes all-host search, preserves tool res
     result.projects.map((p) => [p.serverId, p.projectId]),
     [["desktop", "remote-id"]],
   );
-  const check = (agentId) => handlers.get(nativeComposerRpc.name)({ agentId }, { paseo });
-  assert.deepEqual(await check("primary"), { agentId: "primary" });
+  const check = (agentId) => handlers.get(sendMessageRpc.name)({agentId,text:"测试",provider:"invalid/model",clientMessageId:"af9c602f-c9cd-4b9a-b966-50632fed9d96"},{paseo});
+  const ack = await check("primary");
+  assert.ok(ack.messageId);
+  assert.equal((await check("primary")).messageId,ack.messageId);
   await assert.rejects(check("other"), /切换/);
   workspace.archivingAt = new Date().toISOString();
   await assert.rejects(check("primary"), /失效/);
@@ -1380,7 +1386,7 @@ test("native dispatch records its originating request before the worker reports 
   const tools = createCoreBotTools({ messages, workerManager: manager, eventStore: { getTask } });
   const tool = tools.find((t) => t.name === "corebot_dispatch_worker");
   const result = await tool.execute(
-    tool.input.parse({ title: "econtrol", projectId: "p1", mandate: "只读" }),
+    tool.input.parse({ title: "econtrol", projectId: "p1", mandate: "查 econtrol 的 Issue" }),
     { agent: { id: "main" } },
   );
   await linking;

@@ -1,0 +1,56 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:03:39.877Z",
+  "tag": "uxend",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_J_3ogSqrrCTB",
+    "at": "2026-12-26T15:03:29.174Z",
+    "mode": "kill",
+    "ok": true,
+    "cmd": [],
+    "check": {
+      "at": "2026-12-26T15:03:29.951Z",
+      "messages": [
+        {
+          "id": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T150317.453Z+0000_000116",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs UX21WMS 12 ，返回 HOST 和 DONE-UX21WMS，范围限该测试目录。",
+          "key": "1d68e002-8c08-4432-bbe3-afaa9fbae7af",
+          "state": "processing",
+          "task": "task_43839887-5e65-43d7-9db7-f82ae3c62d03",
+          "at": "2026-12-26T15:03:17.453Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "258ac5f893f65e4d0f314afb71d0f2922720c8c01a68f802667a3d8f1a7d7951",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "15ec2de802f86942365d0c2cd9814fe2282388f5929ac101de3e014a43a272f2",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "7f7d0ab25c6dadf384210e63aba945a76e2fc365ce5231dae4a9b521d82bfdcc",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "7b6e5ffd8938d1863401c770967e46f08cd6a2ee7284f01f0c1ee378a515df4d",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 24
+    },
+    "end": "2026-12-26T15:03:29.951Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:03:42.858Z"
+}

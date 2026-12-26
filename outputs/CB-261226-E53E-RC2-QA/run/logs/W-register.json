@@ -1,0 +1,125 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:13:19.344Z",
+  "tag": "register",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:13:08.814Z",
+    "mode": "link",
+    "ok": true,
+    "start": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:13:08.818Z",
+      "peers": [],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 6,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": true
+    },
+    "link": [
+      {
+        "error": "Expected values to be strictly equal:\n\u001b[32m+ actual\u001b[39m \u001b[31m- expected\u001b[39m\n\n\u001b[32m+\u001b[39m 'srv_MQbnvZmnUxNl'\n\u001b[31m- \u001b[39mnull\n"
+      },
+      {
+        "error": "Expected values to be strictly equal:\n\u001b[32m+ actual\u001b[39m \u001b[31m- expected\u001b[39m\n\n\u001b[32m+\u001b[39m 'srv_L7dJQtPS7wQ4'\n\u001b[31m- \u001b[39mnull\n"
+      }
+    ],
+    "state": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:13:10.162Z",
+      "peers": [
+        [
+          "M",
+          "online",
+          true
+        ],
+        [
+          "A",
+          "online",
+          true
+        ]
+      ],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ],
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ]
+      ],
+      "messages": 18,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T14:13:10.163Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:13:22.660Z"
+}

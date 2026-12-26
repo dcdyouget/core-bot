@@ -1,0 +1,103 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:28:00.200Z",
+  "tag": "plancheck",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:28:00.457Z",
+    "mode": "check",
+    "ok": true,
+    "check": {
+      "at": "2026-12-26T14:28:00.461Z",
+      "messages": [
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.623Z+0000_000167",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RCPA01 14 ，返回 HOST 与 MARKER 和 DONE-RCPA01，范围限该测试目录。\n请只运行 node qa-hold.mjs RCPA02 14 ，返回 HOST 与 MARKER 和 DONE-RCPA02，范围限该测试目录。",
+          "key": "d65f70dd-db8d-465f-930b-7a84edb69ecb",
+          "state": "answered",
+          "at": "2026-12-26T14:27:52.623Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.633Z+0000_000168",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RCPA11 14 ，返回 HOST 与 MARKER 和 DONE-RCPA11，范围限该测试目录。\n请只运行 node qa-hold.mjs RCPA12 14 ，返回 HOST 与 MARKER 和 DONE-RCPA12，范围限该测试目录。",
+          "key": "896e6cca-f5b7-4703-bc8d-2c2941307c22",
+          "state": "answered",
+          "at": "2026-12-26T14:27:52.633Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.663Z+0000_000169",
+          "r": "bot",
+          "t": "未能核实工具操作结果，请检查目标和权限。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.623Z+0000_000167",
+          "at": "2026-12-26T14:27:52.663Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.686Z+0000_000170",
+          "r": "bot",
+          "t": "未能核实工具操作结果，请检查目标和权限。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.633Z+0000_000168",
+          "at": "2026-12-26T14:27:52.686Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142754.265Z+0000_000171",
+          "r": "user",
+          "t": "进度",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.623Z+0000_000167",
+          "key": "0379a7b0-76b4-44f5-8831-a6f9d28a912e",
+          "state": "answered",
+          "at": "2026-12-26T14:27:54.265Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142754.284Z+0000_000173",
+          "r": "user",
+          "t": "停止",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.623Z+0000_000167",
+          "key": "d84ecdfe-9882-4729-82a2-2b3f17d5b573",
+          "state": "answered",
+          "at": "2026-12-26T14:27:54.284Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142756.026Z+0000_000175",
+          "r": "user",
+          "t": "停止",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142752.633Z+0000_000168",
+          "key": "6ffbb38e-526e-4b36-9d96-29c430b7f976",
+          "state": "answered",
+          "at": "2026-12-26T14:27:56.026Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "1c5ad465b935e87f18a65cff1969212064647fb55281c75f69d320ef79114b37",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "a2face7c8f543c3c67244dac2677d5ca96fc2c4e9ae99b98f82914ca76c90195",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "234ba8c2e3ffbb72d985ccaffa0d9d1d22e712db9d7dea982ab47c170ac2aade",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "af7c706c443083a9802d037daa83bd15d3c2de86037123c76d8e7879d800ef37",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 12
+    },
+    "end": "2026-12-26T14:28:00.461Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:28:00.678Z"
+}

@@ -1,0 +1,94 @@
+✖ RC2.1 explicit peer-only model applies just to the unsent bubble, same ID even after ACK loss (1.924667ms)
+✖ RC2.1 remote new project preflight keeps the same request, without affecting chat or accepted jobs (46.014791ms)
+✖ RC2.1 missing remote catalog does not assert incompatibility or dispatch (31.642709ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 246.475833
+
+✖ failing tests:
+
+test at tests/rc2-composer.test.mjs:204:1
+✖ RC2.1 explicit peer-only model applies just to the unsent bubble, same ID even after ACK loss (1.924667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'codex/there'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-composer.test.mjs:213:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'codex/there' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:663:1
+✖ RC2.1 remote new project preflight keeps the same request, without affecting chat or accepted jobs (46.014791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   message: {
+  +     changeSeq: 1,
+  +     clientMessageId: '50c4d859-012b-489c-b485-ef6e415b087d',
+  +     createdAt: '2026-12-26T14:21:06.614Z',
+  +     delivery: 'queued',
+  +     id: 'd10d280f-2581-4e52-a5e4-506513240da2_20261226T142106.614Z+0000_000001',
+  +     identity: {
+  +       deviceId: 'd10d280f-2581-4e52-a5e4-506513240da2',
+  +       deviceSeq: 1,
+  +       timeId: '20261226T142106.614Z+0000'
+  +     },
+  +     jobId: '0f378c3a-aa60-4cbf-b7cb-da5fb85d4f60',
+  +     messageId: 'd10d280f-2581-4e52-a5e4-506513240da2_20261226T142106.614Z+0000_000001',
+  +     projectId: 'proj-econtrol',
+  +     role: 'user',
+  +     target: 'peer / Sample',
+  +     targetServerId: 'peer',
+  +     text: '运行脚本'
+  +   },
+  +   messageId: 'd10d280f-2581-4e52-a5e4-506513240da2_20261226T142106.614Z+0000_000001'
+  -   clientMessageId: '50c4d859-012b-489c-b485-ef6e415b087d',
+  -   kind: 'remote-model',
+  -   models: [
+  -     'codex/peer-only'
+  -   ],
+  -   provider: 'codex/local-only',
+  -   serverId: 'peer'
+    }
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:672:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { messageId: 'd10d280f-2581-4e52-a5e4-506513240da2_20261226T142106.614Z+0000_000001', message: { id: 'd10d280f-2581-4e52-a5e4-506513240da2_20261226T142106.614Z+0000_000001', clientMessageId: '50c4d859-012b-489c-b485-ef6e415b087d', role: 'user', jobId: '0f378c3a-aa60-4cbf-b7cb-da5fb85d4f60', target: 'peer / Sample', text: '运行脚本', createdAt: '2026-12-26T14:21:06.614Z', delivery: 'queued', identity: [Object], messageId: 'd10d280f-2581-4e52-a5e4-506513240da2_20261226T142106.614Z+0000_000001', changeSeq: 1, targetServerId: 'peer', projectId: 'proj-econtrol' } },
+    expected: { kind: 'remote-model', clientMessageId: '50c4d859-012b-489c-b485-ef6e415b087d', serverId: 'peer', provider: 'codex/local-only', models: [ 'codex/peer-only' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:696:1
+✖ RC2.1 missing remote catalog does not assert incompatibility or dispatch (31.642709ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc2-inbox.test.mjs:701:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /未能核实目标机器/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

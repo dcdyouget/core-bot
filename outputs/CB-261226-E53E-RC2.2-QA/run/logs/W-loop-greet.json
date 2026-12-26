@@ -1,0 +1,161 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:26:33.354Z",
+  "tag": "loop-greet",
+  "op": "run",
+  "diag": {
+    "len": 0,
+    "ready": false,
+    "err": false
+  },
+  "data": {
+    "device": "W",
+    "port": 19971,
+    "id": "srv_Z0V-12wTIKoS",
+    "root": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2.2-QA-W.eUfiHt\\synthetic-qa22",
+    "at": "2026-12-26T15:26:22.149Z",
+    "mode": "greet",
+    "ok": true,
+    "browser": "Chrome/159.0.8154.113",
+    "actions": [
+      {
+        "at": "2026-12-26T15:26:33.833Z",
+        "phrase": "hi",
+        "sent": true,
+        "clear": true,
+        "focused": true
+      },
+      {
+        "at": "2026-12-26T15:26:34.144Z",
+        "phrase": "你好",
+        "sent": true,
+        "clear": true,
+        "focused": true
+      },
+      {
+        "at": "2026-12-26T15:26:34.453Z",
+        "phrase": "糯米好",
+        "sent": true,
+        "clear": true,
+        "focused": true
+      }
+    ],
+    "screens": [
+      {
+        "file": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2.2-QA-W.eUfiHt\\synthetic-qa22\\browser-evidence\\c2b6b04ed00db.jpg",
+        "sha": "5ae62768f61584e92932ac1a2534439f167d1426a09001bb98f4f0f7006c74d5",
+        "size": 21173,
+        "stamp": "c2b6b04ed00db"
+      },
+      {
+        "file": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2.2-QA-W.eUfiHt\\synthetic-qa22\\browser-evidence\\c2b6b04ed00dc.jpg",
+        "sha": "9c373197d9ead32f46d83b651b21d9ff8bf64c300e053a022edea5441ba7ef54",
+        "size": 24855,
+        "stamp": "c2b6b04ed00dc"
+      },
+      {
+        "file": "C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2.2-QA-W.eUfiHt\\synthetic-qa22\\browser-evidence\\c2b6b04ed00dd.jpg",
+        "sha": "1448e48e5d4160795f2236b5a4024f660a49fe74ae8b898609944cb4fee729f2",
+        "size": 23034,
+        "stamp": "c2b6b04ed00dd"
+      }
+    ],
+    "webOK": true,
+    "visible": "H-hi-1\n工作区\n清除筛选\n没有匹配的工作区\n使用情况\nCore Bot\n消息\ndcdyouget\n自动选择\nhi\n23:26\n你好\n23:26\n糯米好\n23:26\n\nSYNTH-糯米好-3\n\n23:26\n你你好\n\nSYNTH-你好-2\n\n23:26\n你hi\n\nSYNTH-hi-1\n\n23:26\n工具\ngpt-6.3-astra\n只读问答",
+    "summary": [
+      6,
+      0,
+      "1d701677-e4e5-4a4f-ad02-44d693da7aad"
+    ],
+    "records": [
+      [
+        "74abdd39-eb01-4131-9378-31c74f6df7f3_20261226T152633.857Z+0000_000001",
+        "hi",
+        "2026-12-26T15:26:33.857Z",
+        "answered",
+        null,
+        [
+          [
+            "74abdd39-eb01-4131-9378-31c74f6df7f3_20261226T152647.542Z+0000_000006",
+            "SYNTH-hi-1",
+            "2026-12-26T15:26:47.542Z"
+          ]
+        ]
+      ],
+      [
+        "74abdd39-eb01-4131-9378-31c74f6df7f3_20261226T152634.158Z+0000_000002",
+        "你好",
+        "2026-12-26T15:26:34.158Z",
+        "answered",
+        null,
+        [
+          [
+            "74abdd39-eb01-4131-9378-31c74f6df7f3_20261226T152644.326Z+0000_000005",
+            "SYNTH-你好-2",
+            "2026-12-26T15:26:44.326Z"
+          ]
+        ]
+      ],
+      [
+        "74abdd39-eb01-4131-9378-31c74f6df7f3_20261226T152634.467Z+0000_000003",
+        "糯米好",
+        "2026-12-26T15:26:34.467Z",
+        "answered",
+        null,
+        [
+          [
+            "74abdd39-eb01-4131-9378-31c74f6df7f3_20261226T152641.746Z+0000_000004",
+            "SYNTH-糯米好-3",
+            "2026-12-26T15:26:41.746Z"
+          ]
+        ]
+      ]
+    ],
+    "events": [
+      [
+        "2026-12-26T15:26:40.314Z",
+        "hi",
+        "start",
+        1,
+        0
+      ],
+      [
+        "2026-12-26T15:26:40.702Z",
+        "你好",
+        "start",
+        2,
+        0
+      ],
+      [
+        "2026-12-26T15:26:41.190Z",
+        "糯米好",
+        "start",
+        3,
+        0
+      ],
+      [
+        "2026-12-26T15:26:41.701Z",
+        "糯米好",
+        "end",
+        2,
+        0
+      ],
+      [
+        "2026-12-26T15:26:44.305Z",
+        "你好",
+        "end",
+        1,
+        0
+      ],
+      [
+        "2026-12-26T15:26:47.518Z",
+        "hi",
+        "end",
+        0,
+        0
+      ]
+    ]
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:27:08.566Z"
+}

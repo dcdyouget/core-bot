@@ -1,0 +1,138 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:22:10.541Z",
+  "tag": "d3WArec",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:22:10.781Z",
+    "mode": "receipt",
+    "ok": true,
+    "status": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:22:10.784Z",
+      "peers": [
+        [
+          "W",
+          "online",
+          true,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ],
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 80,
+      "tasks": 6,
+      "approvals": 0,
+      "chat": false
+    },
+    "terminal": [
+      [
+        "task_00552873-ceae-41f0-8493-a63feea29d87",
+        "task_00552873-ceae-41f0-8493-a63feea29d87",
+        "canceled",
+        "origin",
+        "执行已停止",
+        [
+          [
+            "task_00552873-ceae-41f0-8493-a63feea29d87",
+            "canceled",
+            "2026-12-26T14:22:07.149Z"
+          ]
+        ]
+      ]
+    ],
+    "receipt": [
+      {
+        "user": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142159.319Z+0000_000077",
+        "text": "运行 node qa-hold.mjs D03AW 120，结",
+        "key": "f68b5e62-542a-4d56-bebc-8bfe1654dab4",
+        "state": "answered",
+        "task": "task_3778b212-842f-40d5-9e35-14a4ff281fa0",
+        "answers": [
+          [
+            "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142207.473Z+0000_000079",
+            null,
+            null,
+            "任务已停止。"
+          ]
+        ]
+      }
+    ],
+    "published": [],
+    "logs": [
+      [
+        "qa-blue",
+        []
+      ],
+      [
+        "qa-four",
+        []
+      ],
+      [
+        "qa-green",
+        []
+      ],
+      [
+        "qa-shop",
+        []
+      ]
+    ],
+    "end": "2026-12-26T14:22:10.794Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:22:10.997Z"
+}

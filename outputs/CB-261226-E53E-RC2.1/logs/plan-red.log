@@ -1,0 +1,122 @@
+{"priv":false,"mode":"auto","inLegacy":true,"privatePlan":0,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=false mode=auto (78.543542ms)
+{"priv":true,"mode":"full-access","inLegacy":true,"privatePlan":0,"rows":0,"stages":[["TypeError","worker-manager.ts:1449:19"]]}
+✖ B02 package journal vs legacy control private=true mode=full-access (80.130792ms)
+{"priv":true,"mode":"auto","inLegacy":true,"privatePlan":0,"rows":0,"stages":[["TypeError","worker-manager.ts:1449:19"]]}
+✖ B02 package journal vs legacy control private=true mode=auto (68.12025ms)
+✖ B02 1/2/12 rows with concurrent retries, 13 refused, independent of remote lookup (57.078125ms)
+✖ B02 before registration fault never re-registers or leaks exception text (54.499875ms)
+✖ B02 after registration fault never re-registers or leaks exception text (54.369417ms)
+✖ B02 launch registration fault never re-registers or leaks exception text (66.00825ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 1
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 677.138292
+
+✖ failing tests:
+
+test at tests/rc21-plan.test.mjs:45:2
+✖ B02 package journal vs legacy control private=true mode=full-access (80.130792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc21-plan.test.mjs:57:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc21-plan.test.mjs:45:2
+✖ B02 package journal vs legacy control private=true mode=auto (68.12025ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc21-plan.test.mjs:57:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc21-plan.test.mjs:65:1
+✖ B02 1/2/12 rows with concurrent retries, 13 refused, independent of remote lookup (57.078125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc21-plan.test.mjs:75:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc21-plan.test.mjs:94:2
+✖ B02 before registration fault never re-registers or leaks exception text (54.499875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /未确认登记|未登记/. Input:
+  
+  '未能核实工具操作结果，请检查目标和权限。'
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc21-plan.test.mjs:104:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '未能核实工具操作结果，请检查目标和权限。',
+    expected: /未确认登记|未登记/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/rc21-plan.test.mjs:94:2
+✖ B02 after registration fault never re-registers or leaks exception text (54.369417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc21-plan.test.mjs:102:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc21-plan.test.mjs:94:2
+✖ B02 launch registration fault never re-registers or leaks exception text (66.00825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/tests/rc21-plan.test.mjs:102:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

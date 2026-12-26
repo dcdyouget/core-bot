@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once
+ok 1 - RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once
+  ---
+  duration_ms: 390.540042
+  type: 'test'
+  ...
+# Subtest: RC2 long question allows a short answer and project to start, with scoped memory and frozen model
+ok 2 - RC2 long question allows a short answer and project to start, with scoped memory and frozen model
+  ---
+  duration_ms: 161.224041
+  type: 'test'
+  ...
+# Subtest: RC2 stop and status of one model call never stop another or launch a worker
+ok 3 - RC2 stop and status of one model call never stop another or launch a worker
+  ---
+  duration_ms: 140.616125
+  type: 'test'
+  ...
+# Subtest: RC1-05 dispose waits for pending async work and releases all jobs
+ok 4 - RC1-05 dispose waits for pending async work and releases all jobs
+  ---
+  duration_ms: 43.646916
+  type: 'test'
+  ...
+# Subtest: RC2 retained project does not turn greetings, questions or a chat quote into writes
+ok 5 - RC2 retained project does not turn greetings, questions or a chat quote into writes
+  ---
+  duration_ms: 1119.041
+  type: 'test'
+  ...
+# Subtest: RC2 quote from project A never writes to project B or a renamed root
+ok 6 - RC2 quote from project A never writes to project B or a renamed root
+  ---
+  duration_ms: 34.687917
+  type: 'test'
+  ...
+# Subtest: RC2 unavailable chat model doesn't consume the next request or inherit write access
+ok 7 - RC2 unavailable chat model doesn't consume the next request or inherit write access
+  ---
+  duration_ms: 95.120042
+  type: 'test'
+  ...
+# Subtest: RC2 W answers locally in M project scope including quoted chat, no remote dispatch
+ok 8 - RC2 W answers locally in M project scope including quoted chat, no remote dispatch
+  ---
+  duration_ms: 102.2875
+  type: 'test'
+  ...
+# Subtest: RC2 explicit tools save one preference, run a restricted two-step plan, refuse unsafe review
+ok 9 - RC2 explicit tools save one preference, run a restricted two-step plan, refuse unsafe review
+  ---
+  duration_ms: 346.635917
+  type: 'test'
+  ...
+# Subtest: RC2 lost ACK, process reload and repeated receipt keep one question and one reply
+ok 10 - RC2 lost ACK, process reload and repeated receipt keep one question and one reply
+  ---
+  duration_ms: 106.919083
+  type: 'test'
+  ...
+# Subtest: RC2 fourth message quotes the first of three concurrent project workers
+ok 11 - RC2 fourth message quotes the first of three concurrent project workers
+  ---
+  duration_ms: 153.058375
+  type: 'test'
+  ...
+# Subtest: RC2 host disabled tools are rejected without mutating memory or creating workers
+ok 12 - RC2 host disabled tools are rejected without mutating memory or creating workers
+  ---
+  duration_ms: 5.566458
+  type: 'test'
+  ...
+# Subtest: RC2 waiting question stopped before slot release never runs or answers twice
+ok 13 - RC2 waiting question stopped before slot release never runs or answers twice
+  ---
+  duration_ms: 447.599
+  type: 'test'
+  ...
+# Subtest: RC2 default intent keeps conceptual, historical and ambiguous noun phrases in chat
+ok 14 - RC2 default intent keeps conceptual, historical and ambiguous noun phrases in chat
+  ---
+  duration_ms: 688.159459
+  type: 'test'
+  ...
+# Subtest: RC2 cold policy: no hook, disabled, revoked, malformed, unrelated and restored direct actions
+ok 15 - RC2 cold policy: no hook, disabled, revoked, malformed, unrelated and restored direct actions
+  ---
+  duration_ms: 148.386042
+  type: 'test'
+  ...
+# Subtest: RC2 plan progress and stop bind only the source plan including pending children
+ok 16 - RC2 plan progress and stop bind only the source plan including pending children
+  ---
+  duration_ms: 182.909542
+  type: 'test'
+  ...
+# Subtest: RC2 memory search, confirm, revision conflict, scope, update and forget
+ok 17 - RC2 memory search, confirm, revision conflict, scope, update and forget
+  ---
+  duration_ms: 22.898542
+  type: 'test'
+  ...
+# Subtest: RC2 durable cancel during worker creation before
+ok 18 - RC2 durable cancel during worker creation before
+  ---
+  duration_ms: 66.628042
+  type: 'test'
+  ...
+# Subtest: RC2 durable cancel during worker creation in-flight
+ok 19 - RC2 durable cancel during worker creation in-flight
+  ---
+  duration_ms: 65.217041
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4456.991167

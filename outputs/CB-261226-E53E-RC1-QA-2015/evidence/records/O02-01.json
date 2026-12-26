@@ -1,0 +1,40 @@
+{
+  "rid": "O02-01",
+  "code": "O02",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W→M",
+  "title": "未订阅时的完成和失败补偿",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "获准使用原生任务但不建原生持久订阅。",
+  "action": "执行成功和失败样本各一次，完成前断开一次再恢复，观察插件监听、用户终答和重载。",
+  "expected": "无订阅也能结算。每轮终态只向用户交付一次准确结果，补偿不漏报或持续重复。",
+  "required": "订阅缺失、监听记录、终答数",
+  "basis": "TC-ORCH-02",
+  "module": "任务编排与回执",
+  "fact": "缺可安全触发的真实审批、工具、模型恢复或已交付会话。未执行「未订阅时的完成和失败补偿」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/W-verify.json",
+    "evidence/gate/M-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/O02-01.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "获准使用原生任务但不建原生持久订阅。 执行成功和失败样本各一次，完成前断开一次再恢复，观察插件监听、用户终答和重载。"
+}

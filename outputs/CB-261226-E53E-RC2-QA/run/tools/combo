@@ -1,0 +1,32 @@
+
+ if(mode==='delivery'){
+ const other=t.replace(device,'');assert(other.length===1);const ex=tag+other+device,src=tag+device+other;
+ result.before=await status();result.marker=src;let choice=await target(other);result.project=choice.projectId;
+ result.msg=await req('运行 node qa-hold.mjs '+src+' 120，结束后原样回复 DONE-'+src+' 和机器标记。',{...choice,tool:'corebot_dispatch_worker'});
+ await sleep(4250);let a=await check(tag,3);
+ result.accept={end:a.at,tasks:a.tasks,logs:a.files?.map(x=>[x.pr,x.events.length]),own:a.messages.filter(x=>x.id===result.msg.message),seen:a.messages.map(x=>x.id)};
+ await sleep(2650);let b=await check(tag,3);
+ result.start=b.files.flatMap(x=>x.events).filter(x=>x.event==='START');
+ if(!result.start.length&&result.msg.message){
+ result.intervention='no script START at '+b.at+'; control stop, no intentional offline before START';
+ result.stop=await ctl(result.msg.message);
+ }
+ await sleep(2400);result.closed=await check(tag,2);
+ }else if(mode==='receipt'){
+ result.status=await status();let b=await boot(rpc);let group=b.messages.filter(x=>x.role==='user'&&x.text.includes('qa-hold.mjs '+t));
+ const tasks=b.tasks.filter(t0=>t0.mandate.includes('qa-hold.mjs '+t));let refs=tasks.map(x=>x.jobId).filter(Boolean);
+ result.terminal=tasks.map(t=>[t.id,t.runId,t.status,t.execution?.publisher,t.lastError?.slice(0,50),t.results?.map(r=>[r.runId,r.status,r.deliveredAt])]);result.receipt=group.map(u=>({user:u.id,text:u.text.slice(0,31),key:u.clientMessageId,state:u.delivery,task:u.taskId,answers:b.messages.filter(x=>x.role==='bot'&&x.replyToMessageId===u.id).map(x=>[x.id,x.taskId,x.executionRef,x.text.slice(0,107)])}));result.published=b.messages.filter(x=>x.role==='bot'&&x.executionRef&&refs.includes(x.executionRef)).map(msg);
+ result.logs=(await check(t,1)).files.map(x=>[x.pr,x.events]);
+ }else if(mode==='watch'){
+ result.state=await status();let prefix=t||'RC2';result.matches=s.messages.filter(i=>i.role==='user'&&i.text.includes(prefix)).slice(-24).map(x=>[x.id,x.text.slice(0,48),x.delivery,x.replyToMessageId,x.clientMessageId,s.messages.filter(y=>y.role==='bot'&&y.replyToMessageId===x.id).map(y=>[y.id,y.text.slice(0,45)])]);result.stopRefs=s.messages.filter(i=>i.role==='user'&&i.text==='停止'&&i.replyToMessageId).slice(-14).map(i=>[i.id,i.replyToMessageId,s.messages.find(x=>x.id===i.replyToMessageId)?.text.slice(0,28)])
+ }else if(mode==='prefs'){
+ let a={agentId:s.botAgentId},phrase=t+device+'-'+crypto.randomBytes(4).toString('hex'),name='合成偏好色选'+phrase;result.name=name;result.sent=await req(name,{tool:'corebot_save_memory'});await sleep(1400);result.readback=(await rpc('manage-memory',{...a,op:'search',query:phrase})).map(x=>[x.id,x.revision,x.content])
+ }else if(mode==='clear'){
+ const chosen=s.tasks.filter(t0=>t0.status==='blocked'&&t0.mandate.includes('只读审查 QA_SENTINEL')&&t0.mandate.includes('RC2'));
+ result.cleanup=[];for(let x of new Set(chosen.map(v=>v.sourceMessageId).filter(Boolean)))result.cleanup.push(await ctl(x));await sleep(1500);result.after=await status()
+ }else if(mode==='directs'){
+ const q=await target(device);result.beg=await status();result.select=q.projectId;
+ const f=await task(q,t+'1',20);
+ result.first=f;await sleep(210);result.second=await task(q,t+'2',12);await sleep(500);result.third=await ctl(result.second.message);await sleep(2000);
+ result.state=await check(t,2);result.fourth=await ctl(f.message);await sleep(1500);result.closure=await status()
+ }else

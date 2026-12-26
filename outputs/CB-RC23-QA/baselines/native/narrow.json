@@ -1,0 +1,111 @@
+{
+  "version": "Chrome/159.0.8154.113",
+  "servedLocally": 1,
+  "denied": 0,
+  "result": {
+    "width": 390,
+    "height": 844,
+    "profile": "narrow",
+    "order": [
+      "attachment",
+      "model",
+      "context",
+      "microphone",
+      "send"
+    ],
+    "buttons": [
+      {
+        "id": "attachment",
+        "name": "添加附件",
+        "role": "button",
+        "tabIndex": 0,
+        "disabled": false,
+        "rect": [
+          14,
+          273,
+          36,
+          36
+        ],
+        "inBounds": true,
+        "hit": true
+      },
+      {
+        "id": "model",
+        "name": "选择模型（QA-A）",
+        "role": "button",
+        "tabIndex": 0,
+        "disabled": false,
+        "rect": [
+          48,
+          273,
+          105,
+          36
+        ],
+        "inBounds": true,
+        "hit": true
+      },
+      {
+        "id": "context",
+        "name": "上下文窗口已使用 25%",
+        "role": "button",
+        "tabIndex": 0,
+        "disabled": false,
+        "rect": [
+          249,
+          273,
+          46,
+          36
+        ],
+        "inBounds": true,
+        "hit": true
+      },
+      {
+        "id": "microphone",
+        "name": "开始听写",
+        "role": "button",
+        "tabIndex": 0,
+        "disabled": false,
+        "rect": [
+          295,
+          273,
+          36,
+          36
+        ],
+        "inBounds": true,
+        "hit": true
+      },
+      {
+        "id": "send",
+        "name": "发送消息",
+        "role": "button",
+        "tabIndex": 0,
+        "disabled": false,
+        "rect": [
+          337,
+          273,
+          36,
+          36
+        ],
+        "inBounds": true,
+        "hit": true
+      }
+    ],
+    "image": "narrow.png",
+    "tab": [
+      "attachment",
+      "model",
+      "context",
+      "microphone",
+      "send"
+    ],
+    "reverseTab": [
+      "outside",
+      "send",
+      "microphone",
+      "context",
+      "model",
+      "attachment"
+    ],
+    "probes": []
+  }
+}

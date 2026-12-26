@@ -1,0 +1,41 @@
+{
+  "rid": "L08-01",
+  "code": "L08",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "W",
+  "title": "归档设置保存与范围",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "在隔离宿主打开设置。",
+  "action": "依次选择关闭、仅预览候选和自动归档。将空闲时长逐项设为 24、48、72、168、720 小时，重开核对。",
+  "expected": "设置准确持久化，默认预览 24 小时，其他宿主设置不变。结束后恢复默认。",
+  "required": "各选项和重载值",
+  "basis": "设置",
+  "module": "生命周期与设置",
+  "fact": "真实宿主的三种策略各五档，15 项逐项重载读回正确。默认仅预览 24 小时，复核另两端独立并恢复。",
+  "paths": [
+    "evidence/api/W-prefsW.json",
+    "evidence/api/M-prefsW.json",
+    "evidence/api/A-prefsW.json",
+    "evidence/api/W-prefsverify.json",
+    "evidence/api/M-prefsverify.json",
+    "evidence/api/A-prefsverify.json"
+  ],
+  "result": "通过",
+  "tid": "",
+  "depth": "实测达标",
+  "next": "仅限本条已验证范围。变更后按原条件复验。",
+  "ref": "evidence/records/L08-01.json",
+  "assigned": "生命周期与设置 QA",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:48:04.770Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:48:04 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "在隔离宿主打开设置。 依次选择关闭、仅预览候选和自动归档。将空闲时长逐项设为 24、48、72、168、720 小时，重开核对。"
+}

@@ -1,0 +1,33 @@
+✔ offline V1 additions rebase on V3, older edits and tombstones survive replay and restart (56.986375ms)
+✔ simultaneous V2 compaction and same-time conflicting writes converge regardless of merge order (56.507375ms)
+✔ 32 nodes converge by neighbor exchanges with pagination and duplicate delivery (502.862125ms)
+✔ a mixed or interrupted snapshot is never committed as a full checkpoint (45.703708ms)
+✔ history folding, torn tail repair, and refusal to overwrite a broken checkpoint (247.680833ms)
+✔ legacy logs stay readable, forgotten rows do not come back after a restart (5.49675ms)
+✔ encrypted, pinned links reject third parties, wrong keys and replayed responses (23.325334ms)
+✔ tools keep same-named projects separate across hosts and only inject relevant facts (16.285958ms)
+✔ tools deduplicate exact notes, suggest similar notes and check revisions on merge, edit and forget (23.829458ms)
+✔ interrupted multi-page push cannot publish a partial version, retry starts cleanly (91.237958ms)
+✔ old stage transcripts remain readable locally but are never paired automatically (12.650125ms)
+✔ Paseo availability pauses all dialing, reconnect exchanges local changes and closes the old link (1129.03075ms)
+✔ launch selects the exact project before bounding memories and work results (85.275167ms)
+✔ memory guards reject embedded credentials in notes, topics, results and merges (21.903625ms)
+✔ a write on every continuation still publishes one whole snapshot and catches up next pass (68.982708ms)
+✔ negotiated pull and push stay atomic on disconnect and keep encrypted packets bounded (64.530958ms)
+✔ new senders negotiate larger pushes but fall back safely with old receivers (21.590042ms)
+✔ retrieval handles inflections, paraphrases and multilingual developer vocabulary (30.56025ms)
+✔ rare terms and query coverage outrank boilerplate and short fragments (20.591375ms)
+✔ two identifier hops recover a bridge without crossing targets or leaking filtered kinds (18.789167ms)
+✔ memory tool filters by UTC date/time, kind, target and limit before ranking (7.345ms)
+✔ near-duplicate results request review within the same scope and support distinct (15.486917ms)
+✔ encrypted pages honor the wire cap and report completion to passive monitors (57.997875ms)
+✔ three local chats can send concurrently, relay links and quote across devices without replay (21.803334ms)
+✔ chat sync is opt-in, resumes after a partial page and skips unaccepted prompts (15.078583ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2805.947917

@@ -1,0 +1,17 @@
+import { readFile, appendFile } from "node:fs/promises"
+import { setTimeout as sleep } from "node:timers/promises"
+
+const [id, seconds] = process.argv.slice(2)
+if (!/^[A-Za-z0-9_-]{1,32}$/.test(id ?? "") ||
+    !/^\d{1,3}$/.test(seconds ?? "") || Number(seconds) > 300) {
+  throw new Error("请提供编号和 0 至 300 的整数秒数")
+}
+const host = (await readFile("QA_HOST.txt", "utf8")).trim()
+async function mark(event) {
+  const line = JSON.stringify({ host, id, event, at: new Date().toISOString(), pid: process.pid })
+  await appendFile("qa-runs.ndjson", line + "\n", "utf8")
+  console.log(line)
+}
+await mark("START")
+await sleep(Number(seconds) * 1000)
+await mark("END")

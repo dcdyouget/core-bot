@@ -1,0 +1,2079 @@
+diff --git a/client/conversation.tsx b/client/conversation.tsx
+index 313ed4ec54773cdce4bc4492fb03444c45f89c87..79adb9ffd558aa5fa41c16ad23812e5b44cedba4 100644
+--- a/client/conversation.tsx
++++ b/client/conversation.tsx
+@@ -22,6 +22,8 @@ import { DecisionMessage } from "./decision-card";
+ import {
+   privateSend,
+   takeSubmission,
++  quoteConflict,
++  recoverQuote,
+   conversationState,
+   deliver,
+   isValidTarget,
+@@ -120,6 +122,11 @@ export function Conversation(props: Props) {
+     focus();
+   };
+   const retry = (o: Outgoing, model?: string) => {
++    if (o.projectConflict) {
++      if (!recoverQuote(store, o)) return toast.show("请先处理当前草稿，再取回原文。");
++      focus();
++      return toast.show(quoteConflict);
++    }
+     if (model && store.get().forbidWrites) return toast.error("当前禁止项目写入，未派发");
+     if (!ready || !isValidTarget(s, o.target)) return toast.error("原发送目标不可用，请核对后重试");
+     const { message: m, target } = o;
+@@ -142,6 +149,7 @@ export function Conversation(props: Props) {
+           quotedEditedAt: m.quotedEditedAt,
+         }),
+       model,
++      (text) => toast.show(text),
+     );
+   };
+   const submit = () => {
+@@ -166,6 +174,13 @@ export function Conversation(props: Props) {
+       focus();
+       return;
+     }
++    const source = latest.quote && s.messages.find((m) => m.id === latest.quote!.replyToMessageId);
++    if (
++      source &&
++      ((source.projectId && target.projectId && source.projectId !== target.projectId) ||
++        (source.targetServerId && target.serverId && source.targetServerId !== target.serverId))
++    )
++      return toast.error(quoteConflict + " 草稿已保留。");
+     const control =
+       !!latest.quote &&
+       /^(进度|状态|停止|取消|终止|进展|怎么样了)(任务|执行)?[。！!？? ]*$/.test(latest.draft.trim());
+diff --git a/client/message.tsx b/client/message.tsx
+index 97df02105511d3579da98d8b91915c1e3b54ba29..e0af2dcc3907bcbb75920944d3d12cfbb669341f 100644
+--- a/client/message.tsx
++++ b/client/message.tsx
+@@ -217,7 +217,7 @@ export function Message({
+           <ActionButton
+             theme={theme}
+             icon="RefreshCw"
+-            label="重试"
++            label={local.projectConflict ? "取回原文" : "重试"}
+             showLabel
+             disabled={disabled}
+             onPress={() => retry()}
+diff --git a/client/state.ts b/client/state.ts
+index 8aa6b0039bd27566bd27ea5abedc568e412cd594..f3402df90785c0afb9d456a29f39aa06104744ba 100644
+--- a/client/state.ts
++++ b/client/state.ts
+@@ -78,6 +78,8 @@ export type Outgoing = {
+   tool?: UserTool;
+   target: Target;
+   models?: string[];
++  original?: { draft: string; quote: Quote };
++  projectConflict?: boolean;
+   status: "sending" | "failed" | "accepted";
+   error?: string;
+ };
+@@ -218,6 +220,7 @@ export function takeSubmission(
+       ...quote,
+     },
+     target: { ...target },
++    ...(quote && { original: { draft, quote } }),
+     status: "sending",
+   };
+   store.set({
+@@ -234,12 +237,34 @@ export function reconcile(store: Session, live: ChatMessage[]) {
+   );
+   if (current.length !== outbox.length) store.set({ outbox });
+ }
++export const quoteConflict = "引用与当前目标不一致，请切回原项目，核对后再发送。";
++export function recoverQuote(store: Session, item: Outgoing) {
++  const s = store.get();
++  if (
++    !item.original ||
++    !item.projectConflict ||
++    !s.outbox.includes(item) ||
++    s.draft ||
++    s.quote ||
++    s.tool ||
++    s.attachment ||
++    s.attachmentIssue ||
++    s.reading ||
++    s.dictation !== undefined ||
++    s.uncertainAttachment
++  )
++    return false;
++  store.set({ ...item.original, outbox: s.outbox.filter((o) => o !== item) });
++  return true;
++}
+ export async function deliver(
+   store: Session,
+   item: Outgoing,
+   request: () => Promise<{ messageId: string; message?: ChatMessage } | RemoteModelChoice>,
+   model?: string,
++  notice?: (message: string) => void,
+ ) {
++  if (item.projectConflict) return;
+   const id = item.message.id;
+   const update = (patch: Partial<Outgoing>) =>
+     store.set({ outbox: store.get().outbox.map((o) => (o.message.id === id ? { ...o, ...patch } : o)) });
+@@ -274,7 +299,20 @@ export async function deliver(
+       throw new Error("回执编号不匹配");
+     update({ status: "accepted", message: ack.message ?? { ...item.message, delivery: "sent" } });
+   } catch (e) {
+-    update({ status: "failed", error: e instanceof Error ? e.message : "未收到回执" });
++    const error = e instanceof Error ? e.message : "";
++    // Only explicit pre-acceptance refusals may return to a fresh draft.
++    // Never retarget or resend a submission whose acceptance is unknown.
++    if (item.original && /引用和当前(项目|目标)不一致|请确认原项目|请先选中原会话的目标项目/.test(error)) {
++      update({ status: "failed", projectConflict: true, error: quoteConflict + " 原文已保留。" });
++      const row = store.get().outbox.find((o) => o.message.id === id);
++      if (row && recoverQuote(store, row)) notice?.(quoteConflict + " 草稿已保留。");
++      return;
++    }
++    const wrapped = /requestType|handler_error|plugin\.rpc|Request failed|\bcode[=:]/i.test(error);
++    update({
++      status: "failed",
++      error: !error || wrapped ? "未能确认发送结果，请核对原消息。原文已保留。" : error,
++    });
+   }
+ }
+ export function mergedMessages(earlier: ChatMessage[], live: ChatMessage[], outbox: Outgoing[]) {
+diff --git a/docs/RC2.md b/docs/RC2.md
+index 5cb545b0ea6f4980b512e8666fe19afdcee121e7..376b95a70ba148916e2ae995e01f158800c5df9b 100644
+--- a/docs/RC2.md
++++ b/docs/RC2.md
+@@ -33,12 +33,20 @@ SDK 0.22.4 的 `plugin/dist/server/lifecycle.d.ts` 中 `PluginSessionOpenCapabil
+ - 点麦克风图标打开「听写确认」，用系统键盘听写并编辑。取消恢复原草稿，确认只写入草稿，另按发送。插件不请求录音权限。SDK 0.22.4 的宿主附件源只能提供文本快照，独立输入框不使用宿主编辑器。
+ - 参考 [Paseo 插件接口](https://paseo.sh/docs/reference/plugins.md)、[Codex App Server](https://developers.openai.com/codex/app-server/) 与 [CLI 配置](https://developers.openai.com/codex/config-reference/)。
+ 
++## RC2.2 停止、引用和断线恢复
++
++引用本机原任务发送「停止」。若原请求还在登记，最多等 1.5 秒核对这次启动，其它消息照常处理。明确提示本次未提交时，请先查进度，再引用原任务重试。若提示已经提交、创建结果待核对或回执未知，请等待原任务结果，避免重复操作。只看到会话空闲不能证明任务已取消。
++
++引用和目标冲突时，先切回原项目再发送。已有新草稿时，先处理当前草稿，再点「取回原文」恢复旧引用和文字。切换项目不会自动发送。
++
++远端已受理的任务在连续读取失败或回执中断时会减少查询。原结果保留，恢复后继续核对同一份交付。没有更换模型、迁移任务或自动补发停止的步骤。
++
+ ## 离线开发复验
+ 
+ 在全新副本准备锁定依赖，执行手册 Z01–Z03，再运行以下命令。最后一项仅在隔离测试环境执行，使用临时 HOME 与 CODEX_HOME、合成问题和回环 SSE，应先核对机器上受信任 CLI 的安装位置。
+ 
+ ```sh
+-node --experimental-strip-types --test tests/rc2-*.test.mjs tests/v3-inbox.test.mjs tests/v3-execution.test.mjs
++node --experimental-strip-types --test tests/rc22-stop.test.mjs tests/rc2-*.test.mjs tests/v3-inbox.test.mjs tests/v3-execution.test.mjs
+ node --experimental-strip-types scripts/rc2-cli-probe.mjs --fixtures
+ ```
+ 
+diff --git a/server/execution-registry.ts b/server/execution-registry.ts
+index 1e2588dfc94b2de8568d0be8085066225a3b55b5..5a01ba129be20dbf77152515eb4df9528be9f930 100644
+--- a/server/execution-registry.ts
++++ b/server/execution-registry.ts
+@@ -109,6 +109,12 @@ export class ExecutionRegistry {
+   private self: string;
+   private closed = false;
+   private waits = new Map<string, string>();
++  // One private inbox entry per accepted request. A manual recheck replaces
++  // its metadata, so it never inherits another poll's delay.
++  private pollFailures = new WeakMap<
++    object,
++    { stage: "read" | "receipt"; skip: number; until: number; online: boolean }
++  >();
+   waitReason(message: string) {
+     return this.waits.get(message);
+   }
+@@ -571,7 +577,16 @@ export class ExecutionRegistry {
+     };
+     if (!project || !job.scope?.projectPath) return fail("请确认原项目，未改派其他机器。");
+     const q: Request = { version: 3, task, target, message, project, related: meta.related, op: "read" };
++    const polling = job.delivery === "processing" && (meta.action === "start" || meta.action === "follow");
++    const previous = polling && this.pollFailures.get(meta);
++    const online = () => hosts.getHosts().some((h) => h.serverId === target && h.status === "online");
++    if (previous && previous.skip > 0 && previous.online === online() && Date.now() < previous.until) {
++      previous.skip--;
++      return "pending";
++    }
++    let checking: "read" | "receipt" | undefined;
+     const uncertain = async () => {
++      this.pollFailures.delete(meta);
+       await channel.updateJob(agent, job.id, "paused", task);
+       return "pending" as const;
+     };
+@@ -581,7 +596,10 @@ export class ExecutionRegistry {
+         if (!offer.supported || !offer.control) return fail("目标机器未允许接续，请核对项目授权。");
+       }
+       const label = (job.target || "") + " · " + job.text.slice(0, 100);
++      checking = polling ? "read" : undefined;
+       let info = await this.call(q);
++      checking = undefined;
++      this.pollFailures.delete(meta);
+       this.remember(q, info, label);
+       if (job.delivery === "processing" && meta.action === "stop") {
+         // Read only. Legacy peers and lost bindings cannot prove which run stopped.
+@@ -716,7 +734,9 @@ export class ExecutionRegistry {
+           undefined,
+           false,
+         );
++        checking = polling ? "receipt" : undefined;
+         await this.call({ ...q, op: "receipt", report: info.result.key });
++        checking = undefined;
+         await channel.updateJob(agent, job.id, "answered", task);
+         return "done";
+       }
+@@ -728,6 +748,15 @@ export class ExecutionRegistry {
+     } catch {
+       if (job.delivery === "queued" && channel.local(agent, job.id)?.delivery === "queued")
+         return fail("暂时无法确认目标机器支持接续，未改派其他机器。");
++      // Allow the first retry immediately, then skip at most two pumps
++      // (six seconds). A connectivity transition bypasses the delay.
++      if (checking)
++        this.pollFailures.set(meta, {
++          stage: checking,
++          skip: previous && previous.stage === checking && previous.online === online() ? 2 : 0,
++          until: Date.now() + 6000,
++          online: online(),
++        });
+       // Preserve offline recovery. An online peer which keeps refusing
+       // access must not leave an actionable job spinning forever.
+       if (
+diff --git a/server/message-inbox.ts b/server/message-inbox.ts
+index b1acc3b3fccf4261ae162b35a7d9fdcd08bbdf96..d321ddcfa0de7111b9a84e58941829e771e4d903 100644
+--- a/server/message-inbox.ts
++++ b/server/message-inbox.ts
+@@ -5,7 +5,7 @@ import type { ChatMessage, TargetScope, UserTool, RemoteModelChoice } from "../s
+ import { scopeLabel } from "../shared/native-message";
+ import type { BotSessionManager } from "./bot-session";
+ import type { CoreBotEventStore } from "./event-store";
+-import type { WorkerManager } from "./worker-manager";
++import type { LocalStart, WorkerManager } from "./worker-manager";
+ import type { Entry } from "./message-identity";
+ import { requestsReadOnly } from "./worker-ownership";
+ import { ChatUnavailable, type Answer } from "./restricted-chat";
+@@ -80,6 +80,10 @@ function route(text: string, project: boolean, quoted: boolean, bound?: string):
+ // turns, imported messages, old logs and quoted text are never work items.
+ export class MessageInbox {
+   private active = new Set<string>();
++  // A recovered queue is allowed to read a receipt, never to infer a new
++  // cancellation target from a later projection.
++  private localStops = new Map<string, LocalStart>();
++  private starting = new Map<string, LocalStart>();
+   private pending = new Set<Promise<unknown>>();
+   private calls = new Map<string, AbortController>();
+   private answer?: Answer;
+@@ -122,6 +126,9 @@ export class MessageInbox {
+     clearInterval(this.timer);
+     for (const row of this.receipts.values()) clearTimeout(row.timer);
+     this.receipts.clear();
++    for (const start of this.starting.values()) start.notify?.();
++    this.localStops.clear();
++    this.starting.clear();
+     for (const controller of this.calls.values()) controller.abort();
+     return Promise.allSettled([...this.pending]);
+   }
+@@ -435,11 +442,24 @@ export class MessageInbox {
+       if (this.closed || this.bot.getState().agentId !== agentId || channel.readOnly)
+         throw Error("本机会话已变化，未派发");
+     }
++    const jobId = randomUUID();
++    if (action === "stop" && taskId && (!bound || bound.targetServerId === this.self)) {
++      const original = source?.inbox?.action === "start" && source.messageId === replyToMessageId &&
++        !!source.jobId && taskId === "task_" + source.jobId && source.scope?.serverId === this.self &&
++        (!bound || (source.jobId === bound.jobId && source.messageId === bound.sourceMessageId));
++      const active = original && source.jobId && this.starting.get(source.jobId);
++      if (active && active.source === replyToMessageId && (!bound || (bound.status === "queued" && !bound.workspaceId &&
++          !bound.workerAgentId && active.binding?.target === stopTarget(bound)))) {
++        this.localStops.set(jobId, active);
++      } else if (bound && (original || (bound.workerAgentId && source?.inbox?.action !== "start"))) {
++        this.localStops.set(jobId, { binding: this.workers.captureStop(bound, original) });
++      }
++    }
+     const message = await channel.acceptIndependent(agentId, {
+       id,
+       clientMessageId,
+       role: "user",
+-      jobId: randomUUID(),
++      jobId,
+       scope,
+       target: scopeLabel(scope) || undefined,
+       text,
+@@ -469,6 +489,8 @@ export class MessageInbox {
+             ? this.self
+             : (bound && bound.targetServerId) || source?.inbox?.remote || scope?.serverId,
+       },
++    }).finally(() => {
++      if (channel.local(agentId, id)?.jobId !== jobId) this.localStops.delete(jobId);
+     });
+     this.pump();
+     return { messageId: message.id, message };
+@@ -597,12 +619,24 @@ export class MessageInbox {
+       waiting.add(key);
+       if (this.active.has(key)) continue;
+       this.active.add(key);
++      if (job.inbox.action === "start" && job.inbox.remote === this.self) {
++        const start: LocalStart = { source: job.messageId };
++        start.ready = new Promise<void>((resolve) => {
++          start.notify = resolve;
++        });
++        this.starting.set(job.jobId, start);
++      }
+       const work = this.process(agent, job)
+         .catch(async () => {
+           // A missing receipt must never turn into another dispatch.
+           if (!this.closed) await this.bot.messages.updateJob(agent, job.id, "paused").catch(() => {});
+         })
+         .finally(() => {
++          if (job.inbox.action === "stop") this.localStops.delete(job.jobId);
++          if (job.inbox.action === "start") {
++            this.starting.get(job.jobId)?.notify?.();
++            this.starting.delete(job.jobId);
++          }
+           this.active.delete(key);
+           this.pending.delete(work);
+         });
+@@ -954,7 +988,31 @@ export class MessageInbox {
+       return;
+     }
+     if (bound) {
+-      const task = this.store.getTask(bound);
++      let task = this.store.getTask(bound);
++      const retryStop = "尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。";
++      if (!task && action === "stop" && job.delivery === "queued" && !job.inbox.stopTarget) {
++        // Wait for this exact in-flight local registration only. Nothing in the
++        // inbox pump or the message journal waits on this particular control.
++        const start = this.localStops.get(job.jobId);
++        if (start?.ready && start.source && start.source === job.replyToMessageId) {
++          let timeout: ReturnType<typeof setTimeout> | undefined;
++          try {
++            const ready = await Promise.race([
++              start.ready.then(() => true),
++              new Promise<false>((resolve) => {
++                timeout = setTimeout(() => resolve(false), 1500);
++              }),
++            ]);
++            if (this.closed) return;
++            if (!ready || !start.binding) return reply(retryStop);
++            task = this.store.getTask(bound);
++          } finally {
++            clearTimeout(timeout);
++          }
++        }
++      }
++      if (!task && action === "stop")
++        return reply(job.delivery === "queued" ? retryStop : stopNotice.unknown);
+       if (!task && Date.now() - job.inbox.accepted < 5000) return;
+       if (
+         !task?.jobId ||
+@@ -965,7 +1023,11 @@ export class MessageInbox {
+         task.workerArchivedAt ||
+         (job.scope?.projectId && job.scope.projectId !== task.projectId)
+       )
+-        return reply("请确认原会话和项目，未执行操作。");
++        return reply(
++          action === "stop" && job.delivery === "queued" && !job.inbox.stopTarget
++            ? retryStop
++            : "请确认原会话和项目，未执行操作。",
++        );
+       if (
+         job.inbox.link &&
+         (job.inbox.link.botAgentId !== task.botAgentId ||
+@@ -986,14 +1048,31 @@ export class MessageInbox {
+         const expected = job.inbox.stopTarget;
+         if (job.delivery === "processing")
+           return reply(stopNotice[(expected && stopState(expected, task)) || "unknown"]);
+-        if (expected && expected !== stopTarget(task)) return reply(stopNotice.changed);
+-        const key = expected ?? stopTarget(task);
++        const binding = this.localStops.get(job.jobId)?.binding;
++        if (!binding) return reply(retryStop);
++        const live = this.store.getTask(bound);
++        if (!live || this.closed || (expected && expected !== binding.target))
++          return reply(stopNotice.changed);
++        if (
++          !expected &&
++          (live.sourceMessageId !== job.replyToMessageId ||
++            live.runId !== live.id ||
++            live.attempt !== 0 ||
++            live.pause ||
++            live.execution)
++        )
++          return reply(retryStop);
++        const key = this.workers.stopBindingKey(binding, live);
++        if (!key) return reply(stopNotice.changed);
+         // Persist intent before cancel. Recovery can only re-read this run.
+         await channel.updateJob(agent, job.id, "processing", task.id, key);
++        if (this.closed || channel.local(agent, job.id)?.delivery !== "processing")
++          return reply(stopNotice.unknown);
+         const result = await this.workers.followupWorker({
+           taskId: task.id,
+           action: "cancel",
+           expectedStop: key,
++          localStop: binding,
+         });
+         return reply(stopNotice[result.stop ?? "denied"]);
+       }
+@@ -1030,19 +1109,23 @@ export class MessageInbox {
+     if (mode !== "auto" && mode !== "auto-review") return reply("请先选择受限权限模式。");
+     if (job.inbox.mode && job.inbox.mode !== mode)
+       return reply("当前权限与发送时不一致，未启动任务。请核对权限。");
+-    const result = await this.workers.dispatchWorker({
+-      jobId: job.jobId,
+-      botAgentId: agent,
+-      modeCeiling: mode,
+-      provider,
+-      sourceMessageId: source,
+-      hostQuery: this.self,
+-      projectId: job.scope.projectId,
+-      projectPath: job.scope.projectPath,
+-      title: job.scope.projectName + " · " + job.text.replace(/\s+/g, " ").slice(0, 44),
+-      mandate: job.text,
+-      autoSelectModel: false,
+-    });
++    const result = await this.workers.dispatchWorker(
++      {
++        jobId: job.jobId,
++        botAgentId: agent,
++        modeCeiling: mode,
++        provider,
++        sourceMessageId: source,
++        hostQuery: this.self,
++        projectId: job.scope.projectId,
++        projectPath: job.scope.projectPath,
++        title: job.scope.projectName + " · " + job.text.replace(/\s+/g, " ").slice(0, 44),
++        mandate: job.text,
++        autoSelectModel: false,
++      },
++      undefined,
++      this.starting.get(job.jobId),
++    );
+     if (!result.ok && !this.store.getTask("task_" + job.jobId))
+       return reply("无法核实目标或模型，请确认后重试。");
+     const task = this.store.getTask("task_" + job.jobId);
+diff --git a/server/native-session.ts b/server/native-session.ts
+index 64ff98b76a1d65a7beaa68e1c7aac68935e73a73..fd6377820a69b366464583fe0f3baa5599bd384a 100644
+--- a/server/native-session.ts
++++ b/server/native-session.ts
+@@ -44,8 +44,12 @@ async function withHost<T>(origin: string, target: string, fn: (client: Client)
+ export const invokePeer = (origin: string, target: string, method: string, input: unknown) =>
+   withHost(origin, target, client => client.invokePluginRpc("core-bot", method, input));
+ 
+-export const stopAgent = (origin: string, target: string, id: string) =>
+-  withHost(origin, target, (c) => c.cancelAgent(id));
++export const stopAgent = (
++  origin: string,
++  target: string,
++  id: string,
++  verified: (send: () => Promise<unknown>) => Promise<boolean>,
++) => withHost(origin, target, (client) => verified(() => client.cancelAgent(id)));
+ export const restoreAgent = (origin: string, target: string, id: string) =>
+   withHost(origin, target, (c) => c.unarchiveAgent(id));
+ 
+diff --git a/server/worker-manager.ts b/server/worker-manager.ts
+index cc639b82f94d846c29e4dc96b54cf45ef723ea1e..73855f261209f229ca61e67d1def0ae9b7d012d3 100644
+--- a/server/worker-manager.ts
++++ b/server/worker-manager.ts
+@@ -266,6 +266,25 @@ class ReadOnlyIsolationError extends Error {
+   }
+ }
+ 
++// Lives only across the matching agents.create call. A task snapshot, a label
++// lookup or a previous process can never supply the first Worker for a stop.
++type Launch = {
++  scope: string;
++  creatingKey: string;
++  initialScope?: string;
++  first?: string;
++  requested?: boolean;
++  consumed?: boolean;
++  sent?: boolean;
++};
++export type LocalStart = {
++  binding?: StopBinding;
++  source?: string;
++  ready?: Promise<void>;
++  notify?: () => void;
++};
++export type StopBinding = { target: string; scope: string; turn?: string; launch?: Launch };
++
+ export class WorkerManager {
+   private readonly localPaseo: PaseoApi;
+   private readonly hostRegistry: HostRegistry;
+@@ -321,6 +340,7 @@ export class WorkerManager {
+   canExecute: (task: TaskRecord) => boolean = (t) => !t.execution;
+   private readonly scheduler?: ParallelScheduler;
+   private readonly launchingQueued = new Set<string>();
++  private readonly launches = new Map<string, Launch>();
+   private readonly opening = new Map<string, ReturnType<PaseoApi["workspaces"]["create"]>>();
+ 
+   constructor(options: {
+@@ -529,6 +549,7 @@ export class WorkerManager {
+   }
+   async dispose() {
+     this.disposed = true;
++    this.launches.clear();
+     clearTimeout(this.retry);
+     for (const watcher of this.watchers.values()) {
+       watcher.stop();
+@@ -587,6 +608,7 @@ export class WorkerManager {
+   async dispatchWorker(
+     input: DispatchWorkerInput,
+     staging?: Map<string, TaskRecord>,
++    original?: LocalStart,
+   ): Promise<DispatchWorkerResult> {
+     const settings = this.getSettings();
+     const self = this.hostRegistry.getSelf();
+@@ -823,7 +845,20 @@ export class WorkerManager {
+     }
+     if (draftTask.jobId)
+       await this.botSession.messages.claim("registration-" + taskId, this.registration(draftTask), true);
++    // A stop can be accepted even before registration is visible. Link only
++    // this fresh local dispatch, never a previous task found by ID.
++    if (
++      original &&
++      draftTask.jobId &&
++      !draftTask.execution &&
++      draftTask.sourceMessageId &&
++      draftTask.sourceMessageId === original.source &&
++      draftTask.targetServerId === self.serverId &&
++      !draftTask.workerAgentId
++    )
++      original.binding = this.captureStop(draftTask, false);
+     await this.eventStore.createTask(draftTask);
++    original?.notify?.();
+ 
+     if (depCheck.state === "wait" || (primary.pause && !input.jobId)) {
+       await this.tryAdvanceQueuedTask(taskId);
+@@ -833,10 +868,10 @@ export class WorkerManager {
+ 
+     this.launchingQueued.add(taskId);
+     try {
+-      return await this.launchTaskWorker(draftTask, pendingSpec, depCheck.upstream);
++      return await this.launchTaskWorker(draftTask, pendingSpec, depCheck.upstream, original?.binding);
+     } finally {
+       this.launchingQueued.delete(taskId);
+-      await this.checkCreatedStop(taskId);
++      await this.finishLaunch(taskId);
+     }
+   }
+ 
+@@ -848,11 +883,108 @@ export class WorkerManager {
+   private stopPending(task: TaskRecord) {
+     return !!task.jobId && this.botSession.messages.hasClaim(this.stopKey(task), this.registration(task));
+   }
+-  private async checkCreatedStop(id: string) {
++  private stopScope(task: TaskRecord) {
++    return crypto
++      .createHash("sha256")
++      .update(
++        JSON.stringify([
++          this.registration(task),
++          stopTarget({ ...task, workerAgentId: undefined }),
++          task.runId,
++          task.requestId,
++          task.launchKey,
++          task.workspaceDirectory,
++          task.workspaceMode,
++          task.ownerGroup,
++          task.provider,
++          task.pause?.id,
++          task.pause?.pending,
++        ]),
++      )
++      .digest("hex");
++  }
++
++  captureStop(task: TaskRecord, original: boolean): StopBinding {
++    const scope = this.stopScope(task);
++    const launch = this.launches.get(task.id);
++    const creating =
++      original &&
++      !task.execution &&
++      task.jobId &&
++      !task.pause &&
++      ((!task.workerAgentId && task.status === "queued" && task.workerStatus === "creating") ||
++        (task.workerAgentId && launch?.first === task.workerAgentId && task.status === "running")) &&
++      task.workspaceId &&
++      task.requestId &&
++      task.launchKey &&
++      task.projectId &&
++      task.sourceMessageId &&
++      task.sourceMessageId === sourceOf(task) &&
++      task.runId === task.id &&
++      task.attempt === 0 &&
++      launch?.scope === scope;
++    return { target: stopTarget(task), scope, turn: task.turnId, launch: creating ? launch : undefined };
++  }
++
++  // Keep strict equality for already-bound Workers. A creating stop can only
++  // advance to the unique ID returned by the original in-process SDK call.
++  stopBindingKey(binding: StopBinding, task: TaskRecord) {
++    if (
++      this.disposed ||
++      !this.controls(task) ||
++      task.workerArchivedAt ||
++      (binding.turn && binding.turn !== task.turnId)
++    )
++      return;
++    const key = stopTarget(task);
++    const scope = this.stopScope(task);
++    if (binding.target === key && binding.scope === scope) return key;
++    const launch = binding.launch;
++    if (
++      !launch ||
++      launch.consumed ||
++      launch.scope !== scope ||
++      task.pause ||
++      task.status === "paused_model" ||
++      (binding.scope !== launch.scope && binding.scope !== launch.initialScope) ||
++      launch.creatingKey !== stopTarget({ ...task, workerAgentId: undefined })
++    )
++      return;
++    if (task.workerAgentId ? launch.first !== task.workerAgentId : task.workerStatus !== "creating") return;
++    return key;
++  }
++
++  private async finishLaunch(id: string) {
++    const launch = this.launches.get(id);
++    this.launches.delete(id);
++    if (launch) await this.checkCreatedStop(id, launch);
++  }
++
++  private async checkCreatedStop(id: string, launch: Launch) {
+     const task = this.eventStore.getTask(id);
+-    if (!task?.jobId || terminal(task.status) || !task.workerAgentId || !(await this.stopPending(task)))
++    if (
++      this.disposed ||
++      !launch.requested ||
++      launch.consumed ||
++      launch.sent ||
++      !task?.jobId ||
++      !task.workerAgentId ||
++      task.workerAgentId !== launch.first ||
++      this.stopScope(task) !== launch.scope ||
++      task.pause ||
++      terminal(task.status)
++    )
+       return;
+-    await this.followupWorker({ taskId: id, action: "cancel" }).catch(() => {});
++    // The create-finally path and completion of the durable claim can race.
++    // Once handed off, a lost SDK reply must not cause maintenance to retry.
++    launch.consumed = true;
++    const result = await this.followupWorker({
++      taskId: id,
++      action: "cancel",
++      expectedStop: stopTarget(task),
++      localStop: { ...this.captureStop(task, false), launch },
++    }).catch(() => undefined);
++    return result?.stop;
+   }
+   waitReason(id: string) {
+     return this.scheduler?.waitReason(id);
+@@ -861,17 +993,18 @@ export class WorkerManager {
+     task: TaskRecord,
+     spec: PendingDispatchSpec,
+     upstream: TaskRecord[],
++    initial?: StopBinding,
+   ): Promise<DispatchWorkerResult> {
+     if (this.botSession.messages?.readOnly || !(await this.registered(task)))
+       return { ok: false, error: "本机身份或授权待核对，已暂停派发" };
+-    if (!this.scheduler) return this.createWorker(task, spec, upstream);
++    if (!this.scheduler) return this.createWorker(task, spec, upstream, initial);
+     try {
+       if (!(await this.scheduler.reserve(task))) return { ok: true, task };
+     } catch {
+       return { ok: false, error: "暂时无法核对项目，请检查目标是否可用" };
+     }
+     try {
+-      return await this.createWorker(task, spec, upstream);
++      return await this.createWorker(task, spec, upstream, initial);
+     } finally {
+       this.scheduler.finishStarting(task.id);
+     }
+@@ -881,6 +1014,7 @@ export class WorkerManager {
+     task: TaskRecord,
+     spec: PendingDispatchSpec,
+     upstreamTasks: TaskRecord[],
++    initial?: StopBinding,
+   ): Promise<DispatchWorkerResult> {
+     const settings = this.getSettings();
+     const self = this.hostRegistry.getSelf();
+@@ -898,6 +1032,7 @@ export class WorkerManager {
+     let providerSpec = spec.provider || task.provider || "";
+     let creating = false;
+     let allocatedAgentId: string | undefined;
++    let inconsistentAllocation = false;
+     let rejectedBeforeAllocation = false;
+     let uncertainOrAllocated = false;
+     let lastRevision = -1;
+@@ -994,21 +1129,38 @@ export class WorkerManager {
+       }
+       const requestId = task.requestId || "start-" + task.id;
+       const launchKey = task.launchKey || "worker-" + task.id;
+-      const bound = await this.eventStore.updateTask(
+-        task.id,
+-        {
+-          workspaceId: workspaceHandle.id,
+-          workspaceDirectory: workspaceHandle.directory ?? undefined,
+-          provider: providerSpec,
+-          launchKey,
+-          requestId,
+-          workerStatus: "creating",
+-          workspaceMode: inherited.length === 1 ? "worktree" : task.workspaceMode,
+-        },
+-        task,
+-      );
++      const activation = {
++        workspaceId: workspaceHandle.id,
++        workspaceDirectory: workspaceHandle.directory ?? undefined,
++        provider: providerSpec,
++        launchKey,
++        requestId,
++        workerStatus: "creating",
++        workspaceMode: inherited.length === 1 ? "worktree" : task.workspaceMode,
++      } as const;
++      // A reader can see the committed creating row before updateTask resolves.
++      // Publish its expected binding first. Only the matching SDK call can fill first.
++      const planned = { ...task, ...activation };
++      const launch: Launch = { scope: this.stopScope(planned), creatingKey: stopTarget(planned) };
++      if (task.jobId) this.launches.set(task.id, launch);
++      if (
++        initial &&
++        initial.scope === this.stopScope(task) &&
++        task.runId === task.id &&
++        task.attempt === 0 &&
++        !task.pause &&
++        !task.workerAgentId &&
++        workspaceHandle.id &&
++        sourceOf(task) === task.sourceMessageId
++      ) {
++        launch.initialScope = initial.scope;
++        initial.launch = launch;
++      }
++      const bound = await this.eventStore.updateTask(task.id, activation, task);
+       if (
+         !bound ||
++        (task.jobId &&
++          (this.stopScope(bound) !== launch.scope || stopTarget(bound) !== launch.creatingKey)) ||
+         this.disposed ||
+         !this.controls(task) ||
+         (this.botSession.getState().pause && !task.jobId)
+@@ -1089,9 +1241,14 @@ export class WorkerManager {
+             snapshot.revision < 0
+           ) {
+             uncertainOrAllocated = true;
++            inconsistentAllocation = true;
+             return;
+           }
+-          allocatedAgentId ??= snapshot.agentId || snapshot.agent?.id;
++          for (const seen of [snapshot.agentId, snapshot.agent?.id]) {
++            if (!seen) continue;
++            if (allocatedAgentId && allocatedAgentId !== seen) inconsistentAllocation = true;
++            allocatedAgentId ??= seen;
++          }
+           if (
+             snapshot.outcomeUnknown ||
+             snapshot.agentId !== null ||
+@@ -1144,6 +1301,8 @@ export class WorkerManager {
+         },
+       });
+ 
++      if (!inconsistentAllocation && (!allocatedAgentId || allocatedAgentId === agentHandle.id))
++        launch.first = agentHandle.id;
+       allocatedAgentId = agentHandle.id;
+       uncertainOrAllocated = true;
+       const now = new Date().toISOString();
+@@ -1172,7 +1331,8 @@ export class WorkerManager {
+       if (!updatedTask || updatedTask.workerAgentId !== agentHandle.id)
+         return { ok: false, error: "任务状态已变更，等待核对创建结果" };
+ 
+-      if (!(await this.stopPending(updatedTask))) this.trackBackground(this.startTracking(updatedTask));
++      // Continue observing even when a pending cancel loses its receipt.
++      this.trackBackground(this.startTracking(updatedTask));
+       return {
+         ok: true,
+         task: updatedTask,
+@@ -1326,7 +1486,7 @@ export class WorkerManager {
+       return { failed: { taskId: fresh.id, title: fresh.title, reason: launched.error } };
+     } finally {
+       this.launchingQueued.delete(taskId);
+-      await this.checkCreatedStop(taskId);
++      await this.finishLaunch(taskId);
+     }
+   }
+ 
+@@ -2847,16 +3007,23 @@ export class WorkerManager {
+     fromServer?: string;
+     queuedOnly?: boolean;
+     expectedStop?: string;
++    localStop?: StopBinding;
+     message?: string;
+     action: "send" | "cancel" | "archive";
+   }): Promise<{ ok: boolean; error?: string; runId?: string; pendingStop?: boolean; stop?: StopState }> {
+-    const task = this.eventStore.getTask(input.taskId);
+-    if (!task || !this.controls(task)) return { ok: false, error: "当前主会话无权操作该任务" };
+-    const expected = input.expectedStop ?? stopTarget(task);
++    const initial = this.eventStore.getTask(input.taskId);
++    if (!initial || !this.controls(initial)) return { ok: false, error: "当前主会话无权操作该任务" };
++    let task: TaskRecord = initial;
++    let expected = input.expectedStop ?? stopTarget(task);
++    let sentTurn: string | undefined;
+     const stopped = (fallback?: StopState) => {
+       const current = this.eventStore.getTask(task.id);
+       const state =
+-        (task.turnId && current?.turnId !== task.turnId ? "changed" : stopState(expected, current)) ??
++        ((sentTurn && current?.turnId !== sentTurn) ||
++        (task.turnId && current?.turnId !== task.turnId) ||
++        (input.localStop && current && this.stopBindingKey(input.localStop, current) !== expected)
++          ? "changed"
++          : stopState(expected, current)) ??
+         fallback ??
+         "unknown";
+       const ok = state === "canceled" || state === "pending" || state === "creating";
+@@ -2870,6 +3037,21 @@ export class WorkerManager {
+     if (input.action === "send" && this.botSession.messages?.readOnly)
+       return { ok: false, error: "本机身份待核对，已暂停派发" };
+     if (!(await this.registered(task))) return { ok: false, error: "执行授权已变更" };
++    if (input.action === "cancel" && input.localStop) {
++      // Registration and the inbox processing write both yield to creation.
++      const current = this.eventStore.getTask(initial.id);
++      const key = current && this.stopBindingKey(input.localStop, current);
++      if (
++        !current ||
++        !key ||
++        (expected !== input.localStop.target &&
++          expected !== input.localStop.launch?.creatingKey &&
++          expected !== key)
++      )
++        return { ok: false, stop: "changed" };
++      task = current;
++      expected = key;
++    }
+     if (
+       input.action === "cancel" &&
+       (expected !== stopTarget(task) || stopState(expected, this.eventStore.getTask(task.id)))
+@@ -2887,14 +3069,39 @@ export class WorkerManager {
+     if (
+       task.jobId &&
+       input.action === "cancel" &&
+-      !task.workerAgentId &&
++      (!task.workerAgentId || (input.localStop?.launch && this.launchingQueued.has(task.id))) &&
+       (this.launchingQueued.has(task.id) || task.workerStatus === "creating" || task.pause?.pending)
+     ) {
++      const creating = this.launches.get(task.id);
++      if (
++        input.localStop &&
++        task.workerStatus === "creating" &&
++        (!creating || creating !== input.localStop.launch)
++      )
++        return { ok: false, stop: "changed" };
++      if (creating && task.workerStatus === "creating" && creating.scope !== this.stopScope(task))
++        return { ok: false, stop: "changed" };
++      if (task.workerAgentId && creating?.first !== task.workerAgentId) return { ok: false, stop: "changed" };
+       await this.botSession.messages.claim(this.stopKey(task), this.registration(task), true);
+       const latest = this.eventStore.getTask(task.id);
+       if (!latest || latest.runId !== task.runId || latest.attempt !== task.attempt)
+         return { ok: false, error: "任务已变化" };
+-      if (latest.workerAgentId && !this.launchingQueued.has(task.id)) await this.checkCreatedStop(task.id);
++      // A queued dispatch can cross both activation and allocation during claim.
++      const launch = creating ?? input.localStop?.launch ?? this.launches.get(task.id);
++      if (input.localStop && !this.stopBindingKey(input.localStop, latest))
++        return { ok: false, stop: "changed" };
++      if (launch && (latest.workerStatus === "creating" || latest.workerAgentId)) {
++        if (
++          this.stopScope(latest) !== launch.scope ||
++          (latest.workerAgentId && latest.workerAgentId !== launch.first)
++        )
++          return { ok: false, stop: "changed" };
++        launch.requested = true;
++        if (latest.workerAgentId && !this.launchingQueued.has(task.id)) {
++          const state = await this.checkCreatedStop(task.id, launch);
++          if (state) return { ok: state === "canceled" || state === "pending", stop: state };
++        }
++      }
+       return { ok: true, pendingStop: true, stop: "creating" };
+     }
+     if (task.jobId && input.action === "send") {
+@@ -2943,6 +3150,7 @@ export class WorkerManager {
+             (task.turnId && current.turnId !== task.turnId)
+           )
+             return stopped("changed");
++          const observedTurn = agent.activeTurn?.turnId;
+           if (
+             agent.status === "running" ||
+             agent.activeTurn ||
+@@ -2952,12 +3160,75 @@ export class WorkerManager {
+             // cancelAgent only acknowledges submission. The event can win
+             // even when the transport subsequently drops the acknowledgement.
+             try {
+-              await stopAgent(task.originServerId, task.targetServerId, agent.id);
++              // Opening the SDK client yields as well. Recheck ownership and
++              // the exact turn after connecting, right up to cancelAgent.
++              const sent = await stopAgent(
++                task.originServerId,
++                task.targetServerId,
++                agent.id,
++                async (send) => {
++                  const verified = await this.checkSource(task, "stop_or_deny").catch(() => undefined);
++                  if (!verified || !(await this.registered(task))) return false;
++                  const live = this.eventStore.getTask(task.id);
++                  const worker = verified.agent;
++                  // The first turn.before can be journaled while connecting.
++                  // Both SDK reads must independently identify that exact turn.
++                  const firstTurn =
++                    input.localStop &&
++                    !current.turnId &&
++                    observedTurn &&
++                    task.runId === task.id &&
++                    task.attempt === 0 &&
++                    !task.execution &&
++                    task.sourceMessageId &&
++                    sourceOf(task) === task.sourceMessageId &&
++                    task.requestId &&
++                    task.launchKey &&
++                    live?.turnId === observedTurn &&
++                    worker.activeTurn?.turnId === observedTurn;
++                  if (
++                    this.disposed ||
++                    !live ||
++                    !this.controls(live) ||
++                    live.controllerId !== task.controllerId ||
++                    live.workerArchivedAt ||
++                    (live.turnId !== current.turnId && !firstTurn) ||
++                    stopState(expected, live) ||
++                    this.stopScope(task) !== this.stopScope(live) ||
++                    (live.jobId && (!this.canExecute(live) || this.botSession.messages.readOnly)) ||
++                    (input.localStop && this.stopBindingKey(input.localStop, live) !== expected) ||
++                    worker.id !== agent.id ||
++                    worker.archivedAt ||
++                    !matchesWorker(live, worker, live.originServerId, live.targetServerId) ||
++                    (worker.activeTurn?.turnId && live.turnId && worker.activeTurn.turnId !== live.turnId) ||
++                    (observedTurn && worker.activeTurn?.turnId !== observedTurn) ||
++                    !(
++                      worker.status === "running" ||
++                      worker.activeTurn ||
++                      worker.nextTurnPending ||
++                      worker.pendingPermissions?.length
++                    )
++                  )
++                    return false;
++                  const launch = input.localStop?.launch;
++                  if (launch) {
++                    if (launch.sent || launch.first !== worker.id) return false;
++                    launch.sent = true;
++                  }
++                  sentTurn = live.turnId;
++                  await send();
++                  return true;
++                },
++              );
++              if (!sent) return stopped("denied");
+             } catch {
+               return stopped("unknown");
+             }
+             return stopped("pending");
+           }
++          // An idle observation can precede natural completion. A direct
++          // local stop needs an actual cancellation event for that Worker.
++          if (input.localStop) return stopped("unknown");
+           if (this.settling.has(JSON.stringify([task.id, runOf(task), task.attempt, task.workerAgentId])))
+             return stopped("unknown");
+           if (
+@@ -3951,10 +4222,13 @@ export class WorkerManager {
+         if (this.disposed) return;
+         if (this.operating.has(task.id)) continue;
+         if (task.jobId && !terminal(task.status) && (await this.stopPending(task))) {
+-          if (task.workerAgentId) await this.checkCreatedStop(task.id);
+-          else if (!this.launchingQueued.has(task.id) && task.workerStatus === "creating") {
++          // A durable intent is not permission to issue another cancellation
++          // after a restart or uncertain reply. Only recover the observer.
++          if (task.workerAgentId) {
++            if (!this.watchers.has(task.id)) await this.startTracking(task).catch(() => {});
++          } else if (!this.launchingQueued.has(task.id) && task.workerStatus === "creating") {
+             const existing = await this.findCreated(task).catch(() => undefined);
+-            if (existing?.workerAgentId) await this.checkCreatedStop(task.id);
++            if (existing?.workerAgentId) await this.startTracking(existing).catch(() => {});
+           } else if (task.status === "queued" && !this.launchingQueued.has(task.id))
+             await this.handleWorkerCanceled(task.id);
+           continue;
+diff --git a/tests/V3_ACCEPTANCE.md b/tests/V3_ACCEPTANCE.md
+index 04677e0a3d972a6e564da0f942eba6f442490da3..638a56e7a1b74d7680d4e8040c1ae78185598843 100644
+--- a/tests/V3_ACCEPTANCE.md
++++ b/tests/V3_ACCEPTANCE.md
+@@ -1655,3 +1655,11 @@ node --experimental-strip-types --test --test-concurrency=1 tests/*.test.mjs
+ - **停止** 按 replyToMessageId 逐一核对原请求、停止指令和两条回执。测取消事件先落盘、提交后断线、原轮已完成或失败、换轮换 Worker、未提交忙锁和有审批。跨机重复同键只查原轮，不能用新结果确认旧轮，不能代答审批。
+ - **选模** 选中远程项目说你好、引用普通回复仍走本机。选择对端不支持的模型明确派发时，提交前仅在原气泡显示对端候选，无任务。选一个对端独有模型，双击及丢回执应只有一条记录、一个任务。目录未知、权限撤销、已有暂停和跨机恢复分别核验。
+ - **UR01 / N01 / N02 / X10 / X12** 在桌面 Web 选择、粘贴、移除 TXT、PNG、JPEG，核对预览和模型收件。测转码超限、无后缀、伪装类型、多文件、错误范围、移动端、断线与重载。检查正文未进入共享记录，旧草稿不覆盖新草稿。听写可编辑、取消、确认后手动发送一次。未登录、认证不需要、失联、配置不兼容分别记录。自动化用 `node --experimental-strip-types --test tests/rc21-plan.test.mjs tests/rc2-*.test.mjs tests/v3-execution.test.mjs tests/surface.test.mjs`。官方 Web、系统剪贴板、真机听写和真实模型须另验。
++
++### RC2.2 冻结回归增补
++
++- **RC2.1-B03 / P03** 在 G01–G08 专用环境按 W、M、A 逐机测本机，分别在取得原文后 0、20、90、370、900 毫秒引用停止。按完整引用 ID 串联原文、停止、两条回执与真实时间线。先保留首次回执、取消次数、原任务终态及实际副作用，再单独记录第二个用户操作。用同一发送键重试，不能再发令。取样时刻不能代替发令时序证据。
++- **B03 正反对照** 创建中落盘再绑定首个 Worker 的固定时序跑 12 次，每次仅一次取消且原终答一条。另测先消费、先绑定、任务登记前、queued、创建写入、意图写入、权限复核、SDK 连接期间首次写入同一 turn。不得因旁路消息恢复而重放。核对同源的 task、job、run、attempt、项目、工作区、登记与首次创建身份，替换、撤权、暂停重试、缺失证据、已有轮次改号均不得误停。非启动引用不能补全。登记最多等 1.5 秒，期间另一条问答可完成，超时应明示针对原任务重试。断线、冷重启、未知结果与 idle 均不得推断已取消。保留审批、计划、远端停止及自然完成对照。
++- **RC2-UX04 / P01** 同名不同项目双向引用冲突，含旧页和带协议字段的服务端拒绝。草稿、空白、换行、引用和新草稿无损，不显示内部字段。切回目标后手动发送一次。模糊失败保留原键。
++- **RC2-UX02 / I07** 持续断读、回执送达前失败、送达后失联各 20 个两秒周期，每个故障键的读或回执各不超过 8 次。验证独立任务、在线变化和恢复，检查三次轮询内交付一份，原 Worker 无重复，失败未删待交付结果。沿用旧版长时拒绝后的人工核对。真机双向另验。
++- 专项命令为 `node --experimental-strip-types --test tests/rc22-stop.test.mjs tests/rc2-composer.test.mjs tests/v3-execution.test.mjs`。另执行 Z01–Z03、串行全测和新包解压复跑。模拟 SDK 和回环结果单列。
+diff --git a/tests/rc2-composer.test.mjs b/tests/rc2-composer.test.mjs
+index eaa14bcfda3d3d527f7eb631ef72429fed3877bf..34f0db496ec869d3db9930fba1a16fcfcee5c813 100644
+--- a/tests/rc2-composer.test.mjs
++++ b/tests/rc2-composer.test.mjs
+@@ -399,3 +399,106 @@ test("RC2.1 remote model action from the rendered bubble keeps frozen destinatio
+   assert.equal(ui.store.get().outbox[0].status, "accepted");
+   assert.equal(ui.store.get().draft, "下一条");
+ });
++
++for (const [from, to] of [
++  ["A", "B"],
++  ["B", "A"],
++]) {
++  test(
++    "UX04 visible quote conflict " + from + " to " + to + " preserves draft, same target sends once",
++    async () => {
++      const ui = mount("web", false, false);
++      ui.snapshot.hosts = [{ serverId: "test", status: "online" }];
++      ui.snapshot.projects = [from, to].map((projectId) => ({
++        serverId: "test",
++        projectId,
++        rootPath: "/" + projectId,
++      }));
++      const project = (projectId) => ({
++        serverId: "test",
++        projectId,
++        rootPath: "/" + projectId,
++        label: "same",
++      });
++      const original = {
++        id: "source",
++        role: "user",
++        text: "项目任务",
++        projectId: from,
++        targetServerId: "test",
++        jobId: "job",
++        taskId: "task_job",
++      };
++      ui.snapshot.messages = [original];
++      const draft = "  只补充原来的任务\n第二行  ",
++        quote = state.quoteOf(original);
++      ui.store.set({ draft, quote, target: project(to) });
++      ui.send();
++      assert.equal(ui.calls.length, 0);
++      assert.equal(ui.store.get().draft, draft);
++      assert.deepEqual(ui.store.get().quote, quote);
++      assert.deepEqual(ui.store.get().target, project(to));
++      assert.match(ui.notices.at(-1), /回.*原项目/);
++      ui.store.set({ target: project(from) });
++      assert.equal(ui.calls.length, 0);
++      ui.send();
++      ui.send();
++      assert.equal(ui.calls.length, 1);
++      assert.equal(ui.calls[0].replyToMessageId, original.id);
++      assert.equal(ui.calls[0].projectId, from);
++    },
++  );
++}
++for (const newer of [true, false])
++  test("UX04 wrapped RPC project refusal, newer draft " + newer, async () => {
++    const gate = Promise.withResolvers();
++    const ui = mount("web", false, false, false, () => gate.promise);
++    const quote = { replyToMessageId: "older-page", quotedText: "原始任务", quotedRole: "user" };
++    const draft = "   补充原文\n  ";
++    ui.store.set({ quote, draft });
++    ui.send();
++    assert.equal(ui.calls.length, 1);
++    if (newer) ui.store.set({ draft: "下一条" });
++    gate.reject(
++      Error(
++        "Request failed: 引用和当前项目不一致，请确认目标 requestType=plugin.rpc.invoke.request code=handler_error",
++      ),
++    );
++    await new Promise((resolve) => setImmediate(resolve));
++    const current = ui.store.get();
++    assert.doesNotMatch(
++      JSON.stringify([current.outbox, ui.notices]),
++      /handler_error|requestType|Request failed/,
++    );
++    if (newer) {
++      assert.equal(current.draft, "下一条");
++      const old = current.outbox[0];
++      assert.match(old.error, /回.*原项目/);
++      const retry = ui.tree().find((x) => x.props.retry).props.retry;
++      const btn = ui.renderMessage(old, () => retry(old)).find((x) => x.props.label === "取回原文");
++      assert.ok(btn);
++      btn.props.onPress();
++      assert.equal(ui.store.get().draft, "下一条");
++      ui.store.set({ draft: "" });
++      btn.props.onPress();
++    } else assert.match(ui.notices.at(-1), /回.*原项目/);
++    assert.equal(ui.store.get().draft, draft);
++    assert.deepEqual(ui.store.get().quote, quote);
++    assert.equal(ui.store.get().outbox.length, 0);
++    assert.equal(ui.calls.length, 1);
++  });
++test("UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings", async () => {
++  const ui = mount("web", false, false, false, () => {
++    throw Error("Request failed: opaque requestType=plugin.rpc.invoke.request code=handler_error");
++  });
++  ui.store.set({
++    draft: "补充",
++    quote: { replyToMessageId: "other", quotedText: "old", quotedRole: "user" },
++  });
++  ui.send();
++  await new Promise((resolve) => setImmediate(resolve));
++  const old = ui.store.get().outbox[0];
++  assert.equal(old.status, "failed");
++  assert.doesNotMatch(old.error, /opaque|handler_error|requestType|原项目|未派发/);
++  assert.equal(ui.calls.length, 1);
++});
+diff --git a/tests/rc2-inbox.test.mjs b/tests/rc2-inbox.test.mjs
+index 3d3ed953444156ee8e8918e68649aad089cff2e7..764ecbea9a8bf82321954ccd30a75fa33540462c 100644
+--- a/tests/rc2-inbox.test.mjs
++++ b/tests/rc2-inbox.test.mjs
+@@ -621,6 +621,12 @@ for (const phase of ["before", "in-flight"])
+         return old(...a);
+       };
+     } else {
++      interceptStop(t, async id => {
++        const task = h.eventStore.getProjection().tasks[0];
++        assert.equal(task.workerAgentId,id);
++        h.workerAgents.get(id).status = "idle";
++        await h.workerManager.handleWorkerCanceled(task.id,task.turnId);
++      });
+       for (const method of ["ref", "create"]) {
+         const old = h.paseo.workspaces[method];
+         const wrap = (handle) => {
+@@ -628,7 +634,6 @@ for (const phase of ["before", "in-flight"])
+           handle.agents.create = async (...a) => {
+             await intercept();
+             const res = await create(...a);
+-            h.workerAgents.get(res.id).status = "idle";
+             return res;
+           };
+           return handle;
+diff --git a/tests/rc22-stop.test.mjs b/tests/rc22-stop.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..fcec7c97c667b445a850d0d9d9d9d0deed34870d
+--- /dev/null
++++ b/tests/rc22-stop.test.mjs
+@@ -0,0 +1,743 @@
++// B03: synthetic SDK, production submit, journal, scheduler, creation and cancellation.
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { join } from "node:path";
++import { randomUUID } from "node:crypto";
++import { mkdir, readFile } from "node:fs/promises";
++import { makeHarness } from "./orchestration-harness.mjs";
++import { interceptStop } from "./stop-transport.mjs";
++const { MessageInbox } = await import("../server/message-inbox.ts");
++const { MessageIdentityLog } = await import("../server/message-identity.ts");
++const { ParallelScheduler } = await import("../server/parallel-scheduler.ts");
++const { stopTarget, stopNotice, sourceOf, runOf } = await import("../server/execution.ts");
++const { sendMessageRpc } = await import("../shared/contracts.ts");
++const scenarios = [
++  "late",
++  "consume-first",
++  "bound-first",
++  "run",
++  "attempt",
++  "worker",
++  "workspace",
++  "late-run",
++  "late-attempt",
++  "late-worker",
++  "late-workspace",
++  "during-update",
++  "during-authorization",
++  "during-claim",
++  "during-connect-run",
++  "during-connect-permission",
++  "during-connect-workspace",
++  "during-connect-attempt",
++  "during-connect-archived",
++  "during-connect-completed",
++  "late-launch",
++  "late-request",
++  "late-pause",
++  "late-unknown",
++  "late-idle",
++  "late-contradiction",
++  "during-connect-turn",
++  "during-connect-first-turn",
++  "during-connect-turn-replaced",
++  "during-connect-turn-disagrees",
++  "during-connect-turn-unseen",
++  "during-connect-launch",
++  "during-connect-pause",
++  "before-cleanup",
++  "consume-unknown",
++  "restart",
++  "late-restart",
++];
++const wait = async (p, name) => {
++  let timer;
++  try {
++    return await Promise.race([
++      p,
++      new Promise((_, reject) => {
++        timer = setTimeout(() => reject(Error("timeout " + name)), 4000);
++      }),
++    ]);
++  } finally {
++    clearTimeout(timer);
++  }
++};
++function fields(t) {
++  return {
++    id: t.id,
++    jobId: t.jobId,
++    run: runOf(t),
++    attempt: t.attempt,
++    source: sourceOf(t),
++    worker: t.workerAgentId ?? null,
++    workspace: t.workspaceId ?? null,
++    bot: t.botAgentId,
++    origin: t.originServerId,
++    target: t.targetServerId,
++    project: t.projectId,
++    root: t.projectPath,
++    launch: t.launchKey,
++    request: t.requestId,
++  };
++}
++for (const phase of scenarios)
++  for (let trial = 1; trial <= (phase === "late" ? 12 : 1); trial++)
++    test("B03 " + phase + " #" + trial, { timeout: 15000 }, async (t) => {
++      const agentId = "bot-main",
++        self = "mini",
++        h = await makeHarness(t, { privateStore: true, mode: "auto" });
++      const { messages: channel, workerManager: wm, eventStore: store } = h;
++      const projectPath = join(h.dir, "repo");
++      await mkdir(projectPath, { recursive: true });
++      const scope = { serverId: self, projectId: "proj-econtrol", projectPath, projectName: "econtrol" };
++      const identity = (channel.identity = await MessageIdentityLog.open(
++        join(h.dir, "messages"),
++        self,
++        "fixture",
++      ));
++      await channel.attachHistory(agentId, []);
++      wm.scheduler = new ParallelScheduler(self, () => store.getProjection().tasks);
++      const inbox = h.track(new MessageInbox(h.botSession, store, wm, self));
++      inbox.hosts = h.hostRegistry;
++      const request = (text, replyToMessageId) =>
++        sendMessageRpc.input.parse({
++          agentId,
++          text,
++          clientMessageId: randomUUID(),
++          serverId: self,
++          projectId: scope.projectId,
++          expectedRoot: projectPath,
++          mode: "auto",
++          provider: "codex/gpt-5.4",
++          replyToMessageId,
++        });
++      const submit = async (req) => sendMessageRpc.output.parse(await inbox.submit(req, scope));
++      const replies = (a) =>
++        channel.list(agentId, Infinity).filter((m) => m.role === "bot" && m.replyToMessageId === a.messageId);
++      const started = Promise.withResolvers(),
++        create = Promise.withResolvers(),
++        saved = Promise.withResolvers(),
++        consume = Promise.withResolvers();
++      const dispatched = Promise.withResolvers(),
++        calls = [],
++        follow = [],
++        trace = [];
++      const bound = Promise.withResolvers(),
++        finish = Promise.withResolvers();
++      if (phase === "before-cleanup") {
++        const write = store.updateTask.bind(store);
++        t.mock.method(store, "updateTask", async (...args) => {
++          const result = await write(...args);
++          if (args[1].workerAgentId) {
++            bound.resolve();
++            await finish.promise;
++          }
++          return result;
++        });
++      }
++      const originalDispatch = wm.dispatchWorker.bind(wm);
++      t.mock.method(wm, "dispatchWorker", async (...args) => {
++        const result = await originalDispatch(...args);
++        dispatched.resolve(result);
++        return result;
++      });
++      for (const method of ["ref", "create"]) {
++        const old = h.paseo.workspaces[method].bind(h.paseo.workspaces);
++        const wrap = (handle) => {
++          const original = handle.agents.create.bind(handle.agents);
++          handle.agents.create = async (...args) => {
++            trace.push("creating");
++            started.resolve();
++            await create.promise;
++            if (phase === "late-contradiction") {
++              const handle = args[0];
++              for (const agentId of ["worker_1", "wrong"])
++                handle.onEvent({
++                  kind: "agent",
++                  idempotencyKey: handle.idempotencyKey,
++                  workspaceId: null,
++                  revision: 1,
++                  agentId,
++                });
++            }
++            const worker = await original(...args);
++            trace.push("create returned");
++            return worker;
++          };
++          return handle;
++        };
++        t.mock.method(h.paseo.workspaces, method, (...args) => {
++          const result = old(...args);
++          return result.then ? result.then(wrap) : wrap(result);
++        });
++      }
++      // Use real append and checkpoint. Hold only the completion of this one identity write.
++      const checkpoint = identity.checkpoint.bind(identity);
++      t.mock.method(identity, "checkpoint", async (entry) => {
++        const result = await checkpoint(entry);
++        if (entry.inbox?.action === "stop" && entry.delivery === "queued" && entry.changeSeq === 1) {
++          trace.push("stop persisted");
++          saved.resolve(entry);
++          await consume.promise;
++          trace.push("resume stop");
++        }
++        return result;
++      });
++      const releaseCreate = async () => {
++        create.resolve();
++        assert.ok((await wait(dispatched.promise, "first dispatch")).ok);
++      };
++      const originalFollow = wm.followupWorker.bind(wm);
++      const update = channel.updateJob.bind(channel);
++      t.mock.method(channel, "updateJob", async (...args) => {
++        const res = await update(...args);
++        if (
++          phase === "during-update" &&
++          args[2] === "processing" &&
++          channel.local(agentId, args[1]).inbox.action === "stop"
++        ) {
++          trace.push("stop processing");
++          await releaseCreate();
++        }
++        return res;
++      });
++      const registered = wm.registered.bind(wm);
++      let released = false;
++      t.mock.method(wm, "registered", async (task) => {
++        const result = await registered(task);
++        if (!released && phase === "during-authorization" && follow.length) {
++          released = true;
++          trace.push("registration checked");
++          await releaseCreate();
++        }
++        return result;
++      });
++      const claim = channel.claim.bind(channel);
++      t.mock.method(channel, "claim", async (...args) => {
++        if (phase === "during-claim" && args[0].startsWith("stop-create-")) {
++          trace.push("claim in flight");
++          await releaseCreate();
++        }
++        return claim(...args);
++      });
++      t.mock.method(wm, "followupWorker", async (arg) => {
++        if (arg.action === "cancel") {
++          follow.push(arg);
++          trace.push("followup cancel");
++        }
++        return originalFollow(arg);
++      });
++      let taskId;
++      interceptStop(
++        t,
++        async (id) => {
++          calls.push(id);
++          trace.push("SDK cancel");
++          if (phase.endsWith("unknown")) throw Error("lost stop ACK");
++          const worker = h.workerAgents.get(id);
++          if (worker) {
++            worker.status = "idle";
++            worker.activeTurn = null;
++            await wm.handleWorkerCanceled(taskId, store.getTask(taskId).turnId);
++          }
++        },
++        async () => {
++          if (!phase.startsWith("during-connect")) return;
++          trace.push("SDK connected");
++          const live = store.getTask(taskId);
++          if (phase.endsWith("-run")) await store.updateTask(taskId, { runId: randomUUID() }, live);
++          if (phase.endsWith("-attempt")) await store.updateTask(taskId, { attempt: live.attempt + 1 }, live);
++          if (phase.endsWith("-workspace")) h.workerAgents.get(live.workerAgentId).workspaceId = "replaced";
++          if (phase.endsWith("-archived"))
++            h.workerAgents.get(live.workerAgentId).archivedAt = new Date().toISOString();
++          if (phase.endsWith("-permission")) wm.canExecute = () => false;
++          if (phase.endsWith("-launch")) await store.updateTask(taskId, { launchKey: "different" }, live);
++          if (phase === "during-connect-turn" || phase.endsWith("-replaced"))
++            await store.updateTask(taskId, { turnId: "different" }, live);
++          if (
++            phase === "during-connect-first-turn" ||
++            phase.endsWith("-disagrees") ||
++            phase.endsWith("-unseen")
++          ) {
++            h.workerAgents.get(live.workerAgentId).activeTurn = {
++              turnId: phase.endsWith("-disagrees") ? "different" : "first",
++            };
++            await store.updateTask(taskId, { turnId: "first" }, live);
++          }
++          if (phase.endsWith("-pause"))
++            await store.updateTask(taskId, { pause: { id: "different", pending: true } }, live);
++          if (phase.endsWith("-completed")) await h.completeWorker(taskId, "先完成");
++        },
++      );
++      const settled = () => wait(Promise.all([...inbox.pending]), "inbox");
++      const early = phase.startsWith("consume-"),
++        late = phase.startsWith("late");
++      const adjacent = ["during-update", "during-authorization", "during-claim"].includes(phase);
++      const afterAuth = phase.startsWith("during-connect");
++      let send;
++      try {
++        const a = await submit(request("运行脚本"));
++        await wait(started.promise, "creating");
++        const start = channel.local(agentId, a.messageId);
++        taskId = "task_" + start.jobId;
++        const current = () => store.getTask(taskId);
++        const creating = current();
++        assert.ok(creating.jobId && creating.workspaceId && creating.launchKey && !creating.workerAgentId);
++        assert.equal(creating.workerStatus, "creating");
++        assert.equal(sourceOf(creating), a.messageId);
++        assert.equal(await wm.registered(creating), true);
++        if (!late && !early && !adjacent) {
++          create.resolve();
++          if (phase === "before-cleanup") await wait(bound.promise, "first bind");
++          else await settled();
++          assert.ok(current().workerAgentId);
++        }
++        if (
++          phase === "during-connect-first-turn" ||
++          phase.endsWith("-replaced") ||
++          phase.endsWith("-disagrees")
++        ) {
++          h.workerAgents.get(current().workerAgentId).activeTurn = { turnId: "first" };
++          if (phase.endsWith("-replaced")) await store.updateTask(taskId, { turnId: "first" }, current());
++        }
++        const before = current(),
++          req = request("停止", a.messageId);
++        send = submit(req);
++        const frozen = await wait(saved.promise, "stop checkpoint");
++        assert.equal(frozen.inbox.bound, taskId);
++        assert.equal(frozen.inbox.stopTarget, stopTarget(before));
++        const disk = (await readFile(join(h.dir, "messages", "identity-v3.log"), "utf8"))
++          .trim()
++          .split("\n")
++          .map((s) => JSON.parse(s).entry)
++          .find((r) => r?.messageId === frozen.messageId);
++        assert.equal(disk?.inbox?.stopTarget, stopTarget(before));
++        assert.equal(disk.replyToMessageId, a.messageId);
++        if (late) {
++          create.resolve();
++          assert.ok((await wait(dispatched.promise, "first dispatch")).ok);
++          assert.equal(current().workerAgentId, h.sessions[0].agentId);
++          assert.ok(!wm.launchingQueued.has(taskId));
++          assert.deepEqual(fields(current()), { ...fields(creating), worker: h.sessions[0].agentId });
++          trace.push("first Worker bound");
++        }
++        const actualGet = store.getTask.bind(store);
++        if (!afterAuth && phase.endsWith("run"))
++          assert.ok(await store.updateTask(taskId, { runId: randomUUID() }, current()));
++        if (!afterAuth && phase.endsWith("attempt"))
++          assert.ok(await store.updateTask(taskId, { attempt: current().attempt + 1 }, current()));
++        if (phase === "late-launch") await store.updateTask(taskId, { launchKey: "changed" }, current());
++        if (phase === "late-request") await store.updateTask(taskId, { requestId: "changed" }, current());
++        if (phase === "late-pause")
++          await store.updateTask(
++            taskId,
++            { status: "paused_model", pause: { id: "pause", pending: true } },
++            current(),
++          );
++        if (!afterAuth && (phase.endsWith("worker") || phase.endsWith("workspace"))) {
++          // Store pins both IDs, so force a *read* mismatch; do not mistake an ignored patch for drift.
++          const prop = phase.endsWith("worker") ? "workerAgentId" : "workspaceId";
++          t.mock.method(store, "getTask", (id) =>
++            id === taskId ? { ...actualGet(id), [prop]: "other-" + phase } : actualGet(id),
++          );
++        }
++        const atRead = current(),
++          changed = Object.keys(fields(before)).filter((k) => fields(before)[k] !== fields(atRead)[k]);
++        const drift = phase.replace(/^late-/, "");
++        const expected = [
++          ...new Set([
++            ...(late ? ["worker"] : []),
++            ...(["run", "attempt", "worker", "workspace", "launch", "request"].includes(drift)
++              ? [drift]
++              : []),
++          ]),
++        ].sort();
++        assert.deepEqual(changed.sort(), expected);
++        assert.equal(await wm.registered(atRead), true);
++        assert.equal(stopTarget(atRead) !== frozen.inbox.stopTarget, changed.length > 0);
++        // The hash comparison alone, ignoring the newly supplied ID, cannot prove first binding.
++        const strippedMatches =
++          stopTarget({ ...atRead, workerAgentId: undefined }) === frozen.inbox.stopTarget;
++        if (late)
++          assert.equal(strippedMatches, !["late-attempt", "late-workspace", "late-run"].includes(phase));
++        if (phase === "late-worker") assert.notEqual(atRead.workerAgentId, h.sessions[0].agentId);
++        if (phase === "late-idle") h.workerAgents.get(atRead.workerAgentId).status = "idle";
++        const closing = phase.endsWith("restart") ? inbox.dispose() : undefined;
++        consume.resolve();
++        const b = await wait(send, "stop ACK");
++        await wait(closing, "dispose");
++        if (early || phase === "before-cleanup") {
++          await wait(Promise.all([...inbox.pending].slice(1)), "creating intent");
++          finish.resolve();
++          assert.equal(await wm.stopPending(current()), true);
++          assert.equal(replies(b)[0]?.text, stopNotice.creating);
++          create.resolve();
++        }
++        await settled();
++        if (phase.endsWith("restart") || phase.endsWith("unknown")) {
++          const recovered = h.track(new MessageInbox(h.botSession, store, wm, self));
++          for (let i = 0; i < 2; i++) {
++            recovered.pump();
++            await wait(Promise.all([...recovered.pending]), "restart");
++            await wm.maintain();
++          }
++          assert.equal((await recovered.submit(req, scope)).messageId, b.messageId);
++          await recovered.dispose();
++          await channel.drain();
++          // Reopen both real private journals and a new manager, without any
++          // of the first process's launch/stop maps. Maintenance is observational.
++          const directory = join(h.dir, "messages");
++          const diskStore = new store.constructor({
++            privateDir: directory,
++            dataDir: join(h.dir, "data"),
++            botWorkspacePath: join(h.dir, "bot"),
++            serverId: self,
++          });
++          await diskStore.init();
++          const reopened = new channel.constructor(
++            directory,
++            () => {},
++            undefined,
++            (id) => diskStore.getTask(id),
++            await MessageIdentityLog.open(directory, self, "fixture"),
++          );
++          await reopened.attachHistory(agentId, []);
++          const bot = { messages: reopened, paseo: h.paseo, getState: () => h.botSession.getState() };
++          const manager = new wm.constructor({
++            localPaseo: h.paseo,
++            hostRegistry: h.hostRegistry,
++            eventStore: diskStore,
++            botSession: bot,
++            getSettings: () => h.settings,
++          });
++          manager.startTracking = async () => {};
++          const cold = new MessageInbox(bot, diskStore, manager, self);
++          try {
++            const count = calls.length;
++            const task = diskStore.getTask(taskId);
++            assert.equal(task.workerAgentId, h.sessions[0].agentId);
++            assert.equal(await manager.registered(task), true);
++            assert.equal(await manager.stopPending(task), phase === "consume-unknown");
++            assert.equal((await cold.submit(req, scope)).messageId, b.messageId);
++            for (let n = 0; n < 2; n++) {
++              cold.pump();
++              await wait(Promise.all([...cold.pending]), "cold restart");
++              await manager.maintain();
++            }
++            assert.equal(calls.length, count);
++            assert.equal(
++              reopened.list(agentId).filter((m) => m.role === "bot" && m.replyToMessageId === b.messageId)
++                .length,
++              1,
++            );
++          } finally {
++            await cold.dispose();
++            await manager.dispose();
++            await reopened.drain();
++            diskStore.dispose();
++          }
++        } else {
++          const again = await submit(req);
++          assert.equal(again.messageId, b.messageId);
++          inbox.pump();
++          await settled();
++        }
++        assert.equal(h.sessions.length, 1);
++        assert.equal(replies(b).length, 1);
++        const ack = replies(b)[0].text,
++          result = actualGet(taskId),
++          intent = await wm.stopPending(result);
++        const message = channel.local(agentId, b.messageId);
++        assert.equal(message.delivery, "answered");
++        assert.equal(b.messageId, frozen.messageId);
++        const row = {
++          phase,
++          trial,
++          changed,
++          trace,
++          ack,
++          strippedMatches,
++          cancelEntries: follow.length,
++          sdkCalls: calls.length,
++          attempted: !!message.inbox.attemptedAt,
++          creatingIntent: intent,
++          task: result.status,
++          worker: h.workerAgents.get(result.workerAgentId)?.status,
++          stopReplies: replies(b).length,
++          taskReplies: replies(a).length,
++          sameKeyReplay: true,
++          registered: true,
++        };
++        console.log("OBS " + JSON.stringify(row));
++        if (phase.endsWith("unknown")) {
++          assert.deepEqual(calls, [h.sessions[0].agentId]);
++          assert.doesNotMatch(ack, /已停止/);
++          assert.equal(result.status, "running");
++          assert.equal(replies(a).length, 0);
++        } else if (
++          (afterAuth && phase !== "during-connect-first-turn") ||
++          phase.endsWith("restart") ||
++          phase === "late-pause" ||
++          phase === "late-idle"
++        ) {
++          assert.deepEqual(calls, []);
++          assert.doesNotMatch(ack, /已停止/);
++          if (phase.endsWith("completed")) {
++            assert.equal(result.status, "completed");
++            assert.equal(replies(a).length, 1);
++          } else assert.equal(replies(a).length, 0);
++        } else if (
++          early ||
++          phase === "before-cleanup" ||
++          phase === "bound-first" ||
++          phase === "late" ||
++          phase === "during-connect-first-turn" ||
++          adjacent
++        ) {
++          assert.deepEqual(
++            calls,
++            [h.sessions[0].agentId],
++            "same-run first Worker must receive exactly one stop",
++          );
++          assert.equal(result.status, "canceled");
++          assert.equal(replies(a).length, 1);
++          if (adjacent) assert.ok([stopNotice.creating, stopNotice.canceled].includes(ack), ack);
++          else
++            assert.equal(
++              ack,
++              early || phase === "before-cleanup" ? stopNotice.creating : stopNotice.canceled,
++            );
++        } else {
++          assert.equal(ack, stopNotice.changed);
++          assert.deepEqual(calls, []);
++          assert.deepEqual(follow, []);
++          assert.equal(intent, false);
++          assert.equal(message.inbox.attemptedAt, undefined);
++          assert.equal(result.status, "running");
++          assert.equal(row.worker, "running");
++          assert.equal(replies(a).length, 0);
++        }
++      } finally {
++        finish.resolve();
++        create.resolve();
++        consume.resolve();
++        await send?.catch(() => {});
++        await inbox.dispose();
++      }
++    });
++
++for (const phase of [
++  "before-register",
++  "registered-queued",
++  "wait-register",
++  "early-claim",
++  "creating-write",
++  "non-start-creating",
++  "non-start-sdk",
++  "unproven",
++  "different-source",
++  "different-job",
++  "non-start",
++  "new-attempt",
++  "switched-project",
++  "reopened",
++]) {
++  test("B03 original message before workspace " + phase, { timeout: 15000 }, async (t) => {
++    const self = "mini",
++      agentId = "bot-main";
++    const h = await makeHarness(t, { privateStore: true, mode: "auto" });
++    const { workerManager: wm, eventStore: store, messages: channel } = h;
++    const projectPath = join(h.dir, "repo");
++    await mkdir(projectPath);
++    const scope = { serverId: self, projectId: "proj-econtrol", projectName: "econtrol", projectPath };
++    const identity = (channel.identity = await MessageIdentityLog.open(
++      join(h.dir, "messages"),
++      self,
++      "fixture",
++    ));
++    await channel.attachHistory(agentId, []);
++    wm.scheduler = new ParallelScheduler(self, () => store.getProjection().tasks);
++    const api = h.track(new MessageInbox(h.botSession, store, wm, self, async () => "独立问答"));
++    const submit = (text, replyToMessageId, key = randomUUID()) =>
++      api.submit({ agentId, clientMessageId: key, text, replyToMessageId }, scope);
++    const replies = (ack) =>
++      channel.list(agentId).filter((x) => x.role === "bot" && x.replyToMessageId === ack.messageId);
++    const enter = Promise.withResolvers(),
++      go = Promise.withResolvers(),
++      written = Promise.withResolvers(),
++      resume = Promise.withResolvers(),
++      ready = Promise.withResolvers();
++    const dispatch = wm.dispatchWorker.bind(wm),
++      register = store.createTask.bind(store);
++    const queued = phase === "registered-queued" || phase === "non-start";
++    const duringLaunch =
++      phase === "non-start-sdk" ||
++      phase === "early-claim" ||
++      phase === "creating-write" ||
++      phase === "non-start-creating";
++    const waitRegister = phase === "wait-register";
++    if (phase === "early-claim") {
++      const prepare = wm.prepareTargetWorkspace.bind(wm);
++      t.mock.method(wm, "prepareTargetWorkspace", async (...args) => {
++        enter.resolve();
++        await go.promise;
++        return prepare(...args);
++      });
++      const claim = channel.claim.bind(channel);
++      t.mock.method(channel, "claim", async (...args) => {
++        if (args[0].startsWith("stop-create-")) {
++          go.resolve();
++          await wait(ready.promise, "launch during claim");
++        }
++        return claim(...args);
++      });
++    }
++    if (phase === "creating-write" || phase === "non-start-creating") {
++      const change = store.updateTask.bind(store);
++      t.mock.method(store, "updateTask", async (...args) => {
++        const updated = await change(...args);
++        if (args[1].workerStatus === "creating") {
++          enter.resolve();
++          await go.promise;
++        }
++        return updated;
++      });
++    }
++    t.mock.method(wm, "dispatchWorker", async (...args) => {
++      if (!queued && !duringLaunch) {
++        enter.resolve();
++        await go.promise;
++      }
++      const result = await dispatch(...args);
++      ready.resolve(result);
++      return result;
++    });
++    if (queued)
++      t.mock.method(store, "createTask", async (row) => {
++        const result = await register(row);
++        enter.resolve();
++        await go.promise;
++        return result;
++      });
++    if (phase === "non-start-sdk") {
++      const check = wm.stopPending.bind(wm);
++      t.mock.method(wm, "stopPending", async (task) => {
++        if (task.workerStatus === "creating") {
++          enter.resolve();
++          await go.promise;
++        }
++        return check(task);
++      });
++    }
++    const checkpoint = identity.checkpoint.bind(identity);
++    t.mock.method(identity, "checkpoint", async (row) => {
++      await checkpoint(row);
++      if (row.inbox?.action === "stop" && row.changeSeq === 1) {
++        written.resolve(row);
++        await resume.promise;
++      }
++    });
++    const canceled = [];
++    interceptStop(t, async (id) => {
++      canceled.push(id);
++      const row = store.getProjection().tasks.find((x) => x.workerAgentId === id);
++      h.workerAgents.get(id).status = "idle";
++      await wm.handleWorkerCanceled(row.id, row.turnId);
++    });
++    let send;
++    try {
++      const a = await submit("运行脚本");
++      await wait(enter.promise, "waiting for original dispatch");
++      const start = channel.local(agentId, a.messageId);
++      const taskId = "task_" + start.jobId;
++      assert.equal(start.inbox.action, "start");
++      assert.equal(!!store.getTask(taskId), queued || duringLaunch);
++      assert.equal(
++        !!store.getTask(taskId)?.workspaceId,
++        phase === "non-start-sdk" || phase === "creating-write" || phase === "non-start-creating",
++      );
++      const target = phase.startsWith("non-start") ? await submit("进度", a.messageId) : a;
++      const key = randomUUID();
++      send = submit("停止", target.messageId, key);
++      const stop = await wait(written.promise, "intake");
++      assert.equal(stop.inbox.bound, taskId);
++      assert.equal(stop.replyToMessageId, target.messageId);
++      if (waitRegister || phase === "early-claim") {
++        resume.resolve();
++        const b = await wait(send, "ACK");
++        if (waitRegister) {
++          const q = await submit("你能解释一下并行吗？");
++          await wait([...api.pending].at(-1), "independent question");
++          assert.equal(replies(q)[0]?.text, "独立问答");
++          assert.equal(replies(b).length, 0, "only this stop should wait for the original registration");
++        }
++      }
++      if (phase === "unproven") {
++        resume.resolve();
++        const b = await wait(send, "early ACK");
++        await wait(Promise.all([...api.pending].slice(1)), "no registration");
++        assert.match(replies(b)[0]?.text ?? "", /原任务.*重试/);
++      }
++      if (phase !== "early-claim") go.resolve();
++      const launched = await wait(ready.promise, "registered worker");
++      if (!waitRegister) assert.ok(launched.ok);
++      const get = store.getTask.bind(store),
++        task = get(taskId);
++      assert.equal(task.sourceMessageId, a.messageId);
++      const patch = {
++        "different-source": { runSourceMessageId: "other" },
++        "different-job": { jobId: randomUUID() },
++        "new-attempt": { attempt: 1 },
++        "switched-project": { projectId: "other" },
++      }[phase];
++      if (patch)
++        t.mock.method(store, "getTask", (id) => (id === taskId ? { ...get(id), ...patch } : get(id)));
++      const closing = phase === "reopened" ? api.dispose() : undefined;
++      resume.resolve();
++      const b = await wait(send, "ack");
++      await closing;
++      await wait(Promise.all([...api.pending]), "consumption");
++      const live = closing ? h.track(new MessageInbox(h.botSession, store, wm, self)) : api;
++      live.pump();
++      await wait(Promise.all([...live.pending]), "second pump");
++      const again = await live.submit(
++        { agentId, clientMessageId: key, text: "停止", replyToMessageId: target.messageId },
++        scope,
++      );
++      assert.equal(again.messageId, b.messageId);
++      assert.equal(replies(b).length, 1);
++      assert.equal(h.sessions.length, waitRegister && !task.workerAgentId ? 0 : 1);
++      const ack = replies(b)[0].text;
++      console.log(
++        "EARLY " + JSON.stringify({ phase, queued, calls: canceled.length, ack, state: get(taskId).status }),
++      );
++      if (waitRegister) {
++        assert.deepEqual(canceled, task.workerAgentId ? [task.workerAgentId] : []);
++        assert.ok([stopNotice.creating, stopNotice.canceled].includes(ack), ack);
++        assert.equal(get(taskId).status, "canceled");
++        assert.equal(replies(a).length, 1);
++      } else if (
++        phase === "before-register" ||
++        phase === "registered-queued" ||
++        phase === "early-claim" ||
++        phase === "creating-write"
++      ) {
++        assert.deepEqual(canceled, [task.workerAgentId]);
++        assert.match(ack, /本轮已停止/);
++        assert.equal(replies(a).length, 1);
++        assert.equal(get(taskId).status, "canceled");
++      } else {
++        assert.deepEqual(canceled, []);
++        assert.doesNotMatch(ack, /已停止/);
++        assert.equal(get(taskId).status, "running");
++        assert.equal(replies(a).length, 0);
++      }
++    } finally {
++      go.resolve();
++      resume.resolve();
++      await send?.catch(() => {});
++      await api.dispose();
++    }
++  });
++}
+diff --git a/tests/stop-transport.mjs b/tests/stop-transport.mjs
+index 65b1304d8360900406560a11b6371015db605626..fd474920fbc7bf7cf5702750687a696038fa4cb8 100644
+--- a/tests/stop-transport.mjs
++++ b/tests/stop-transport.mjs
+@@ -1,8 +1,8 @@
+ // Only intercept the SDK used by native-session.stopAgent. No daemon or external host.
+ import { registerHooks } from "node:module";
+ import assert from "node:assert/strict";
+-let stop;
+-export function interceptStop(t, callback) {
++let stop, onConnect;
++export function interceptStop(t, callback, connect) {
+   const hook = registerHooks({
+     resolve(id, context, next) {
+       if (id === "@getpaseo/client/node" && context.parentURL?.endsWith("/server/native-session.ts"))
+@@ -11,14 +11,15 @@ export function interceptStop(t, callback) {
+     },
+   });
+   stop = callback;
++  onConnect = connect;
+   t.after(() => {
+-    stop = undefined;
++    stop = onConnect = undefined;
+     hook.deregister();
+   });
+ }
+ export function createHostClient() {
+   return {
+-    connect: async () => {},
++    connect: async () => onConnect?.(),
+     close: async () => {},
+     getLastServerInfoMessage: () => ({ serverId: "mini" }),
+     cancelAgent: async (id) => {
+diff --git a/tests/v3-execution.test.mjs b/tests/v3-execution.test.mjs
+index 92c95e2fd9505df0fa723ef88525ef862cb9e3b6..2a382dca335731e0ac7571ff4694c8ed1a43f857 100644
+--- a/tests/v3-execution.test.mjs
++++ b/tests/v3-execution.test.mjs
+@@ -890,3 +890,120 @@ test("RC2.1 peer busy before stop is distinct from an unknown ACK", async (t) =>
+   assert.equal(count, 0);
+   assert.equal(ack.stop, "busy");
+ });
++
++for (const fault of ["read-offline", "receipt-lost", "receipt-offline", "reconnect"]) {
++  test("UX02 per-request retry bound, independent delivery and recovery " + fault, async (t) => {
++    const { h, client, call, q, peers } = await fixture(t, false);
++    const { MessageInbox } = await import("../server/message-inbox.ts");
++    const origin = client.track(
++      new ExecutionRegistry({
++        workers: client.workerManager,
++        bot: client.botSession,
++        hosts: client.hostRegistry,
++        store: client.eventStore,
++        settings: () => client.settings,
++        links: peers.pc,
++      }),
++    );
++    const inbox = client.track(
++      new MessageInbox(client.botSession, client.eventStore, client.workerManager, "pc"),
++    );
++    const scope = { serverId: "mini", projectId: q.project, projectPath: q.source.path, projectName: "test" };
++    const agentId = "bot-main";
++    const settled = async () => {
++      await Promise.all([...inbox.pending]);
++      assert.equal(inbox.active.size, 0);
++    };
++    const pump = async () => {
++      inbox.pump();
++      await settled();
++    };
++    let failedTask,
++      broken = false,
++      starts = 0,
++      reads = 0,
++      receipts = 0;
++    let clock = Date.now();
++    t.mock.method(Date, "now", () => clock);
++    client.hostRegistry.getHosts = () => [
++      { serverId: "mini", status: broken && fault === "reconnect" ? "offline" : "online" },
++    ];
++    origin.call = async (packet) => {
++      if (packet.op === "start") starts++;
++      if (broken && packet.task === failedTask) {
++        if (packet.op === "read") {
++          reads++;
++          if (fault === "read-offline" || fault === "reconnect") throw Error("offline");
++        }
++        if (packet.op === "receipt") {
++          receipts++;
++          if (fault === "receipt-lost") await call(packet);
++          throw Error("receipt");
++        }
++      }
++      return call(packet);
++    };
++    inbox.remote = origin.route;
++    const start = async (text) => {
++      const ack = await inbox.submit({ agentId, text, clientMessageId: randomUUID() }, scope);
++      await settled();
++      return { id: ack.messageId, task: client.messages.local(agentId, ack.messageId).taskId };
++    };
++    const first = await start("执行 A");
++    const other = await start("执行 B");
++    assert.notEqual(first.task, other.task);
++    const replies = ({ id }) =>
++      client.messages.list(agentId).filter((m) => m.role === "bot" && m.replyToMessageId === id);
++    const state = ({ id }) => client.messages.local(agentId, id).delivery;
++    failedTask = first.task;
++    if (fault === "reconnect") {
++      await h.completeWorker(other.task, "独立 B");
++      await pump();
++    }
++    broken = true;
++    await h.completeWorker(first.task, "只有这一份 A");
++    for (let i = 1; i <= 20; i++) {
++      if (i === 3 && fault !== "reconnect") await h.completeWorker(other.task, "独立 B");
++      clock += 2000;
++      await pump();
++      if (i >= 3) assert.equal(state(other), "answered");
++      assert.equal(state(first), "processing");
++    }
++    assert.equal(replies(other).length, 1);
++    if (fault !== "receipt-lost") assert.ok(!h.eventStore.getTask(first.task).results[0].deliveredAt);
++    broken = false;
++    let cycles = 0;
++    while (state(first) !== "answered" && cycles < 3) {
++      cycles++;
++      clock += 2000;
++      await pump();
++    }
++    await pump();
++    console.log(
++      "UX02 " +
++        JSON.stringify({
++          fault,
++          reads,
++          receipts,
++          cycles,
++          starts,
++          finals: replies(first).length,
++          other: replies(other).length,
++        }),
++    );
++    assert.equal(state(first), "answered");
++    assert.ok(h.eventStore.getTask(first.task).results[0].deliveredAt);
++    assert.deepEqual(
++      replies(first).map((m) => m.text),
++      ["只有这一份 A"],
++    );
++    assert.deepEqual(
++      replies(other).map((m) => m.text),
++      ["独立 B"],
++    );
++    assert.equal(starts, 2);
++    assert.equal(h.sessions.length, 2);
++    assert.ok(cycles <= (fault === "reconnect" ? 1 : 3));
++    assert.ok(reads <= 8 && receipts <= 8, "20 pumps should not continually read or resend receipts");
++  });
++}
+diff --git a/tests/v3-inbox.test.mjs b/tests/v3-inbox.test.mjs
+index 34cf8b2b3a7f3ef97ae0ae3b82e38e75095fa0f3..a6355a3a293713fee5194518d84ed3c099e1c715 100644
+--- a/tests/v3-inbox.test.mjs
++++ b/tests/v3-inbox.test.mjs
+@@ -4,6 +4,7 @@ import { mkdir, symlink } from "node:fs/promises";
+ import { join } from "node:path";
+ import { randomUUID } from "node:crypto";
+ import { setTimeout as delay } from "node:timers/promises";
++import { interceptStop } from "./stop-transport.mjs";
+ import { makeHarness } from "./orchestration-harness.mjs";
+ import { conversationState, takeSubmission, deliver, reconcile, mergedMessages } from "../client/state.ts";
+ const { MessageInbox } = await import("../server/message-inbox.ts");
+@@ -356,10 +357,11 @@ test("V3-07/11 an earlier waiting follow-up cannot block status and stop", async
+     h.messages.list(agentId).find((m) => m.replyToMessageId === sent.messageId && m.role === "bot");
+   assert.match(response(status).text, /运行/);
+   const worker = h.workerAgents.get(task.workerAgentId);
+-  worker.status = "idle";
+-  worker.activeTurn = null;
+-  worker.nextTurnPending = false;
+-  worker.pendingPermissions = [];
++  interceptStop(t, async id => {
++    assert.equal(id,task.workerAgentId);
++    worker.status = "idle";
++    await h.workerManager.handleWorkerCanceled(task.id,task.turnId);
++  });
+   const stop = await submit("停止");
+   await until(() => !api.active.size);
+   assert.match(response(stop).text, /停止请求/);

@@ -1,0 +1,252 @@
+{
+  "at": "2026-12-26T15:53:17.256140+00:00",
+  "phase": "reported",
+  "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+  "sha256": "25c40410e4b8959024696314cc4811022553e718dfe3957fb18ffcc64c9bd2d2",
+  "zip": "/Users/gongshaojie/Project/core-bot/outputs/CB-261226-E53E-RC2.2/core-bot-CB-261226-E53E-RC2.2-d251c03346c7.zip",
+  "batch": "CBL96EBB68C",
+  "hosts": {
+    "W": "srv_F_2LjA89xLVt",
+    "M": "srv_rh9P8yFjcQL6",
+    "A": "srv_JTc5OrjKLTwQ"
+  },
+  "mode": "三台日常 Paseo，官方 Web 与授权的本机 Codex",
+  "clearance": true,
+  "updatedAt": "2026-12-26T16:06:43.786043+00:00",
+  "update": "三台实机操作及清理已结束。安装人员可仅将 M 切换至同包持久目录。三处临时项目与目录均移除，测试记忆已忘记，35 个短时终端全部回收，无在途。M 实际主会话未归档，运行提供方不为 Codex。",
+  "baseline": {
+    "W": {
+      "ok": true,
+      "d": "W",
+      "id": "srv_F_2LjA89xLVt",
+      "at": "2026-12-26T15:54:18.939Z",
+      "node": "v24.14.0",
+      "platform": "win32",
+      "browser": "chrome.exe",
+      "cli": "0.179.0",
+      "login": "logged_in",
+      "sdk": true,
+      "match": true,
+      "peers": [
+        [
+          "M",
+          "unregistered"
+        ],
+        [
+          "A",
+          "unregistered"
+        ]
+      ],
+      "url": "http://127.0.0.1:6767",
+      "http": 404,
+      "web": false,
+      "plugins": 1,
+      "status": "running",
+      "path": "~\\PaseoPlugins\\CoreBot-139c8decb58b"
+    },
+    "M": {
+      "ok": true,
+      "d": "M",
+      "id": "srv_rh9P8yFjcQL6",
+      "at": "2026-12-26T15:54:29.801Z",
+      "node": "v24.17.0",
+      "platform": "darwin",
+      "browser": "Google Chrome",
+      "cli": "0.177.1",
+      "login": "logged_in",
+      "sdk": true,
+      "match": true,
+      "peers": [
+        [
+          "W",
+          "online"
+        ],
+        [
+          "A",
+          "online"
+        ]
+      ],
+      "url": "http://127.0.0.1:6767",
+      "http": 404,
+      "web": false,
+      "plugins": 1,
+      "status": "running",
+      "path": "~/Project/core-bot"
+    },
+    "A": {
+      "ok": true,
+      "d": "A",
+      "id": "srv_JTc5OrjKLTwQ",
+      "at": "2026-12-26T15:54:30.347Z",
+      "node": "v22.23.1",
+      "platform": "darwin",
+      "browser": "Google Chrome",
+      "cli": "0.179.0",
+      "login": "logged_in",
+      "sdk": true,
+      "match": true,
+      "peers": [
+        [
+          "W",
+          "unregistered"
+        ],
+        [
+          "M",
+          "unregistered"
+        ]
+      ],
+      "url": "http://127.0.0.1:6767",
+      "http": 404,
+      "web": false,
+      "plugins": 1,
+      "status": "running",
+      "path": "~/PaseoPlugins/core-bot"
+    }
+  },
+  "stopTests": "按用户要求暂缓",
+  "synthetic": false,
+  "proof": [
+    "evidence/A-afterClean.json",
+    "evidence/A-afterEdit.json",
+    "evidence/A-beforeClean.json",
+    "evidence/A-beforeEdit.json",
+    "evidence/A-clean.json",
+    "evidence/A-create.json",
+    "evidence/A-edges.json",
+    "evidence/A-finalMemory.json",
+    "evidence/A-first.json",
+    "evidence/A-handshake.json",
+    "evidence/A-history.json",
+    "evidence/A-livePeers.json",
+    "evidence/A-normal.json",
+    "evidence/A-preflight.json",
+    "evidence/A-web.json",
+    "evidence/A-web2.json",
+    "evidence/A-worker.json",
+    "evidence/M-afterClean.json",
+    "evidence/M-afterEdit.json",
+    "evidence/M-beforeClean.json",
+    "evidence/M-beforeEdit.json",
+    "evidence/M-clean.json",
+    "evidence/M-create.json",
+    "evidence/M-edges.json",
+    "evidence/M-explicit.json",
+    "evidence/M-finalMemory.json",
+    "evidence/M-first.json",
+    "evidence/M-handshake.json",
+    "evidence/M-history.json",
+    "evidence/M-livePeers.json",
+    "evidence/M-normal.json",
+    "evidence/M-preflight.json",
+    "evidence/M-web.json",
+    "evidence/M-web2.json",
+    "evidence/M-worker.json",
+    "evidence/W-afterClean.json",
+    "evidence/W-beforeClean.json",
+    "evidence/W-clean.json",
+    "evidence/W-create.json",
+    "evidence/W-edges.json",
+    "evidence/W-finalMemory.json",
+    "evidence/W-first.json",
+    "evidence/W-handshake.json",
+    "evidence/W-history.json",
+    "evidence/W-livePeers.json",
+    "evidence/W-mem1.json",
+    "evidence/W-memEdit.json",
+    "evidence/W-memEnd.json",
+    "evidence/W-normal.json",
+    "evidence/W-preflight.json",
+    "evidence/W-web.json",
+    "evidence/W-web2.json",
+    "evidence/W-worker.json",
+    "evidence/package.json"
+  ],
+  "approval": "gate.json",
+  "liveOperationsComplete": true,
+  "readyForMPersistentSwitch": true,
+  "cleanupVerified": true,
+  "reportPending": false,
+  "report": "REPORT.md",
+  "criteria": "criteria.json",
+  "issues": [
+    "LIVE-01.md",
+    "LIVE-02.md"
+  ],
+  "summary": {
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "packageSha256": "25c40410e4b8959024696314cc4811022553e718dfe3957fb18ffcc64c9bd2d2",
+    "batch": "CBL96EBB68C",
+    "liveComplete": true,
+    "fullAcceptance": false,
+    "recommendRelease": false,
+    "scope": "日常实例切换确认至本轮清理为止。M 后续持久目录切换不在本次验收。",
+    "verdict": "W、A 本机项目已完成。三台普通问答不可用，M 项目被主会话校验阻止。六向项目均未取得执行条件。",
+    "hostRows": [
+      [
+        "W",
+        "已登录",
+        "codex/gpt-6.3-astra",
+        1,
+        3,
+        0,
+        "通过",
+        "阻塞"
+      ],
+      [
+        "M",
+        "已登录",
+        "codex/gpt-6.2-sol",
+        9,
+        3,
+        0,
+        "受阻",
+        "阻塞"
+      ],
+      [
+        "A",
+        "已登录",
+        "codex/gpt-6-astra",
+        2,
+        3,
+        0,
+        "通过",
+        "阻塞"
+      ]
+    ],
+    "count": {
+      "passed": 18,
+      "failed": 6,
+      "blocked": 10,
+      "untested": 6
+    },
+    "ordinary": {
+      "received": 9,
+      "valid": 0,
+      "rejections": 9
+    },
+    "private": {
+      "attempted": 3,
+      "valid": 0
+    },
+    "workers": 2,
+    "history": {
+      "marked": 13,
+      "answers": 13,
+      "seenOnEach": 26,
+      "byType": {
+        "普通问答": 9,
+        "项目": 3,
+        "记忆": 1
+      },
+      "byOrigin": {
+        "出自W": 5,
+        "出自M": 4,
+        "出自A": 4
+      }
+    },
+    "closedTerminals": 35,
+    "statusAt": "2026-12-26T16:06:11.871089+00:00"
+  },
+  "markers": "markers.tsv",
+  "cleanup": "cleanup.json"
+}

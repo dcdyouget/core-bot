@@ -1,0 +1,95 @@
+{
+  "d": "M",
+  "tag": "filesOnly",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:10:37.156Z",
+    "mode": "mode",
+    "ok": true,
+    "state": {
+      "self": "srv__fcE_WBan4tg",
+      "at": "2026-12-26T15:10:39.788Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "a423c18d-4675-4abf-853b-dd9a8d471fcb",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_6f39d66fa053d74f",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_e8bdfb270a5b658d",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_6f5960b3fae03170",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_d833fbc6bccd8721",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 56,
+      "approvals": 0,
+      "chat": true
+    },
+    "metrics": {
+      "pid": 80776,
+      "at": 1798297839695,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [
+        {
+          "code": "EPIPE",
+          "time": 1798297837317
+        },
+        {
+          "code": "EPIPE",
+          "time": 1798297837351
+        }
+      ],
+      "evidence": {
+        "daemon": {
+          "W": 3,
+          "A-in": 3
+        },
+        "files": {
+          "A": {
+            "poll": 1,
+            "added": 338,
+            "identical": 0,
+            "conflict": 0,
+            "first": 1798297838774,
+            "last": 1798297838774
+          }
+        },
+        "at": 1798297135552
+      }
+    },
+    "end": "2026-12-26T15:10:39.788Z"
+  }
+}

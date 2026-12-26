@@ -1,0 +1,43 @@
+{
+  "rid": "A04-01",
+  "code": "A04",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "三机联测",
+  "title": "确认消息后补会话链接",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "开启三机可见聊天，先让原生确认只有任务标识，后分配 Worker。",
+  "action": "分配后在三端刷新和重连，点同一条原消息的链接。另用一条已撤回确认等待补链。",
+  "expected": "三端准确打开同一工作区和 Worker。原消息正文、时间、ID 和引用保留，无新增气泡或撤回复活。",
+  "required": "补链前后消息、链接目标、条数",
+  "basis": "BUG-03",
+  "module": "审批与归档",
+  "fact": "缺可安全触发的真实审批、工具、模型恢复或已交付会话。未执行「确认消息后补会话链接」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/W-verify.json",
+    "evidence/gate/M-verify.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/A04-01.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "开启三机可见聊天，先让原生确认只有任务标识，后分配 Worker。 分配后在三端刷新和重连，点同一条原消息的链接。另用一条已撤回确认等待补链。"
+}

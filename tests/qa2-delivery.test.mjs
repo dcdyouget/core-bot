@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { makeHarness } from "./orchestration-harness.mjs";
+import { makeHarness, makeReadOnlySimulation } from "./orchestration-harness.mjs";
 const { createCoreBotTools } = await import("../server/bot-tools.ts");
 
 test("QA2 committee keeps reviews private and settles both rounds", async (t) => {
-  const h = await makeHarness(t);
+  const h = await makeReadOnlySimulation(t);
   const {
     members: [a, b],
     groupId,
@@ -73,7 +73,7 @@ test("QA2 fallback upgrades once", async (t) => {
 });
 
 test("QA2 concurrent member finals share a durable message and cannot replay a previous review", async (t) => {
-  const h = await makeHarness(t);
+  const h = await makeReadOnlySimulation(t);
   const {
     members: [a, b],
     groupId,
@@ -122,7 +122,7 @@ test("QA2 concurrent member finals share a durable message and cannot replay a p
 
 for (const mode of ["failed review", "different source", "different group"]) {
   test("QA2 committee suppresses plugin wake for " + mode, async (t) => {
-    const h = await makeHarness(t);
+    const h = await makeReadOnlySimulation(t);
     const {
       members: [a, b],
       groupId,
@@ -168,7 +168,7 @@ for (const subscriptions of ["A", "B", "AB", ""]) {
   test(
     "QA2 ten-minute synthesis reminder with native subscriptions " + (subscriptions || "none"),
     async (t) => {
-      const h = await makeHarness(t);
+      const h = await makeReadOnlySimulation(t);
       const { members } = await h.workerManager.startCommittee({
         sourceMessageId: "qa2",
         topic: "QA2",
@@ -212,7 +212,7 @@ for (const subscriptions of ["A", "B", "AB", ""]) {
 
 for (const mode of ["native", "plugin", "muted"]) {
   test("QA2 committee failure is local and terminal: " + mode, async (t) => {
-    const h = await makeHarness(t);
+    const h = await makeReadOnlySimulation(t);
     const notices = [];
     h.settings.autoNotifyOnFinish = mode !== "muted";
     t.mock.method(h.workerManager.notifications, "send", async (notice) => {
@@ -315,7 +315,7 @@ test("QA2 formal upgrade clears the working indicator and repairs an interrupted
 });
 
 test("QA2 canceled synthesis stays quiet until explicit consensus", async (t) => {
-  const h = await makeHarness(t);
+  const h = await makeReadOnlySimulation(t);
   const {
     members: [a, b],
   } = await h.workerManager.startCommittee({

@@ -1,0 +1,44 @@
+const {d,port,cwd,more,userHome,cli,codex,npm,liveId}=params
+const f=require('fs'),p=require('path'),os=require('os'),c=require('child_process'),h=require('crypto'),assert=require('assert/strict')
+assert.equal(f.realpathSync(process.cwd()).toLowerCase(),f.realpathSync(cwd).toLowerCase())
+assert.equal(p.basename(cwd),'CB-RC1-2015-'+d+'-P6SIKVmz')
+const w=d==='W',dst=p.join(cwd,'core-bot'),home=p.join(cwd,'test-home'),daemon=p.join(home,'.paseo'),bot=p.join(daemon,'core-bot'),endpoint='127.0.0.1:'+port
+const sha=x=>h.createHash('sha256').update(x).digest('hex'), hash=x=>sha(f.readFileSync(x)),at=()=>new Date().toISOString()
+const put=(path,o)=>f.writeFileSync(path,JSON.stringify(o,null,2)+'\n'),get=path=>JSON.parse(f.readFileSync(path)),count=x=>f.existsSync(x)?f.readdirSync(x).length:0
+const tmp=p.join(cwd,'tmp'),env={...Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(path|pathext|systemroot|comspec|systemdrive|programfiles.*|windir|os|processor.*|lang|lc_.*|user|username|userdomain|shell|term|timezone|tz|__CF_USER_TEXT_ENCODING|http_proxy|https_proxy|no_proxy)$/i.test(k))),HOME:home,USERPROFILE:home,PASEO_HOME:daemon,CODEX_HOME:p.join(home,'.codex'),XDG_CONFIG_HOME:p.join(home,'.config'),XDG_DATA_HOME:p.join(home,'.local/share'),XDG_CACHE_HOME:p.join(home,'.cache'),TMP:tmp,TEMP:tmp,TMPDIR:tmp}
+if(w)Object.assign(env,{APPDATA:p.join(home,'AppData/Roaming'),LOCALAPPDATA:p.join(home,'AppData/Local'),HOMEDRIVE:p.parse(home).root.slice(0,2),HOMEPATH:home.slice(2)})
+const exec=(bin,args,dir=cwd,opts={})=>{
+ const win=w&&/\.cmd$/i.test(bin),o=c.spawnSync(win?env.ComSpec||'cmd.exe':bin,win?['/d','/s','/c','"'+[bin,...args].map(x=>'"'+x+'"').join(' ')+'"']:args,{cwd:dir,windowsVerbatimArguments:win,env,timeout:18000,windowsHide:true,encoding:'utf8',...opts})
+ return {rc:o.status,stdout:o.stdout?.trim()||'',stderr:o.stderr?.trim()||o.error?.message||''}}
+const pc=(...args)=>exec(cli,['--home',daemon,...args])
+const verify=(manifest)=>{const lines=f.readFileSync(manifest,'utf8').trim().split(/\r?\n/);let bad=[];for(const s of lines){const [,sum,name]=s.match(/^([0-9a-f]{64})  (.+)$/);const path=p.resolve(dst,name);assert(path.startsWith(dst+p.sep));if(hash(path)!==sum)bad.push(name)}return {items:lines.length,bad,manifest:hash(manifest)}}
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+async function connect(fn){
+ const {DaemonClient}=await import(require('url').pathToFileURL(p.join(dst,'node_modules/@getpaseo/client/dist/daemon-client.js')).href)
+ const client=new DaemonClient({url:'ws://'+endpoint+'/ws',clientId:h.randomUUID(),clientType:'cli',capabilities:{projectless_workspaces:true},connectTimeoutMs:7000,reconnect:{enabled:false}})
+ try{await client.connect();const {self,hosts}=await client.listHosts()
+ assert(self.serverId!==liveId&&self.serverId.startsWith('srv_'))
+ const config=get(p.join(daemon,'config.json'));assert.equal(config.daemon.listen,endpoint)
+ if(f.existsSync('runtime.json'))assert.equal(self.serverId,get('runtime.json').id)
+ const rpc=(name,input={})=>client.invokePluginRpc('core-bot','core-bot.'+name,input)
+ return await fn(client,self.serverId,hosts,rpc)
+ }finally{await client.close()}
+}
+const summarize=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,Array.isArray(v)?v.length:typeof v==='object'&&v?Object.keys(v).slice(0,15):typeof v]))
+const cfg=get('testnet.json'),allowed=Object.keys(cfg.hosts).filter(x=>x!==d),nick=id=>Object.keys(cfg.hosts).find(x=>cfg.hosts[x].id===id)||'unknown',group=Object.values(cfg.hosts).map(x=>x.id),other=t=>cfg.hosts[t]
+const measure=async(client,rpc)=>{
+ const hs=(await client.listHosts()).hosts,s=await rpc('bootstrap',{ensureBot:false})
+ const a=await client.fetchAgents(),ws=await client.fetchWorkspaces()
+ const root=p.join(bot,'data/history-v3'),n=f.existsSync(root)?f.readdirSync(root,{recursive:true}).filter(x=>x.endsWith('.delta')).length:0
+ return {at:at(),peers:hs.map(x=>[nick(x.serverId),x.status]),agents:a.entries.length,workspaces:ws.entries.length,botAgentId:s.botAgentId,error:s.botInitError?.slice?.(0,148),messages:s.messages.length,tasks:s.tasks.length,pending:s.decisions.length,memories:s.memories.length,digests:s.digests.length,projects:s.projects.length,unavailable:s.coverage.unavailable,settings:s.parallelInput,memory:s.syncInfo.memoryPeers?.map(x=>[nick(x.serverId),x.status,x.lastSyncAt,x.lastError?.slice?.(0,70)]),deltas:n}
+}
+const mode=(direct='',file='')=>{
+ assert(/^[WMA]*$/.test(direct+file));f.writeFileSync('direct.list',direct)
+ for(const t of allowed){const flag='files-on-'+t;if(file.includes(t)&&file.includes(d))f.writeFileSync(flag,'');else if(f.existsSync(flag))f.unlinkSync(flag)}
+}
+const settings=(client)=>client.invokePluginRpc('core-bot','settings.core-bot.read',{})
+const change=async(client,values)=>{
+ const prior=await settings(client);assert.equal(prior.status,'ready')
+ const result=await client.invokePluginRpc('core-bot','settings.core-bot.write',{revision:prior.revision,values:{...prior.values,...values}})
+ assert.equal(result.status,'saved');return (await settings(client)).values
+}

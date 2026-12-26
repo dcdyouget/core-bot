@@ -1,0 +1,58 @@
+Paseo, URL: localhost:16880/settings/hosts/srv_oj9wenQO_lYT/plugins/core-bot
+23 按钮 返回
+25 文本 返回
+27 文本 此设备
+29 按钮 通用
+30 按钮 主机
+31 按钮 外观
+32 按钮 侧边栏
+33 按钮 聊天与面板
+34 按钮 快捷键
+35 按钮 通知
+36 按钮 关于
+37 文本 主机
+39 按钮 切换主机
+40 按钮 提供商
+41 按钮 智能体配置文件
+42 按钮 工具与提示词
+43 按钮 项目
+44 按钮 工作区
+45 按钮 语音
+46 按钮 使用情况
+47 按钮 终端
+48 按钮 插件
+49 按钮 设备
+50 按钮 MCP 服务器
+51 按钮 守护进程
+54 按钮 返回插件
+55 文本 C
+57 文本 Core Bot
+58 文本 core-bot
+60 切换 Core Bot: 禁用, Value: on
+61 按钮 Core Bot 的操作
+62 文本 Cross-host bot orchestration plugin for Paseo
+64 文本 工作区与调度策略
+68 text 允许接续的设备和项目 只接受已配对设备。每项填设备 ID/项目 ID/view 或设备 ID/项目 ID/control，多个用逗号分隔。留空拒绝远程接续。
+69 文本栏 (settable) 允许接续的设备和项目, Placeholder: 保持关闭, Value: srv_Yr01tZpbUj6d/prj_3963ec19a5b2fd8a/control,srv_OQcrMyraKYne/prj_3963ec19a5b2fd8a/control,srv_Yr01tZpbUj6d/prj_f1e16ea25a97b4bb/control,srv_OQcrMyraKYne/prj_f1e16ea25a97b4bb/control,srv_Yr01tZpbUj6d/prj_3dda68c858788d6c/control,srv_OQcrMyraKYne/prj_3dda68c858788d6c/control,srv_Yr01tZpbUj6d/prj_6c38c065149e4ced/control,srv_OQcrMyraKYne/prj_6c38c065149e4ced/control
+72 text 连续输入 所选项目的独立任务可写入工作区。只读审查请使用已隔离的原生环境。关闭后保留在途任务。
+76 text 临时会话归档 仅处理本机新建且已成功交付的临时会话。无法确认空闲时跳过，保留工作区和代码。
+77 按钮 临时会话归档: 仅预览候选
+79 文本 连续空闲时间
+80 按钮 连续空闲时间: 24 小时
+83 text 默认工作区模式 仅在已注册项目中派发任务，默认复用项目根目录的工作区。
+84 按钮 默认工作区模式: 直接在项目目录操作（推荐）
+87 text 默认 Worker 预设 当未指定 Paseo Profile 时使用的内置子 Agent 预设。
+88 按钮 默认 Worker 预设: 需求开发（implement）
+89 文本 模型与 Provider（留空则自动选择本机已登录 CLI）
+93 text Core Bot 主会话 Provider 仅在首次创建主会话时使用，留空自动选择。之后在消息输入框中切换 CLI 和模型。
+94 文本栏 (settable) Core Bot 主会话 Provider, Value: codex/gpt-6.2-sol, Placeholder: 自动选择
+97 text Worker 默认 Provider 未匹配到 Paseo Agent Profile 时的默认子会话模型，留空自动选用目标主机可用模型。
+98 文本栏 (settable) Worker 默认 Provider, Value: codex/gpt-6.2-sol, Placeholder: 自动选择
+99 文本 通知提醒
+103 text 待决策/审批提醒 子会话请求权限或需要你决策时发送系统通知。
+107 text 任务完成/失败提醒 子会话执行完成等待 Review 或发生错误时发送系统通知。
+109 文本 重置
+112 text 恢复默认设置 恢复此页的配置，保留数据目录和已有记录。
+113 按钮 恢复默认
+114 文本 详情
+116 text 来源 /private/tmp/CB-RC1-2015-A-P6SIKVmz/core-bot

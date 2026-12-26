@@ -1,0 +1,126 @@
+TAP version 13
+# Subtest: CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+not ok 1 - CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+  ---
+  duration_ms: 23.3425
+  type: 'test'
+  location: '<isolated>/src/tests/v3-card-delivery.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终 U08'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终 U08'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-card-delivery.test.mjs:52:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# [core-bot] failed to append decision timeline card: Error: offline
+#     at file://<isolated>/src/tests/v3-card-delivery.test.mjs:64:75
+#     at r.timeline.append (file://<isolated>/src/tests/v3-card-delivery.test.mjs:17:47)
+#     at DecisionRouter.publishDecisionCard (file://<isolated>/src/server/decision-router.ts:164:88)
+#     at DecisionRouter.createQuestionDecision (file://<isolated>/src/server/decision-router.ts:310:16)
+#     at async Object.execute (file://<isolated>/src/server/bot-tools.ts:691:24)
+#     at async TestContext.<anonymous> (file://<isolated>/src/tests/v3-card-delivery.test.mjs:65:18)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# Subtest: CB-04 U08 | completed tool transport cannot stand in for a failed card
+not ok 2 - CB-04 U08 | completed tool transport cannot stand in for a failed card
+  ---
+  duration_ms: 9.006
+  type: 'test'
+  location: '<isolated>/src/tests/v3-card-delivery.test.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '最终 U08'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '最终 U08'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-card-delivery.test.mjs:71:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-04 U08 | finish during append cannot steal next turn or create fallback
+not ok 3 - CB-04 U08 | finish during append cannot steal next turn or create fallback
+  ---
+  duration_ms: 10.417625
+  type: 'test'
+  location: '<isolated>/src/tests/v3-card-delivery.test.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-card-delivery.test.mjs:85:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: CB-04 | ordinary completion is single even with concurrent re-entry and reload
+not ok 4 - CB-04 | ordinary completion is single even with concurrent re-entry and reload
+  ---
+  duration_ms: 10.079583
+  type: 'test'
+  location: '<isolated>/src/tests/v3-card-delivery.test.mjs:91:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        '最终 U08',
+    +   '最终 U08',
+    +   '最终 U08'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '最终 U08'
+  actual:
+    0: '最终 U08'
+    1: '最终 U08'
+    2: '最终 U08'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-card-delivery.test.mjs:96:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 214.459083

@@ -1,0 +1,255 @@
+{
+  "d": "M",
+  "tag": "plstop1",
+  "data": {
+    "device": "M",
+    "id": "srv_BRhrIlCdyIQs",
+    "at": "2026-12-26T15:01:52.608Z",
+    "mode": "control",
+    "ok": true,
+    "sent": {
+      "at": "2026-12-26T15:01:52.617Z",
+      "text": "停止",
+      "uuid": "1ae4d5c9-d26c-4ca5-ac43-15e0f01fb0c5",
+      "message": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150152.609Z+0000_000065",
+      "state": "queued"
+    },
+    "check": {
+      "at": "2026-12-26T15:01:53.528Z",
+      "messages": [
+        {
+          "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150045.426Z+0000_000059",
+          "r": "user",
+          "t": "运行 node qa-hold.mjs BLPSYN2A 10\n运行 node qa-hold.mjs BLPSYN2B 3",
+          "key": "d7edc5ef-efd6-4ec4-ba2f-40dd75026f6f",
+          "state": "answered",
+          "at": "2026-12-26T15:00:45.426Z"
+        },
+        {
+          "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150045.607Z+0000_000060",
+          "r": "bot",
+          "t": "已登记计划，共 2 步。引用本计划发「进度」或「停止」。每步单独核验权限和反馈结果。",
+          "reply": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150045.426Z+0000_000059",
+          "at": "2026-12-26T15:00:45.607Z"
+        },
+        {
+          "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150049.140Z+0000_000061",
+          "r": "bot",
+          "t": "SYNTH-other-22",
+          "reply": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150041.426Z+0000_000057",
+          "task": "task_c966ec83-d2b8-4571-a173-bcfce8d8abd9",
+          "at": "2026-12-26T15:00:49.140Z"
+        },
+        {
+          "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150053.305Z+0000_000062",
+          "r": "bot",
+          "t": "SYNTH-other-23",
+          "reply": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150045.426Z+0000_000059",
+          "task": "task_de58be90-0507-49c1-a61e-368905729c9c",
+          "at": "2026-12-26T15:00:53.305Z"
+        },
+        {
+          "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150056.502Z+0000_000063",
+          "r": "bot",
+          "t": "SYNTH-other-24",
+          "reply": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150041.426Z+0000_000057",
+          "task": "task_3a84421c-c4bd-45b7-91d6-7fa524f82bcf",
+          "at": "2026-12-26T15:00:56.502Z"
+        },
+        {
+          "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150100.631Z+0000_000064",
+          "r": "bot",
+          "t": "SYNTH-other-25",
+          "reply": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150045.426Z+0000_000059",
+          "task": "task_0e865ab1-f9d4-4a78-83c9-078bd7b304c2",
+          "at": "2026-12-26T15:01:00.631Z"
+        },
+        {
+          "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150152.609Z+0000_000065",
+          "r": "user",
+          "t": "停止",
+          "reply": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150041.426Z+0000_000057",
+          "key": "1ae4d5c9-d26c-4ca5-ac43-15e0f01fb0c5",
+          "state": "answered",
+          "at": "2026-12-26T15:01:52.609Z"
+        },
+        {
+          "id": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150152.617Z+0000_000066",
+          "r": "bot",
+          "t": "本计划没有仍在运行的步骤，已停止。",
+          "reply": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150152.609Z+0000_000065",
+          "at": "2026-12-26T15:01:52.617Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_0e865ab1-f9d4-4a78-83c9-078bd7b304c2",
+          "t": "运行 node qa-hold.mjs BLPSYN2B 3",
+          "source": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150045.426Z+0000_000059",
+          "roundSource": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150045.426Z+0000_000059",
+          "job": "0e865ab1-f9d4-4a78-83c9-078bd7b304c2",
+          "origin": "srv_BRhrIlCdyIQs",
+          "target": "srv_BRhrIlCdyIQs",
+          "run": "task_0e865ab1-f9d4-4a78-83c9-078bd7b304c2",
+          "turn": "codex-turn-53db203d-473a-4993-bd42-b70327161a37-0",
+          "worker": "56e7572d-b34d-4505-84a9-26273844b07d",
+          "project": "prj_ef78691e6bf68953",
+          "status": "completed",
+          "workerState": "idle",
+          "err": "",
+          "summary": "SYNTH-other-25",
+          "results": [
+            [
+              "task_0e865ab1-f9d4-4a78-83c9-078bd7b304c2",
+              "completed",
+              "codex-turn-53db203d-473a-4993-bd42-b70327161a37-0",
+              "2026-12-26T15:01:00.639Z",
+              "SYNTH-other-25"
+            ]
+          ],
+          "depends": [
+            "task_de58be90-0507-49c1-a61e-368905729c9c"
+          ],
+          "group": "wf_1a35a52bd4",
+          "created": "2026-12-26T15:00:45.451Z",
+          "updated": "2026-12-26T15:01:00.639Z",
+          "agent": {
+            "id": "56e7572d-b34d-4505-84a9-26273844b07d",
+            "name": "运行 node qa-hold.mjs BLPSYN2B 3",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "2f78d19cabdb6af86fda3a6c45b6d71ccefca96779a8b8adbdcf20a7718f6ea2"
+          },
+          "events": [
+            [
+              "2026-12-26T15:00:53.315Z",
+              "codex-turn-53db203d-473a-4993-bd42-b70327161a37-0",
+              "tool_call",
+              "agent_message",
+              null
+            ],
+            [
+              "2026-12-26T15:01:00.598Z",
+              "codex-turn-53db203d-473a-4993-bd42-b70327161a37-0",
+              "tool_call",
+              "codex_retry",
+              "RETRY"
+            ],
+            [
+              "2026-12-26T15:01:00.090Z",
+              "codex-turn-53db203d-473a-4993-bd42-b70327161a37-0",
+              "notification",
+              null,
+              "RETRY"
+            ],
+            [
+              "2026-12-26T15:01:00.609Z",
+              "codex-turn-53db203d-473a-4993-bd42-b70327161a37-0",
+              "assistant_message",
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "id": "task_3a84421c-c4bd-45b7-91d6-7fa524f82bcf",
+          "t": "运行 node qa-hold.mjs BLPSYN1B 3",
+          "source": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150041.426Z+0000_000057",
+          "roundSource": "21ee9622-616d-415d-b620-8804b9d1909a_20261226T150041.426Z+0000_000057",
+          "job": "3a84421c-c4bd-45b7-91d6-7fa524f82bcf",
+          "origin": "srv_BRhrIlCdyIQs",
+          "target": "srv_BRhrIlCdyIQs",
+          "run": "task_3a84421c-c4bd-45b7-91d6-7fa524f82bcf",
+          "turn": "codex-turn-db99c34a-9a7b-433b-9155-f33068ea1657-0",
+          "worker": "567b4f41-e1f8-45d4-89aa-a17934e4afb3",
+          "project": "prj_8ca32940fac6cf2d",
+          "status": "completed",
+          "workerState": "idle",
+          "err": "",
+          "summary": "SYNTH-other-24",
+          "results": [
+            [
+              "task_3a84421c-c4bd-45b7-91d6-7fa524f82bcf",
+              "completed",
+              "codex-turn-db99c34a-9a7b-433b-9155-f33068ea1657-0",
+              "2026-12-26T15:00:56.511Z",
+              "SYNTH-other-24"
+            ]
+          ],
+          "depends": [
+            "task_c966ec83-d2b8-4571-a173-bcfce8d8abd9"
+          ],
+          "group": "wf_3e17cdc418",
+          "created": "2026-12-26T15:00:41.469Z",
+          "updated": "2026-12-26T15:00:56.511Z",
+          "agent": {
+            "id": "567b4f41-e1f8-45d4-89aa-a17934e4afb3",
+            "name": "运行 node qa-hold.mjs BLPSYN1B 3",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "c59241c588f32fb1caf874d97b794f01afa933c6ef1881366cb14b0291e58942"
+          },
+          "events": [
+            [
+              "2026-12-26T15:00:49.200Z",
+              "codex-turn-db99c34a-9a7b-433b-9155-f33068ea1657-0",
+              "tool_call",
+              "agent_message",
+              null
+            ],
+            [
+              "2026-12-26T15:00:56.476Z",
+              "codex-turn-db99c34a-9a7b-433b-9155-f33068ea1657-0",
+              "tool_call",
+              "codex_retry",
+              "RETRY"
+            ],
+            [
+              "2026-12-26T15:00:55.973Z",
+              "codex-turn-db99c34a-9a7b-433b-9155-f33068ea1657-0",
+              "notification",
+              null,
+              "RETRY"
+            ],
+            [
+              "2026-12-26T15:00:56.484Z",
+              "codex-turn-db99c34a-9a7b-433b-9155-f33068ea1657-0",
+              "assistant_message",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "aea57cbe2a41898a3e55dedd40dcf9a66d4d1c256b1308397503ceb5b3e4deed",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "eeeec45afc427817fc57d80a066b8ae71569e5aa2104e54d5a2f2dddaaca678d",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "ae1322c84e9cc77cc87c78061f1dd17b6329ed18ecb85d281fa8556b8829882f",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "d3b1b7f30d866e2a5c0581808bf431178281a661268a2fb2ca43f7936ec6f600",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 9
+    },
+    "end": "2026-12-26T15:01:53.528Z"
+  }
+}

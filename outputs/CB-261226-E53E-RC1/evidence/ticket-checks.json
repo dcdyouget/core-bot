@@ -1,0 +1,42 @@
+[
+  {
+    "id": "CB-01",
+    "name": "H07 身份连续性",
+    "beforeFailed": 13,
+    "beforePassed": 1,
+    "afterPassed": 14,
+    "total": 14,
+    "before": "evidence/red-01.log",
+    "after": "evidence/green-01.log"
+  },
+  {
+    "id": "CB-04",
+    "name": "U08 决策卡交付",
+    "beforeFailed": 5,
+    "beforePassed": 1,
+    "afterPassed": 6,
+    "total": 6,
+    "before": "evidence/red-04.log",
+    "after": "evidence/green-04.log"
+  },
+  {
+    "id": "CB-03",
+    "name": "A09 / Q08 只读边界",
+    "beforeFailed": 9,
+    "beforePassed": 0,
+    "afterPassed": 9,
+    "total": 9,
+    "before": "evidence/red-03.log",
+    "after": "evidence/green-03.log"
+  },
+  {
+    "id": "CB-02",
+    "name": "A05 归档入口",
+    "beforeFailed": 15,
+    "beforePassed": 1,
+    "afterPassed": 16,
+    "total": 16,
+    "before": "evidence/red-02.log",
+    "after": "evidence/green-02.log"
+  }
+]

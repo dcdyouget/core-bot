@@ -1,0 +1,25 @@
+✔ QA2 committee keeps reviews private and settles both rounds (39.595125ms)
+✔ QA2 fallback upgrades once (9.331875ms)
+✔ QA2 concurrent member finals share a durable message and cannot replay a previous review (35.406959ms)
+✔ QA2 committee suppresses plugin wake for failed review (37.356166ms)
+✔ QA2 committee suppresses plugin wake for different source (31.366625ms)
+✔ QA2 committee suppresses plugin wake for different group (27.258416ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions A (15.86875ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions B (12.060875ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions AB (17.031125ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions none (12.877625ms)
+✔ QA2 committee failure is local and terminal: native (24.321125ms)
+✔ QA2 committee failure is local and terminal: plugin (24.111833ms)
+✔ QA2 committee failure is local and terminal: muted (23.395166ms)
+✔ QA2 formal upgrade clears the working indicator and repairs an interrupted replica on reload (8.895875ms)
+✔ QA2 canceled synthesis stays quiet until explicit consensus (20.264791ms)
+✔ QA2 fallback respects prior manual edit (12.083292ms)
+✔ QA2 fallback respects prior recall (6.61ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 508.4185

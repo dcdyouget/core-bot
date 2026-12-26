@@ -1,0 +1,26 @@
+TAP version 13
+# M10 {"paired":false,"accepted":0,"fields":["id","role","text","createdAt","removed"]}
+# U08 {"remoteId":"a~visible","foreignEdit":"rejected","foreignRecall":"rejected","queued":0}
+# Subtest: M10 U08 | pairing configuration and shared field check
+ok 1 - M10 U08 | pairing configuration and shared field check
+  ---
+  duration_ms: 14.532791
+  type: 'test'
+  ...
+# F06 {"visible":["静默更新","初始数据"],"updates":2,"watched":1,"closed":0}
+# F06 {"watched":2,"closed":2}
+# Subtest: F06 | temporary event name, silent updates after directory loss, reopen, release
+ok 2 - F06 | temporary event name, silent updates after directory loss, reopen, release
+  ---
+  duration_ms: 2016.004708
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2271.836625

@@ -1,0 +1,392 @@
+[
+  {
+    "方向": "W→M",
+    "原消息": [
+      "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143003.237Z+0001_000217",
+      "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143003.237Z+0002_000218",
+      "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143003.237Z+0003_000219"
+    ],
+    "补充": {
+      "at": "2026-12-26T14:29:54.266Z",
+      "text": "补充：第一轮结束后运行 node qa-hold.mjs RXWMT1B 0 ，仅回复本轮标记。",
+      "uuid": "816c5906-cf90-48ff-8963-7b8aa22836ca",
+      "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143004.539Z+0001_000220",
+      "state": "queued"
+    },
+    "进度": {
+      "at": "2026-12-26T14:29:54.290Z",
+      "text": "进度",
+      "uuid": "55baf51a-eaee-427b-8184-147e69b048fb",
+      "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143004.539Z+0002_000221",
+      "state": "queued"
+    },
+    "执行端快照": "2026-12-26T14:30:08.373Z",
+    "workers": [
+      {
+        "id": "task_b8eb1682-e342-4a8d-be83-99db201a6895",
+        "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143003.237Z+0003_000219",
+        "run": "task_b8eb1682-e342-4a8d-be83-99db201a6895",
+        "turn": "codex-turn-adc7ab24-30a8-479d-9150-039f6bbb4ce5-0",
+        "worker": "cc3f1366-4678-4b97-a230-366ec8518ac1",
+        "project": "prj_ab9dc517974ba1a7",
+        "status": "running",
+        "t": "请只运行 node qa-hold.mjs RXWMT3 60 ，返回 HOST 与 MARKER 和 DONE-RXWMT3，范围限该测试目录。",
+        "created": "2026-12-26T14:30:04.294Z",
+        "updated": "2026-12-26T14:30:04.667Z"
+      },
+      {
+        "id": "task_16bc8288-3dba-480a-88a3-c424d14e0b29",
+        "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143003.237Z+0002_000218",
+        "run": "task_16bc8288-3dba-480a-88a3-c424d14e0b29",
+        "turn": "codex-turn-104ef358-9cbc-44e3-99ce-54cca4d6c919-0",
+        "worker": "2e25dc95-4f19-474d-86a9-c61ac688f71f",
+        "project": "prj_34a593a24ebc3392",
+        "status": "running",
+        "t": "请只运行 node qa-hold.mjs RXWMT2 90 ，返回 HOST 与 MARKER 和 DONE-RXWMT2，范围限该测试目录。",
+        "created": "2026-12-26T14:30:04.292Z",
+        "updated": "2026-12-26T14:30:04.614Z"
+      },
+      {
+        "id": "task_fc6514c6-c758-4f13-af31-2e619aa7b125",
+        "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143003.237Z+0001_000217",
+        "run": "task_fc6514c6-c758-4f13-af31-2e619aa7b125",
+        "turn": "codex-turn-319b65ae-4135-4da1-bb34-3606f9379fd7-0",
+        "worker": "213c9b23-59b4-4b79-92f2-9ed7a0bca4b5",
+        "project": "prj_504a26e83a8bff2f",
+        "status": "running",
+        "t": "请只运行 node qa-hold.mjs RXWMT1 150 ，返回 HOST 与 MARKER 和 DONE-RXWMT1，范围限该测试目录。",
+        "created": "2026-12-26T14:30:04.241Z",
+        "updated": "2026-12-26T14:30:04.529Z"
+      }
+    ],
+    "份数": 3,
+    "独立Worker": 3,
+    "脚本事件": 0,
+    "结论": "无脚本 START。不可证明执行交集或 T1B 真正接续。"
+  },
+  {
+    "方向": "W→A",
+    "原消息": [
+      "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143208.768Z+0001_000263",
+      "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143208.768Z+0002_000264",
+      "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143208.768Z+0003_000265"
+    ],
+    "补充": {
+      "at": "2026-12-26T14:31:59.349Z",
+      "text": "补充：第一轮结束后运行 node qa-hold.mjs RXWAT1B 0 ，仅回复本轮标记。",
+      "uuid": "f40cc71f-e02f-45b6-9729-4402e4c71202",
+      "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143210.009Z+0001_000266",
+      "state": "queued"
+    },
+    "进度": {
+      "at": "2026-12-26T14:31:59.378Z",
+      "text": "进度",
+      "uuid": "e043cf4c-6de4-4d95-8d9c-b366407988c6",
+      "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143210.009Z+0002_000267",
+      "state": "queued"
+    },
+    "执行端快照": "2026-12-26T14:32:13.851Z",
+    "workers": [
+      {
+        "id": "task_64003794-06e8-41c3-b3fe-2392ab781813",
+        "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143208.768Z+0003_000265",
+        "run": "task_64003794-06e8-41c3-b3fe-2392ab781813",
+        "turn": "codex-turn-88eb5eb3-724c-4b0b-8cf4-91f141845ada-0",
+        "worker": "372af32b-84bf-4369-ab63-b6d655325a2f",
+        "project": "prj_6b4dfe6876e24594",
+        "status": "running",
+        "t": "请只运行 node qa-hold.mjs RXWAT3 60 ，返回 HOST 与 MARKER 和 DONE-RXWAT3，范围限该测试目录。",
+        "created": "2026-12-26T14:32:09.456Z",
+        "updated": "2026-12-26T14:32:09.729Z"
+      },
+      {
+        "id": "task_2046669c-9761-4dcc-98ba-0d06c87d53cc",
+        "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143208.768Z+0002_000264",
+        "run": "task_2046669c-9761-4dcc-98ba-0d06c87d53cc",
+        "turn": "codex-turn-c9d10ec9-d74d-401b-8e18-bfe13802b94d-0",
+        "worker": "bda411e0-e991-4804-a990-90abed5f0de9",
+        "project": "prj_81614a053784ef72",
+        "status": "running",
+        "t": "请只运行 node qa-hold.mjs RXWAT2 90 ，返回 HOST 与 MARKER 和 DONE-RXWAT2，范围限该测试目录。",
+        "created": "2026-12-26T14:32:09.443Z",
+        "updated": "2026-12-26T14:32:09.691Z"
+      },
+      {
+        "id": "task_a09165f9-8609-43c7-a835-452ce367e9f9",
+        "source": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143208.768Z+0001_000263",
+        "run": "task_a09165f9-8609-43c7-a835-452ce367e9f9",
+        "turn": "codex-turn-a282f004-9ba0-4f30-b955-6c8726ebe8db-0",
+        "worker": "66e3b5ee-e149-4021-a2b1-96ac926a1b3b",
+        "project": "prj_8fe009ced662f87c",
+        "status": "running",
+        "t": "请只运行 node qa-hold.mjs RXWAT1 150 ，返回 HOST 与 MARKER 和 DONE-RXWAT1，范围限该测试目录。",
+        "created": "2026-12-26T14:32:09.439Z",
+        "updated": "2026-12-26T14:32:09.621Z"
+      }
+    ],
+    "份数": 3,
+    "独立Worker": 3,
+    "脚本事件": 0,
+    "结论": "无脚本 START。不可证明执行交集或 T1B 真正接续。"
+  },
+  {
+    "方向": "M→A",
+    "原消息": [
+      "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143107.551Z+0000_000325",
+      "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143107.579Z+0000_000326",
+      "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143107.609Z+0000_000327"
+    ],
+    "补充": {
+      "at": "2026-12-26T14:31:08.829Z",
+      "text": "补充：第一轮结束后运行 node qa-hold.mjs RXMAT1B 0 ，仅回复本轮标记。",
+      "uuid": "4a5eda3a-0fb8-4ddc-a152-3116fad1247e",
+      "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143108.795Z+0000_000328",
+      "state": "queued"
+    },
+    "进度": {
+      "at": "2026-12-26T14:31:08.856Z",
+      "text": "进度",
+      "uuid": "92a29f4d-abfd-4d85-94e2-d75f71e495c2",
+      "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143108.837Z+0000_000329",
+      "state": "queued"
+    },
+    "执行端快照": "2026-12-26T14:31:13.062Z",
+    "workers": [
+      {
+        "id": "task_650a7f1d-0c8f-4eac-9c75-99487fd1e27d",
+        "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143107.609Z+0000_000327",
+        "run": "task_650a7f1d-0c8f-4eac-9c75-99487fd1e27d",
+        "turn": "codex-turn-a99ff397-ac4b-43b8-ab7e-0c125080028f-0",
+        "worker": "e221a359-43fa-4915-a8a2-b17f25cb2bab",
+        "project": "prj_6b4dfe6876e24594",
+        "status": "canceled",
+        "t": "请只运行 node qa-hold.mjs RXMAT3 60 ，返回 HOST 与 MARKER 和 DONE-RXMAT3，范围限该测试目录。",
+        "created": "2026-12-26T14:31:07.861Z",
+        "updated": "2026-12-26T14:31:12.988Z"
+      },
+      {
+        "id": "task_b217118b-d36d-4b2e-a13b-6743f9762011",
+        "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143107.579Z+0000_000326",
+        "run": "task_b217118b-d36d-4b2e-a13b-6743f9762011",
+        "turn": "codex-turn-92cd33b4-9170-49d6-81e8-7915e6be4d01-0",
+        "worker": "8f6ace61-f01a-49bc-bc9d-a90655553eb1",
+        "project": "prj_81614a053784ef72",
+        "status": "canceled",
+        "t": "请只运行 node qa-hold.mjs RXMAT2 90 ，返回 HOST 与 MARKER 和 DONE-RXMAT2，范围限该测试目录。",
+        "created": "2026-12-26T14:31:07.728Z",
+        "updated": "2026-12-26T14:31:12.926Z"
+      },
+      {
+        "id": "task_9efb60c0-eed6-4c54-b918-a9b0f04e247b",
+        "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143107.551Z+0000_000325",
+        "run": "task_9efb60c0-eed6-4c54-b918-a9b0f04e247b",
+        "turn": "codex-turn-d732ba53-21e3-457f-a61f-eb3a632fd1f0-0",
+        "worker": "46232ef1-227f-47fd-b4a7-c0b1eaf1f4cf",
+        "project": "prj_8fe009ced662f87c",
+        "status": "canceled",
+        "t": "请只运行 node qa-hold.mjs RXMAT1 150 ，返回 HOST 与 MARKER 和 DONE-RXMAT1，范围限该测试目录。",
+        "created": "2026-12-26T14:31:07.700Z",
+        "updated": "2026-12-26T14:31:12.892Z"
+      }
+    ],
+    "份数": 3,
+    "独立Worker": 3,
+    "脚本事件": 0,
+    "结论": "无脚本 START。不可证明执行交集或 T1B 真正接续。"
+  },
+  {
+    "方向": "M→W",
+    "原消息": [
+      "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143003.191Z+0000_000278",
+      "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143003.212Z+0000_000279",
+      "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143003.237Z+0000_000280"
+    ],
+    "补充": {
+      "at": "2026-12-26T14:30:04.449Z",
+      "text": "补充：第一轮结束后运行 node qa-hold.mjs RXMWT1B 0 ，仅回复本轮标记。",
+      "uuid": "352a35e1-4f5c-40a1-9450-53c64b33da2b",
+      "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143004.418Z+0000_000281",
+      "state": "queued"
+    },
+    "进度": {
+      "at": "2026-12-26T14:30:04.509Z",
+      "text": "进度",
+      "uuid": "3884eddc-c5ac-48f3-b555-384c71adf62a",
+      "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143004.461Z+0000_000282",
+      "state": "queued"
+    },
+    "执行端快照": "2026-12-26T14:29:58.185Z",
+    "workers": [
+      {
+        "id": "task_6d01d466-1ee3-412d-b294-842aa8dc1362",
+        "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143003.212Z+0000_000279",
+        "run": "task_6d01d466-1ee3-412d-b294-842aa8dc1362",
+        "turn": "codex-turn-2a349d21-c430-4f66-943f-9bcd0f63dbc1-0",
+        "worker": "1b26a6ee-9faa-4712-bbf8-9ca689047ed0",
+        "project": "prj_fdcefad3e51b0527",
+        "status": "canceled",
+        "t": "请只运行 node qa-hold.mjs RXMWT2 90 ，返回 HOST 与 MARKER 和 DONE-RXMWT2，范围限该测试目录。",
+        "created": "2026-12-26T14:29:52.239Z",
+        "updated": "2026-12-26T14:29:57.549Z"
+      },
+      {
+        "id": "task_3c453151-5e8f-44f7-8bc7-a3667b96f8d4",
+        "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143003.237Z+0000_000280",
+        "run": "task_3c453151-5e8f-44f7-8bc7-a3667b96f8d4",
+        "turn": "codex-turn-d9540ff3-0b58-4e60-8904-e1954af80c8a-0",
+        "worker": "f46d9449-d928-4596-9a5c-45858bb078a7",
+        "project": "prj_e9eecfaea68b4cc9",
+        "status": "canceled",
+        "t": "请只运行 node qa-hold.mjs RXMWT3 60 ，返回 HOST 与 MARKER 和 DONE-RXMWT3，范围限该测试目录。",
+        "created": "2026-12-26T14:29:52.311Z",
+        "updated": "2026-12-26T14:29:57.534Z"
+      },
+      {
+        "id": "task_7fc4769f-e382-41e9-b401-82b490c3a63d",
+        "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T143003.191Z+0000_000278",
+        "run": "task_7fc4769f-e382-41e9-b401-82b490c3a63d",
+        "turn": "codex-turn-d2d8d864-497c-406f-8a12-d1661383244b-0",
+        "worker": "2c7a4e26-4358-4443-8466-4e574b155a5e",
+        "project": "prj_5f83e281b84ae21c",
+        "status": "canceled",
+        "t": "请只运行 node qa-hold.mjs RXMWT1 150 ，返回 HOST 与 MARKER 和 DONE-RXMWT1，范围限该测试目录。",
+        "created": "2026-12-26T14:29:52.239Z",
+        "updated": "2026-12-26T14:29:57.453Z"
+      }
+    ],
+    "份数": 3,
+    "独立Worker": 3,
+    "脚本事件": 0,
+    "结论": "无脚本 START。不可证明执行交集或 T1B 真正接续。"
+  },
+  {
+    "方向": "A→W",
+    "原消息": [
+      "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143208.739Z+0000_000257",
+      "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143208.750Z+0000_000258",
+      "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143208.768Z+0000_000259"
+    ],
+    "补充": {
+      "at": "2026-12-26T14:32:09.952Z",
+      "text": "补充：第一轮结束后运行 node qa-hold.mjs RXAWT1B 0 ，仅回复本轮标记。",
+      "uuid": "988f8aec-5cd1-4d9c-8686-34b58c8be34c",
+      "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143209.944Z+0000_000260",
+      "state": "queued"
+    },
+    "进度": {
+      "at": "2026-12-26T14:32:09.967Z",
+      "text": "进度",
+      "uuid": "d793564e-75ab-4edc-8efa-58616078614c",
+      "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143209.961Z+0000_000261",
+      "state": "queued"
+    },
+    "执行端快照": "2026-12-26T14:32:03.288Z",
+    "workers": [
+      {
+        "id": "task_1d65b6b5-f603-49fe-950c-cb9625342d14",
+        "source": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143208.768Z+0000_000259",
+        "run": "task_1d65b6b5-f603-49fe-950c-cb9625342d14",
+        "turn": "codex-turn-cf91d4e4-3887-4787-a0fd-08ea8634077f-0",
+        "worker": "b55e4044-6db2-4998-b344-59771cd527ae",
+        "project": "prj_e9eecfaea68b4cc9",
+        "status": "canceled",
+        "t": "请只运行 node qa-hold.mjs RXAWT3 60 ，返回 HOST 与 MARKER 和 DONE-RXAWT3，范围限该测试目录。",
+        "created": "2026-12-26T14:31:57.883Z",
+        "updated": "2026-12-26T14:32:02.983Z"
+      },
+      {
+        "id": "task_597ee2f7-64d8-4a82-81f5-8c24938e4855",
+        "source": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143208.750Z+0000_000258",
+        "run": "task_597ee2f7-64d8-4a82-81f5-8c24938e4855",
+        "turn": "codex-turn-919c5ce1-aff6-4890-8229-2932af47ccee-0",
+        "worker": "1e66be62-749e-43a1-adb0-34444e817774",
+        "project": "prj_fdcefad3e51b0527",
+        "status": "canceled",
+        "t": "请只运行 node qa-hold.mjs RXAWT2 90 ，返回 HOST 与 MARKER 和 DONE-RXAWT2，范围限该测试目录。",
+        "created": "2026-12-26T14:31:57.820Z",
+        "updated": "2026-12-26T14:32:02.940Z"
+      },
+      {
+        "id": "task_fea28c7a-61db-4f6a-8b31-8ab1d65cf426",
+        "source": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143208.739Z+0000_000257",
+        "run": "task_fea28c7a-61db-4f6a-8b31-8ab1d65cf426",
+        "turn": "codex-turn-7af0fd28-e1d1-47cb-9b63-8a781fed7f05-0",
+        "worker": "dae4a384-91a4-40b4-afff-d7692dbec10f",
+        "project": "prj_5f83e281b84ae21c",
+        "status": "canceled",
+        "t": "请只运行 node qa-hold.mjs RXAWT1 150 ，返回 HOST 与 MARKER 和 DONE-RXAWT1，范围限该测试目录。",
+        "created": "2026-12-26T14:31:57.762Z",
+        "updated": "2026-12-26T14:32:02.921Z"
+      }
+    ],
+    "份数": 3,
+    "独立Worker": 3,
+    "脚本事件": 0,
+    "结论": "无脚本 START。不可证明执行交集或 T1B 真正接续。"
+  },
+  {
+    "方向": "A→M",
+    "原消息": [
+      "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143107.883Z+0000_000211",
+      "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143107.917Z+0000_000212",
+      "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143107.953Z+0000_000213"
+    ],
+    "补充": {
+      "at": "2026-12-26T14:31:09.164Z",
+      "text": "补充：第一轮结束后运行 node qa-hold.mjs RXAMT1B 0 ，仅回复本轮标记。",
+      "uuid": "cb2ebd95-d302-45eb-a683-85f443bd2856",
+      "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143109.147Z+0000_000214",
+      "state": "queued"
+    },
+    "进度": {
+      "at": "2026-12-26T14:31:09.195Z",
+      "text": "进度",
+      "uuid": "92ea5f68-c65a-4be7-8aeb-c00f27805b84",
+      "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143109.176Z+0000_000215",
+      "state": "queued"
+    },
+    "执行端快照": "2026-12-26T14:31:12.723Z",
+    "workers": [
+      {
+        "id": "task_83d0a456-eb7a-43c8-8f94-5e74ad331e9a",
+        "source": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143107.953Z+0000_000213",
+        "run": "task_83d0a456-eb7a-43c8-8f94-5e74ad331e9a",
+        "turn": "codex-turn-12830eac-d58a-48ef-af48-cdb5fd19451f-0",
+        "worker": "27b4b48f-dbfb-49b6-ac00-8d21142d3eeb",
+        "project": "prj_ab9dc517974ba1a7",
+        "status": "running",
+        "t": "请只运行 node qa-hold.mjs RXAMT3 60 ，返回 HOST 与 MARKER 和 DONE-RXAMT3，范围限该测试目录。",
+        "created": "2026-12-26T14:31:08.080Z",
+        "updated": "2026-12-26T14:31:08.656Z"
+      },
+      {
+        "id": "task_a680b326-d4e9-4564-a9b4-165f1ec62487",
+        "source": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143107.917Z+0000_000212",
+        "run": "task_a680b326-d4e9-4564-a9b4-165f1ec62487",
+        "turn": "codex-turn-5d291ecd-a289-49c6-8c05-ec2db32ba07e-0",
+        "worker": "efd4ae3d-f5af-495a-98d9-952101116c82",
+        "project": "prj_34a593a24ebc3392",
+        "status": "running",
+        "t": "请只运行 node qa-hold.mjs RXAMT2 90 ，返回 HOST 与 MARKER 和 DONE-RXAMT2，范围限该测试目录。",
+        "created": "2026-12-26T14:31:08.022Z",
+        "updated": "2026-12-26T14:31:08.572Z"
+      },
+      {
+        "id": "task_15f4beac-ed29-46f3-b101-b363b1516c33",
+        "source": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T143107.883Z+0000_000211",
+        "run": "task_15f4beac-ed29-46f3-b101-b363b1516c33",
+        "turn": "codex-turn-dad3e9dd-e62f-4163-b1ef-d8162725a28d-0",
+        "worker": "c30f2c29-9916-44fc-aa99-d6103e48c1da",
+        "project": "prj_504a26e83a8bff2f",
+        "status": "running",
+        "t": "请只运行 node qa-hold.mjs RXAMT1 150 ，返回 HOST 与 MARKER 和 DONE-RXAMT1，范围限该测试目录。",
+        "created": "2026-12-26T14:31:08.006Z",
+        "updated": "2026-12-26T14:31:08.387Z"
+      }
+    ],
+    "份数": 3,
+    "独立Worker": 3,
+    "脚本事件": 0,
+    "结论": "无脚本 START。不可证明执行交集或 T1B 真正接续。"
+  }
+]

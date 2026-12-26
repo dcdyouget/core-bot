@@ -1,0 +1,358 @@
+{
+  "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+  "sha256": "25c40410e4b8959024696314cc4811022553e718dfe3957fb18ffcc64c9bd2d2",
+  "zip": "/Users/gongshaojie/Project/core-bot/outputs/CB-261226-E53E-RC2.2/core-bot-CB-261226-E53E-RC2.2-d251c03346c7.zip",
+  "approvedByCoordinator": true,
+  "owner": "Codex QA",
+  "reviewedAt": "2026-12-26T15:43:07.186671+00:00",
+  "firstCheck": "2026-12-26T15:18:02.847Z",
+  "lastHostCheck": "2026-12-26T15:36:58.499Z",
+  "fullTestComplete": false,
+  "recommendRelease": false,
+  "trial": "三机可在本机试发，专用 CLI 均未登录。未证明真实问答与项目执行。",
+  "stopPolicy": "B03 和扩展取消按用户要求暂缓，不影响试用判断。",
+  "cases": 179,
+  "fullyPassedCases": 21,
+  "total": 492,
+  "strictConclusions": 78,
+  "byResult": {
+    "通过": 73,
+    "失败": 2,
+    "未达要求": 3,
+    "阻塞": 176,
+    "证据不足": 204,
+    "未测": 7,
+    "按用户要求暂缓": 27
+  },
+  "byMethod": {
+    "真机": {
+      "通过": 12,
+      "失败": 0,
+      "未达要求": 3,
+      "阻塞": 176,
+      "证据不足": 163,
+      "未测": 6,
+      "按用户要求暂缓": 25
+    },
+    "模拟": {
+      "通过": 7,
+      "失败": 0,
+      "未达要求": 0,
+      "阻塞": 0,
+      "证据不足": 32,
+      "未测": 0,
+      "按用户要求暂缓": 0
+    },
+    "副本": {
+      "通过": 3,
+      "失败": 2,
+      "未达要求": 0,
+      "阻塞": 0,
+      "证据不足": 9,
+      "未测": 0,
+      "按用户要求暂缓": 0
+    },
+    "自动化": {
+      "通过": 40,
+      "失败": 0,
+      "未达要求": 0,
+      "阻塞": 0,
+      "证据不足": 0,
+      "未测": 0,
+      "按用户要求暂缓": 0
+    },
+    "真实二进制+合成响应": {
+      "通过": 6,
+      "失败": 0,
+      "未达要求": 0,
+      "阻塞": 0,
+      "证据不足": 0,
+      "未测": 1,
+      "按用户要求暂缓": 2
+    },
+    "核对": {
+      "通过": 5,
+      "失败": 0,
+      "未达要求": 0,
+      "阻塞": 0,
+      "证据不足": 0,
+      "未测": 0,
+      "按用户要求暂缓": 0
+    }
+  },
+  "v2": {
+    "records": 470,
+    "results": {
+      "通过": 60,
+      "失败": 0,
+      "未达要求": 3,
+      "阻塞": 176,
+      "证据不足": 204,
+      "未测": 6,
+      "按用户要求暂缓": 21
+    }
+  },
+  "added": 22,
+  "separateRetestRows": 6,
+  "real": {
+    "records": 385,
+    "strictConclusions": 15,
+    "passed": 12,
+    "unmet": 3,
+    "cleanSystemCertified": false,
+    "realAnswers": 0,
+    "realScriptStarts": 0,
+    "successfulTaskFinals": 0,
+    "directions": 6,
+    "workers": 18,
+    "cleanupReceipts": 24,
+    "deliveryKeys": 24
+  },
+  "synthetic": {
+    "responses": 45,
+    "hostCount": 3,
+    "scope": "每端 3 条问候、长短各 1、十连发。首轮未完成另记。"
+  },
+  "blocked": {
+    "ENV-SYSTEM": 9,
+    "ENV-AUTH": 147,
+    "ENV-MOBILE": 16,
+    "ENV-HUMAN": 1,
+    "VOICE": 3
+  },
+  "verifiedProductRegressions": [],
+  "unmet": [
+    "UR02"
+  ],
+  "optimization": [
+    "UX01"
+  ],
+  "platformFailures": [
+    "W / XA09",
+    "A / XA09"
+  ],
+  "history": {
+    "first": 242,
+    "final": 577,
+    "duplicates": 0,
+    "dangling": 0,
+    "matched": true
+  },
+  "automation": {
+    "device": "M",
+    "checks": 55,
+    "files": 31,
+    "perRun": 515,
+    "fullRuns": 4,
+    "serialRuns": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "login": [
+    {
+      "device": "W",
+      "host": "Windows",
+      "id": "srv_sxfRHHIE8PLg",
+      "url": "http://127.0.0.1:19871",
+      "cli": "not_logged_in",
+      "at": "2026-12-26T15:18:01.485Z",
+      "authorized": "仅 QA 目录与专用登录入口。无已确认独立系统测试账户",
+      "login": "node \"C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\qa-tools\\login.cjs\" login",
+      "status": "node \"C:\\Users\\13763\\AppData\\Local\\Temp\\CB-261226-E53E-RC2-QA-W.5Mo1Fz\\qa-tools\\login.cjs\" status",
+      "checked": "2026-12-26T15:36:47.281Z",
+      "authChecked": "2026-12-26T15:36:26.911Z",
+      "http": 200,
+      "plugin": "running",
+      "grants": 0,
+      "peers": 0,
+      "bridgeStopped": true,
+      "pending": 0,
+      "approvals": 0,
+      "terminal": {
+        "canceled": 36
+      },
+      "syntheticStopped": true,
+      "evidence": [
+        "run/logs/W-zeroAuth.json",
+        "run/logs/W-standby.json",
+        "run/logs/W-haltmesh.json",
+        "run/logs/W-final22.json",
+        "run/logs/W-webFinal.json",
+        "run/logs/W-accountFinal.json",
+        "run/logs/W-syn-standby.json"
+      ]
+    },
+    {
+      "device": "M",
+      "host": "Mac mini",
+      "id": "srv_R3JFOLOzPJot",
+      "url": "http://127.0.0.1:19872",
+      "cli": "not_logged_in",
+      "at": "2026-12-26T15:18:09.699Z",
+      "authorized": "仅 QA 目录与专用登录入口。无已确认独立系统测试账户",
+      "login": "node \"/private/tmp/CB-261226-E53E-RC2-QA-M.VvrtiODj/qa-tools/login.cjs\" login",
+      "status": "node \"/private/tmp/CB-261226-E53E-RC2-QA-M.VvrtiODj/qa-tools/login.cjs\" status",
+      "checked": "2026-12-26T15:36:58.220Z",
+      "authChecked": "2026-12-26T15:36:38.028Z",
+      "http": 200,
+      "plugin": "running",
+      "grants": 0,
+      "peers": 0,
+      "bridgeStopped": true,
+      "pending": 0,
+      "approvals": 0,
+      "terminal": {
+        "canceled": 37
+      },
+      "syntheticStopped": true,
+      "evidence": [
+        "run/logs/M-zeroAuth.json",
+        "run/logs/M-standby.json",
+        "run/logs/M-haltmesh.json",
+        "run/logs/M-final22.json",
+        "run/logs/M-webFinal.json",
+        "run/logs/M-accountFinal.json",
+        "run/checks/syn-off.json",
+        "run/checks/synstate.log"
+      ]
+    },
+    {
+      "device": "A",
+      "host": "MacBook Air",
+      "id": "srv__FxDDArynWEt",
+      "url": "http://127.0.0.1:19873",
+      "cli": "not_logged_in",
+      "at": "2026-12-26T15:18:12.661Z",
+      "authorized": "仅 QA 目录与专用登录入口。无已确认独立系统测试账户",
+      "login": "node \"/private/tmp/CB-261226-E53E-RC2-QA-A.JHM3xR/qa-tools/login.cjs\" login",
+      "status": "node \"/private/tmp/CB-261226-E53E-RC2-QA-A.JHM3xR/qa-tools/login.cjs\" status",
+      "checked": "2026-12-26T15:36:58.499Z",
+      "authChecked": "2026-12-26T15:36:38.205Z",
+      "http": 200,
+      "plugin": "running",
+      "grants": 0,
+      "peers": 0,
+      "bridgeStopped": true,
+      "pending": 0,
+      "approvals": 0,
+      "terminal": {
+        "canceled": 35
+      },
+      "syntheticStopped": true,
+      "evidence": [
+        "run/logs/A-zeroAuth.json",
+        "run/logs/A-standby.json",
+        "run/logs/A-haltmesh.json",
+        "run/logs/A-final22.json",
+        "run/logs/A-webFinal.json",
+        "run/logs/A-accountFinal.json",
+        "run/logs/A-syn-standby.json"
+      ]
+    }
+  ],
+  "report": "QA_DEV_HANDOFF.md",
+  "evidence": "EVIDENCE.tsv",
+  "matrix": "RC2.2-EXECUTION.tsv",
+  "unverified": "UNVERIFIED.tsv",
+  "ticketIndex": "tickets/INDEX.tsv",
+  "previousSeparate": {
+    "RC2": {
+      "seal": "821104d623c1007850fd729d86ef4b1f69fc7093e2f89a36d6d77b411f8adbe5",
+      "report": "../CB-261226-E53E-RC2-QA/QA_DEV_HANDOFF.md"
+    },
+    "RC2.1": {
+      "seal": "f7cbc55c3f4a507bf42287b2e3768a93d12a96f704c17e4d166c119ae96aa28c",
+      "report": "../CB-261226-E53E-RC2.1-QA/QA_DEV_HANDOFF.md"
+    }
+  },
+  "headers": [
+    "类别",
+    "通过",
+    "失败",
+    "未达要求",
+    "阻塞",
+    "证据不足",
+    "未测",
+    "按用户要求暂缓",
+    "合计"
+  ],
+  "table": [
+    [
+      "真机",
+      12,
+      0,
+      3,
+      176,
+      163,
+      6,
+      25,
+      385
+    ],
+    [
+      "模拟",
+      7,
+      0,
+      0,
+      0,
+      32,
+      0,
+      0,
+      39
+    ],
+    [
+      "副本",
+      3,
+      2,
+      0,
+      0,
+      9,
+      0,
+      0,
+      14
+    ],
+    [
+      "自动化",
+      40,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      40
+    ],
+    [
+      "真实二进制+合成响应",
+      6,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      9
+    ],
+    [
+      "核对",
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    [
+      "合计",
+      73,
+      2,
+      3,
+      176,
+      204,
+      7,
+      27,
+      492
+    ]
+  ]
+}

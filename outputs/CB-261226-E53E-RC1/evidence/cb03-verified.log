@@ -1,0 +1,1582 @@
+TAP version 13
+# Subtest: visible messages are scoped to the caller, editable in place and durable
+ok 1 - visible messages are scoped to the caller, editable in place and durable
+  ---
+  duration_ms: 183.64825
+  type: 'test'
+  ...
+# Subtest: failed sends restore the composer path without leaving phantom messages
+ok 2 - failed sends restore the composer path without leaving phantom messages
+  ---
+  duration_ms: 5.168042
+  type: 'test'
+  ...
+# Subtest: only a final answer can be delivered as fallback, scoped to the finished turn
+ok 3 - only a final answer can be delivered as fallback, scoped to the finished turn
+  ---
+  duration_ms: 7.021917
+  type: 'test'
+  ...
+# Subtest: concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace
+ok 4 - concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace
+  ---
+  duration_ms: 5.553542
+  type: 'test'
+  ...
+# Subtest: a new primary never consumes legacy results without explicit adoption
+ok 5 - a new primary never consumes legacy results without explicit adoption
+  ---
+  duration_ms: 3.649875
+  type: 'test'
+  ...
+# Subtest: explicit targets win over the default and private bot paths are excluded
+ok 6 - explicit targets win over the default and private bot paths are excluded
+  ---
+  duration_ms: 1.5795
+  type: 'test'
+  ...
+# Subtest: working indicator stops in the same update as a reply, before the provider finishes
+ok 7 - working indicator stops in the same update as a reply, before the provider finishes
+  ---
+  duration_ms: 9.249416
+  type: 'test'
+  ...
+# Subtest: waiting state is cleared on cancellation, error and normal completion without a message tool
+ok 8 - waiting state is cleared on cancellation, error and normal completion without a message tool
+  ---
+  duration_ms: 4.316459
+  type: 'test'
+  ...
+# Subtest: the main policy only trusts this plugin's exact Paseo chat and query identities
+ok 9 - the main policy only trusts this plugin's exact Paseo chat and query identities
+  ---
+  duration_ms: 1.634958
+  type: 'test'
+  ...
+# Subtest: a new router cannot register its private directory as a project
+ok 10 - a new router cannot register its private directory as a project
+  ---
+  duration_ms: 2.288
+  type: 'test'
+  ...
+# Subtest: new workers use full access even when a profile would ask for every command
+not ok 11 - new workers use full access even when a profile would ask for every command
+  ---
+  duration_ms: 4.160792
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:490:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok((await dispatch({ projectId: "p1", profileId: "dev" })).ok)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:498:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: automatic remote dispatch resolves full access on the destination before starting work
+not ok 12 - automatic remote dispatch resolves full access on the destination before starting work
+  ---
+  duration_ms: 2.483166
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:508:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:531:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: only equivalent unattended modes qualify and Pi receives no mode ID
+not ok 13 - only equivalent unattended modes qualify and Pi receives no mode ID
+  ---
+  duration_ms: 0.437542
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:536:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok((await dispatch({ projectId: "p1", provider: "other/model" })).ok)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:544:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: an unavailable full access mode stops dispatch before creating a worktree
+not ok 14 - an unavailable full access mode stops dispatch before creating a worktree
+  ---
+  duration_ms: 0.707416
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:551:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /完全访问|offline/. Input:
+    
+    '未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:558:12)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: E CONTROL resolves through the registry and reuses a matching root workspace on a later page
+not ok 15 - E CONTROL resolves through the registry and reuses a matching root workspace on a later page
+  ---
+  duration_ms: 0.358208
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:565:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:589:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: missing, ambiguous, removed or contradictory targets never open a workspace or start work
+ok 16 - missing, ambiguous, removed or contradictory targets never open a workspace or start work
+  ---
+  duration_ms: 0.444125
+  type: 'test'
+  ...
+# Subtest: a new directory or worktree always has a registered owner and an authoritative path
+not ok 17 - a new directory or worktree always has a registered owner and an authoritative path
+  ---
+  duration_ms: 0.228167
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:621:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:624:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: failed workspace listing or inconsistent ownership does not start a worker
+not ok 18 - failed workspace listing or inconsistent ownership does not start a worker
+  ---
+  duration_ms: 0.361834
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:637:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /所属项目/. Input:
+    
+    '未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:652:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: concurrent tasks share workspace creation and a mid-lookup project removal stops creation
+not ok 19 - concurrent tasks share workspace creation and a mid-lookup project removal stops creation
+  ---
+  duration_ms: 0.301875
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:657:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(results.every((result) => result.ok))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:661:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: the installed permission hook skips cards only after a matching request succeeds
+ok 20 - the installed permission hook skips cards only after a matching request succeeds
+  ---
+  duration_ms: 120.131708
+  type: 'test'
+  ...
+# Subtest: Windows paths match the registered root only and the host's original spelling wins
+not ok 21 - Windows paths match the registered root only and the host's original spelling wins
+  ---
+  duration_ms: 0.842375
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:743:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:747:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved
+ok 22 - manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved
+  ---
+  duration_ms: 6.749
+  type: 'test'
+  ...
+# Subtest: remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion
+ok 23 - remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion
+  ---
+  duration_ms: 1.994958
+  type: 'test'
+  ...
+# Subtest: host reconnect replaces the prior remote watch and only one failure is reported
+ok 24 - host reconnect replaces the prior remote watch and only one failure is reported
+  ---
+  duration_ms: 4.65875
+  type: 'test'
+  ...
+# Subtest: a worker losing its binding closes only its own cards, with no permission response
+ok 25 - a worker losing its binding closes only its own cards, with no permission response
+  ---
+  duration_ms: 1.991541
+  type: 'test'
+  ...
+# Subtest: idle between queued turns cannot trigger a premature result, even through the hook
+ok 26 - idle between queued turns cannot trigger a premature result, even through the hook
+  ---
+  duration_ms: 0.749375
+  type: 'test'
+  ...
+# Subtest: a completed fast worker can be recovered without observing the initial running transition
+ok 27 - a completed fast worker can be recovered without observing the initial running transition
+  ---
+  duration_ms: 0.197125
+  type: 'test'
+  ...
+# Subtest: cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host
+ok 28 - cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host
+  ---
+  duration_ms: 2.245208
+  type: 'test'
+  ...
+# Subtest: duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route
+ok 29 - duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route
+  ---
+  duration_ms: 1.111625
+  type: 'test'
+  ...
+# Subtest: failed project lists are distinct from an empty project registry and can recover
+ok 30 - failed project lists are distinct from an empty project registry and can recover
+  ---
+  duration_ms: 2.404459
+  type: 'test'
+  ...
+# Subtest: losing access to the host directory cannot silently dispatch using stale targets
+ok 31 - losing access to the host directory cannot silently dispatch using stale targets
+  ---
+  duration_ms: 1.378625
+  type: 'test'
+  ...
+# Subtest: a named search cannot reuse a local-only cache after a Windows host connects
+ok 32 - a named search cannot reuse a local-only cache after a Windows host connects
+  ---
+  duration_ms: 3.127541
+  type: 'test'
+  ...
+# Subtest: remote project updates refresh the panel automatically and disconnect releases the subscription
+ok 33 - remote project updates refresh the panel automatically and disconnect releases the subscription
+  ---
+  duration_ms: 2.612375
+  type: 'test'
+  ...
+# Subtest: the primary open hook actually exposes all-host search, preserves tool restrictions and checks native input
+ok 34 - the primary open hook actually exposes all-host search, preserves tool restrictions and checks native input
+  ---
+  duration_ms: 44.523167
+  type: 'test'
+  ...
+# Subtest: a stalled desktop cannot delay startup or refreshing the local project list
+ok 35 - a stalled desktop cannot delay startup or refreshing the local project list
+  ---
+  duration_ms: 1.165958
+  type: 'test'
+  ...
+# Subtest: single-machine mode works without terminal, project creation, or a remote connection
+ok 36 - single-machine mode works without terminal, project creation, or a remote connection
+  ---
+  duration_ms: 1.363375
+  type: 'test'
+  ...
+# Subtest: cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+ok 37 - cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+  ---
+  duration_ms: 149.936875
+  type: 'test'
+  ...
+# Subtest: native dispatch records its originating request before the worker reports in a different turn
+not ok 38 - native dispatch records its originating request before the worker reports in a different turn
+  ---
+  duration_ms: 11.604833
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:1362:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {
+      "ok": false,
+      "error": "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。",
+      "blockedTaskId": "task_5e29a2026c6e"
+    }
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:1387:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: multi-model selector handles explicit choice, taskKind auto-selection, profile matching and provider contrast
+ok 39 - multi-model selector handles explicit choice, taskKind auto-selection, profile matching and provider contrast
+  ---
+  duration_ms: 3.470583
+  type: 'test'
+  ...
+# Subtest: native durable subscription suppresses duplicate plugin reports while fallback still notifies once
+ok 40 - native durable subscription suppresses duplicate plugin reports while fallback still notifies once
+  ---
+  duration_ms: 189.144833
+  type: 'test'
+  ...
+# Subtest: serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue
+ok 41 - serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue
+  ---
+  duration_ms: 64.025084
+  type: 'test'
+  ...
+# Subtest: worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator
+ok 42 - worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator
+  ---
+  duration_ms: 34.314583
+  type: 'test'
+  ...
+# Subtest: committee launches two contrasting read-only workers in parallel and supports cross-review exchange
+not ok 43 - committee launches two contrasting read-only workers in parallel and supports cross-review exchange
+  ---
+  duration_ms: 108.803459
+  type: 'test'
+  location: '<isolated>/src/tests/orchestration.test.mjs:327:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/orchestration.test.mjs:363:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context
+ok 44 - advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context
+  ---
+  duration_ms: 40.235625
+  type: 'test'
+  ...
+# Subtest: bot tools expose all orchestration tools and system prompt documents sub-session-only orchestration
+ok 45 - bot tools expose all orchestration tools and system prompt documents sub-session-only orchestration
+  ---
+  duration_ms: 12.902458
+  type: 'test'
+  ...
+# Subtest: QA 02/03/15 - alias diamond persists before launch and archive freezes A
+ok 46 - QA 02/03/15 - alias diamond persists before launch and archive freezes A
+  ---
+  duration_ms: 117.398334
+  type: 'test'
+  ...
+# Subtest: QA 01 - both dependency policies wait for usageLimitExceeded: You have hit your usage limit
+ok 47 - QA 01 - both dependency policies wait for usageLimitExceeded: You have hit your usage limit
+  ---
+  duration_ms: 47.186334
+  type: 'test'
+  ...
+# Subtest: QA 01 - both dependency policies wait for model unavailable: provider offline
+ok 48 - QA 01 - both dependency policies wait for model unavailable: provider offline
+  ---
+  duration_ms: 17.11575
+  type: 'test'
+  ...
+# Subtest: QA 01 - both dependency policies wait for subscription expired
+ok 49 - QA 01 - both dependency policies wait for subscription expired
+  ---
+  duration_ms: 23.866625
+  type: 'test'
+  ...
+# Subtest: QA 01 - both dependency policies wait for authentication_error
+ok 50 - QA 01 - both dependency policies wait for authentication_error
+  ---
+  duration_ms: 25.065917
+  type: 'test'
+  ...
+# Subtest: QA 08/12 - top-level profile wins, invalid and detached sources cannot dispatch
+ok 51 - QA 08/12 - top-level profile wins, invalid and detached sources cannot dispatch
+  ---
+  duration_ms: 44.912542
+  type: 'test'
+  ...
+# Subtest: QA 04 - native nested receipt and unsubscribe
+ok 52 - QA 04 - native nested receipt and unsubscribe
+  ---
+  duration_ms: 39.124166
+  type: 'test'
+  ...
+# Subtest: QA 02 - plan schema is strict at both levels and dispatch has no side effects for invalid graphs
+ok 53 - QA 02 - plan schema is strict at both levels and dispatch has no side effects for invalid graphs
+  ---
+  duration_ms: 15.514125
+  type: 'test'
+  ...
+# Subtest: QA 01 - same-session resume, double click, stale failure, and exactly one downstream
+ok 54 - QA 01 - same-session resume, double click, stale failure, and exactly one downstream
+  ---
+  duration_ms: 61.458583
+  type: 'test'
+  ...
+# Subtest: QA 01 - unavailable explicit model pauses before opening worktree, retry creates exactly once
+ok 55 - QA 01 - unavailable explicit model pauses before opening worktree, retry creates exactly once
+  ---
+  duration_ms: 15.234292
+  type: 'test'
+  ...
+# Subtest: QA 01/04 - a paused primary holds dispatch and frozen reports, reload keeps pause until native ack
+ok 56 - QA 01/04 - a paused primary holds dispatch and frozen reports, reload keeps pause until native ack
+  ---
+  duration_ms: 20.938041
+  type: 'test'
+  ...
+# Subtest: QA 01 - provider switch includes one continuation, same-provider config readback, rejected switch never sends
+ok 57 - QA 01 - provider switch includes one continuation, same-provider config readback, rejected switch never sends
+  ---
+  duration_ms: 0.588083
+  type: 'test'
+  ...
+# Subtest: QA 01/11 - same-provider restricted mode, no elevation across providers or on followups
+ok 58 - QA 01/11 - same-provider restricted mode, no elevation across providers or on followups
+  ---
+  duration_ms: 16.48975
+  type: 'test'
+  ...
+# Subtest: QA 03/07/14 - old graph consumes frozen summary while a new followup retains its own quote and delivery id
+ok 59 - QA 03/07/14 - old graph consumes frozen summary while a new followup retains its own quote and delivery id
+  ---
+  duration_ms: 20.5625
+  type: 'test'
+  ...
+# Subtest: QA 09 - real profile notes mentioning Gemini or MiniMax cannot override fast model ranking
+ok 60 - QA 09 - real profile notes mentioning Gemini or MiniMax cannot override fast model ranking
+  ---
+  duration_ms: 0.286417
+  type: 'test'
+  ...
+# Subtest: QA 09/16 - deterministic fast and single-family model choice
+ok 61 - QA 09/16 - deterministic fast and single-family model choice
+  ---
+  duration_ms: 9.971666
+  type: 'test'
+  ...
+# Subtest: QA 05 - idle grace, preview, opt-in archive, protection for pending work and persistent agents
+ok 62 - QA 05 - idle grace, preview, opt-in archive, protection for pending work and persistent agents
+  ---
+  duration_ms: 38.64325
+  type: 'test'
+  ...
+# Subtest: QA 04/17 - foreign receipt, old sequence, failed unsubscribe and late fallback are safe
+ok 63 - QA 04/17 - foreign receipt, old sequence, failed unsubscribe and late fallback are safe
+  ---
+  duration_ms: 5.012041
+  type: 'test'
+  ...
+# Subtest: QA 01/02 - graph snapshot and paused model survive disk reload, obsolete attempts rejected
+ok 64 - QA 01/02 - graph snapshot and paused model survive disk reload, obsolete attempts rejected
+  ---
+  duration_ms: 4.828542
+  type: 'test'
+  ...
+# Subtest: QA 01 - billing probe and notification failure cannot become a model pause
+ok 65 - QA 01 - billing probe and notification failure cannot become a model pause
+  ---
+  duration_ms: 5.42225
+  type: 'test'
+  ...
+# Subtest: QA 05 - six independent workers share one project directory and have unique native identities
+ok 66 - QA 05 - six independent workers share one project directory and have unique native identities
+  ---
+  duration_ms: 10.613875
+  type: 'test'
+  ...
+# Subtest: QA 04 - per-run report acknowledgement survives crash before receipt and a later recall
+ok 67 - QA 04 - per-run report acknowledgement survives crash before receipt and a later recall
+  ---
+  duration_ms: 5.818
+  type: 'test'
+  ...
+# Subtest: QA 01/02 - missing creation acknowledgement binds the existing worker with zero replays
+ok 68 - QA 01/02 - missing creation acknowledgement binds the existing worker with zero replays
+  ---
+  duration_ms: 5.119625
+  type: 'test'
+  ...
+# Subtest: QA 06/10 - self replica fills missing old records, preserves tombstones and never executes them
+ok 69 - QA 06/10 - self replica fills missing old records, preserves tombstones and never executes them
+  ---
+  duration_ms: 3.20675
+  type: 'test'
+  ...
+# Subtest: QA 14 - todo replaces template steps and unfinished work stays unverified
+ok 70 - QA 14 - todo replaces template steps and unfinished work stays unverified
+  ---
+  duration_ms: 9.7885
+  type: 'test'
+  ...
+# Subtest: QA 01/12 - historical quota recovery requires explicit confirmation for the exact archived worker
+ok 71 - QA 01/12 - historical quota recovery requires explicit confirmation for the exact archived worker
+  ---
+  duration_ms: 18.028667
+  type: 'test'
+  ...
+# Subtest: QA2 recovery never resends a successful send without a visible receipt
+ok 72 - QA2 recovery never resends a successful send without a visible receipt
+  ---
+  duration_ms: 6.245166
+  type: 'test'
+  ...
+# Subtest: QA2 primary legacy queue survives reload and incomplete history
+ok 73 - QA2 primary legacy queue survives reload and incomplete history
+  ---
+  duration_ms: 3.5665
+  type: 'test'
+  ...
+# Subtest: QA2 worker legacy queue survives reload and incomplete history
+ok 74 - QA2 worker legacy queue survives reload and incomplete history
+  ---
+  duration_ms: 5.3085
+  type: 'test'
+  ...
+# Subtest: QA2 provider switch persists before dispatch and blocks replay after lost response
+ok 75 - QA2 provider switch persists before dispatch and blocks replay after lost response
+  ---
+  duration_ms: 2.939875
+  type: 'test'
+  ...
+# Subtest: QA2 provider switch persists before dispatch and blocks replay after queued
+ok 76 - QA2 provider switch persists before dispatch and blocks replay after queued
+  ---
+  duration_ms: 2.4545
+  type: 'test'
+  ...
+# Subtest: QA2 earlier timeline receipt wins over an empty queue and a stale pause
+ok 77 - QA2 earlier timeline receipt wins over an empty queue and a stale pause
+  ---
+  duration_ms: 2.3705
+  type: 'test'
+  ...
+# Subtest: QA2 quota worker gates both policies completed
+ok 78 - QA2 quota worker gates both policies completed
+  ---
+  duration_ms: 3.277208
+  type: 'test'
+  ...
+# Subtest: QA2 quota worker gates both policies failed
+ok 79 - QA2 quota worker gates both policies failed
+  ---
+  duration_ms: 4.221958
+  type: 'test'
+  ...
+# Subtest: QA2 quota worker gates both policies error-only
+ok 80 - QA2 quota worker gates both policies error-only
+  ---
+  duration_ms: 2.5405
+  type: 'test'
+  ...
+# Subtest: QA2 primary quota through agent.turn.after
+ok 81 - QA2 primary quota through agent.turn.after
+  ---
+  duration_ms: 22.001625
+  type: 'test'
+  ...
+# Subtest: QA2 primary early turn acknowledgement survives projection refresh
+ok 82 - QA2 primary early turn acknowledgement survives projection refresh
+  ---
+  duration_ms: 3.060875
+  type: 'test'
+  ...
+# Subtest: QA2 worker early turn acknowledgement survives projection refresh
+ok 83 - QA2 worker early turn acknowledgement survives projection refresh
+  ---
+  duration_ms: 6.391458
+  type: 'test'
+  ...
+# Subtest: QA2 receipt lookup skips provider discovery and respects timestamp coverage
+ok 84 - QA2 receipt lookup skips provider discovery and respects timestamp coverage
+  ---
+  duration_ms: 3.023
+  type: 'test'
+  ...
+# Subtest: QA2 explicit send rejection restores model selection while a timeout stays uncertain
+ok 85 - QA2 explicit send rejection restores model selection while a timeout stays uncertain
+  ---
+  duration_ms: 13.166375
+  type: 'test'
+  ...
+# Subtest: QA2 provider refusal permits choosing another model without losing a newer pause
+ok 86 - QA2 provider refusal permits choosing another model without losing a newer pause
+  ---
+  duration_ms: 14.270666
+  type: 'test'
+  ...
+# Subtest: QA2 worker state can be rebuilt during dispatch without losing host acceptance
+ok 87 - QA2 worker state can be rebuilt during dispatch without losing host acceptance
+  ---
+  duration_ms: 3.579625
+  type: 'test'
+  ...
+# Subtest: QA2 stale worker receipt cannot erase a replacement at the same attempt
+ok 88 - QA2 stale worker receipt cannot erase a replacement at the same attempt
+  ---
+  duration_ms: 6.95
+  type: 'test'
+  ...
+# Subtest: BUG01 conditional receipt checks a same-attempt replacement inside the task write queue
+ok 89 - BUG01 conditional receipt checks a same-attempt replacement inside the task write queue
+  ---
+  duration_ms: 7.119583
+  type: 'test'
+  ...
+# Subtest: BUG01 primary receipt rechecks the saved pause while its read is in flight
+ok 90 - BUG01 primary receipt rechecks the saved pause while its read is in flight
+  ---
+  duration_ms: 2.184042
+  type: 'test'
+  ...
+# Subtest: BUG01 late create receipt binds once after empty lookups and a racing replacement
+ok 91 - BUG01 late create receipt binds once after empty lookups and a racing replacement
+  ---
+  duration_ms: 4.707708
+  type: 'test'
+  ...
+# Subtest: BUG01 a model error after allocation cannot rotate the launch key or duplicate a hidden worker
+ok 92 - BUG01 a model error after allocation cannot rotate the launch key or duplicate a hidden worker
+  ---
+  duration_ms: 16.8695
+  type: 'test'
+  ...
+# Subtest: BUG01 stale primary receipt leaves a newer persisted pause intact after refresh
+ok 93 - BUG01 stale primary receipt leaves a newer persisted pause intact after refresh
+  ---
+  duration_ms: 9.433375
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: refused
+ok 94 - BUG01 native creation snapshots: refused
+  ---
+  duration_ms: 3.442167
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: unknown
+ok 95 - BUG01 native creation snapshots: unknown
+  ---
+  duration_ms: 13.073291
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: allocated
+ok 96 - BUG01 native creation snapshots: allocated
+  ---
+  duration_ms: 12.247458
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: prompt
+ok 97 - BUG01 native creation snapshots: prompt
+  ---
+  duration_ms: 3.198625
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: stale
+ok 98 - BUG01 native creation snapshots: stale
+  ---
+  duration_ms: 16.695166
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: foreign
+ok 99 - BUG01 native creation snapshots: foreign
+  ---
+  duration_ms: 2.841041
+  type: 'test'
+  ...
+# Subtest: BUG01 native creation snapshots: wrong workspace
+ok 100 - BUG01 native creation snapshots: wrong workspace
+  ---
+  duration_ms: 13.154792
+  type: 'test'
+  ...
+# Subtest: BUG01 accepted main requires a fresh, single-use receipt check
+ok 101 - BUG01 accepted main requires a fresh, single-use receipt check
+  ---
+  duration_ms: 13.833875
+  type: 'test'
+  ...
+# Subtest: BUG01 withdrawn worker queue requires a fresh, single-use receipt check
+ok 102 - BUG01 withdrawn worker queue requires a fresh, single-use receipt check
+  ---
+  duration_ms: 7.2415
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: subscription expired
+ok 103 - BUG01 lost launch receipt classifies recovered error: subscription expired
+  ---
+  duration_ms: 2.791875
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.
+ok 104 - BUG01 lost launch receipt classifies recovered error: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.
+  ---
+  duration_ms: 16.724
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: business API 401 unauthorized
+ok 105 - BUG01 lost launch receipt classifies recovered error: business API 401 unauthorized
+  ---
+  duration_ms: 12.883375
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: network error: connection timed out
+ok 106 - BUG01 lost launch receipt classifies recovered error: network error: connection timed out
+  ---
+  duration_ms: 2.5045
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: Worker subscription failed: subscription expired
+ok 107 - BUG01 lost launch receipt classifies recovered error: Worker subscription failed: subscription expired
+  ---
+  duration_ms: 2.59475
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: quota query failed: subscription expired
+ok 108 - BUG01 lost launch receipt classifies recovered error: quota query failed: subscription expired
+  ---
+  duration_ms: 3.186792
+  type: 'test'
+  ...
+# Subtest: BUG01 lost launch receipt classifies recovered error: no worker detail
+ok 109 - BUG01 lost launch receipt classifies recovered error: no worker detail
+  ---
+  duration_ms: 5.785042
+  type: 'test'
+  ...
+# Subtest: BUG-03 validates the exact archived child before reading assistant replies
+ok 110 - BUG-03 validates the exact archived child before reading assistant replies
+  ---
+  duration_ms: 6.883334
+  type: 'test'
+  ...
+# Subtest: completed review double click starts one same-worker run and preserves dependency and quote
+ok 111 - completed review double click starts one same-worker run and preserves dependency and quote
+  ---
+  duration_ms: 143.973916
+  type: 'test'
+  ...
+# Subtest: unconfirmed delivery blocks replay
+ok 112 - unconfirmed delivery blocks replay
+  ---
+  duration_ms: 110.86125
+  type: 'test'
+  ...
+# Subtest: a new run wins while the router is checking ownership
+ok 113 - a new run wins while the router is checking ownership
+  ---
+  duration_ms: 68.007959
+  type: 'test'
+  ...
+# Subtest: follow-up settles before send acknowledges the pending review
+ok 114 - follow-up settles before send acknowledges the pending review
+  ---
+  duration_ms: 110.15175
+  type: 'test'
+  ...
+# Subtest: QA2 committee keeps reviews private and settles both rounds
+not ok 115 - QA2 committee keeps reviews private and settles both rounds
+  ---
+  duration_ms: 92.580583
+  type: 'test'
+  location: '<isolated>/src/tests/qa2-delivery.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok((await h.workerManager.exchangeCommitteeRound({ groupId })).ok)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/qa2-delivery.test.mjs:24:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: QA2 fallback upgrades once
+ok 116 - QA2 fallback upgrades once
+  ---
+  duration_ms: 57.771416
+  type: 'test'
+  ...
+# Subtest: QA2 concurrent member finals share a durable message and cannot replay a previous review
+not ok 117 - QA2 concurrent member finals share a durable message and cannot replay a previous review
+  ---
+  duration_ms: 82.453875
+  type: 'test'
+  location: '<isolated>/src/tests/qa2-delivery.test.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok((await h.workerManager.exchangeCommitteeRound({ groupId })).ok)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/qa2-delivery.test.mjs:95:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: QA2 committee suppresses plugin wake for failed review
+not ok 118 - QA2 committee suppresses plugin wake for failed review
+  ---
+  duration_ms: 38.124792
+  type: 'test'
+  location: '<isolated>/src/tests/qa2-delivery.test.mjs:124:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok((await h.workerManager.exchangeCommitteeRound({ groupId })).ok)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/qa2-delivery.test.mjs:138:14)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: QA2 committee suppresses plugin wake for different source
+not ok 119 - QA2 committee suppresses plugin wake for different source
+  ---
+  duration_ms: 31.180833
+  type: 'test'
+  location: '<isolated>/src/tests/qa2-delivery.test.mjs:124:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok((await h.workerManager.exchangeCommitteeRound({ groupId })).ok)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/qa2-delivery.test.mjs:138:14)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: QA2 committee suppresses plugin wake for different group
+not ok 120 - QA2 committee suppresses plugin wake for different group
+  ---
+  duration_ms: 56.865333
+  type: 'test'
+  location: '<isolated>/src/tests/qa2-delivery.test.mjs:124:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok((await h.workerManager.exchangeCommitteeRound({ groupId })).ok)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/qa2-delivery.test.mjs:138:14)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: QA2 ten-minute synthesis reminder with native subscriptions A
+ok 121 - QA2 ten-minute synthesis reminder with native subscriptions A
+  ---
+  duration_ms: 98.157375
+  type: 'test'
+  ...
+# Subtest: QA2 ten-minute synthesis reminder with native subscriptions B
+ok 122 - QA2 ten-minute synthesis reminder with native subscriptions B
+  ---
+  duration_ms: 29.933125
+  type: 'test'
+  ...
+# Subtest: QA2 ten-minute synthesis reminder with native subscriptions AB
+ok 123 - QA2 ten-minute synthesis reminder with native subscriptions AB
+  ---
+  duration_ms: 49.831
+  type: 'test'
+  ...
+# Subtest: QA2 ten-minute synthesis reminder with native subscriptions none
+ok 124 - QA2 ten-minute synthesis reminder with native subscriptions none
+  ---
+  duration_ms: 67.94575
+  type: 'test'
+  ...
+# Subtest: QA2 committee failure is local and terminal: native
+not ok 125 - QA2 committee failure is local and terminal: native
+  ---
+  duration_ms: 50.515
+  type: 'test'
+  location: '<isolated>/src/tests/qa2-delivery.test.mjs:214:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    WorkerManager.<anonymous> (file://<isolated>/src/tests/qa2-delivery.test.mjs:242:14)
+    async Promise.all (index 0)
+    async WorkerManager.exchangeCommitteeRound (file://<isolated>/src/server/worker-manager.ts:1695:28)
+    async TestContext.<anonymous> (file://<isolated>/src/tests/qa2-delivery.test.mjs:245:5)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: QA2 committee failure is local and terminal: plugin
+not ok 126 - QA2 committee failure is local and terminal: plugin
+  ---
+  duration_ms: 42.852875
+  type: 'test'
+  location: '<isolated>/src/tests/qa2-delivery.test.mjs:214:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    WorkerManager.<anonymous> (file://<isolated>/src/tests/qa2-delivery.test.mjs:242:14)
+    async Promise.all (index 0)
+    async WorkerManager.exchangeCommitteeRound (file://<isolated>/src/server/worker-manager.ts:1695:28)
+    async TestContext.<anonymous> (file://<isolated>/src/tests/qa2-delivery.test.mjs:245:5)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: QA2 committee failure is local and terminal: muted
+not ok 127 - QA2 committee failure is local and terminal: muted
+  ---
+  duration_ms: 26.315416
+  type: 'test'
+  location: '<isolated>/src/tests/qa2-delivery.test.mjs:214:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    WorkerManager.<anonymous> (file://<isolated>/src/tests/qa2-delivery.test.mjs:242:14)
+    async Promise.all (index 0)
+    async WorkerManager.exchangeCommitteeRound (file://<isolated>/src/server/worker-manager.ts:1695:28)
+    async TestContext.<anonymous> (file://<isolated>/src/tests/qa2-delivery.test.mjs:245:5)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: QA2 formal upgrade clears the working indicator and repairs an interrupted replica on reload
+ok 128 - QA2 formal upgrade clears the working indicator and repairs an interrupted replica on reload
+  ---
+  duration_ms: 18.344958
+  type: 'test'
+  ...
+# Subtest: QA2 canceled synthesis stays quiet until explicit consensus
+ok 129 - QA2 canceled synthesis stays quiet until explicit consensus
+  ---
+  duration_ms: 22.263042
+  type: 'test'
+  ...
+# Subtest: QA2 fallback respects prior manual edit
+ok 130 - QA2 fallback respects prior manual edit
+  ---
+  duration_ms: 5.385958
+  type: 'test'
+  ...
+# Subtest: QA2 fallback respects prior recall
+ok 131 - QA2 fallback respects prior recall
+  ---
+  duration_ms: 7.864
+  type: 'test'
+  ...
+# Subtest: N4 review overrides implementation and false
+ok 132 - N4 review overrides implementation and false
+  ---
+  duration_ms: 45.766375
+  type: 'test'
+  ...
+# Subtest: N7 opened and busy transitions survive replay
+ok 133 - N7 opened and busy transitions survive replay
+  ---
+  duration_ms: 110.73475
+  type: 'test'
+  ...
+# Subtest: late worker binding survives relays, restart and removal
+ok 134 - late worker binding survives relays, restart and removal
+  ---
+  duration_ms: 175.123583
+  type: 'test'
+  ...
+# Subtest: slow modern Worker verification leaves startup and delivery available
+ok 135 - slow modern Worker verification leaves startup and delivery available
+  ---
+  duration_ms: 9.259458
+  type: 'test'
+  ...
+# Subtest: task verification survives first removal, missing rows and explicit detach
+ok 136 - task verification survives first removal, missing rows and explicit detach
+  ---
+  duration_ms: 23.612833
+  type: 'test'
+  ...
+# Subtest: BUG01 rejects a stale dispatch when disk changes during the temporary write
+ok 137 - BUG01 rejects a stale dispatch when disk changes during the temporary write
+  ---
+  duration_ms: 57.371375
+  type: 'test'
+  ...
+# Subtest: BUG01 rejects a stale dispatch when memory changes during the temporary write
+ok 138 - BUG01 rejects a stale dispatch when memory changes during the temporary write
+  ---
+  duration_ms: 79.534791
+  type: 'test'
+  ...
+# Subtest: BUG01 rejects a stale dispatch when cleared changes during the temporary write
+ok 139 - BUG01 rejects a stale dispatch when cleared changes during the temporary write
+  ---
+  duration_ms: 24.845667
+  type: 'test'
+  ...
+# Subtest: BUG01 a late timeline receipt cannot clear a newer disk pause during the temporary write
+ok 140 - BUG01 a late timeline receipt cannot clear a newer disk pause during the temporary write
+  ---
+  duration_ms: 9.043833
+  type: 'test'
+  ...
+# Subtest: BUG01 rename failure cleans the temporary file and leaves the save queue usable
+ok 141 - BUG01 rename failure cleans the temporary file and leaves the save queue usable
+  ---
+  duration_ms: 17.741917
+  type: 'test'
+  ...
+# Subtest: BUG01 a corrupt competing write is preserved and blocks dispatch
+ok 142 - BUG01 a corrupt competing write is preserved and blocks dispatch
+  ---
+  duration_ms: 13.119875
+  type: 'test'
+  ...
+# Subtest: BUG01 existing two-argument saves preserve null and legacy JSON contents
+ok 143 - BUG01 existing two-argument saves preserve null and legacy JSON contents
+  ---
+  duration_ms: 7.41425
+  type: 'test'
+  ...
+# Subtest: BUG01 restoreExisting persists the native model pause and the first recovery sends once
+ok 144 - BUG01 restoreExisting persists the native model pause and the first recovery sends once
+  ---
+  duration_ms: 19.230792
+  type: 'test'
+  ...
+# Subtest: BUG01 ensureMainSession persists the native model pause and the first recovery sends once
+ok 145 - BUG01 ensureMainSession persists the native model pause and the first recovery sends once
+  ---
+  duration_ms: 17.664208
+  type: 'test'
+  ...
+# Subtest: BUG01 competing disk pause wins while attach is staging the native error
+ok 146 - BUG01 competing disk pause wins while attach is staging the native error
+  ---
+  duration_ms: 17.078375
+  type: 'test'
+  ...
+# Subtest: BUG01 a queued primary failure takes priority over a synthesized native pause
+ok 147 - BUG01 a queued primary failure takes priority over a synthesized native pause
+  ---
+  duration_ms: 14.969417
+  type: 'test'
+  ...
+# Subtest: BUG01 switching the active primary during attach cancels the obsolete write and binding
+ok 148 - BUG01 switching the active primary during attach cancels the obsolete write and binding
+  ---
+  duration_ms: 6.184792
+  type: 'test'
+  ...
+# Subtest: BUG01 attach leaves closed / subscription expired without a synthesized pause
+ok 149 - BUG01 attach leaves closed / subscription expired without a synthesized pause
+  ---
+  duration_ms: 11.838875
+  type: 'test'
+  ...
+# Subtest: BUG01 attach leaves idle / subscription expired without a synthesized pause
+ok 150 - BUG01 attach leaves idle / subscription expired without a synthesized pause
+  ---
+  duration_ms: 41.619541
+  type: 'test'
+  ...
+# Subtest: BUG01 attach leaves error / network timeout without a synthesized pause
+ok 151 - BUG01 attach leaves error / network timeout without a synthesized pause
+  ---
+  duration_ms: 8.788375
+  type: 'test'
+  ...
+# Subtest: BUG01 attach leaves error / business API 401 unauthorized without a synthesized pause
+ok 152 - BUG01 attach leaves error / business API 401 unauthorized without a synthesized pause
+  ---
+  duration_ms: 14.953208
+  type: 'test'
+  ...
+# Subtest: BUG01 attach leaves error / worker subscription failed: subscription expired without a synthesized pause
+ok 153 - BUG01 attach leaves error / worker subscription failed: subscription expired without a synthesized pause
+  ---
+  duration_ms: 4.132334
+  type: 'test'
+  ...
+# Subtest: BUG01 an explicit clear while reattaching wins even when the old pause was null
+ok 154 - BUG01 an explicit clear while reattaching wins even when the old pause was null
+  ---
+  duration_ms: 25.494833
+  type: 'test'
+  ...
+# Subtest: BUG01 failed native pause persistence does not publish an unusable ID or poison the queue
+ok 155 - BUG01 failed native pause persistence does not publish an unusable ID or poison the queue
+  ---
+  duration_ms: 7.885167
+  type: 'test'
+  ...
+# Subtest: passive primary read corrects only stale closed status, once
+ok 156 - passive primary read corrects only stale closed status, once
+  ---
+  duration_ms: 3.170917
+  type: 'test'
+  ...
+# Subtest: passive idle reads reflect a verified closed primary without waking it
+ok 157 - passive idle reads reflect a verified closed primary without waking it
+  ---
+  duration_ms: 2.047458
+  type: 'test'
+  ...
+# Subtest: idle to closed rejects activity, permissions, conflicting identity and stale responses
+ok 158 - idle to closed rejects activity, permissions, conflicting identity and stale responses
+  ---
+  duration_ms: 49.439084
+  type: 'test'
+  ...
+# Subtest: native running and error statuses are preserved without starting work
+ok 159 - native running and error statuses are preserved without starting work
+  ---
+  duration_ms: 1.05875
+  type: 'test'
+  ...
+# Subtest: closed, offline, unbound or unauthorized snapshots leave the primary untouched
+ok 160 - closed, offline, unbound or unauthorized snapshots leave the primary untouched
+  ---
+  duration_ms: 4.711584
+  type: 'test'
+  ...
+# Subtest: late idle cannot overwrite newer binding, permission, live update, invalidation or pause
+ok 161 - late idle cannot overwrite newer binding, permission, live update, invalidation or pause
+  ---
+  duration_ms: 5.442125
+  type: 'test'
+  ...
+# Subtest: worker quota completed
+ok 162 - worker quota completed
+  ---
+  duration_ms: 8.981292
+  type: 'test'
+  ...
+# Subtest: worker quota failed
+ok 163 - worker quota failed
+  ---
+  duration_ms: 2.85975
+  type: 'test'
+  ...
+# Subtest: main channel checks the exact turn and local user source
+ok 164 - main channel checks the exact turn and local user source
+  ---
+  duration_ms: 48.001209
+  type: 'test'
+  ...
+# Subtest: quotes, echoes, tool output and diagnostics
+ok 165 - quotes, echoes, tool output and diagnostics
+  ---
+  duration_ms: 0.614167
+  type: 'test'
+  ...
+# Subtest: original request recovery send
+ok 166 - original request recovery send
+  ---
+  duration_ms: 29.57425
+  type: 'test'
+  ...
+# Subtest: original request recovery completed
+ok 167 - original request recovery completed
+  ---
+  duration_ms: 15.527709
+  type: 'test'
+  ...
+# Subtest: original request recovery failed
+ok 168 - original request recovery failed
+  ---
+  duration_ms: 24.166167
+  type: 'test'
+  ...
+# Subtest: original request recovery canceled
+ok 169 - original request recovery canceled
+  ---
+  duration_ms: 5.810792
+  type: 'test'
+  ...
+# Subtest: coded failure alone requires trusted error context
+ok 170 - coded failure alone requires trusted error context
+  ---
+  duration_ms: 0.489959
+  type: 'test'
+  ...
+# Subtest: trusted worker failure without turn
+ok 171 - trusted worker failure without turn
+  ---
+  duration_ms: 35.657333
+  type: 'test'
+  ...
+# Subtest: trusted worker failure offline
+ok 172 - trusted worker failure offline
+  ---
+  duration_ms: 29.592542
+  type: 'test'
+  ...
+# Subtest: trusted worker failure provider_error without turn
+ok 173 - trusted worker failure provider_error without turn
+  ---
+  duration_ms: 52.76425
+  type: 'test'
+  ...
+# Subtest: trusted worker failure provider_error offline
+ok 174 - trusted worker failure provider_error offline
+  ---
+  duration_ms: 45.191834
+  type: 'test'
+  ...
+# Subtest: trusted worker failure 429 without turn
+ok 175 - trusted worker failure 429 without turn
+  ---
+  duration_ms: 30.173291
+  type: 'test'
+  ...
+# Subtest: trusted worker failure 429 offline
+ok 176 - trusted worker failure 429 offline
+  ---
+  duration_ms: 24.1045
+  type: 'test'
+  ...
+# Subtest: trusted worker failure provider_error: 429 without turn
+ok 177 - trusted worker failure provider_error: 429 without turn
+  ---
+  duration_ms: 25.222666
+  type: 'test'
+  ...
+# Subtest: trusted worker failure provider_error: 429 offline
+ok 178 - trusted worker failure provider_error: 429 offline
+  ---
+  duration_ms: 41.094417
+  type: 'test'
+  ...
+# Subtest: execution fallback rejects quoted warnings and unrelated services
+ok 179 - execution fallback rejects quoted warnings and unrelated services
+  ---
+  duration_ms: 0.122083
+  type: 'test'
+  ...
+# Subtest: primary agent.turn.after handles exact host failures with offline timeline
+ok 180 - primary agent.turn.after handles exact host failures with offline timeline
+  ---
+  duration_ms: 82.673458
+  type: 'test'
+  ...
+# Subtest: P1-12 snapshot validates the local result before dispatch
+ok 181 - P1-12 snapshot validates the local result before dispatch
+  ---
+  duration_ms: 117.721041
+  type: 'test'
+  ...
+# Subtest: N3 stopped request cannot authorize a subscription turn or a new native batch
+ok 182 - N3 stopped request cannot authorize a subscription turn or a new native batch
+  ---
+  duration_ms: 1537.034042
+  type: 'test'
+  ...
+# Subtest: V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer
+not ok 183 - V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer
+  ---
+  duration_ms: 148.206875
+  type: 'test'
+  location: '<isolated>/src/tests/v3-inbox.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - '发布规则需确认'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '发布规则需确认'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/tests/v3-inbox.test.mjs:46:10)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: V3-09 real temporary directories, symlink and concurrent reservations
+ok 184 - V3-09 real temporary directories, symlink and concurrent reservations
+  ---
+  duration_ms: 17.076333
+  type: 'test'
+  ...
+# Subtest: V3-12 subscription before ACK reconciles the client alias to one canonical bubble
+ok 185 - V3-12 subscription before ACK reconciles the client alias to one canonical bubble
+  ---
+  duration_ms: 0.8805
+  type: 'test'
+  ...
+# Subtest: V3-07/09 three live workers overlap, fourth waits, independent data query unaffected
+ok 186 - V3-07/09 three live workers overlap, fourth waits, independent data query unaffected
+  ---
+  duration_ms: 209.567334
+  type: 'test'
+  ...
+# Subtest: V3-07 selection consumes an ambiguous request once and rechecks the local registration
+ok 187 - V3-07 selection consumes an ambiguous request once and rechecks the local registration
+  ---
+  duration_ms: 51.95225
+  type: 'test'
+  ...
+# Subtest: V3-09 real temporary Git worktrees, plan quota and approval release
+ok 188 - V3-09 real temporary Git worktrees, plan quota and approval release
+  ---
+  duration_ms: 107.734291
+  type: 'test'
+  ...
+# Subtest: V3-11 the mode name alone cannot authorize automated work
+ok 189 - V3-11 the mode name alone cannot authorize automated work
+  ---
+  duration_ms: 2.317458
+  type: 'test'
+  ...
+# Subtest: V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier
+ok 190 - V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier
+  ---
+  duration_ms: 1.771917
+  type: 'test'
+  ...
+# Subtest: V3-12 native fallback matches the canonical ACK and the early subscription on retries
+ok 191 - V3-12 native fallback matches the canonical ACK and the early subscription on retries
+  ---
+  duration_ms: 28.183167
+  type: 'test'
+  ...
+# Subtest: V3-07/11 explicitly read-only requests cannot start a project writer
+ok 192 - V3-07/11 explicitly read-only requests cannot start a project writer
+  ---
+  duration_ms: 62.951833
+  type: 'test'
+  ...
+# Subtest: V3-09 a removed workspace cannot block healthy directories or give up its compute slot
+ok 193 - V3-09 a removed workspace cannot block healthy directories or give up its compute slot
+  ---
+  duration_ms: 2.984458
+  type: 'test'
+  ...
+# Subtest: V3-07/11 an earlier waiting follow-up cannot block status and stop
+ok 194 - V3-07/11 an earlier waiting follow-up cannot block status and stop
+  ---
+  duration_ms: 133.553084
+  type: 'test'
+  ...
+# Subtest: V3-07 a transient worker lock leaves the follow-up queued with its original id
+ok 195 - V3-07 a transient worker lock leaves the follow-up queued with its original id
+  ---
+  duration_ms: 96.049167
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | full-access directory labels a review but never starts an unverified writer
+ok 196 - CB-03 A09 | full-access directory labels a review but never starts an unverified writer
+  ---
+  duration_ms: 40.0075
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | full-access worktree labels a review but never starts an unverified writer
+ok 197 - CB-03 A09 | full-access worktree labels a review but never starts an unverified writer
+  ---
+  duration_ms: 17.3505
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | auto directory labels a review but never starts an unverified writer
+ok 198 - CB-03 A09 | auto directory labels a review but never starts an unverified writer
+  ---
+  duration_ms: 18.84775
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | auto worktree labels a review but never starts an unverified writer
+ok 199 - CB-03 A09 | auto worktree labels a review but never starts an unverified writer
+  ---
+  duration_ms: 16.581167
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | native source promise survives a false flag and a substituted implement preset
+ok 200 - CB-03 A09 | native source promise survives a false flag and a substituted implement preset
+  ---
+  duration_ms: 39.680709
+  type: 'test'
+  ...
+# Subtest: CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only
+ok 201 - CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only
+  ---
+  duration_ms: 109.308834
+  type: 'test'
+  ...
+# Subtest: CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive
+ok 202 - CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive
+  ---
+  duration_ms: 40.574916
+  type: 'test'
+  ...
+# Subtest: CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable
+not ok 203 - CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable
+  ---
+  duration_ms: 11.845209
+  type: 'test'
+  location: '<isolated>/src/tests/v3-read-only-boundary.test.mjs:85:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'trim')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    buildHandoffPrompt (file://<isolated>/src/server/orchestration-prompts.ts:63:19)
+    WorkerManager.handoffWorker (file://<isolated>/src/server/worker-manager.ts:1421:28)
+    async TestContext.<anonymous> (file://<isolated>/src/tests/v3-read-only-boundary.test.mjs:101:17)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# [core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+#     at DecisionRouter.publishDecisionCard (file://<isolated>/src/server/decision-router.ts:165:88)
+#     at DecisionRouter.createQuestionDecision (file://<isolated>/src/server/decision-router.ts:312:16)
+#     at async TestContext.<anonymous> (file://<isolated>/src/tests/v3-read-only-boundary.test.mjs:111:16)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# Subtest: CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker
+ok 204 - CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker
+  ---
+  duration_ms: 12.226917
+  type: 'test'
+  ...
+1..204
+# tests 204
+# suites 0
+# pass 183
+# fail 21
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2266.613917

@@ -1,0 +1,3110 @@
+{
+  "Q01": {
+    "empty": {
+      "label": "发送",
+      "role": "button",
+      "disabled": true,
+      "selected": null,
+      "expanded": null,
+      "tab": -1,
+      "display": "",
+      "rect": [
+        753,
+        733,
+        28,
+        28
+      ],
+      "hit": true,
+      "svg": 1
+    },
+    "bar": [
+      {
+        "label": "添加本机问答附件",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "",
+        "rect": [
+          35,
+          733,
+          28,
+          28
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "选择模型（gpt-6.2-sol）",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "gpt-6.2-sol",
+        "rect": [
+          67,
+          733,
+          120,
+          28
+        ],
+        "hit": true,
+        "svg": 2
+      },
+      {
+        "label": "思考程度",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "low",
+        "rect": [
+          191,
+          733,
+          80,
+          28
+        ],
+        "hit": true,
+        "svg": 2
+      },
+      {
+        "label": "项目权限",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "自动审查",
+        "rect": [
+          275,
+          733,
+          117,
+          28
+        ],
+        "hit": true,
+        "svg": 2
+      },
+      {
+        "label": "加速",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "",
+        "rect": [
+          396,
+          733,
+          28,
+          28
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "上下文窗口详情",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "25%",
+        "rect": [
+          668,
+          733,
+          49,
+          28
+        ],
+        "hit": true,
+        "svg": 0
+      },
+      {
+        "label": "开始听写",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "",
+        "rect": [
+          721,
+          733,
+          28,
+          28
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "发送",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "",
+        "rect": [
+          753,
+          733,
+          28,
+          28
+        ],
+        "hit": true,
+        "svg": 1
+      }
+    ],
+    "requestIndices": []
+  },
+  "Q02": {
+    "pending": {
+      "errors": [],
+      "body": "QA长问一\n00:53 · 发送中\nQA短问二\n00:53 · 发送中\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\n发送\ngpt-6.2-sol\nlow\n自动审查\n25%",
+      "buttons": [
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [
+        {
+          "id": "9c956cc8-d081-49c0-b0e6-2ad14c577194",
+          "status": "sending"
+        },
+        {
+          "id": "40ea2c33-4de1-41a1-848e-e35d2a5c3fda",
+          "status": "sending"
+        }
+      ],
+      "notices": [],
+      "pending": [
+        0,
+        1
+      ],
+      "focus": "input"
+    },
+    "requests": [
+      {
+        "method": "core-bot.send-message",
+        "seq": 0,
+        "at": 1350.2,
+        "valid": true,
+        "payload": {
+          "agentId": "qa2",
+          "text": "QA长问一",
+          "clientMessageId": "9c956cc8-d081-49c0-b0e6-2ad14c577194",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 1,
+        "at": 1416.4,
+        "valid": true,
+        "payload": {
+          "agentId": "qa2",
+          "text": "QA短问二",
+          "clientMessageId": "40ea2c33-4de1-41a1-848e-e35d2a5c3fda",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      }
+    ],
+    "reverse": {
+      "draft": "",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [
+        {
+          "id": "9c956cc8-d081-49c0-b0e6-2ad14c577194",
+          "status": "sending"
+        },
+        {
+          "id": "40ea2c33-4de1-41a1-848e-e35d2a5c3fda",
+          "status": "accepted"
+        }
+      ],
+      "notices": [],
+      "pending": [
+        0
+      ],
+      "focus": "input"
+    },
+    "hooks": [
+      "40ea2c33-4de1-41a1-848e-e35d2a5c3fda",
+      "9c956cc8-d081-49c0-b0e6-2ad14c577194"
+    ],
+    "after": {
+      "errors": [],
+      "body": "QA长问一\n08:16\nQA短问二\n08:16\n合成回执·1\n08:33\n你QA长问一\n合成回执·0\n08:33\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nlow\n自动审查\n25%",
+      "buttons": [
+        "定位原消息",
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "visible": "QA长问一\n08:16\nQA短问二\n08:16\n合成回执·1\n08:33\n你QA长问一\n合成回执·0\n08:33\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nlow\n自动审查\n25%",
+    "requestIndices": [
+      0,
+      1
+    ]
+  },
+  "Q03": {
+    "efforts": [
+      "你可以帮我做什么？",
+      "如何把一个需求拆成小步骤？",
+      "工具",
+      "模型默认",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra",
+      "添加本机问答附件",
+      "选择模型（gpt-6.2-sol）",
+      "思考程度",
+      "项目权限",
+      "加速",
+      "上下文窗口详情",
+      "开始听写",
+      "发送"
+    ],
+    "context": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\n上次已完成问答 · 250 / 1,000 · 独立问答每条重算\n附带历史与记忆\n恢复问答默认设置\ngpt-6.2-sol\nhigh\n只读\n25%",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "工具",
+        "附带历史与记忆",
+        "恢复问答默认设置",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA参数一",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true
+      },
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "附带历史与记忆"
+    },
+    "requests": [
+      {
+        "method": "core-bot.send-message",
+        "seq": 2,
+        "at": 3156.8,
+        "valid": true,
+        "payload": {
+          "agentId": "qa3",
+          "text": "QA参数一",
+          "clientMessageId": "2c713c63-426c-4e8c-bb3b-c4060a0d8ce5",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "chat",
+          "composer": {
+            "thinkingOptionId": "high",
+            "fastMode": true,
+            "includeContext": false
+          }
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 3,
+        "at": 3627.4,
+        "valid": true,
+        "payload": {
+          "agentId": "qa3",
+          "text": "QA参数二",
+          "clientMessageId": "ffae51ba-129b-48a0-930f-53ef19503504",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review",
+          "composer": {
+            "fastMode": false
+          }
+        }
+      }
+    ],
+    "requestIndices": [
+      2,
+      3
+    ]
+  },
+  "Q04": {
+    "after": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-astra\n默认\n只读",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-astra）",
+        "模型未提供思考程度",
+        "项目权限",
+        "模型未提供加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA切换",
+      "composer": {
+        "includeContext": false
+      },
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "已切换模型，思考与加速恢复默认"
+      ],
+      "pending": [],
+      "focus": "input"
+    },
+    "usageHidden": true,
+    "disabled": [
+      "模型未提供思考程度",
+      "模型未提供加速"
+    ],
+    "request": {
+      "method": "core-bot.send-message",
+      "seq": 4,
+      "at": 4471.4,
+      "valid": true,
+      "payload": {
+        "agentId": "qa4",
+        "text": "QA切换",
+        "clientMessageId": "1ecf39f4-5bc3-4a77-8a72-ff52da1caa35",
+        "provider": "codex/gpt-6.2-astra",
+        "mode": "chat",
+        "composer": {
+          "includeContext": false
+        }
+      }
+    },
+    "requestIndices": [
+      4
+    ]
+  },
+  "Q05": {
+    "before": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\nCodex · GPT-6.2-sol\n刷新模型列表\n选择模型\n默认\n自动审查",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "工具",
+        "Codex · GPT-6.2-sol",
+        "刷新模型列表",
+        "添加本机问答附件",
+        "选择模型（未选择）",
+        "模型未提供思考程度",
+        "项目权限",
+        "模型未提供加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA不可用",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "原模型已不可用，请重新选择"
+      ],
+      "pending": [],
+      "focus": "Codex · GPT-6.2-sol"
+    },
+    "empty": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\n刷新模型列表\n选择模型\n默认\n自动审查",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "工具",
+        "刷新模型列表",
+        "添加本机问答附件",
+        "选择模型（未选择）",
+        "模型未提供思考程度",
+        "项目权限",
+        "模型未提供加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA空目录",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "请选择可用的本机 Codex 模型，草稿已保留"
+      ],
+      "pending": [],
+      "focus": "刷新模型列表"
+    },
+    "requestIndices": []
+  },
+  "Q06": {
+    "speed": {
+      "priority": true,
+      "legacy": true,
+      "error": null
+    },
+    "resolved": {
+      "true": {
+        "serviceTier": "priority"
+      },
+      "false": {
+        "serviceTier": "default"
+      },
+      "undefined": {},
+      "double": {
+        "problem": "无法核实当前模型支持加速设置，请恢复默认速度。"
+      },
+      "missing": {
+        "problem": "无法核实当前模型支持加速设置，请恢复默认速度。"
+      },
+      "unavailable": {
+        "problem": "无法核实当前模型支持加速设置，请恢复默认速度。"
+      }
+    },
+    "usage": {
+      "stale": null,
+      "ok": {
+        "provider": "codex/gpt-6.2-sol",
+        "tokens": 25,
+        "maxTokens": 100
+      },
+      "afterAborted": {
+        "provider": "codex/gpt-6.2-sol",
+        "tokens": 25,
+        "maxTokens": 100
+      },
+      "newAgent": null
+    },
+    "requestIndices": []
+  },
+  "Q07": {
+    "context": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n随问题发给当前主机 QA Local 的只读模型服务。仅临时显示，请勿发送敏感内容。\nQA-only\n移除附件\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\n已用量暂无数据 · 窗口上限 暂无数据\n私密附件不带历史与记忆，固定关闭\n附带历史与记忆\ngpt-6.2-sol\nlow\n自动审查\n附件仅限本机问答 · 支持系统键盘听写",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "移除附件",
+        "工具",
+        "附带历史与记忆",
+        "附件仅支持本机普通问答和桌面文件选择",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA附件",
+      "attachment": "text",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "上下文窗口详情"
+    },
+    "checkbox": {
+      "label": "附带历史与记忆",
+      "role": "button",
+      "disabled": true,
+      "selected": null,
+      "expanded": null,
+      "tab": -1,
+      "display": "附带历史与记忆",
+      "rect": [
+        554,
+        671,
+        222,
+        30
+      ],
+      "hit": true,
+      "svg": 0
+    },
+    "pair": [
+      {
+        "method": "core-bot.private-question",
+        "seq": 5,
+        "at": 5684.8,
+        "valid": true,
+        "payload": {
+          "op": "submit",
+          "clientMessageId": "8c2e40cd-1b09-4b43-80a6-76d89ce0c192",
+          "agentId": "qa7",
+          "hostId": "local",
+          "text": "QA附件",
+          "provider": "codex/gpt-6.2-sol",
+          "attachment": {
+            "kind": "text",
+            "bytes": 7
+          }
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 6,
+        "at": 5831,
+        "valid": true,
+        "payload": {
+          "agentId": "qa7",
+          "text": "QA普通",
+          "clientMessageId": "22eca6c5-d962-40cc-8776-e697ed5e459e",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      }
+    ],
+    "after": {
+      "errors": [],
+      "body": "QA普通\n00:53 · 已发送\n仅本机 · codex/gpt-6.2-sol · 已回答\nQA附件\n合成附件回执\n关闭临时答复\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\n发送\ngpt-6.2-sol\nlow\n自动审查\n25%",
+      "buttons": [
+        "关闭临时答复",
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "",
+      "uncertain": false,
+      "privateCards": [
+        {
+          "status": "done",
+          "id": "8c2e40cd-1b09-4b43-80a6-76d89ce0c192"
+        }
+      ],
+      "outbox": [
+        {
+          "id": "22eca6c5-d962-40cc-8776-e697ed5e459e",
+          "status": "accepted"
+        }
+      ],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "requestIndices": [
+      5,
+      6
+    ]
+  },
+  "Q08": {
+    "ready": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n随问题发给当前主机 QA Local 的只读模型服务。仅临时显示，请勿发送敏感内容。\n移除附件\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nhigh\n只读\n附件仅限本机问答 · 支持系统键盘听写",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "移除附件",
+        "工具",
+        "附件仅支持本机普通问答和桌面文件选择",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA图片",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      },
+      "attachment": "png",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "req": {
+      "method": "core-bot.private-question",
+      "seq": 7,
+      "at": 6825.6,
+      "valid": true,
+      "payload": {
+        "op": "submit",
+        "composer": {
+          "thinkingOptionId": "high",
+          "fastMode": true,
+          "includeContext": false
+        },
+        "clientMessageId": "e81eacfd-84a1-434a-9acf-560bd83e1cbb",
+        "agentId": "qa8",
+        "hostId": "local",
+        "text": "QA图片",
+        "provider": "codex/gpt-6.2-sol",
+        "attachment": {
+          "kind": "png",
+          "bytes": 136
+        }
+      }
+    },
+    "requestIndices": [
+      7
+    ]
+  },
+  "Q09": {
+    "ready": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n随问题发给当前主机 QA Local 的只读模型服务。仅临时显示，请勿发送敏感内容。\n移除附件\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nhigh\n只读\n附件仅限本机问答 · 支持系统键盘听写",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "移除附件",
+        "工具",
+        "附件仅支持本机普通问答和桌面文件选择",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA图片",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      },
+      "attachment": "png",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "req": {
+      "method": "core-bot.private-question",
+      "seq": 8,
+      "at": 7658.7,
+      "valid": true,
+      "payload": {
+        "op": "submit",
+        "composer": {
+          "thinkingOptionId": "high",
+          "fastMode": true,
+          "includeContext": false
+        },
+        "clientMessageId": "79ccdc99-ed28-47ff-941d-8aecef863456",
+        "agentId": "qa9",
+        "hostId": "local",
+        "text": "QA图片",
+        "provider": "codex/gpt-6.2-sol",
+        "attachment": {
+          "kind": "png",
+          "bytes": 136
+        }
+      }
+    },
+    "requestIndices": [
+      8
+    ]
+  },
+  "Q10": {
+    "blocked": {
+      "label": "发送",
+      "role": "button",
+      "disabled": true,
+      "selected": null,
+      "expanded": null,
+      "tab": -1,
+      "display": "",
+      "rect": [
+        753,
+        733,
+        28,
+        28
+      ],
+      "hit": true,
+      "svg": 1
+    },
+    "restored": {
+      "draft": "QA保留",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "附件未能添加，请重选或明确取消。"
+      ],
+      "pending": [],
+      "focus": "BODY"
+    },
+    "requestIndices": []
+  },
+  "Q11": {
+    "error": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n仅本机 · codex/gpt-6.2-sol · 草稿保留\nQA待确认\n上次可能已发送。可按原编号查回执，或取回草稿。取回不会重发，再次提交可能重复。\n只查回执\n取回草稿（上次可能已发送）\n丢弃此草稿\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nlow\n自动审查\n25%",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "只查回执",
+        "取回草稿（上次可能已发送）",
+        "丢弃此草稿",
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "",
+      "uncertain": false,
+      "privateCards": [
+        {
+          "status": "unknown",
+          "id": "7f67b75c-e9a8-490d-b6c1-bb5aac5e7b14"
+        }
+      ],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "retrieved": {
+      "draft": "QA待确认",
+      "attachment": "text",
+      "uncertain": true,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "disabled": true,
+    "ops": [
+      "submit",
+      "read"
+    ],
+    "requestIndices": [
+      9,
+      10
+    ]
+  },
+  "Q12": {
+    "now": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n随问题发给当前主机 QA Local 的只读模型服务。仅临时显示，请勿发送敏感内容。\nQA-only\n移除附件\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nhigh\n自动审查\n附件仅限本机问答 · 支持系统键盘听写",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "移除附件",
+        "工具",
+        "附件仅支持本机普通问答和桌面文件选择",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA附件取回",
+      "composer": {
+        "thinkingOptionId": "high",
+        "includeContext": false
+      },
+      "attachment": "text",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "已切换模型，思考与加速恢复默认",
+        "已恢复草稿原模型 Codex · GPT-6.2-sol"
+      ],
+      "pending": [],
+      "focus": "input"
+    },
+    "provider": "codex/gpt-6.2-sol",
+    "original": "codex/gpt-6.2-sol",
+    "requestIndices": [
+      11
+    ]
+  },
+  "Q13": {
+    "after": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n随问题发给当前主机 QA Local 的只读模型服务。仅临时显示，请勿发送敏感内容。\nQA-only\n移除附件\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\nCodex · GPT-6.2-astra\n刷新模型列表\n选择模型\n默认\n自动审查\n附件仅限本机问答 · 支持系统键盘听写",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "移除附件",
+        "工具",
+        "Codex · GPT-6.2-astra",
+        "刷新模型列表",
+        "附件仅支持本机普通问答和桌面文件选择",
+        "选择模型（未选择）",
+        "模型未提供思考程度",
+        "项目权限",
+        "模型未提供加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA下架",
+      "attachment": "text",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "原模型已不可用，附件和草稿已保留，请重新选择模型。"
+      ],
+      "pending": [],
+      "focus": "Codex · GPT-6.2-astra"
+    },
+    "end": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n随问题发给当前主机 QA Local 的只读模型服务。仅临时显示，请勿发送敏感内容。\nQA-only\n移除附件\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\nCodex · GPT-6.2-astra\n刷新模型列表\n选择模型\n默认\n自动审查\n附件仅限本机问答 · 支持系统键盘听写",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "移除附件",
+        "工具",
+        "Codex · GPT-6.2-astra",
+        "刷新模型列表",
+        "附件仅支持本机普通问答和桌面文件选择",
+        "选择模型（未选择）",
+        "模型未提供思考程度",
+        "项目权限",
+        "模型未提供加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA下架",
+      "attachment": "text",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "原模型已不可用，附件和草稿已保留，请重新选择模型。",
+        "原模型已不可用，请重新选择"
+      ],
+      "pending": [],
+      "focus": "Codex · GPT-6.2-astra"
+    },
+    "requestIndices": [
+      12
+    ]
+  },
+  "Q14": {
+    "primary": {
+      "draft": "QA拒绝primary",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "当前主会话不是 Codex，单次选择模型无法核验项目执行权限。请使用已获授权的兼容环境，仍可在这里问答。 草稿已保留。"
+      ],
+      "pending": [],
+      "focus": "input"
+    },
+    "mode": {
+      "draft": "QA拒绝mode",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "当前主会话未提供可核验的项目权限，请选择受限模式。 草稿已保留。"
+      ],
+      "pending": [],
+      "focus": "input"
+    },
+    "unknown": {
+      "draft": "QA拒绝unknown",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "未能确认主会话提供方，请刷新会话。 草稿已保留。"
+      ],
+      "pending": [],
+      "focus": "input"
+    },
+    "model": {
+      "draft": "QA拒绝model",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "未能核实本机 Codex 模型，请刷新并重新选择可用模型。 草稿已保留。"
+      ],
+      "pending": [],
+      "focus": "input"
+    },
+    "effort": {
+      "draft": "QA拒绝effort",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "当前模型未提供所选思考程度，请重新选择或恢复默认。 草稿已保留。"
+      ],
+      "pending": [],
+      "focus": "input"
+    },
+    "requestIndices": [
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "Q15": {
+    "before": {
+      "errors": [],
+      "body": "QA旧\n00:53 · 未能核实本机 Codex 模型，请刷新并重新选择可用模型。 原文已保留。 取回时恢复原模型，若已失效请重选。\n取回原文\n未能核实本机 Codex 模型，请刷新并重新选择可用模型。 原文已保留。 取回时恢复原模型，若已失效请重选。\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\n发送\ngpt-6.2-sol\nlow\n自动审查\n25%",
+      "buttons": [
+        "取回原文",
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA新",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [
+        {
+          "id": "79daeec2-cac7-4261-bfda-aedb4aa2ff56",
+          "status": "failed"
+        }
+      ],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "protected": {
+      "errors": [],
+      "body": "QA旧\n00:53 · 未能核实本机 Codex 模型，请刷新并重新选择可用模型。 原文已保留。 取回时恢复原模型，若已失效请重选。\n取回原文\n未能核实本机 Codex 模型，请刷新并重新选择可用模型。 原文已保留。 取回时恢复原模型，若已失效请重选。\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nlow\n自动审查\n25%",
+      "buttons": [
+        "取回原文",
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA新",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [
+        {
+          "id": "79daeec2-cac7-4261-bfda-aedb4aa2ff56",
+          "status": "failed"
+        }
+      ],
+      "notices": [
+        "请先处理当前草稿，再取回原文。"
+      ],
+      "pending": [],
+      "focus": "取回原文"
+    },
+    "end": {
+      "draft": "QA旧",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "请先处理当前草稿，再取回原文。",
+        "未能核实本机 Codex 模型，请刷新并重新选择可用模型。 原文已保留。 取回时恢复原模型，若已失效请重选。"
+      ],
+      "pending": [],
+      "focus": "input"
+    },
+    "requestIndices": [
+      18
+    ]
+  },
+  "Q16": {
+    "before": {
+      "errors": [],
+      "body": "QA断线\n00:53 · 未能确认发送结果，请核对原消息。原文已保留。\n重试\n未能确认发送结果，请核对原消息。原文已保留。\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\n发送\ngpt-6.2-sol\nlow\n自动审查\n25%",
+      "buttons": [
+        "重试",
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [
+        {
+          "id": "c8e4aa37-29a8-4f4d-b5b8-1469d83be183",
+          "status": "failed"
+        }
+      ],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "attempt": [
+      {
+        "method": "core-bot.send-message",
+        "seq": 19,
+        "at": 12547.8,
+        "valid": true,
+        "payload": {
+          "agentId": "qa20",
+          "text": "QA断线",
+          "clientMessageId": "c8e4aa37-29a8-4f4d-b5b8-1469d83be183",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        },
+        "finished": 12616.3,
+        "outcome": "throw"
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 20,
+        "at": 12789,
+        "valid": true,
+        "payload": {
+          "agentId": "qa20",
+          "text": "QA断线",
+          "clientMessageId": "c8e4aa37-29a8-4f4d-b5b8-1469d83be183",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      }
+    ],
+    "requestIndices": [
+      19,
+      20
+    ]
+  },
+  "Q17": {
+    "forward": [
+      "添加本机问答附件",
+      "选择模型（gpt-6.2-sol）",
+      "思考程度",
+      "项目权限",
+      "加速",
+      "上下文窗口详情",
+      "开始听写",
+      "发送"
+    ],
+    "reverse": [
+      "开始听写",
+      "上下文窗口详情",
+      "加速",
+      "项目权限",
+      "思考程度",
+      "选择模型（gpt-6.2-sol）",
+      "添加本机问答附件",
+      "input"
+    ],
+    "panel": {
+      "2": {
+        "anchor": "选择模型（gpt-6.2-sol）",
+        "key": "Enter",
+        "opened": true,
+        "openFocus": "Codex · GPT-6.2-sol",
+        "afterArrow": "Codex · GPT-6.2-astra",
+        "afterTab": "Codex · GPT-6.1-terra",
+        "closed": true,
+        "afterEsc": "BODY"
+      },
+      "3": {
+        "anchor": "思考程度",
+        "key": "Space",
+        "opened": true,
+        "openFocus": "模型默认",
+        "afterArrow": "low",
+        "afterTab": "medium",
+        "closed": true,
+        "afterEsc": "BODY"
+      },
+      "4": {
+        "anchor": "项目权限",
+        "key": "Enter",
+        "opened": true,
+        "openFocus": "仅问答，禁止项目执行",
+        "afterArrow": "项目 · 自动审查",
+        "afterTab": "仅问答，禁止项目执行",
+        "closed": true,
+        "afterEsc": "BODY"
+      },
+      "5": {
+        "anchor": "加速",
+        "key": "Space",
+        "opened": true,
+        "openFocus": "模型默认",
+        "afterArrow": "快速",
+        "afterTab": "正常",
+        "closed": true,
+        "afterEsc": "BODY"
+      },
+      "6": {
+        "anchor": "上下文窗口详情",
+        "key": "Enter",
+        "opened": true,
+        "openFocus": "附带历史与记忆",
+        "afterArrow": "附带历史与记忆",
+        "afterTab": "附带历史与记忆",
+        "closed": true,
+        "afterEsc": "BODY"
+      }
+    },
+    "requestIndices": []
+  },
+  "Q18": {
+    "open": "模型默认",
+    "arrow": "low",
+    "tab": "medium",
+    "afterEsc": "BODY",
+    "backwards": [
+      "ultra",
+      "max",
+      "xhigh",
+      "high"
+    ],
+    "afterChoice": {
+      "draft": "QA聚焦",
+      "composer": {
+        "thinkingOptionId": "high"
+      },
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "BODY"
+    },
+    "atFailure": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nhigh\n自动审查\n25%",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA聚焦",
+      "composer": {
+        "thinkingOptionId": "high"
+      },
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "BODY"
+    },
+    "requestIndices": []
+  },
+  "Q19": {
+    "edited": {
+      "draft": "QA一\n二",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "combo": {
+      "draft": "QA快捷键\n",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [
+        {
+          "id": "da9fd392-5537-4655-91de-0ce6bccc8c42",
+          "status": "accepted"
+        }
+      ],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "requests": [
+      {
+        "method": "core-bot.send-message",
+        "seq": 21,
+        "at": 15730.7,
+        "valid": true,
+        "payload": {
+          "agentId": "qa23",
+          "text": "QA一\n二",
+          "clientMessageId": "da9fd392-5537-4655-91de-0ce6bccc8c42",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        },
+        "finished": 15759.8,
+        "outcome": "ack"
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 22,
+        "at": 15920.1,
+        "valid": true,
+        "payload": {
+          "agentId": "qa23",
+          "text": "QA快捷键",
+          "clientMessageId": "34ff6e1b-f1a5-43f3-90df-0cbfda3a98e2",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      }
+    ],
+    "requestIndices": [
+      21,
+      22
+    ]
+  },
+  "Q20": {
+    "panel": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\n普通问答只读 · 项目命令适用以下权限\n当前主会话不是 Codex，单次选择模型无法核验项目执行权限。请使用已获授权的兼容环境，仍可在这里问答。\n仅问答，禁止项目执行\n项目权限不可用\ngpt-6.2-sol\nlow\n项目权限不可用\n25%",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "工具",
+        "仅问答，禁止项目执行",
+        "项目权限不可用",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA权限",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "仅问答，禁止项目执行"
+    },
+    "rows": [
+      {
+        "label": "你可以帮我做什么？",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "你可以帮我做什么？",
+        "rect": [
+          335,
+          268,
+          146,
+          30
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "如何把一个需求拆成小步骤？",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "如何把一个需求拆成小步骤？",
+        "rect": [
+          311,
+          308,
+          194,
+          30
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "工具",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "工具",
+        "rect": [
+          24,
+          489,
+          62,
+          30
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "仅问答，禁止项目执行",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "仅问答，禁止项目执行",
+        "rect": [
+          40,
+          664,
+          591,
+          30
+        ],
+        "hit": true,
+        "svg": 0
+      },
+      {
+        "label": "项目权限不可用",
+        "role": "button",
+        "disabled": true,
+        "selected": null,
+        "expanded": null,
+        "tab": -1,
+        "display": "项目权限不可用",
+        "rect": [
+          40,
+          694,
+          591,
+          30
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "添加本机问答附件",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "",
+        "rect": [
+          35,
+          733,
+          28,
+          28
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "选择模型（gpt-6.2-sol）",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "gpt-6.2-sol",
+        "rect": [
+          67,
+          733,
+          120,
+          28
+        ],
+        "hit": true,
+        "svg": 2
+      },
+      {
+        "label": "思考程度",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "low",
+        "rect": [
+          191,
+          733,
+          80,
+          28
+        ],
+        "hit": true,
+        "svg": 2
+      },
+      {
+        "label": "项目权限",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "项目权限不可用",
+        "rect": [
+          275,
+          733,
+          143,
+          28
+        ],
+        "hit": true,
+        "svg": 2
+      },
+      {
+        "label": "加速",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "",
+        "rect": [
+          422,
+          733,
+          28,
+          28
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "上下文窗口详情",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "25%",
+        "rect": [
+          668,
+          733,
+          49,
+          28
+        ],
+        "hit": true,
+        "svg": 0
+      },
+      {
+        "label": "开始听写",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "",
+        "rect": [
+          721,
+          733,
+          28,
+          28
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "发送",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "",
+        "rect": [
+          753,
+          733,
+          28,
+          28
+        ],
+        "hit": true,
+        "svg": 1
+      }
+    ],
+    "action": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n查询、更正或遗忘记忆\n保存共同记忆\n执行项目任务\n分步计划\n操作只用于下一条。计划每行一步，引用原计划发「进度」或「停止」。顾问、委员会和只读审查暂不可用，尚无法核实禁写。\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nlow\n项目权限不可用\n25%",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "查询、更正或遗忘记忆",
+        "保存共同记忆",
+        "执行项目任务",
+        "分步计划",
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA权限",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "当前主会话不是 Codex，单次选择模型无法核验项目执行权限。请使用已获授权的兼容环境，仍可在这里问答。"
+      ],
+      "pending": [],
+      "focus": "执行项目任务"
+    },
+    "request": {
+      "method": "core-bot.send-message",
+      "seq": 23,
+      "at": 16495.7,
+      "valid": true,
+      "payload": {
+        "agentId": "qa24",
+        "text": "QA权限",
+        "clientMessageId": "ae5ca7d6-39d3-4878-ab89-38b6c12dc730",
+        "provider": "codex/gpt-6.2-sol"
+      }
+    },
+    "requestIndices": [
+      23
+    ]
+  },
+  "Q21": {
+    "ready": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n本次 · 执行项目任务 · 可写入所选项目\n取消操作\n工具\n执行项目任务\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nlow\n自动审查",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "取消操作",
+        "工具",
+        "附件仅支持本机普通问答和桌面文件选择",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA项目",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "ctx": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n本次 · 执行项目任务 · 可写入所选项目\n取消操作\n工具\n执行项目任务\n听写结束后，语音将发往 QA Local 转写\n已用量暂无数据 · 窗口上限 暂无数据\n项目任务不使用问答历史和记忆\n附带历史与记忆\ngpt-6.2-sol\nlow\n自动审查",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "取消操作",
+        "工具",
+        "附带历史与记忆",
+        "附件仅支持本机普通问答和桌面文件选择",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA项目",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "上下文窗口详情"
+    },
+    "toggle": {
+      "label": "附带历史与记忆",
+      "role": "button",
+      "disabled": true,
+      "selected": null,
+      "expanded": null,
+      "tab": -1,
+      "display": "附带历史与记忆",
+      "rect": [
+        554,
+        694,
+        222,
+        30
+      ],
+      "hit": true,
+      "svg": 0
+    },
+    "request": {
+      "method": "core-bot.send-message",
+      "seq": 24,
+      "at": 17132,
+      "valid": true,
+      "payload": {
+        "agentId": "qa25",
+        "text": "QA项目",
+        "clientMessageId": "6be4e838-9e2b-4c5c-a3f9-777076053c3a",
+        "provider": "codex/gpt-6.2-sol",
+        "mode": "auto-review",
+        "composer": {
+          "thinkingOptionId": "high",
+          "fastMode": true
+        },
+        "tool": "corebot_dispatch_worker",
+        "serverId": "local",
+        "projectId": "qa-p",
+        "expectedRoot": "/qa-only"
+      }
+    },
+    "blocked": {
+      "errors": [],
+      "body": "QA项目\nQA · 00:54 · 已发送\n查询、更正或遗忘记忆\n保存项目约定\n执行项目任务\n分步计划\n操作只用于下一条。计划每行一步，引用原计划发「进度」或「停止」。顾问、委员会和只读审查暂不可用，尚无法核实禁写。\n工具\n禁止项目写入\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nhigh\n只读\n25%",
+      "buttons": [
+        "查询、更正或遗忘记忆",
+        "保存项目约定",
+        "执行项目任务",
+        "分步计划",
+        "工具",
+        "附件仅支持本机普通问答和桌面文件选择",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true
+      },
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [
+        {
+          "id": "6be4e838-9e2b-4c5c-a3f9-777076053c3a",
+          "status": "accepted"
+        }
+      ],
+      "notices": [
+        "请先取消引用并核对权限"
+      ],
+      "pending": [],
+      "focus": "执行项目任务"
+    },
+    "requestIndices": [
+      24
+    ]
+  },
+  "Q22": {
+    "denial": {
+      "draft": "QA语音",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "麦克风或所选宿主转写不可用，请检查权限或使用系统听写"
+      ],
+      "pending": [],
+      "focus": "BODY"
+    },
+    "requestIndices": []
+  },
+  "Q23": {
+    "recording": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n工具\n普通问答 · 只读\n正在听写\n结束听写\n取消录音\n开始听写\ngpt-6.2-sol\nlow\n自动审查\n25%",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "工具",
+        "结束听写",
+        "取消录音",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA语音",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "BODY"
+    },
+    "cancel": {
+      "draft": "QA语音",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "BODY"
+    },
+    "req": {
+      "method": "core-bot.dictation",
+      "seq": 25,
+      "at": 19191.3,
+      "valid": true,
+      "payload": {
+        "hostId": "local",
+        "created": 1798304042693,
+        "id": "8154f063-628f-41fb-ba9d-c8e0b5b91bb9",
+        "audioBytes": 16384
+      }
+    },
+    "pending": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n工具\n普通问答 · 只读\n正在处理听写…\n结束听写\n取消录音\ngpt-6.2-sol\nlow\n自动审查\n25%",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "工具",
+        "结束听写",
+        "取消录音",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA语音",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [
+        25
+      ],
+      "focus": "BODY"
+    },
+    "end": {
+      "draft": "QA语音合成听写可编辑",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "stopped": true,
+    "requestIndices": [
+      25
+    ]
+  },
+  "Q24": {
+    "cancel": {
+      "draft": "QA原稿",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "BODY"
+    },
+    "end": {
+      "draft": "QA原稿确认",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "requestIndices": []
+  },
+  "Q25": {
+    "bar": [
+      {
+        "label": "添加本机问答附件",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "",
+        "rect": [
+          21,
+          791,
+          36,
+          36
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "选择模型（gpt-6.2-sol）",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "gpt-6.2-sol low",
+        "rect": [
+          57,
+          791,
+          134,
+          36
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "上下文窗口详情",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "25%",
+        "rect": [
+          242,
+          791,
+          49,
+          36
+        ],
+        "hit": true,
+        "svg": 0
+      },
+      {
+        "label": "开始听写",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "",
+        "rect": [
+          291,
+          791,
+          36,
+          36
+        ],
+        "hit": true,
+        "svg": 1
+      },
+      {
+        "label": "发送",
+        "role": "button",
+        "disabled": false,
+        "selected": null,
+        "expanded": null,
+        "tab": 0,
+        "display": "",
+        "rect": [
+          333,
+          791,
+          36,
+          36
+        ],
+        "hit": true,
+        "svg": 1
+      }
+    ],
+    "options": [
+      "你可以帮我做什么？",
+      "如何把一个需求拆成小步骤？",
+      "工具",
+      "Codex · GPT-6.2-sol",
+      "Codex · GPT-6.2-astra",
+      "Codex · GPT-6.1-terra",
+      "Codex · GPT-6.1-sol",
+      "Codex · GPT-6-astra",
+      "Codex · GPT-6-sol",
+      "Codex · GPT-6-luna",
+      "Codex · GPT-5.6-sol",
+      "Codex · GPT-5.6-terra",
+      "Codex · GPT-5.6-luna",
+      "Codex · GPT-5.5",
+      "刷新模型列表",
+      "思考程度 · low",
+      "项目权限 · 项目 · 自动审查",
+      "加速 · 默认",
+      "添加本机问答附件",
+      "选择模型（gpt-6.2-sol）",
+      "上下文窗口详情",
+      "开始听写",
+      "发送"
+    ],
+    "req": {
+      "method": "core-bot.send-message",
+      "seq": 26,
+      "at": 21052.5,
+      "valid": true,
+      "payload": {
+        "agentId": "qa29",
+        "text": "QA",
+        "clientMessageId": "1e185e78-1635-4854-9fc6-0280d8e2ef98",
+        "provider": "codex/gpt-6.2-sol",
+        "mode": "chat",
+        "composer": {
+          "thinkingOptionId": "high",
+          "fastMode": true
+        }
+      }
+    },
+    "requestIndices": [
+      26
+    ]
+  },
+  "Q26": {
+    "320": {
+      "list": [
+        {
+          "label": "添加本机问答附件",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            21,
+            687,
+            36,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "选择模型（gpt-6.2-sol）",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "gpt-6.2-sol low",
+          "rect": [
+            57,
+            687,
+            115,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "上下文窗口详情",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "25%",
+          "rect": [
+            172,
+            687,
+            49,
+            36
+          ],
+          "hit": true,
+          "svg": 0
+        },
+        {
+          "label": "开始听写",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            221,
+            687,
+            36,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "发送",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            263,
+            687,
+            36,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        }
+      ],
+      "edge": {
+        "plus": [
+          21,
+          57
+        ],
+        "model": [
+          57,
+          172.46875
+        ],
+        "overlap": 0,
+        "x": 56,
+        "y": 705,
+        "target": "attachment"
+      },
+      "ref": {
+        "plus": [
+          13.71875,
+          49.71875
+        ],
+        "model": [
+          47.71875,
+          161.078125
+        ],
+        "overlap": 2,
+        "x": 48.71875,
+        "y": 291,
+        "target": "model"
+      }
+    },
+    "390": {
+      "list": [
+        {
+          "label": "添加本机问答附件",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            21,
+            687,
+            36,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "选择模型（gpt-6.2-sol）",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "gpt-6.2-sol low",
+          "rect": [
+            57,
+            687,
+            134,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "上下文窗口详情",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "25%",
+          "rect": [
+            242,
+            687,
+            49,
+            36
+          ],
+          "hit": true,
+          "svg": 0
+        },
+        {
+          "label": "开始听写",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            291,
+            687,
+            36,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "发送",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            333,
+            687,
+            36,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        }
+      ],
+      "edge": {
+        "plus": [
+          21,
+          57
+        ],
+        "model": [
+          57,
+          190.578125
+        ],
+        "overlap": 0,
+        "x": 56,
+        "y": 705,
+        "target": "attachment"
+      },
+      "ref": {
+        "plus": [
+          13.71875,
+          49.71875
+        ],
+        "model": [
+          47.71875,
+          191.078125
+        ],
+        "overlap": 2,
+        "x": 48.71875,
+        "y": 291,
+        "target": "model"
+      }
+    },
+    "640": {
+      "list": [
+        {
+          "label": "添加本机问答附件",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            27,
+            685,
+            36,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "选择模型（gpt-6.2-sol）",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "gpt-6.2-sol low",
+          "rect": [
+            63,
+            685,
+            134,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "上下文窗口详情",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "25%",
+          "rect": [
+            486,
+            685,
+            49,
+            36
+          ],
+          "hit": true,
+          "svg": 0
+        },
+        {
+          "label": "开始听写",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            535,
+            685,
+            36,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "发送",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            577,
+            685,
+            36,
+            36
+          ],
+          "hit": true,
+          "svg": 1
+        }
+      ],
+      "edge": {
+        "plus": [
+          27,
+          63
+        ],
+        "model": [
+          63,
+          196.578125
+        ],
+        "overlap": 0,
+        "x": 62,
+        "y": 703,
+        "target": "attachment"
+      }
+    },
+    "720": {
+      "list": [
+        {
+          "label": "添加本机问答附件",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            27,
+            693,
+            28,
+            28
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "选择模型（gpt-6.2-sol）",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "gpt-6.2-sol",
+          "rect": [
+            59,
+            693,
+            120,
+            28
+          ],
+          "hit": true,
+          "svg": 2
+        },
+        {
+          "label": "思考程度",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "low",
+          "rect": [
+            183,
+            693,
+            80,
+            28
+          ],
+          "hit": true,
+          "svg": 2
+        },
+        {
+          "label": "项目权限",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "自动审查",
+          "rect": [
+            267,
+            693,
+            117,
+            28
+          ],
+          "hit": true,
+          "svg": 2
+        },
+        {
+          "label": "加速",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            388,
+            693,
+            28,
+            28
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "上下文窗口详情",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "25%",
+          "rect": [
+            580,
+            693,
+            49,
+            28
+          ],
+          "hit": true,
+          "svg": 0
+        },
+        {
+          "label": "开始听写",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            633,
+            693,
+            28,
+            28
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "发送",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            665,
+            693,
+            28,
+            28
+          ],
+          "hit": true,
+          "svg": 1
+        }
+      ],
+      "edge": {
+        "plus": [
+          27,
+          55
+        ],
+        "model": [
+          59,
+          179.296875
+        ],
+        "overlap": -4,
+        "x": 54,
+        "y": 707,
+        "target": "attachment"
+      }
+    },
+    "816": {
+      "list": [
+        {
+          "label": "添加本机问答附件",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            35,
+            693,
+            28,
+            28
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "选择模型（gpt-6.2-sol）",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "gpt-6.2-sol",
+          "rect": [
+            67,
+            693,
+            120,
+            28
+          ],
+          "hit": true,
+          "svg": 2
+        },
+        {
+          "label": "思考程度",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "low",
+          "rect": [
+            191,
+            693,
+            80,
+            28
+          ],
+          "hit": true,
+          "svg": 2
+        },
+        {
+          "label": "项目权限",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "自动审查",
+          "rect": [
+            275,
+            693,
+            117,
+            28
+          ],
+          "hit": true,
+          "svg": 2
+        },
+        {
+          "label": "加速",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            396,
+            693,
+            28,
+            28
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "上下文窗口详情",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "25%",
+          "rect": [
+            668,
+            693,
+            49,
+            28
+          ],
+          "hit": true,
+          "svg": 0
+        },
+        {
+          "label": "开始听写",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            721,
+            693,
+            28,
+            28
+          ],
+          "hit": true,
+          "svg": 1
+        },
+        {
+          "label": "发送",
+          "role": "button",
+          "disabled": false,
+          "selected": null,
+          "expanded": null,
+          "tab": 0,
+          "display": "",
+          "rect": [
+            753,
+            693,
+            28,
+            28
+          ],
+          "hit": true,
+          "svg": 1
+        }
+      ],
+      "edge": {
+        "plus": [
+          35,
+          63
+        ],
+        "model": [
+          67,
+          187.296875
+        ],
+        "overlap": -4,
+        "x": 62,
+        "y": 707,
+        "target": "attachment"
+      }
+    },
+    "requestIndices": []
+  },
+  "Q27": {
+    "restored": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n随问题发给当前主机 QA Local 的只读模型服务。仅临时显示，请勿发送敏感内容。\nQA-only\n移除附件\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nhigh\n自动审查\n附件仅限本机问答 · 支持系统键盘听写",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "移除附件",
+        "工具",
+        "附件仅支持本机普通问答和桌面文件选择",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA附件参数",
+      "composer": {
+        "thinkingOptionId": "high",
+        "fastMode": true,
+        "includeContext": false
+      },
+      "attachment": "text",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "已切换模型，思考与加速恢复默认",
+        "已恢复草稿原模型 Codex · GPT-6.2-sol"
+      ],
+      "pending": [],
+      "focus": "input"
+    },
+    "requests": [
+      {
+        "method": "core-bot.private-question",
+        "seq": 27,
+        "at": 23100.7,
+        "valid": true,
+        "payload": {
+          "op": "submit",
+          "composer": {
+            "thinkingOptionId": "high",
+            "fastMode": true,
+            "includeContext": false
+          },
+          "clientMessageId": "bdbdff6d-447a-4839-89be-519992ad55f6",
+          "agentId": "qa35",
+          "hostId": "local",
+          "text": "QA附件参数",
+          "provider": "codex/gpt-6.2-sol",
+          "attachment": {
+            "kind": "text",
+            "bytes": 7
+          }
+        },
+        "finished": 23169.6,
+        "outcome": "rejected"
+      },
+      {
+        "method": "core-bot.private-question",
+        "seq": 28,
+        "at": 23456.5,
+        "valid": true,
+        "payload": {
+          "op": "submit",
+          "composer": {
+            "thinkingOptionId": "high",
+            "fastMode": true,
+            "includeContext": false
+          },
+          "clientMessageId": "56311da3-0296-42da-8ffc-6605179e2de2",
+          "agentId": "qa35",
+          "hostId": "local",
+          "text": "QA附件参数",
+          "provider": "codex/gpt-6.2-sol",
+          "attachment": {
+            "kind": "text",
+            "bytes": 7
+          }
+        }
+      }
+    ],
+    "requestIndices": [
+      27,
+      28
+    ]
+  },
+  "Q28": {
+    "outbox": {
+      "draft": "",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [
+        {
+          "id": "10641e16-f68b-45ca-9534-0f7aa3f7f62e",
+          "status": "sending"
+        },
+        {
+          "id": "dd4526d6-a5a8-4283-85da-0c21ed5cdb1e",
+          "status": "sending"
+        },
+        {
+          "id": "d3db808f-cab6-4db1-a8a4-a9d5cd8814ab",
+          "status": "sending"
+        },
+        {
+          "id": "3abfaf6c-ace3-425e-875f-0052648f98ef",
+          "status": "sending"
+        },
+        {
+          "id": "d5e6467b-fa3d-442d-a6ea-10b4f19ed81d",
+          "status": "sending"
+        },
+        {
+          "id": "91e82fc2-337e-42ab-8a53-00fa10f5bb37",
+          "status": "sending"
+        },
+        {
+          "id": "ff920928-e2d0-4944-81ae-bc4575b0270b",
+          "status": "sending"
+        },
+        {
+          "id": "35e9d57a-ec97-43a7-8219-d8bca5c96377",
+          "status": "sending"
+        },
+        {
+          "id": "3b79178f-5f59-4896-bf11-fedda6aee455",
+          "status": "sending"
+        },
+        {
+          "id": "3ce09fe5-7b3c-4732-805e-4d5c82bd2b47",
+          "status": "sending"
+        }
+      ],
+      "notices": [],
+      "pending": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "focus": "input"
+    },
+    "sent": [
+      {
+        "method": "core-bot.send-message",
+        "seq": 29,
+        "at": 23734,
+        "valid": true,
+        "payload": {
+          "agentId": "qa36",
+          "text": "hi",
+          "clientMessageId": "10641e16-f68b-45ca-9534-0f7aa3f7f62e",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 30,
+        "at": 23784.3,
+        "valid": true,
+        "payload": {
+          "agentId": "qa36",
+          "text": "你好",
+          "clientMessageId": "dd4526d6-a5a8-4283-85da-0c21ed5cdb1e",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 31,
+        "at": 23835.6,
+        "valid": true,
+        "payload": {
+          "agentId": "qa36",
+          "text": "糯米好",
+          "clientMessageId": "d3db808f-cab6-4db1-a8a4-a9d5cd8814ab",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 32,
+        "at": 23886.9,
+        "valid": true,
+        "payload": {
+          "agentId": "qa36",
+          "text": "QA3",
+          "clientMessageId": "3abfaf6c-ace3-425e-875f-0052648f98ef",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 33,
+        "at": 23938.3,
+        "valid": true,
+        "payload": {
+          "agentId": "qa36",
+          "text": "QA4",
+          "clientMessageId": "d5e6467b-fa3d-442d-a6ea-10b4f19ed81d",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 34,
+        "at": 23989.5,
+        "valid": true,
+        "payload": {
+          "agentId": "qa36",
+          "text": "QA5",
+          "clientMessageId": "91e82fc2-337e-42ab-8a53-00fa10f5bb37",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 35,
+        "at": 24040.8,
+        "valid": true,
+        "payload": {
+          "agentId": "qa36",
+          "text": "QA6",
+          "clientMessageId": "ff920928-e2d0-4944-81ae-bc4575b0270b",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 36,
+        "at": 24092.5,
+        "valid": true,
+        "payload": {
+          "agentId": "qa36",
+          "text": "QA7",
+          "clientMessageId": "35e9d57a-ec97-43a7-8219-d8bca5c96377",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 37,
+        "at": 24144.5,
+        "valid": true,
+        "payload": {
+          "agentId": "qa36",
+          "text": "QA8",
+          "clientMessageId": "3b79178f-5f59-4896-bf11-fedda6aee455",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      },
+      {
+        "method": "core-bot.send-message",
+        "seq": 38,
+        "at": 24195.1,
+        "valid": true,
+        "payload": {
+          "agentId": "qa36",
+          "text": "QA9",
+          "clientMessageId": "3ce09fe5-7b3c-4732-805e-4d5c82bd2b47",
+          "provider": "codex/gpt-6.2-sol",
+          "mode": "auto-review"
+        }
+      }
+    ],
+    "after": {
+      "draft": "",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "BODY"
+    },
+    "counts": [
+      {
+        "visible": 1,
+        "replyTo": "3ce09fe5-7b3c-4732-805e-4d5c82bd2b47"
+      },
+      {
+        "visible": 1,
+        "replyTo": "3b79178f-5f59-4896-bf11-fedda6aee455"
+      },
+      {
+        "visible": 1,
+        "replyTo": "35e9d57a-ec97-43a7-8219-d8bca5c96377"
+      },
+      {
+        "visible": 1,
+        "replyTo": "ff920928-e2d0-4944-81ae-bc4575b0270b"
+      },
+      {
+        "visible": 1,
+        "replyTo": "91e82fc2-337e-42ab-8a53-00fa10f5bb37"
+      },
+      {
+        "visible": 1,
+        "replyTo": "d5e6467b-fa3d-442d-a6ea-10b4f19ed81d"
+      },
+      {
+        "visible": 1,
+        "replyTo": "3abfaf6c-ace3-425e-875f-0052648f98ef"
+      },
+      {
+        "visible": 1,
+        "replyTo": "d3db808f-cab6-4db1-a8a4-a9d5cd8814ab"
+      },
+      {
+        "visible": 1,
+        "replyTo": "dd4526d6-a5a8-4283-85da-0c21ed5cdb1e"
+      },
+      {
+        "visible": 1,
+        "replyTo": "10641e16-f68b-45ca-9534-0f7aa3f7f62e"
+      }
+    ],
+    "renders": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "requestIndices": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ]
+  },
+  "Q29": {
+    "processing": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n工具\n普通问答 · 只读\n正在处理听写…\n结束听写\n取消录音\ngpt-6.2-sol\nlow\n自动审查\n25%",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "工具",
+        "结束听写",
+        "取消录音",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "开始听写",
+        "发送"
+      ],
+      "draft": "QA旧",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [
+        39
+      ],
+      "focus": "BODY"
+    },
+    "before": {
+      "draft": "QA旧新",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [
+        39
+      ],
+      "focus": "input"
+    },
+    "after": {
+      "draft": "QA旧新",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [],
+      "pending": [],
+      "focus": "input"
+    },
+    "requestIndices": [
+      39
+    ]
+  },
+  "Q30": {
+    "now": {
+      "errors": [],
+      "body": "今天想聊点什么？\n直接提问，或先选一个项目。\n你可以帮我做什么？\n如何把一个需求拆成小步骤？\n工具\n普通问答 · 只读\n开始听写\ngpt-6.2-sol\nlow\n自动审查\n25%",
+      "buttons": [
+        "你可以帮我做什么？",
+        "如何把一个需求拆成小步骤？",
+        "工具",
+        "添加本机问答附件",
+        "选择模型（gpt-6.2-sol）",
+        "思考程度",
+        "项目权限",
+        "加速",
+        "上下文窗口详情",
+        "使用系统键盘听写",
+        "发送"
+      ],
+      "draft": "QA降级",
+      "uncertain": false,
+      "privateCards": [],
+      "outbox": [],
+      "notices": [
+        "当前环境不支持 16 kHz 录音，请使用系统听写"
+      ],
+      "pending": [],
+      "focus": "使用系统键盘听写"
+    },
+    "requestIndices": []
+  }
+}

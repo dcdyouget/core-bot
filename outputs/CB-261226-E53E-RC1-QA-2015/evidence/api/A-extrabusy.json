@@ -1,0 +1,39 @@
+{
+  "d": "A",
+  "op": "busy",
+  "sizes": [
+    [
+      "baseline",
+      "",
+      0,
+      8
+    ],
+    [
+      "four",
+      "queued,running,running,running",
+      0,
+      11
+    ],
+    [
+      "stopped-four",
+      "canceled,running,running,running",
+      0,
+      11
+    ],
+    [
+      "released",
+      "canceled,canceled,canceled,canceled,canceled",
+      0,
+      12
+    ],
+    [
+      "end",
+      "canceled,canceled,canceled,canceled,canceled",
+      0,
+      12
+    ]
+  ],
+  "requests": 11,
+  "errors": 0,
+  "cleanup": 1
+}

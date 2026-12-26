@@ -1,0 +1,50 @@
+TAP version 13
+# L09 {"opts":[[5000,false],[5000,false],[5000,false]],"closed":3}
+# Subtest: L09 | isolated local SDK wrong endpoint, timeout and retry
+ok 1 - L09 | isolated local SDK wrong endpoint, timeout and retry
+  ---
+  duration_ms: 2.455625
+  type: 'test'
+  ...
+# Q07 {"outcome":"mode","error":"无法确认切换后的模型和权限模式","sent":0}
+# Q07 {"outcome":"model","error":"无法确认切换后的模型和权限模式","sent":0}
+# Q07 {"outcome":"timeout","error":"timeout","sent":0}
+# Subtest: O09 | single family and timeout, no partial report
+not ok 2 - O09 | single family and timeout, no partial report
+  ---
+  duration_ms: 21.817833
+  type: 'test'
+  location: '<QA>/qa/cases07.mjs:56:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<QA>/qa/cases07.mjs:59:9)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: Q07 | readback disagreement and timeout must not send
+ok 3 - Q07 | readback disagreement and timeout must not send
+  ---
+  duration_ms: 0.913375
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 287.721042
+
+

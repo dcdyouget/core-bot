@@ -1,0 +1,25 @@
+✔ RC2 no host composer, layout observer, hidden fallback, or send switch (1.364291ms)
+✔ RC2 actual RN input web clears synchronously, retains focus and freezes requests (51.680875ms)
+✔ RC2 actual RN input ios clears synchronously, retains focus and freezes requests (20.163375ms)
+✔ RC2 actual RN input android clears synchronously, retains focus and freezes requests (15.647458ms)
+✔ RC2 UI tools are explicit and consumed on exactly one send (17.395375ms)
+✔ RC2 no project write still permits personal memory, review drafts are preserved before submission (11.8735ms)
+✔ RC2 memory lookup stays reachable, private revisions are never displayed (13.892709ms)
+✔ RC2.1 explicit peer-only model applies just to the unsent bubble, same ID even after ACK loss (0.256333ms)
+✔ RC2.1 confirm dictation independently, retain drafts on unsupported platforms or scoped sends (22.105875ms)
+✔ RC2.1 private ACK loss uses only a read by original ID and unknown drafts are recoverable (11.211ms)
+✔ RC2.1 attachment refusal restores the real composer draft, never invokes ordinary send (19.1055ms)
+✔ RC2.1 remote model action from the rendered bubble keeps frozen destination and original key (25.155625ms)
+✔ Escape reaches a focused input in capture phase but leaves modal and composition keys alone (0.365333ms)
+✔ panel is opt-in, remembers width and expansion per host, and resets independently (0.1005ms)
+✔ composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone (0.2095ms)
+✔ RC2 binary paste is intercepted on the custom field without eating text paste (0.1065ms)
+✔ RC2.1 missing suffix and oversized normalized PNG refuse without replacing the draft (1.539333ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 451.799625

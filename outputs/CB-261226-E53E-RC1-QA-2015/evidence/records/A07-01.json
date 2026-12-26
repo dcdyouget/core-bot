@@ -1,0 +1,41 @@
+{
+  "rid": "A07-01",
+  "code": "A07",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "连续空闲归档边界",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "临时且成功交付的会话，时钟可控。",
+  "action": "分别模拟关闭、预览、自动。推进至 24 小时前后，25 小时打开会话，26 小时重建。再分别结束审批、排队或后台工作后计时。",
+  "expected": "预览无实际归档。活动后重新计算连续空闲。默认满 24 小时且成功交付才可能自动归档，延长设置按配置生效。",
+  "required": "时间轴、候选和实际归档次数",
+  "basis": "QA2-N8",
+  "module": "审批与归档",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "关闭不归档，24 和 48 小时预览只列候选。活动后重建计时，审批、排队或后台结束均重新计算，满期各归档一次。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/cases03b.log",
+    "evidence/simulation/cases03.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    134,
+    205
+  ],
+  "ts": "2026-12-26T12:22:51.609Z",
+  "ref": "evidence/records/A07-01.json",
+  "assigned": "审批与归档 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:51 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "临时且成功交付的会话，时钟可控。 分别模拟关闭、预览、自动。推进至 24 小时前后，25 小时打开会话，26 小时重建。再分别结束审批、排队或后台工作后计时。"
+}

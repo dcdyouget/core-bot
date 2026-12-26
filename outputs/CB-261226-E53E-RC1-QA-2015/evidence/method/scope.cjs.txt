@@ -1,0 +1,14 @@
+return connect(async(client,id,hosts,rpc)=>{
+const [op='initial']=more,q=get('projects.json'),before=await settings(client),s=await rpc('bootstrap',{ensureBot:false}),base=p.join(cwd,'projects'),when=at()
+assert(q.every(x=>x.path.startsWith(base+p.sep)))
+const grants=[]
+for(const target of q)for(const t of allowed){
+ if(op==='initial'&&(t==='A'||d==='A'||p.basename(target.path)!=='qa-shop'))continue
+ if(op==='no'||op==='close')continue
+ grants.push(other(t).id+'/'+target.id+'/'+(op==='view'?'view':'control'))
+}
+const after=await change(client,{executionGrants:grants.join(','),parallelInput:op!=='close',defaultBotProvider:'codex/gpt-6.2-sol',defaultWorkerProvider:'codex/gpt-6.2-sol'})
+const targets=await rpc('list-targets')
+const snap=await rpc('bootstrap',{ensureBot:false})
+return {d,id,when,at:at(),op,before:before.values,after,main:snap.botAgentId,actual:snap.parallelInput,project:targets.projects.map(t=>[nick(t.serverId),t.projectId,t.projectName,t.rootPath]),refresh:targets.hosts.map(t=>[t.label,t.status])}
+})

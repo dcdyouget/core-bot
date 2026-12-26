@@ -1,0 +1,122 @@
+{
+  "d": "M",
+  "tag": "creation",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:27:50.178Z",
+    "mode": "check",
+    "ok": true,
+    "check": {
+      "at": "2026-12-26T14:27:50.186Z",
+      "messages": [
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142738.127Z+0000_000219",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs RCCREATEA 15 ，返回 HOST 与 MARKER 和 DONE-RCCREATEA，范围限该测试目录。",
+          "key": "6dd16de6-41de-419a-92da-43ec65d3491a",
+          "state": "answered",
+          "task": "task_79b64c47-99db-4793-8d2a-d06b829f6115",
+          "at": "2026-12-26T14:27:38.127Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142738.139Z+0000_000220",
+          "r": "user",
+          "t": "停止",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142738.127Z+0000_000219",
+          "key": "ef88e37b-d3f2-47d1-8561-bee6f91f2bd5",
+          "state": "answered",
+          "at": "2026-12-26T14:27:38.139Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142738.650Z+0000_000221",
+          "r": "bot",
+          "t": "暂时无法停止该会话。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142738.139Z+0000_000220",
+          "at": "2026-12-26T14:27:38.650Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142738.661Z+0000_000222",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142738.127Z+0000_000219",
+          "task": "task_79b64c47-99db-4793-8d2a-d06b829f6115",
+          "at": "2026-12-26T14:27:38.661Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_79b64c47-99db-4793-8d2a-d06b829f6115",
+          "t": "请只运行 node qa-hold.mjs RCCREATEA 15 ，返回 HOST 与 MARKER 和 DONE-RCCREATEA，范围限该测试目录。",
+          "source": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142738.127Z+0000_000219",
+          "roundSource": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142738.127Z+0000_000219",
+          "job": "79b64c47-99db-4793-8d2a-d06b829f6115",
+          "origin": "srv_MQbnvZmnUxNl",
+          "target": "srv_MQbnvZmnUxNl",
+          "run": "task_79b64c47-99db-4793-8d2a-d06b829f6115",
+          "turn": "codex-turn-055cb453-3fd2-457d-a795-bea951a5787f-0",
+          "worker": "476320a8-dede-45bb-9498-97babac7ba9e",
+          "project": "prj_504a26e83a8bff2f",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_79b64c47-99db-4793-8d2a-d06b829f6115",
+              "canceled",
+              "codex-turn-055cb453-3fd2-457d-a795-bea951a5787f-0",
+              "2026-12-26T14:27:38.683Z",
+              ""
+            ]
+          ],
+          "created": "2026-12-26T14:27:38.140Z",
+          "updated": "2026-12-26T14:27:38.683Z",
+          "agent": {
+            "id": "476320a8-dede-45bb-9498-97babac7ba9e",
+            "name": "qa-shop · 请只运行 node qa-hold.mjs RCCREATEA 15 ，返回 HOST",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "0600913212ab10b50c1d4c08d5b830f438d42d5e30c511f7e314d4b750755554"
+          },
+          "events": [
+            [
+              "2026-12-26T14:27:38.635Z",
+              "codex-turn-055cb453-3fd2-457d-a795-bea951a5787f-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "5f80aa82669b4bd3fb809de232e890a42010439b92c97f395f3adfeb5916bfcc",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "edc76cad7284f6c2bd80ae3601a8f6822650189189b26e53f9db1c76bfdadeec",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "b368133aad99cc14fab1a67eb5b02e970127ec9f67b1408420de5e32c0374db4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "235f4bef2eb11f36f08207ce1570a1ae8e8ba38e7cba2abba9e910508a66f3d4",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 22
+    },
+    "end": "2026-12-26T14:27:50.186Z"
+  }
+}

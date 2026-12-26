@@ -1,0 +1,70 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:17:39.141Z",
+  "tag": "tencheck",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:17:39.415Z",
+    "mode": "check",
+    "ok": true,
+    "check": {
+      "at": "2026-12-26T14:17:39.417Z",
+      "messages": [
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141723.422Z+0000_000019",
+          "r": "user",
+          "t": "RC2ACAP11 请回答序号",
+          "key": "91b7b261-5674-4ae5-995c-85f33d1a99a2",
+          "state": "answered",
+          "at": "2026-12-26T14:17:23.422Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141725.343Z+0000_000020",
+          "r": "user",
+          "t": "停止",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141723.422Z+0000_000019",
+          "key": "f09dd1d1-0c57-406f-a073-4181a39b0538",
+          "state": "answered",
+          "at": "2026-12-26T14:17:25.343Z"
+        },
+        {
+          "id": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141725.349Z+0000_000021",
+          "r": "bot",
+          "t": "已停止本条问答。",
+          "reply": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141723.422Z+0000_000019",
+          "at": "2026-12-26T14:17:25.349Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "1c5ad465b935e87f18a65cff1969212064647fb55281c75f69d320ef79114b37",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "a2face7c8f543c3c67244dac2677d5ca96fc2c4e9ae99b98f82914ca76c90195",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "234ba8c2e3ffbb72d985ccaffa0d9d1d22e712db9d7dea982ab47c170ac2aade",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "af7c706c443083a9802d037daa83bd15d3c2de86037123c76d8e7879d800ef37",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 3
+    },
+    "end": "2026-12-26T14:17:39.417Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:17:39.530Z"
+}

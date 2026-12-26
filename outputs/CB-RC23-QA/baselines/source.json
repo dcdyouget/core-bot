@@ -1,0 +1,154 @@
+{
+  "source": "Paseo.app bundled official Web · static symbols only",
+  "version": "0.22.4",
+  "assets": {
+    "runtime": {
+      "file": "/_expo/static/js/web/__expo-metro-runtime-ed4c1cfa6193d76fc294130e42bd1916.js",
+      "sha256": "05f8ad2270b1fcf20739f7f5bb9d66f1d158ac32923ceae243df78864e47b745"
+    },
+    "common": {
+      "file": "/_expo/static/js/web/__common-46e581900f7150bcade5ecad0faaa933.js",
+      "sha256": "6876880c358cc482d1aa010b7ff4c9c894fb69e2fe40f14babdc227d5ab11e4e"
+    },
+    "index": {
+      "file": "/_expo/static/js/web/index-dce8ff286672cf877bc45ef7a9c5ed08.js",
+      "sha256": "dff5a84d7e322fe4988f2f81ec462770a509f61d065b8818734adc208f453145"
+    },
+    "zh": {
+      "file": "/_expo/static/js/web/zh-CN-1c05b1e4f23c2b8b9bc7431f6d6fdcae.js",
+      "sha256": "5f13b264f6a7db09e598bdc33dcbac049cabe8ea2a967999c2af805016921d14"
+    }
+  },
+  "sdk": {
+    "plugin/dist/client/composer.d.ts": {
+      "file": "/plugin/dist/client/composer.d.ts",
+      "sha256": "b843a5451ed45f898c058dcb20bc7d765d43efc1808cc45807fea0a47645034e",
+      "version": "0.22.4",
+      "lines": {
+        "interface PluginComposer {": 23,
+        "readonly options:": 35,
+        "setThinking(": 59,
+        "setMode(": 58,
+        "setOptions(": 61
+      }
+    },
+    "client/dist/daemon-client-core.d.ts": {
+      "file": "/client/dist/daemon-client-core.d.ts",
+      "sha256": "e10dec341cbf3f903be25697114b78013390879ef8113963255516641319c131",
+      "version": "0.22.4",
+      "lines": {
+        "interface AgentMessageReceipt": 224,
+        "interface SendMessageOptions": 230,
+        "applyAgentConfig(": 1351,
+        "setAgentThinkingOption(": 1341
+      }
+    },
+    "client/dist/index.d.ts": {
+      "file": "/client/dist/index.d.ts",
+      "sha256": "8efde9a5c4c8e47c2e80f82d9d4561174d514e6539667cd0ac9ad802282922b0",
+      "version": "0.22.4",
+      "lines": {
+        "thinkingOptionId?:": 201,
+        "providerOptions": 208
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "model",
+      "name": "模型",
+      "staticTestIDs": [
+        "combined-model-selector",
+        "model-picker"
+      ],
+      "localeHints": {
+        "switchModel": "切换模型",
+        "selectModel": "请选择模型"
+      },
+      "check": "agent.provider + agent.model → provider + model"
+    },
+    {
+      "id": "attachment",
+      "name": "附件",
+      "staticTestIDs": [
+        "message-input-attach-button",
+        "message-input-attachment-menu",
+        "composer-file-attachment-pill",
+        "composer-image-attachment-pill"
+      ],
+      "localeHints": {
+        "addAttachment": "添加附件",
+        "removeAttachment": "移除附件"
+      },
+      "check": "attachments / images → type + length + count"
+    },
+    {
+      "id": "thinking",
+      "name": "思考程度",
+      "staticTestIDs": [
+        "combined-model-selector-thinking-label"
+      ],
+      "localeHints": {
+        "thinking": "思考强度",
+        "selectThinking": "选择思考强度"
+      },
+      "check": "agent.thinking → thinkingOptionId"
+    },
+    {
+      "id": "permission",
+      "name": "权限",
+      "staticTestIDs": [
+        "mode-control"
+      ],
+      "localeHints": {
+        "selectMode": "选择模式"
+      },
+      "check": "agent.mode → modeId / sessionMode + actual tool policy"
+    },
+    {
+      "id": "speed",
+      "name": "是否加速",
+      "staticTestIDs": [],
+      "localeHints": {
+        "fastModeGroupLabel": "快速"
+      },
+      "check": "agent.options → providerOptions / service_tier or fast_mode"
+    },
+    {
+      "id": "context",
+      "name": "上下文",
+      "staticTestIDs": [
+        "context-window-meter",
+        "context-window-details"
+      ],
+      "localeHints": {
+        "accessibilityNoData": "上下文窗口：暂无上下文数据"
+      },
+      "check": "lastUsage.contextWindowUsedTokens + contextWindowMaxTokens"
+    },
+    {
+      "id": "microphone",
+      "name": "麦克风",
+      "staticTestIDs": [],
+      "localeHints": {
+        "startDictation": "开始听写",
+        "stopDictation": "停止听写",
+        "dictation": "听写"
+      },
+      "check": "dictation → editable draft, no audio retained"
+    },
+    {
+      "id": "send",
+      "name": "发送",
+      "staticTestIDs": [
+        "message-input-root"
+      ],
+      "localeHints": {
+        "sendMessage": "发送消息",
+        "queueMessage": "消息排队",
+        "sendAndInterrupt": "发送并中断"
+      },
+      "check": "messageId + activeTurnBehavior + receipt.deliveryStatus + execution"
+    }
+  ]
+}

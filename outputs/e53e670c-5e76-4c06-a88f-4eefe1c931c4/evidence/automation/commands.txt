@@ -1,0 +1,26 @@
+#!/bin/bash
+set -u
+cd "$R/qa"
+mkdir -p "$R/logs" "$R/logs/files"
+run_check() {
+  local name=$1
+  shift
+  local start=$(date -u +%FT%TZ)
+  "$@" > "$R/logs/$name.log" 2>&1
+  local s=$?
+  printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$start" "$(date -u +%FT%TZ)" "$s" "$*" | tee -a "$R/logs/run.tsv"
+  return "$s"
+}
+run_check ci npm ci --no-fund --no-audit --prefer-offline --fetch-retries=1 --fetch-timeout=25000 || exit 1
+run_check types npm run typecheck
+run_check full npm test
+run_check diff git diff --check
+run_check newfiles bash -c 'git ls-files --others --exclude-standard -z | xargs -0 grep -nHE "[[:blank:]]+$" && exit 1; exit 0'
+run_check v3 node --experimental-strip-types --test tests/v3-*.test.mjs
+run_check serial node --experimental-strip-types --test --test-concurrency=1 tests/qa2-*.test.mjs tests/orchestration.test.mjs
+run_check memory node --experimental-strip-types --test tests/boundaries.test.mjs tests/memory.test.mjs
+for f in tests/*.test.mjs; do
+  name=${f##*/}
+  run_check "files/${name%.test.mjs}" node --experimental-strip-types --test --test-reporter=tap "$f"
+done
+shasum -a 256 -c "$E/baseline/source.sha256" > "$R/logs/after.txt"

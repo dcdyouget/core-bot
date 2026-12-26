@@ -1,0 +1,37 @@
+{
+  "rid": "R04-03",
+  "code": "R04",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A",
+  "title": "手动会话不能被 Bot 接管",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "在获准项目手动启动一个非后台原生会话并触发安全许可。另有一个内部会话。",
+  "action": "从另一端查看详情并打开手动会话，检查插件能否代批、停止或自动追问。观察内部会话及手动会话结束后的列表。",
+  "expected": "授权范围内仅查看和跳转。插件不替手动会话作答、控制或自动归档。内部会话不暴露，结束后移出运行列表。",
+  "required": "会话归属、可用操作、原生许可状态",
+  "basis": "V3-11",
+  "module": "监控与跳转",
+  "fact": "未接入可作为反例的独立手动会话。未执行「手动会话不能被 Bot 接管」完整步骤。",
+  "paths": [
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "未测",
+  "tid": "ENV-04",
+  "depth": "未执行",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/R04-03.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "在获准项目手动启动一个非后台原生会话并触发安全许可。另有一个内部会话。 从另一端查看详情并打开手动会话，检查插件能否代批、停止或自动追问。观察内部会话及手动会话结束后的列表。"
+}

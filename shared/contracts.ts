@@ -1,5 +1,6 @@
 import { defineRpc, defineSubscription } from "@getpaseo/plugin";
 import { z } from "zod";
+import { ComposerOptionsSchema } from "./attachments";
 
 export const BOT_WORKSPACE_TITLE = "Core Bot Workspace";
 export const CORE_BOT_ROLE_KEY = "coreBot.role";
@@ -37,12 +38,19 @@ export const HostProjectSchema = z.object({
 });
 export type HostProject = z.infer<typeof HostProjectSchema>;
 
+export { ComposerOptionsSchema };
+export type ComposerOptions = z.infer<typeof ComposerOptionsSchema>;
+
 export const ProviderOptionSchema = z.object({
   isDefault: z.boolean().optional(),
   id: z.string(),
   provider: z.string(),
   model: z.string(),
   label: z.string(),
+  thinkingOptions: z.array(z.object({ id: z.string(), label: z.string() })).optional(),
+  defaultThinkingOptionId: z.string().optional(),
+  fastModeSupported: z.boolean().optional(),
+  contextWindowMaxTokens: z.number().int().positive().optional(),
 });
 export type ProviderOption = z.infer<typeof ProviderOptionSchema>;
 
@@ -103,6 +111,7 @@ export const TaskKindSchema = z.enum([
 export type TaskKind = z.infer<typeof TaskKindSchema>;
 
 export const PendingDispatchSpecSchema = z.object({
+  composer: ComposerOptionsSchema.optional(),
   hostQuery: z.string().optional(),
   projectId: z.string().optional(),
   projectQuery: z.string().optional(),
@@ -157,6 +166,15 @@ const RunResultSchema = z.object({
 });
 export type RunResult = z.infer<typeof RunResultSchema>;
 export const TaskRecordSchema = z.object({
+  jobId: z.string().optional(),
+  modeCeiling: z.string().optional(),
+  runOrigins: z.record(z.string(), z.object({
+    originServerId: z.string(), publisher: z.enum(["origin", "executor"]), sourceText: z.string(),
+  })).optional(),
+  execution: z.object({
+    originServerId: z.string(), originAgentId: z.string(), publisher: z.enum(["origin", "executor"]),
+    sourceText: z.string(), fingerprint: z.string(), acceptedAt: z.number(),
+  }).optional(),
   legacyRecovery: z.boolean().optional(),
   runId: z.string().optional(),
   runSourceMessageId: z.string().optional(),
@@ -205,6 +223,7 @@ export const TaskRecordSchema = z.object({
   projectName: z.string(),
   projectPath: z.string(),
   workspaceId: z.string().optional(),
+  workspaceDirectory: z.string().optional(),
   workspaceMode: z.enum(["directory", "worktree"]),
   workerAgentId: z.string().optional(),
   workerStatus: z.string().optional(),
@@ -249,6 +268,7 @@ export const DecisionRecordSchema = z.object({
   projectName: z.string(),
   workerAgentId: z.string(),
   permissionRequestId: z.string().optional(),
+  requestFingerprint: z.string().optional(),
   title: z.string(),
   description: z.string(),
   detailSummary: z.string().optional(),
@@ -323,6 +343,7 @@ export type SyncInfo = z.infer<typeof SyncInfoSchema>;
 
 // A message can link to a worker without exporting its mandate, path or decisions.
 export const WorkerLinkSchema = TaskRecordSchema.pick({
+  projectId: true,
   botAgentId: true,
   ownerGroup: true,
   id: true,
@@ -335,7 +356,20 @@ export const WorkerLinkSchema = TaskRecordSchema.pick({
 }).extend({ originServerId: z.string().optional() });
 export type WorkerLink = z.infer<typeof WorkerLinkSchema>;
 
+export const IdentitySchema = z.object({
+  deviceId: z.string().regex(/^[\w-]{1,128}$/),
+  timeId: z.string().regex(/^\d{8}T\d{6}\.\d{3}Z\+\d{4}$/),
+  deviceSeq: z.number().int().positive().safe(),
+});
+export type MessageIdentity = z.infer<typeof IdentitySchema>;
 export const ChatMessageSchema = z.object({
+  identity: IdentitySchema.optional(),
+  messageId: z.string().optional(),
+  changeSeq: z.number().int().positive().safe().optional(),
+  clientMessageId: z.string().optional(),
+  projectId: z.string().optional(),
+  targetServerId: z.string().optional(),
+  executionRef: z.string().uuid().optional(),
   workerLink: WorkerLinkSchema.optional(),
   originLabel: z.string().optional(),
   id: z.string(),
@@ -351,10 +385,25 @@ export const ChatMessageSchema = z.object({
   quotedText: z.string().optional(),
   quotedRole: z.enum(["user", "bot"]).optional(),
   quotedEditedAt: z.string().optional(),
+  jobId: z.string().optional(),
+  waitReason: z.string().optional(),
   delivery: z.enum(["sent", "queued", "processing", "answered", "paused", "stopped"]).optional(),
 });
 export type ChatMessage = z.infer<typeof ChatMessageSchema>;
 
+export const LiveSessionSchema = WorkerLinkSchema.extend({
+  projectId: z.string(),
+  workspaceId: z.string(),
+  workerAgentId: z.string(),
+  native: z.boolean(),
+  step: z.string().optional(),
+});
+export type LiveSession = z.infer<typeof LiveSessionSchema>;
+export const LastChatUsageSchema = z.object({
+  provider: z.string().min(1),
+  tokens: z.number().int().nonnegative(),
+  maxTokens: z.number().int().positive(),
+});
 export const MonitorSnapshotSchema = z.object({
   selfServerId: z.string(),
   selfHostLabel: z.string(),
@@ -362,7 +411,21 @@ export const MonitorSnapshotSchema = z.object({
   botWorkspaceId: z.string().nullable(),
   botProvider: z.string().nullable(),
   botStatus: z.string().nullable(),
+  projectMode: z.enum(["auto","auto-review"]).optional(),
+  projectBlockedReason: z.string().optional(),
+  lastChatUsage: LastChatUsageSchema.optional(),
+  historyReadOnly: z.boolean().optional(),
   botWorking: z.boolean(),
+  activity: z.object({
+    sessions: z.array(LiveSessionSchema),
+    decisions: z.array(z.string()),
+    recoveries: z.array(z.string()),
+    primary: z.boolean(),
+    questions: z.array(z.object({
+      id: z.string(), text: z.string(), prompt: z.string(), remote: z.boolean().optional(),
+      choices: z.array(z.object({ taskId: z.string(), label: z.string() })),
+    })).optional(),
+  }).optional(),
   botPause: PauseSchema.nullish(),
   archiveCandidates: z.array(z.string()).optional(),
   botInitError: z.string().nullable(),
@@ -447,25 +510,78 @@ export const previousMessagesRpc = defineRpc({
 
 // Check the existing binding before mounting the host's own sender. This
 // must never create or switch a workspace as a side effect of dictation.
-export const nativeComposerRpc = defineRpc({
-  name: "core-bot.native-composer",
-  input: z.object({ agentId: z.string().min(1) }),
-  output: z.object({ agentId: z.string() }),
+
+export const clarifyMessageRpc = defineRpc({
+  name: "core-bot.clarify-message",
+  input: z.object({ agentId: z.string().min(1), id: z.string().min(1), taskId: z.string().optional() }),
+  output: z.object({ ok: z.boolean() }),
 });
 
+const preferenceRef = { id: z.string().min(1), revision: z.string().min(1), confirm: z.literal(true) };
+export const ManageMemorySchema = z
+  .object({
+    agentId: z.string().min(1),
+    serverId: z.string().min(1).optional(),
+    projectId: z.string().min(1).optional(),
+  })
+  .and(
+    z.discriminatedUnion("op", [
+      z.object({ op: z.literal("search"), query: z.string().max(256) }),
+      z.object({ op: z.literal("edit"), ...preferenceRef, content: z.string().trim().min(1).max(500) }),
+      z.object({ op: z.literal("forget"), ...preferenceRef }),
+    ]),
+  );
+export type ManageMemoryInput = z.infer<typeof ManageMemorySchema>;
+export const manageMemoryRpc = defineRpc({
+  name: "core-bot.manage-memory",
+  input: ManageMemorySchema,
+  output: z.array(MemoryEntrySchema),
+});
+
+export const UserToolSchema = z.enum([
+  "corebot_save_memory",
+  "corebot_dispatch_worker",
+  "corebot_orchestrate_plan",
+  "corebot_consult_advisor",
+  "corebot_start_committee",
+]);
+export type UserTool = z.infer<typeof UserToolSchema>;
+const RemoteModelChoiceSchema = z.object({
+  kind: z.literal("remote-model"),
+  clientMessageId: z.string().uuid(),
+  serverId: z.string().min(1),
+  provider: z.string().max(256),
+  models: z.array(z.string().max(256)).min(1),
+});
+export type RemoteModelChoice = z.infer<typeof RemoteModelChoiceSchema>;
+const NotDispatchedSchema = z.strictObject({
+  kind: z.literal("not-dispatched"),
+  clientMessageId: z.string().uuid(),
+  reason: z.string().min(1).max(240),
+});
+export type NotDispatched = z.infer<typeof NotDispatchedSchema>;
 export const sendMessageRpc = defineRpc({
   name: "core-bot.send-message",
-  input: z.object({
+  input: z.strictObject({
     agentId: z.string().min(1),
     text: z.string().trim().min(1).max(32000),
-    clientMessageId: z.string().uuid().optional(),
+    clientMessageId: z.string().uuid(),
+    provider: z.string().min(1).max(256).optional(),
+    composer: ComposerOptionsSchema.optional(),
+    mode: z.enum(["chat", "auto", "auto-review"]).optional(),
+    tool: UserToolSchema.optional(),
+    expectedRoot: z.string().min(1).optional(),
     replyToMessageId: z.string().min(1).optional(),
     quotedText: z.string().min(1).max(32000).optional(),
     quotedEditedAt: z.string().optional(),
     serverId: z.string().optional(),
     projectId: z.string().optional(),
   }),
-  output: z.object({ messageId: z.string(), message: ChatMessageSchema.optional() }),
+  output: z.union([
+    z.object({ messageId: z.string(), message: ChatMessageSchema.optional() }),
+    RemoteModelChoiceSchema,
+    NotDispatchedSchema,
+  ]),
 });
 
 export const listSessionsRpc = defineRpc({

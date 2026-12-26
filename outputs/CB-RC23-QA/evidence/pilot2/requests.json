@@ -1,0 +1,28 @@
+[
+  {
+    "method": "core-bot.send-message",
+    "seq": 0,
+    "at": 1088.3,
+    "valid": true,
+    "payload": {
+      "agentId": "qa1",
+      "text": "QA",
+      "clientMessageId": "d359ff03-b0f9-4ccb-a9a8-90c19521e710",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    }
+  },
+  {
+    "method": "core-bot.send-message",
+    "seq": 1,
+    "at": 1154.6,
+    "valid": true,
+    "payload": {
+      "agentId": "qa1",
+      "text": "QA两条",
+      "clientMessageId": "0fa0ed65-3ca2-466b-9a51-1a002b54bbf1",
+      "provider": "codex/gpt-6.2-sol",
+      "mode": "auto-review"
+    }
+  }
+]

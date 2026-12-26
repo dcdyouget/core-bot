@@ -1,0 +1,20 @@
+return connect(async(client,id,hosts,rpc)=>{
+const [op]=more
+const read=async()=>{let s=await rpc('bootstrap',{ensureBot:false}),conf=await settings(client);return {at:at(),id,values:conf.values,rev:conf.revision,ids:sha(JSON.stringify(s.messages.map(m=>m.id))),messages:s.messages.length,mem:s.memories.length,tasks:s.tasks.length,data:f.realpathSync(p.join(bot,'data')),bot:s.botAgentId}}
+const before=await read()
+const rs={d,op,before,steps:[]}
+if(d===op){
+const sweep=async input=>{const conf=await change(client,input);const readback=(await settings(client)).values;rs.steps.push({input,at:at(),matches:Object.keys(input).every(k=>readback[k]===input[k]),saved:JSON.stringify(readback)===JSON.stringify(conf)})}
+try{
+await sweep({parallelInput:false,executionGrants:'',workspaceMode:'worktree',defaultPresetId:'review',autoNotifyOnDecision:false,autoNotifyOnFinish:true})
+await sweep({autoNotifyOnDecision:true,autoNotifyOnFinish:false})
+await client.reloadPlugin('core-bot');await sleep(450);rs.reload=await read()
+for(let archivePolicy of ['off','preview','auto'])for(let archiveHours of [24,48,72,168,720])await sweep({archiveHours,archivePolicy})
+let last=await settings(client);rs.reset=(await client.invokePluginRpc('core-bot','settings.core-bot.reset',{revision:last.revision})).status
+rs.defaults=await read()
+}catch(e){rs.err=e.message.slice(0,240)}finally{await change(client,before.values)}
+}else await sleep(1800)
+rs.after=await read()
+rs.ok=JSON.stringify(before.values)===JSON.stringify(rs.after.values)&&before.data===rs.after.data&&before.ids===rs.after.ids&&before.mem===rs.after.mem
+return rs
+})

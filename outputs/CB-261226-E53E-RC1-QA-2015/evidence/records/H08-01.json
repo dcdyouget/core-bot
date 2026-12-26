@@ -1,0 +1,40 @@
+{
+  "rid": "H08-01",
+  "code": "H08",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "W→M",
+  "title": "更正和遗忘传播",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "在隔离的全局作用域新建可删除的测试偏好，另一端已检索到。",
+  "action": "W 按原 ID 和版本更正偏好，M 已打开的原生会话重新检索，尝试旧版本更新。用当前版本忘记该偏好，再让 M 检索。",
+  "expected": "只保留新版本，过期写入不能覆盖。遗忘后记忆检索不再返回该项。旧聊天原文可保留，单独核对记忆工具结果。",
+  "required": "修订号、冲突回执、检索前后结果",
+  "basis": "V3-06",
+  "module": "历史与消息身份",
+  "fact": "没有已核实保存的跨机记忆与项目结果。未执行「更正和遗忘传播」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/W-verify.json",
+    "evidence/gate/M-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-05",
+  "depth": "前置阻塞",
+  "next": "在获准的独立测试账户写入可查的随机约定和结果，切机盲答、接续并核对版本。",
+  "ref": "evidence/records/H08-01.json",
+  "assigned": "记忆同步与场景 QA",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "在隔离的全局作用域新建可删除的测试偏好，另一端已检索到。 W 按原 ID 和版本更正偏好，M 已打开的原生会话重新检索，尝试旧版本更新。用当前版本忘记该偏好，再让 M 检索。"
+}

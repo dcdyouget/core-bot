@@ -1,0 +1,37 @@
+{
+  "rid": "N08-01",
+  "code": "N08",
+  "priority": "P1",
+  "kind": "真机",
+  "scope": "W",
+  "title": "关闭连续输入后保留在途结果",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "测试任务已登记，有一项排队或在途，授权仍有效。",
+  "action": "记录任务和回执。关闭连续输入，待原任务完成并核对结果，用原生输入发一条新消息。再开启连续输入查旧引用。",
+  "expected": "关闭后仍可用原生入口。既有任务和待领取结果可核实，原链接可读，不自动重放、不补建第二个任务。",
+  "required": "切换前后原始 ID、终答数、原生响应",
+  "basis": "V3-13",
+  "module": "原生入口与回归",
+  "fact": "未取得可在关闭输入后完成的在途结果。未执行「关闭连续输入后保留在途结果」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "前置阻塞",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/N08-01.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "测试任务已登记，有一项排队或在途，授权仍有效。 记录任务和回执。关闭连续输入，待原任务完成并核对结果，用原生输入发一条新消息。再开启连续输入查旧引用。"
+}

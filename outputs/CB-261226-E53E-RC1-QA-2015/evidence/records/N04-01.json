@@ -1,0 +1,37 @@
+{
+  "rid": "N04-01",
+  "code": "N04",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "斜杠命令不会带走旧草稿",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "Core Bot 已有选中的项目、草稿和引用。在同机另一原生会话操作。",
+  "action": "依次发送 /corebot 和 /corebot 本次验收偏好是什么。分别在连续输入启用和关闭时复查。",
+  "expected": "无参数只打开。带参文本进入当时支持的入口且仅一次，未夹带旧目标、草稿或引用。原内容仍可继续编辑。",
+  "required": "两种入口的实际正文、范围和草稿",
+  "basis": "V3-12",
+  "module": "原生入口与回归",
+  "fact": "缺指定原生界面操作与可核对的前后状态。未执行「斜杠命令不会带走旧草稿」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "未测",
+  "tid": "ENV-03",
+  "depth": "未执行",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/N04-01.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "Core Bot 已有选中的项目、草稿和引用。在同机另一原生会话操作。 依次发送 /corebot 和 /corebot 本次验收偏好是什么。分别在连续输入启用和关闭时复查。"
+}

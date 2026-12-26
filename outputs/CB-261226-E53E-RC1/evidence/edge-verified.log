@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+ok 1 - CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+  ---
+  duration_ms: 74.682625
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | completed tool transport cannot stand in for a failed card
+ok 2 - CB-04 U08 | completed tool transport cannot stand in for a failed card
+  ---
+  duration_ms: 26.024583
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | finish during append cannot steal next turn or create fallback
+ok 3 - CB-04 U08 | finish during append cannot steal next turn or create fallback
+  ---
+  duration_ms: 27.749791
+  type: 'test'
+  ...
+# Subtest: CB-04 | ordinary completion is single even with concurrent re-entry and reload
+ok 4 - CB-04 | ordinary completion is single even with concurrent re-entry and reload
+  ---
+  duration_ms: 31.075208
+  type: 'test'
+  ...
+# Subtest: CB-04 | a real plugin card alone survives reload even if the private receipt is lost
+ok 5 - CB-04 | a real plugin card alone survives reload even if the private receipt is lost
+  ---
+  duration_ms: 35.103834
+  type: 'test'
+  ...
+# Subtest: CB-04 | a card for another task cannot suppress an ordinary answer after reload
+ok 6 - CB-04 | a card for another task cannot suppress an ordinary answer after reload
+  ---
+  duration_ms: 28.593625
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+ok 7 - CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 88.999791
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+ok 8 - CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 39.364542
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+ok 9 - CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 54.669791
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+ok 10 - CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 59.947959
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+ok 11 - CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 43.117083
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+ok 12 - CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 32.310708
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+ok 13 - CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 32.044292
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+ok 14 - CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 32.796958
+  type: 'test'
+  ...
+# Subtest: CB-01 | private only, losing committed rows without a replica still stops allocation
+ok 15 - CB-01 | private only, losing committed rows without a replica still stops allocation
+  ---
+  duration_ms: 19.280208
+  type: 'test'
+  ...
+# Subtest: CB-01 | blank and legacy-only migration allocate exactly once without replay
+ok 16 - CB-01 | blank and legacy-only migration allocate exactly once without replay
+  ---
+  duration_ms: 15.738875
+  type: 'test'
+  ...
+# Subtest: CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+ok 17 - CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+  ---
+  duration_ms: 19.139417
+  type: 'test'
+  ...
+# Subtest: CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+ok 18 - CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+  ---
+  duration_ms: 26.618041
+  type: 'test'
+  ...
+# Subtest: CB-01 | an interrupted replica and missing identity are not an empty first launch
+ok 19 - CB-01 | an interrupted replica and missing identity are not an empty first launch
+  ---
+  duration_ms: 20.547833
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | full-access directory labels a review but never starts an unverified writer
+ok 20 - CB-03 A09 | full-access directory labels a review but never starts an unverified writer
+  ---
+  duration_ms: 52.933334
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | full-access worktree labels a review but never starts an unverified writer
+ok 21 - CB-03 A09 | full-access worktree labels a review but never starts an unverified writer
+  ---
+  duration_ms: 15.476334
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | auto directory labels a review but never starts an unverified writer
+ok 22 - CB-03 A09 | auto directory labels a review but never starts an unverified writer
+  ---
+  duration_ms: 7.512417
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | auto worktree labels a review but never starts an unverified writer
+ok 23 - CB-03 A09 | auto worktree labels a review but never starts an unverified writer
+  ---
+  duration_ms: 9.726458
+  type: 'test'
+  ...
+# Subtest: CB-03 A09 | native source promise survives a false flag and a substituted implement preset
+ok 24 - CB-03 A09 | native source promise survives a false flag and a substituted implement preset
+  ---
+  duration_ms: 16.405917
+  type: 'test'
+  ...
+# Subtest: CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only
+ok 25 - CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only
+  ---
+  duration_ms: 77.561792
+  type: 'test'
+  ...
+# Subtest: CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive
+ok 26 - CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive
+  ---
+  duration_ms: 39.345542
+  type: 'test'
+  ...
+# Subtest: CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable
+ok 27 - CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable
+  ---
+  duration_ms: 41.127125
+  type: 'test'
+  ...
+# [core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+#     at DecisionRouter.publishDecisionCard (file://<isolated>/src/server/decision-router.ts:165:88)
+#     at DecisionRouter.createQuestionDecision (file://<isolated>/src/server/decision-router.ts:312:16)
+#     at async TestContext.<anonymous> (file://<isolated>/src/tests/v3-read-only-boundary.test.mjs:111:16)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# Subtest: CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker
+ok 28 - CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker
+  ---
+  duration_ms: 14.693917
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 669.747083

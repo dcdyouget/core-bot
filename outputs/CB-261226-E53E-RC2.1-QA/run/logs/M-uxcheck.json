@@ -1,0 +1,88 @@
+{
+  "d": "M",
+  "tag": "uxcheck",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:03:37.557Z",
+    "mode": "check",
+    "ok": true,
+    "check": {
+      "at": "2026-12-26T15:03:37.569Z",
+      "messages": [
+        {
+          "id": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T150317.453Z+0000_000116",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs UX21WMS 12 ，返回 HOST 和 DONE-UX21WMS，范围限该测试目录。",
+          "ref": "43839887-5e65-43d7-9db7-f82ae3c62d03",
+          "at": "2026-12-26T15:03:17.453Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_43839887-5e65-43d7-9db7-f82ae3c62d03",
+          "t": "请只运行 node qa-hold.mjs UX21WMS 12 ，返回 HOST 和 DONE-UX21WMS，范围限该测试目录。",
+          "source": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T150317.453Z+0000_000116",
+          "roundSource": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T150317.453Z+0000_000116",
+          "job": "43839887-5e65-43d7-9db7-f82ae3c62d03",
+          "origin": "srv_J_3ogSqrrCTB",
+          "target": "srv__fcE_WBan4tg",
+          "publisher": "executor",
+          "run": "task_43839887-5e65-43d7-9db7-f82ae3c62d03",
+          "turn": "codex-turn-b4cf4afb-65be-4878-a616-161142e2fcb8-0",
+          "worker": "0f4a40ff-a4bd-416b-b37d-15823d542574",
+          "project": "prj_d833fbc6bccd8721",
+          "status": "running",
+          "workerState": "running",
+          "err": "",
+          "summary": "",
+          "created": "2026-12-26T15:03:28.777Z",
+          "updated": "2026-12-26T15:03:28.939Z",
+          "agent": {
+            "id": "0f4a40ff-a4bd-416b-b37d-15823d542574",
+            "name": "qa-shop · 请只运行 node qa-hold.mjs UX21WMS 12 ，返回 HOST 和",
+            "state": "running",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "6eee58b241df5615b874ff7c9e207a662f817cc6c7360f176e6ddf932711c823"
+          },
+          "events": [
+            [
+              "2026-12-26T15:03:28.910Z",
+              "codex-turn-b4cf4afb-65be-4878-a616-161142e2fcb8-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "53d5d5230bd267275f59ed6f80a2995694b258e4f84388bb62cf7ec5bffbc471",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "92d005a7a9eedfc433b8ebd783f5846c263761ad68825b3f526224f9c605118e",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "5bb4e3a38ef4dea1d8c8de5d87ccd206651c69b51c6ef9059c79bfffcf79efa4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "a1cb6519c563f3539bec16c132d5074556c5435ee3c95fe52ea52d3c0a277aae",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 34
+    },
+    "end": "2026-12-26T15:03:37.569Z"
+  }
+}

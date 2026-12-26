@@ -1,0 +1,24 @@
+TAP version 13
+# P03 {"conflict":"请求编号与原消息不一致"}
+# P03 {"conflict":"请求编号与原消息不一致"}
+# P03 {"key":"09996f69-8e56-4ebb-8c10-8f7bcd20d1dc","canonical":"6fc10d69-4e68-45a0-921c-a5313c389bda_20261226T123953.841Z+0000_000001","job":"d46c9dab-7d01-4458-a630-38ad73164d43","bubbles":1,"tasks":[["task_d46c9dab-7d01-4458-a630-38ad73164d43","worker_1","task_d46c9dab-7d01-4458-a630-38ad73164d43"]],"sessions":1}
+# P03 {"fresh":"6fc10d69-4e68-45a0-921c-a5313c389bda_20261226T123953.919Z+0000_000002","distinctTasks":2}
+# Subtest: P03 | client keys across inbox and journal restart
+not ok 1 - P03 | client keys across inbox and journal restart
+  ---
+  duration_ms: 148.75825
+  type: 'test'
+  location: '<QA>/qa/cases01.mjs:74:1'
+  failureType: 'hookFailed'
+  error: "ENOTEMPTY: directory not empty, rmdir '<QA>/scratch/core-bot-orch-LbHXax/data'"
+  code: 'ENOTEMPTY'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30319.53725

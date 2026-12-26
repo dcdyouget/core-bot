@@ -1,0 +1,41 @@
+{
+  "rid": "M04-01",
+  "code": "M04",
+  "priority": "P0",
+  "kind": "副本",
+  "scope": "隔离副本",
+  "title": "合并、遗忘和不可恢复旧正文",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "隔离副本中有三条相似记录和另一作用域记录。",
+  "action": "调用 corebot_compact_memory 合并同范围事实。再用重复源、错版本、跨范围组合。执行 corebot_forget_memory 后重启并补旧页。",
+  "expected": "合法合并保留首条 ID。非法合并整组失败。遗忘标记不携正文，遗忘项不会在记忆检索复活。原始聊天单独判定。",
+  "required": "合并前后 ID、版本、拒绝原因",
+  "basis": "记忆",
+  "module": "记忆与副本",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "同范围合并保留首 ID。重复、错版、跨范围拒绝。遗忘标记无正文，重启与补旧页后未复活。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/copy/disk01.log",
+    "evidence/copy/A/disk01.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    91,
+    94
+  ],
+  "ts": "2026-12-26T12:22:22.183Z",
+  "ref": "evidence/records/M04-01.json",
+  "assigned": "记忆与副本 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:22 +08",
+  "channel": "副本",
+  "affected": [],
+  "ids": [],
+  "steps": "隔离副本中有三条相似记录和另一作用域记录。 调用 corebot_compact_memory 合并同范围事实。再用重复源、错版本、跨范围组合。执行 corebot_forget_memory 后重启并补旧页。"
+}

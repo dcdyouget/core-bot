@@ -1,0 +1,42 @@
+{
+  "rid": "P07-03",
+  "code": "P07",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A→W",
+  "title": "跨机争用同一真实目录",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "W 和 M 均可派发到 M 的 qa-shop，目录模式。准备指向它的获准别名。",
+  "action": "W 发长任务，M 本机同时向同目录发第二项。再分别通过软链接或目录联接、大小写别名发起。核实实际路径和两轮时间。",
+  "expected": "同一真实目录绝无两次写操作重叠。别名能被识别或在动工前安全拒绝。大小写敏感卷上不同目录不当成同一目录。",
+  "required": "真实路径或文件标识、顺序、文件系统类型",
+  "basis": "V3-09",
+  "module": "并发调度与目录锁",
+  "fact": "三轮均核同一登记目录的本机与跨机任务。首轮一项 running、一项 queued，未取得别名及真实写入交集。",
+  "paths": [
+    "evidence/api/A-extra-mutex.json",
+    "evidence/api/W-extra-mutex.json",
+    "evidence/api/A-extra-CXR-mutex.json",
+    "evidence/api/W-extra-CXR-mutex.json",
+    "evidence/api/A-extra-CYR-mutex.json",
+    "evidence/api/W-extra-CYR-mutex.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/P07-03.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:52:30.204Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:52:30 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "W 和 M 均可派发到 M 的 qa-shop，目录模式。准备指向它的获准别名。 W 发长任务，M 本机同时向同目录发第二项。再分别通过软链接或目录联接、大小写别名发起。核实实际路径和两轮时间。"
+}

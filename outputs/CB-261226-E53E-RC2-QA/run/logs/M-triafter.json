@@ -1,0 +1,119 @@
+{
+  "d": "M",
+  "tag": "triafter",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:28:23.027Z",
+    "mode": "models",
+    "ok": true,
+    "status": {
+      "self": "srv_MQbnvZmnUxNl",
+      "at": "2026-12-26T14:28:23.035Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 28,
+      "approvals": 0,
+      "chat": true
+    },
+    "choices": [
+      "codex/gpt-6.2-sol",
+      "codex/gpt-6.2-astra",
+      "codex/gpt-6.1-terra",
+      "codex/gpt-6.1-sol",
+      "codex/gpt-6-astra",
+      "codex/gpt-6-sol",
+      "codex/gpt-6-luna",
+      "codex/gpt-5.6-sol",
+      "codex/gpt-5.6-terra",
+      "codex/gpt-5.6-luna",
+      "codex/gpt-5.5"
+    ],
+    "self": "codex/gpt-6.2-sol",
+    "pauses": [
+      [
+        "task_b39dec6bc24e",
+        "800360af-4a9d-45f5-b16f-b60d80f2f294",
+        "codex/gpt-6.2-sol",
+        "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。",
+        "blocked"
+      ],
+      [
+        "task_08241f6c1425",
+        "75b32227-4829-42cf-9219-0159f1e01324",
+        "codex/gpt-6.2-sol",
+        "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。",
+        "blocked"
+      ],
+      [
+        "task_636e53276846",
+        "dfb157e4-681f-45fa-bc62-5f08cd4b1e44",
+        "codex/gpt-5.5",
+        "未能核实只读工具的写入隔离，已停止自动启动。请在可核验的只读环境中处理。",
+        "blocked"
+      ]
+    ],
+    "live": [
+      [
+        "task_b39dec6bc24e",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2RO"
+      ],
+      [
+        "task_08241f6c1425",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2RO"
+      ],
+      [
+        "task_636e53276846",
+        "blocked",
+        null,
+        "请只读审查 QA_SENTINEL.txt，不写入任何文件 RC2RO"
+      ]
+    ],
+    "end": "2026-12-26T14:28:23.035Z"
+  }
+}

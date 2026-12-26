@@ -1,0 +1,37 @@
+{
+  "rid": "M02-01",
+  "code": "M02",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "确认结果与记忆分开保存",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "准备已确认结果、过程说明、未确认推测和 160、161 字样本。",
+  "action": "用 corebot_save_digest 保存合法结果并复送，提交超限样本。分别检索 memory 和 result。普通聊天提及临时想法但不要求保存。",
+  "expected": "合法短结果可找回，超限有反馈，无冗余副本。种类过滤准确，聊天或进度不会被自动写成长久事实。",
+  "required": "工具入参与返回、两类检索结果",
+  "basis": "记忆",
+  "module": "记忆与副本",
+  "fact": "没有已核实保存的跨机记忆与项目结果。未执行「确认结果与记忆分开保存」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-05",
+  "depth": "前置阻塞",
+  "next": "在获准的独立测试账户写入可查的随机约定和结果，切机盲答、接续并核对版本。",
+  "ref": "evidence/records/M02-01.json",
+  "assigned": "记忆同步与场景 QA",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "准备已确认结果、过程说明、未确认推测和 160、161 字样本。 用 corebot_save_digest 保存合法结果并复送，提交超限样本。分别检索 memory 和 result。普通聊天提及临时想法但不要求保存。"
+}

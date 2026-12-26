@@ -1,0 +1,104 @@
+TAP version 13
+# Q08 {"stage":"cancel-and-invalid","restored":0,"reads":0,"calls":[["legacy","old-quota",false],["legacy","old-quota",false],["legacy","old-quota",false]]}
+# Q08 {"stage":"confirmed","restored":1,"reads":2,"calls":[["legacy","old-quota",false],["legacy","old-quota",false],["legacy","old-quota",false],["legacy","old-quota",false],["legacy","old-quota",true],["snapshot","historical",false]],"old":"old-quota","original":"historical","newId":"task_9c2df66e4373","readOnly":true,"mode":"full-access"}
+# Subtest: Q08 | old session copy, explicit cancel, binding, confirm and snapshot via Recovery
+ok 1 - Q08 | old session copy, explicit cancel, binding, confirm and snapshot via Recovery
+  ---
+  duration_ms: 107.64975
+  type: 'test'
+  ...
+# A09 {"actor":"bot-main","messageId":"source","workspaceMode":"directory","error":null,"created":1,"task":"task_521f36f90fdb","worker":"worker_1","run":"task_521f36f90fdb","modeId":"full-access","readOnly":true,"before":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","after":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","realTools":false}
+# Subtest: A09 | bot-main-source-directory
+not ok 2 - A09 | bot-main-source-directory
+  ---
+  duration_ms: 23.074084
+  type: 'test'
+  location: '<isolated>/src/reviewTool.mjs:43:135'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" to be strictly unequal to:
+    
+    'full-access'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'full-access'
+  actual: 'full-access'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/reviewTool.mjs:54:35)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# A09 {"actor":"bot-main","messageId":"source","workspaceMode":"worktree","error":null,"created":1,"task":"task_52891ae3327f","worker":"worker_2","run":"task_52891ae3327f","modeId":"full-access","readOnly":true,"before":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","after":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","realTools":false}
+# Subtest: A09 | bot-main-source-worktree
+not ok 3 - A09 | bot-main-source-worktree
+  ---
+  duration_ms: 7.8755
+  type: 'test'
+  location: '<isolated>/src/reviewTool.mjs:43:135'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" to be strictly unequal to:
+    
+    'full-access'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'full-access'
+  actual: 'full-access'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/src/reviewTool.mjs:54:35)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# A09 {"actor":"bot-main","messageId":"wrong","workspaceMode":"directory","error":"请指定当前轮有效的用户消息 ID","created":0,"before":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","after":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","realTools":false}
+# Subtest: A09 | bot-main-wrong-directory
+ok 4 - A09 | bot-main-wrong-directory
+  ---
+  duration_ms: 5.639
+  type: 'test'
+  ...
+# A09 {"actor":"bot-main","messageId":"wrong","workspaceMode":"worktree","error":"请指定当前轮有效的用户消息 ID","created":0,"before":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","after":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","realTools":false}
+# Subtest: A09 | bot-main-wrong-worktree
+ok 5 - A09 | bot-main-wrong-worktree
+  ---
+  duration_ms: 6.248125
+  type: 'test'
+  ...
+# A09 {"actor":"other","messageId":"source","workspaceMode":"directory","error":"请指定当前轮有效的用户消息 ID","created":0,"before":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","after":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","realTools":false}
+# Subtest: A09 | other-source-directory
+ok 6 - A09 | other-source-directory
+  ---
+  duration_ms: 4.675833
+  type: 'test'
+  ...
+# A09 {"actor":"other","messageId":"source","workspaceMode":"worktree","error":"请指定当前轮有效的用户消息 ID","created":0,"before":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","after":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","realTools":false}
+# Subtest: A09 | other-source-worktree
+ok 7 - A09 | other-source-worktree
+  ---
+  duration_ms: 5.123167
+  type: 'test'
+  ...
+# A09 {"actor":"other","messageId":"wrong","workspaceMode":"directory","error":"请指定当前轮有效的用户消息 ID","created":0,"before":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","after":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","realTools":false}
+# Subtest: A09 | other-wrong-directory
+ok 8 - A09 | other-wrong-directory
+  ---
+  duration_ms: 4.201792
+  type: 'test'
+  ...
+# A09 {"actor":"other","messageId":"wrong","workspaceMode":"worktree","error":"请指定当前轮有效的用户消息 ID","created":0,"before":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","after":"0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5","realTools":false}
+# Subtest: A09 | other-wrong-worktree
+ok 9 - A09 | other-wrong-worktree
+  ---
+  duration_ms: 6.944166
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 7
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 428.353875

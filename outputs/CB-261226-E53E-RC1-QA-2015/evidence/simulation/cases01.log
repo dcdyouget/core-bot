@@ -1,0 +1,85 @@
+TAP version 13
+# L04 {"s":"loading","saves":0}
+# L04 {"s":"invalid","saves":0}
+# L04 {"s":"error","saves":0}
+# L04 {"calls":[[7,7],[7,8]],"toasts":["保存设置失败"],"rev":8,"values":{"parallelInput":true,"executionGrants":"","archiveHours":24,"archivePolicy":"off"}}
+# Subtest: L04 | revision conflict, reload, loading/error/invalid
+ok 1 - L04 | revision conflict, reload, loading/error/invalid
+  ---
+  duration_ms: 35.725333
+  type: 'test'
+  ...
+# P09 {"id":"a","ok":true,"compute":["a"],"held":["a"]}
+# P09 {"id":"b","ok":true,"compute":["a","b"],"held":["a","b"]}
+# P09 {"id":"c","ok":false,"compute":["a","b"],"held":["a","b"]}
+# P09 {"id":"d","ok":true,"compute":["a","b","d"],"held":["a","b","d"]}
+# P09 {"id":"e","ok":false,"compute":["b","d"],"held":["a","b","d"]}
+# P09 {"id":"c","ok":true,"compute":["b","d","c"],"held":["a","b","d","c"]}
+# P09 {"id":"a","ok":false,"compute":["b","d","c"],"held":["a","b","d","c"]}
+# P09 {"id":"a","ok":true,"compute":["a","d","c"],"held":["a","b","d","c"]}
+# P09 {"id":"b","ok":false,"compute":["a","d","c"],"held":["a","b","d","c"]}
+# P09 {"id":"b","ok":true,"compute":["a","b","d"],"held":["a","b","d"]}
+# P09 {"id":"e","ok":false,"compute":["a","b","d"],"held":["a","b","d"]}
+# Subtest: P09 | compute, group and directory limits across wait and resume
+ok 2 - P09 | compute, group and directory limits across wait and resume
+  ---
+  duration_ms: 3.440042
+  type: 'test'
+  ...
+# P03 {"conflict":"请求编号与原消息不一致"}
+# P03 {"conflict":"请求编号与原消息不一致"}
+# P03 {"key":"ac61c028-a628-4c93-9c94-c11a44a41c02","canonical":"d90200d0-1e19-498c-ac9d-27dd56f3d585_20261226T122225.575Z+0000_000001","job":"364d4d6c-97cf-4117-9949-031b94c91b9e","bubbles":1,"tasks":[["task_364d4d6c-97cf-4117-9949-031b94c91b9e","worker_1","task_364d4d6c-97cf-4117-9949-031b94c91b9e"]],"sessions":1}
+# P03 {"fresh":"d90200d0-1e19-498c-ac9d-27dd56f3d585_20261226T122225.624Z+0000_000002","distinctTasks":2}
+# Subtest: P03 | client keys across inbox and journal restart
+not ok 3 - P03 | client keys across inbox and journal restart
+  ---
+  duration_ms: 80.031
+  type: 'test'
+  location: '<QA>/qa/cases01.mjs:74:1'
+  failureType: 'hookFailed'
+  error: "ENOTEMPTY: directory not empty, rmdir '<QA>/scratch/core-bot-orch-jiErtf'"
+  code: 'ENOTEMPTY'
+  ...
+# H04 {"ordered":["9128f09a-950b-490d-a8a4-75eb99e49909_20261226T000000.000Z+0000_000001","f8a23e7c-d640-41e6-9f7e-cb15a24c264f_20261226T000000.000Z+0000_000001","f8a23e7c-d640-41e6-9f7e-cb15a24c264f_20261226T000000.000Z+0001_000002","f8a23e7c-d640-41e6-9f7e-cb15a24c264f_20261226T000000.000Z+0002_000003","f8a23e7c-d640-41e6-9f7e-cb15a24c264f_20261226T000000.000Z+0003_000004"],"restartAfter":3}
+# Subtest: H04 | device time, restart before publication, independent same-time pair
+ok 4 - H04 | device time, restart before publication, independent same-time pair
+  ---
+  duration_ms: 44.266041
+  type: 'test'
+  ...
+# H05 {"s":"gap","cursor":[["a",0]],"visible":[["773eb1f3-ebc5-424e-b6eb-5c1285babb54_20261226T000000.000Z+0001_000002","773eb1f3-ebc5-424e-b6eb-5c1285babb54_20261226T000000.000Z+0000_000001"]],"local":0}
+# H05 {"s":"damaged","cursor":[["a",0]],"visible":[["773eb1f3-ebc5-424e-b6eb-5c1285babb54_20261226T000000.000Z+0001_000002","773eb1f3-ebc5-424e-b6eb-5c1285babb54_20261226T000000.000Z+0000_000001"]],"local":0}
+# H05 {"s":"repair","cursor":[["a",2]],"visible":[["773eb1f3-ebc5-424e-b6eb-5c1285babb54_20261226T000000.000Z+0001_000002","773eb1f3-ebc5-424e-b6eb-5c1285babb54_20261226T000000.000Z+0000_000001"],["773eb1f3-ebc5-424e-b6eb-5c1285babb54_20261226T000000.000Z+0000_000001",null]],"local":0}
+# H05 {"s":"reopen","cursor":[["a",2]],"visible":[["773eb1f3-ebc5-424e-b6eb-5c1285babb54_20261226T000000.000Z+0001_000002","773eb1f3-ebc5-424e-b6eb-5c1285babb54_20261226T000000.000Z+0000_000001"],["773eb1f3-ebc5-424e-b6eb-5c1285babb54_20261226T000000.000Z+0000_000001",null]],"local":0}
+# Subtest: H05 | missing reference, duplicate, damaged tail, repair, reboot
+ok 5 - H05 | missing reference, duplicate, damaged tail, repair, reboot
+  ---
+  duration_ms: 21.421375
+  type: 'test'
+  ...
+# C05 {"boot":1,"hits":1,"roles":[["user","运行 node qa-hold.mjs OLD 0"],["user","原文是什么"],["bot","运行 node qa-hold.mjs OLD 0"]],"jobs":["question"],"tasks":0,"sessions":0,"approvals":0}
+# Subtest: C05 | shared historical command remains data after import and reboot
+not ok 6 - C05 | shared historical command remains data after import and reboot
+  ---
+  duration_ms: 80.90125
+  type: 'test'
+  location: '<QA>/qa/cases01.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<QA>/qa/cases01.mjs:132:52)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+
+
+spawnSync <HOME>/.nvm/versions/node/v24.17.0/bin/node ETIMEDOUT

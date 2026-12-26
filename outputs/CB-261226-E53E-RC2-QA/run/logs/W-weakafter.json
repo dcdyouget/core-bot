@@ -1,0 +1,114 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:36:09.052Z",
+  "tag": "weakafter",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:35:58.556Z",
+    "mode": "audit",
+    "ok": true,
+    "stats": {
+      "when": "2026-12-26T14:35:58.596Z",
+      "tasks": {
+        "canceled": 39
+      },
+      "decisions": 0,
+      "jobs": [
+        [
+          "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143548.964Z+0000_000315",
+          "processing",
+          "QAOFFW_76 弱网测试"
+        ]
+      ],
+      "total": 979
+    },
+    "matched": [
+      [
+        "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T143548.964Z+0000_000315",
+        "processing",
+        "QAOFFW_76 弱网测试",
+        null,
+        [],
+        []
+      ]
+    ],
+    "events": [
+      [
+        "qa-blue",
+        "b45b5f69164c2172010d187cb512241cb0867abd4fce4192bb81c54ee64b2f6e",
+        []
+      ],
+      [
+        "qa-four",
+        "18919bebe5a9b8c05290ee5776edef5596253daf6f70aac4bd8a245eaf4de2db",
+        []
+      ],
+      [
+        "qa-green",
+        "348362f34b0a4ffc874822eda735c86912d3a5a013ce48f2dfeca64cd313fe4b",
+        []
+      ],
+      [
+        "qa-shop",
+        "ca61674bd4e06ecd6d6652412a5768a18b7d0c9653bbc742f2f82cf07c1feee7",
+        []
+      ]
+    ],
+    "active": {
+      "self": "srv_JPlZYKpVnbi2",
+      "at": "2026-12-26T14:35:58.646Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "7599a924-9861-4403-b790-9735f65771f2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 39,
+      "approvals": 0,
+      "chat": true
+    },
+    "grants": "",
+    "end": "2026-12-26T14:35:58.649Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:36:11.187Z"
+}

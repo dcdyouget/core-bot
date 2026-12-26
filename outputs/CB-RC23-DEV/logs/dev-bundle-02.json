@@ -1,0 +1,55 @@
+{
+  "version": "0.22.4",
+  "esbuild": "0.25.12",
+  "compilerAssets": {
+    "@getpaseo/server/package.json": "72c3947b79606f109f271d803c5a2cb3a0f6694ab75c949fcf2859616b58d266",
+    "typescript/package.json": "6feae9ea7bac4945f94c75b1a6a7a37bbb2665f39f8470217ee2ca7b9c7c847d",
+    "esbuild/package.json": "3aea08a5a8e48694bf54ffdca697bbc18a80e19d946086354609fae002683f20",
+    "esbuild/lib/main.js": "0d1241812c443111d39475dfc66836003e9ef8b87e54d990dd67df29d20010e1",
+    "@esbuild/darwin-arm64/bin/esbuild": "70eb084013c718fcbbd5414e77ec9035b727365ecf73263c1c0a8cf8ac1626fa",
+    "@getpaseo/server/dist/server/server/plugins/manifest.js": "782b5334d6a9ef46df7bd4ff802702cc2f0c17a7b8e002d26fd67b66ba9d925c",
+    "@getpaseo/server/dist/server/server/plugins/plugin-sdk-specifiers.js": "d511b61819f101af7130636a4443d82e6959351b2bbd9f8aa0e81e5bbcf877f0",
+    "@getpaseo/server/dist/server/server/plugins/compiler-build.js": "939d5bed7e3bcdb02ba6c220c00a6c2a9a2fbaa8e7b8317a5eef1ccb41537023",
+    "@getpaseo/server/dist/server/server/plugins/compiler-esbuild.js": "c67c7710c03173b53c32038b908b720c0ff7004d131f511e0915f979ecea3d1e",
+    "@getpaseo/server/dist/server/server/plugins/compiler-imports.js": "c5a630a9c0dc8dc69b23c4565cad0f06b2a4291c514009d6c3a4314fcaac1a53",
+    "@getpaseo/server/dist/server/server/plugins/bundle-evaluator.js": "9be30270bcfeba6f7400ff1ff14c6618672fa8ea6053a68d8934a07f749cabae"
+  },
+  "manifest": "core-bot",
+  "server": {
+    "sha256": "e9e408812bdfa289b61dbdd642dbe3982efa3f87f6be0b507c0611980320fc73",
+    "registered": [
+      "core-bot.bootstrap",
+      "core-bot.clarify-message",
+      "core-bot.dictation",
+      "core-bot.execution.v3",
+      "core-bot.list-targets",
+      "core-bot.manage-memory",
+      "core-bot.memory.exchange",
+      "core-bot.monitor.stream",
+      "core-bot.previous-messages",
+      "core-bot.private-question",
+      "core-bot.recovery",
+      "core-bot.refresh",
+      "core-bot.reset-session",
+      "core-bot.resolve-decision",
+      "core-bot.search-messages",
+      "core-bot.select-session",
+      "core-bot.send-message",
+      "core-bot.sessions",
+      "core-bot.worker-followup"
+    ]
+  },
+  "client": {
+    "sha256": "804c9345aac59abc33c4100edcdb0a6f777b636eaf6e16fd4ca52b8004a2fbdb",
+    "registered": [
+      "addCommandCenterItem",
+      "addScreen",
+      "addSettingsScreen",
+      "addSidebarHeaderItem",
+      "addSlashCommand",
+      "addTimelineRenderer"
+    ]
+  },
+  "host": "in-memory registration only, React Native and UI shell simulated",
+  "disposed": true
+}

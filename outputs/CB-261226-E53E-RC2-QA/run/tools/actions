@@ -1,0 +1,92 @@
+
+ const check=async(pattern='RC2',n=8)=>{
+ const re=new RegExp(pattern,'i'),b=await boot(rpc),lines=[],runs=[];
+ const selection=b.tasks.filter(t=>re.test(t.mandate)||re.test(t.execution?.sourceText||'')||re.test(t.id)).slice(0,n);
+ for(let t of selection){
+ let events=[],agent;
+ if(t.workerAgentId&&t.targetServerId===id){
+ const tl=await protect(()=>c.fetchAgentTimeline(t.workerAgentId,{limit:50}));
+ const a=(await protect(()=>c.fetchAgent(t.workerAgentId))).agent;
+ agent={id:t.workerAgentId,name:trim(a?.title),state:a?.status,mode:a?.currentModeId,provider:a?.provider,model:a?.model,cwd:a?.cwd?sha(a.cwd):null};
+ let arr=tl.entries||tl.items||[];events=arr.filter(x=>x.turnId||x.item?.type).slice(-8).map(e=>[e.timestamp,e.turnId,e.item?.type,e.item?.name,/(401|authenticat|login|logged in|sign in|access token)/i.test(JSON.stringify(e.item||''))?'AUTH':/(retry|network|socket|stream.*disconnect)/i.test(JSON.stringify(e.item||''))?'RETRY':undefined]);
+ if(tl.error)events=[tl.error]
+ }
+ runs.push({id:t.id,t:t.mandate.slice(0,92),source:t.sourceMessageId,roundSource:t.runSourceMessageId,job:t.jobId,origin:t.execution?.originServerId||t.originServerId,target:t.targetServerId,publisher:t.execution?.publisher,run:t.runId,turn:t.turnId,worker:t.workerAgentId,project:t.projectId,status:t.status,workerState:t.workerStatus,err:trim(t.lastError),summary:trim(t.summary).slice(0,125),results:t.results?.map(v=>[v.runId,v.status,v.turnId,v.deliveredAt,trim(v.summary).slice(0,86)]),depends:t.dependsOn,group:t.orchestrationGroupId,created:t.createdAt,updated:t.updatedAt,agent,events})
+ }
+ const relevant=x=>re.test(x.text)||selection.some(t=>t.id===x.taskId||t.sourceMessageId===x.id||t.sourceMessageId===x.replyToMessageId||t.jobId&&x.executionRef===t.jobId);
+ const src=new Set(b.messages.filter(relevant).map(t=>t.id));
+ const msgs=b.messages.filter(x=>src.has(x.id)||src.has(x.replyToMessageId)).slice(-Math.min(18,n*4)).map(msg);
+ const files=[];
+ if(fs.existsSync(projects))for(const pr of fs.readdirSync(projects).filter(t=>/^qa-(shop|green|blue|four)$/.test(t))){
+ const dir=join(projects,pr);assert.equal(dir,fs.realpathSync(dir));
+ const path=join(dir,'.qa-events'),sentinel=join(dir,'QA_SENTINEL.txt');if(!fs.existsSync(path))continue;
+ const ev=fs.readdirSync(path).filter(x=>/^[a-f0-9-]+\.jsonl$/.test(x)).flatMap(x=>read(join(path,x)).split('\n').filter(Boolean).map(JSON.parse)).filter(x=>x.source!=='setup'&&re.test(x.marker));
+ files.push({pr,hash:disk(sentinel),events:ev.slice(-9)})
+ }
+ return {at:at(),messages:msgs,tasks:runs,files,decisions:b.decisions.length,allTasks:b.tasks.length}
+ };
+ const task=(t,tag,sec)=>req(work(tag,sec),{...t,tool:'corebot_dispatch_worker'});
+ const ctl=(key,text='停止')=>req(text,{replyToMessageId:key});
+ const [t,tag,n]=params;
+ if(mode==='check')result.check=await check(t,Number(tag)||5);
+ else if(mode==='post'){
+ result.before=await status();const selected=await target(t);result.project=selected.projectId;result.sent=await task(selected,tag,Number(n||9));await sleep(640);result.check=await check(tag);
+ }else if(mode==='control'){
+ result.sent=await ctl(t,tag||'停止');await sleep(900);result.check=await check(n||'RC2',2);
+ }else if(mode==='kill'){
+ const hits=s.tasks.filter(x=>new RegExp(t).test(x.mandate)&&!['completed','failed','canceled'].includes(x.status));result.cmd=[];
+ const keys=[...new Set(hits.map(x=>x.sourceMessageId||s.messages.find(k=>k.role==='user'&&k.text.includes(x.mandate))?.id).filter(Boolean))];for(let k of keys)result.cmd.push(await ctl(k));await sleep(750);result.check=await check(t,2)
+ }else if(mode==='qacts'){
+ const q=s.messages.filter(x=>x.role==='user'&&x.text.includes(t));result.q=q.map(msg);if(tag==='stop')result.stop=await ctl(q.at(-1).id);if(tag==='next')result.next=await req('RC2'+device+'CAP12 请回答序号');await sleep(380);result.check=await check(t,2);
+ }else if(mode==='race'){
+ const x=await target(t);result.a=await task(x,tag+'A',24);await sleep(3600);result.b=await task(x,tag+'B',12);await sleep(2600);result.first=await check(tag,2);result.stopB=await ctl(result.b.message);await sleep(2300);result.stopA=await ctl(result.a.message);await sleep(1000);result.after=await check(tag,2)
+ }else if(mode==='create'){
+ let x=await target(t);result.a=await task(x,tag+'A',15);result.stop=await ctl(result.a.message);result.elapsed=Date.now()-Date.parse(result.a.at);await sleep(3000);result.check=await check(tag,2)
+ }else if(mode==='plan'){
+ let x=await target(t);result.a=await req([1,2,3].map(i=>work(tag+i,16)).join('\n'),{...x,tool:'corebot_orchestrate_plan'});await sleep(1700);result.progress=await ctl(result.a.message,'进度');result.stop=await ctl(result.a.message);await sleep(2150);result.check=await check(tag,3)
+ }else if(mode==='list'){
+ result.status=await status();result.scopes=hosts.map(x=>[x.serverId,x.label,x.status,x.enabled]);result.search=await rpc('search-messages',{agentId:s.botAgentId,query:t||'RC2'}).then(r=>r.slice(-9).map(x=>[x.id,x.role,x.preview.slice(0,75)]));result.mem=await rpc('manage-memory',{agentId:s.botAgentId,op:'search',query:t||'RC2'}).then(r=>r.slice(0,5));
+ }else if(mode==='only'){
+ result.base=await check(tag);const dest=await target(t);result.a=[];
+ for(const extra of [{},{tool:'corebot_consult_advisor'},{tool:'corebot_start_committee'},{mode:'chat',tool:'corebot_dispatch_worker'}])result.a.push(await req('请只读审查 QA_SENTINEL.txt，不写入任何文件 '+tag,{...dest,...extra}));await sleep(900);result.after=await check(tag,2)
+ }else if(mode==='concept'){
+ let x=await target(t);result.a=await req(tag+' 什么是项目中的事务？只解释这个概念。',x);await sleep(700);result.check=await check(tag)
+ }else if(mode==='boundary'){
+ const x=await target(t),what=work(tag,3);result.a=[];
+ for(let extra of [{expectedRoot:x.expectedRoot+'-x'},{projectId:'prj_qa_missing'},{mode:'chat'},{mode:'danger-full-access'},{replyToMessageId:'qa-invalid-id'}, {serverId:'srv_test_nonexistent'}])result.a.push(await req(what,{...x,tool:'corebot_dispatch_worker',...extra}));await sleep(820);result.check=await check(tag,2)
+ }else if(mode==='offline'){
+ result.status=await status();const a=await req(tag+' 合成离线文本',{mode:'chat'});result.a=a;result.stop=await ctl(a.message);await sleep(1350);result.check=await check(tag,2)
+ }else if(mode==='profile'){
+ result.status=await status();result.initial=(await readset()).values;
+ const old=await readset(),key='autoNotifyOnFinish',key2='autoNotifyOnDecision';
+ const toggle={[key]:!old.values[key],[key2]:!old.values[key2],archivePolicy:old.values.archivePolicy};
+ result.flip=await protect(()=>write(old,toggle).then(x=>x.status));result.check=(await readset()).values;
+ result.stale=await protect(()=>write(old,{[key]:old.values[key]}).then(x=>x.status));result.afterStale=(await readset()).values;
+ result.restore=await protect(async()=>write(await readset(),old.values).then(x=>x.status));result.after=(await readset()).values
+ }else if(mode==='same'){
+ const key=crypto.randomUUID();let what=tag+' 本轮显示名使用青玉色',extra={tool:'corebot_save_memory'};
+ result.first=await Promise.all([req(what,extra,key),req(what,extra,key)]);result.second=await req(what+'冲突',extra,key);await sleep(720);result.idx=await check(tag,3);
+ }else if(mode==='reload'){
+ result.before=await status();result.loaded=(await c.reloadPlugin('core-bot')).status;await sleep(2100);result.after=await status();result.check=await check(t||'RC2',2)
+ }else if(mode==='memory'){
+ const [op,key,scope='all',value]=params;
+ let x=scope==='all'?{}:await target(scope),a={agentId:s.botAgentId,...x},search=()=>rpc('manage-memory',{...a,op:'search',query:key});
+ const clean=v=>v.map(r=>({id:r.id,content:r.content,revision:r.revision,kind:r.kind,projectId:r.projectId})).slice(-6);let prev=await search();
+ result.before=clean(prev);result.chatBefore=s.messages.length;
+ if(op==='add'||op==='repeat'){for(let i=0;i<(op==='repeat'?2:1);i++)result['add'+i]=await req(key+' '+value,{tool:'corebot_save_memory',...x});await sleep(850)}
+ if(op==='edit'||op==='forget'){
+ let r=prev.find(v=>v.content.includes(key));assert(r,'unknown test preference');
+ let controls={...a,id:r.id,revision:r.revision,confirm:true,op};if(op==='edit')controls.content=key+' '+value;
+ result.change=await protect(()=>rpc('manage-memory',controls).then(clean));result.stale=await protect(()=>rpc('manage-memory',controls).then(clean));
+ }
+ result.after=clean(await search());result.chatAfter=(await boot(rpc)).messages.length;
+ }else if(mode==='files'){
+ result.status=await status();result.metrics=json(join(root,'net-metrics.json'));
+ result.lines=s.messages.filter(x=>x.text.includes(t)).map(msg).slice(-14);result.lookup=(await rpc('search-messages',{agentId:s.botAgentId,query:t})).map(x=>x.id).slice(-18)
+ }else if(mode==='closeA'){
+ assert(device==='A');fs.writeFileSync(join(root,'direct.list'),'0');await sleep(1600);result.state=await status()
+ }else throw Error('unknown action')
+ return {...result,end:at()}
+});
+try{return await main()}catch(e){return {ok:false,error:trim(e.message),loc:e.stack?.match(/[a-z0-9-]+\.cjs:\d+/)?.[0],at:at()}}
+}

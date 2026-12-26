@@ -1,0 +1,52 @@
+2026-12-26T14:02:03Z typecheck npm run typecheck
+2026-12-26T14:02:07Z full-1 npm test
+2026-12-26T14:02:16Z serial-1 node --experimental-strip-types --test --test-concurrency=1 tests/boundaries.test.mjs tests/core-bot.test.mjs tests/interaction.test.mjs tests/memory-panel.test.mjs tests/memory.test.mjs tests/orchestration.test.mjs tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/rc2-cli.test.mjs tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-terminal.test.mjs tests/surface.test.mjs tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs
+2026-12-26T14:02:36Z v3-1 node --experimental-strip-types --test tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs
+2026-12-26T14:02:38Z qa2 node --experimental-strip-types --test --test-concurrency=1 tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/orchestration.test.mjs
+2026-12-26T14:02:42Z boundary node --experimental-strip-types --test tests/boundaries.test.mjs tests/memory.test.mjs
+2026-12-26T14:02:45Z rc2 node --experimental-strip-types --test tests/rc2-cli.test.mjs tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-terminal.test.mjs tests/v3-inbox.test.mjs tests/v3-execution.test.mjs
+2026-12-26T14:02:51Z single-boundaries-1 node --experimental-strip-types --test --test-reporter=tap tests/boundaries.test.mjs
+2026-12-26T14:02:52Z single-core-bot-1 node --experimental-strip-types --test --test-reporter=tap tests/core-bot.test.mjs
+2026-12-26T14:02:52Z single-interaction-1 node --experimental-strip-types --test --test-reporter=tap tests/interaction.test.mjs
+2026-12-26T14:02:54Z single-memory-panel-1 node --experimental-strip-types --test --test-reporter=tap tests/memory-panel.test.mjs
+2026-12-26T14:02:54Z single-memory-1 node --experimental-strip-types --test --test-reporter=tap tests/memory.test.mjs
+2026-12-26T14:02:57Z single-orchestration-1 node --experimental-strip-types --test --test-reporter=tap tests/orchestration.test.mjs
+2026-12-26T14:02:57Z single-qa2-archived-1 node --experimental-strip-types --test --test-reporter=tap tests/qa2-archived.test.mjs
+2026-12-26T14:02:58Z single-qa2-decisions-1 node --experimental-strip-types --test --test-reporter=tap tests/qa2-decisions.test.mjs
+2026-12-26T14:02:58Z single-qa2-delivery-1 node --experimental-strip-types --test --test-reporter=tap tests/qa2-delivery.test.mjs
+2026-12-26T14:02:58Z single-qa2-idle-1 node --experimental-strip-types --test --test-reporter=tap tests/qa2-idle.test.mjs
+2026-12-26T14:02:58Z single-qa2-links-1 node --experimental-strip-types --test --test-reporter=tap tests/qa2-links.test.mjs
+2026-12-26T14:02:59Z single-qa2-pause-write-1 node --experimental-strip-types --test --test-reporter=tap tests/qa2-pause-write.test.mjs
+2026-12-26T14:02:59Z single-qa2-primary-status-1 node --experimental-strip-types --test --test-reporter=tap tests/qa2-primary-status.test.mjs
+2026-12-26T14:02:59Z single-qa2-quota-1 node --experimental-strip-types --test --test-reporter=tap tests/qa2-quota.test.mjs
+2026-12-26T14:02:59Z single-qa2-snapshot-1 node --experimental-strip-types --test --test-reporter=tap tests/qa2-snapshot.test.mjs
+2026-12-26T14:02:59Z single-qa2-source-1 node --experimental-strip-types --test --test-reporter=tap tests/qa2-source.test.mjs
+2026-12-26T14:03:01Z single-rc2-cli-1 node --experimental-strip-types --test --test-reporter=tap tests/rc2-cli.test.mjs
+2026-12-26T14:03:01Z single-rc2-composer-1 node --experimental-strip-types --test --test-reporter=tap tests/rc2-composer.test.mjs
+2026-12-26T14:03:02Z single-rc2-inbox-1 node --experimental-strip-types --test --test-reporter=tap tests/rc2-inbox.test.mjs
+2026-12-26T14:03:06Z single-rc2-terminal-1 node --experimental-strip-types --test --test-reporter=tap tests/rc2-terminal.test.mjs
+2026-12-26T14:03:07Z single-surface-1 node --experimental-strip-types --test --test-reporter=tap tests/surface.test.mjs
+2026-12-26T14:03:07Z single-v3-archive-entry-1 node --experimental-strip-types --test --test-reporter=tap tests/v3-archive-entry.test.mjs
+2026-12-26T14:03:08Z single-v3-card-delivery-1 node --experimental-strip-types --test --test-reporter=tap tests/v3-card-delivery.test.mjs
+2026-12-26T14:03:09Z single-v3-execution-1 node --experimental-strip-types --test --test-reporter=tap tests/v3-execution.test.mjs
+2026-12-26T14:03:10Z single-v3-history-1 node --experimental-strip-types --test --test-reporter=tap tests/v3-history.test.mjs
+2026-12-26T14:03:11Z single-v3-identity-loss-1 node --experimental-strip-types --test --test-reporter=tap tests/v3-identity-loss.test.mjs
+2026-12-26T14:03:11Z single-v3-inbox-1 node --experimental-strip-types --test --test-reporter=tap tests/v3-inbox.test.mjs
+2026-12-26T14:03:12Z single-v3-observer-1 node --experimental-strip-types --test --test-reporter=tap tests/v3-observer.test.mjs
+2026-12-26T14:03:12Z single-v3-read-only-boundary-1 node --experimental-strip-types --test --test-reporter=tap tests/v3-read-only-boundary.test.mjs
+2026-12-26T14:03:13Z v3-2 node --experimental-strip-types --test tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs
+2026-12-26T14:03:15Z single-v3-inbox-2 node --experimental-strip-types --test tests/v3-inbox.test.mjs
+2026-12-26T14:03:16Z single-v3-history-2 node --experimental-strip-types --test tests/v3-history.test.mjs
+2026-12-26T14:03:17Z full-2 npm test
+2026-12-26T14:03:26Z serial-2 node --experimental-strip-types --test --test-concurrency=1 tests/boundaries.test.mjs tests/core-bot.test.mjs tests/interaction.test.mjs tests/memory-panel.test.mjs tests/memory.test.mjs tests/orchestration.test.mjs tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/rc2-cli.test.mjs tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-terminal.test.mjs tests/surface.test.mjs tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs
+2026-12-26T14:03:46Z v3-3 node --experimental-strip-types --test tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs
+2026-12-26T14:03:49Z single-v3-inbox-3 node --experimental-strip-types --test tests/v3-inbox.test.mjs
+2026-12-26T14:03:50Z single-v3-history-3 node --experimental-strip-types --test tests/v3-history.test.mjs
+2026-12-26T14:03:50Z full-3 npm test
+2026-12-26T14:03:59Z serial-3 node --experimental-strip-types --test --test-concurrency=1 tests/boundaries.test.mjs tests/core-bot.test.mjs tests/interaction.test.mjs tests/memory-panel.test.mjs tests/memory.test.mjs tests/orchestration.test.mjs tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/rc2-cli.test.mjs tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-terminal.test.mjs tests/surface.test.mjs tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs
+2026-12-26T14:04:19Z v3-4 node --experimental-strip-types --test tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs
+2026-12-26T14:04:22Z single-v3-inbox-4 node --experimental-strip-types --test tests/v3-inbox.test.mjs
+2026-12-26T14:04:23Z single-v3-history-4 node --experimental-strip-types --test tests/v3-history.test.mjs
+2026-12-26T14:04:23Z full-4 npm test
+2026-12-26T14:04:32Z serial-4 node --experimental-strip-types --test --test-concurrency=1 tests/boundaries.test.mjs tests/core-bot.test.mjs tests/interaction.test.mjs tests/memory-panel.test.mjs tests/memory.test.mjs tests/orchestration.test.mjs tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/rc2-cli.test.mjs tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-terminal.test.mjs tests/surface.test.mjs tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs
+2026-12-26T14:04:52Z files-after shasum -a 256 -c SHA256SUMS.txt

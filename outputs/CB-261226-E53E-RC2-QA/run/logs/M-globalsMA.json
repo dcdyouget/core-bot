@@ -1,0 +1,241 @@
+{
+  "d": "M",
+  "tag": "globalsMA",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:22:45.348Z",
+    "mode": "globals",
+    "ok": true,
+    "before": {
+      "self": "srv_MQbnvZmnUxNl",
+      "at": "2026-12-26T14:22:45.367Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 17,
+      "approvals": 0,
+      "chat": true
+    },
+    "sends": [
+      {
+        "at": "2026-12-26T14:22:45.381Z",
+        "text": "RC2GMA 我昨天运行了检查。",
+        "uuid": "ba07dc81-bb19-49e0-863a-2f4bbf636b04",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142245.368Z+0000_000131",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:22:45.410Z",
+        "text": "RC2GMA 请不要运行命令，只解释文档。",
+        "uuid": "3e708f48-c5a9-48de-8c2d-d4f64d7aef4a",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142245.383Z+0000_000132",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:22:45.446Z",
+        "text": "RC2GMA 事务和索引有什么区别？",
+        "uuid": "86c354f4-df64-4292-8512-2a96ba00f30c",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142245.412Z+0000_000133",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:22:45.486Z",
+        "text": "RC2GMA 一般如何写单元测试？",
+        "uuid": "fc2807ef-0ce6-438a-bfd1-d4690485bfa1",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142245.448Z+0000_000134",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:22:45.529Z",
+        "text": "RC2GMA 我们对颜色有什么约定？",
+        "uuid": "52c433cf-1d0a-47b5-979b-f5c4f239a7d3",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142245.488Z+0000_000135",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:22:45.577Z",
+        "text": "RC2GMA How would you compare a queue to a stack?",
+        "uuid": "e1e355af-dfcb-4173-84f0-a127d7338247",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142245.531Z+0000_000136",
+        "state": "queued"
+      }
+    ],
+    "taskIds": [],
+    "stop": [
+      {
+        "at": "2026-12-26T14:22:47.304Z",
+        "text": "停止",
+        "uuid": "78c4296c-c093-411e-97c5-5d4e381a14b8",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142247.290Z+0000_000137",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:22:47.333Z",
+        "text": "停止",
+        "uuid": "72d35efe-56f8-43e4-a4cf-e4cbaaaaf524",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142247.307Z+0000_000139",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:22:47.396Z",
+        "text": "停止",
+        "uuid": "dafc858a-a944-4c3f-82d9-1b3bdfe482d8",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142247.367Z+0001_000142",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:22:47.467Z",
+        "text": "停止",
+        "uuid": "c2dc7e07-636f-45fc-9416-468af50eacee",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142247.442Z+0001_000145",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:22:47.533Z",
+        "text": "停止",
+        "uuid": "18b9d20f-f5f1-47bb-8f0c-4cdc4e50a8b7",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142247.504Z+0001_000148",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:22:47.635Z",
+        "text": "停止",
+        "uuid": "4158b7bd-9c7c-42e5-9054-9c724a09beb9",
+        "message": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142247.582Z+0001_000151",
+        "state": "queued"
+      }
+    ],
+    "after": {
+      "self": "srv_MQbnvZmnUxNl",
+      "at": "2026-12-26T14:22:47.644Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 17,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T14:22:47.644Z"
+  }
+}

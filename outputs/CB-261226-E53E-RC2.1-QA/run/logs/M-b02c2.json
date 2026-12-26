@@ -1,0 +1,192 @@
+{
+  "d": "M",
+  "tag": "b02c2",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T14:59:06.727Z",
+    "mode": "control",
+    "ok": true,
+    "sent": {
+      "at": "2026-12-26T14:59:06.741Z",
+      "text": "停止",
+      "uuid": "1adcb119-bafe-4710-a411-8ff7423d9743",
+      "message": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145906.728Z+0000_000060",
+      "state": "queued"
+    },
+    "check": {
+      "at": "2026-12-26T14:59:07.653Z",
+      "messages": [
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145846.939Z+0000_000048",
+          "r": "bot",
+          "t": "已登记计划，共 2 步。引用本计划发「进度」或「停止」。每步单独核验权限和反馈结果。",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145846.756Z+0000_000047",
+          "at": "2026-12-26T14:58:46.939Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145905.628Z+0000_000056",
+          "r": "user",
+          "t": "停止",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145842.740Z+0000_000045",
+          "key": "a34417f4-153a-436b-82ae-e43cac52a76c",
+          "state": "answered",
+          "at": "2026-12-26T14:59:05.628Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145905.646Z+0000_000057",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145842.740Z+0000_000045",
+          "task": "task_0dad600c-a464-4f98-8d5b-1ba69258382b",
+          "at": "2026-12-26T14:59:05.646Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145905.692Z+0000_000059",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145842.740Z+0000_000045",
+          "task": "task_9c877662-51d9-4774-b005-5cadfb53c470",
+          "at": "2026-12-26T14:59:05.692Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145906.728Z+0000_000060",
+          "r": "user",
+          "t": "停止",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145846.756Z+0000_000047",
+          "key": "1adcb119-bafe-4710-a411-8ff7423d9743",
+          "state": "answered",
+          "at": "2026-12-26T14:59:06.728Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145906.747Z+0000_000061",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145846.756Z+0000_000047",
+          "task": "task_9f08116f-2dfc-48c2-8550-b47bf0273f6b",
+          "at": "2026-12-26T14:59:06.747Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145906.778Z+0000_000062",
+          "r": "bot",
+          "t": "已请求停止本计划，请核对仍在运行的步骤。",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145906.728Z+0000_000060",
+          "at": "2026-12-26T14:59:06.778Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145906.794Z+0000_000063",
+          "r": "bot",
+          "t": "任务已停止。",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145846.756Z+0000_000047",
+          "task": "task_755900b4-946e-44cb-aee1-839c2276c205",
+          "at": "2026-12-26T14:59:06.794Z"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task_755900b4-946e-44cb-aee1-839c2276c205",
+          "t": "运行 node qa-hold.mjs BLPREAL2A 10",
+          "source": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145846.756Z+0000_000047",
+          "roundSource": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145846.756Z+0000_000047",
+          "job": "755900b4-946e-44cb-aee1-839c2276c205",
+          "origin": "srv__fcE_WBan4tg",
+          "target": "srv__fcE_WBan4tg",
+          "run": "task_755900b4-946e-44cb-aee1-839c2276c205",
+          "turn": "codex-turn-84ed15c2-eb8b-4c25-94f2-8d4f1f6d95c3-0",
+          "worker": "74b0909e-3558-4795-bfa2-87a5ef62d02b",
+          "project": "prj_6f5960b3fae03170",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "执行已停止",
+          "summary": "",
+          "results": [
+            [
+              "task_755900b4-946e-44cb-aee1-839c2276c205",
+              "canceled",
+              "codex-turn-84ed15c2-eb8b-4c25-94f2-8d4f1f6d95c3-0",
+              "2026-12-26T14:59:06.819Z",
+              ""
+            ]
+          ],
+          "group": "wf_e6adf039a4",
+          "created": "2026-12-26T14:58:46.777Z",
+          "updated": "2026-12-26T14:59:06.819Z",
+          "agent": {
+            "id": "74b0909e-3558-4795-bfa2-87a5ef62d02b",
+            "name": "运行 node qa-hold.mjs BLPREAL2A 10",
+            "state": "idle",
+            "mode": "auto",
+            "provider": "codex",
+            "model": "gpt-6.2-sol",
+            "cwd": "20690f16c9048cfd23283ce74d2bdff37c8e8241ee74aef07729d0a37058d5b8"
+          },
+          "events": [
+            [
+              "2026-12-26T14:59:01.919Z",
+              "codex-turn-84ed15c2-eb8b-4c25-94f2-8d4f1f6d95c3-0",
+              "tool_call",
+              "agent_message",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "task_9f08116f-2dfc-48c2-8550-b47bf0273f6b",
+          "t": "运行 node qa-hold.mjs BLPREAL2B 3",
+          "source": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145846.756Z+0000_000047",
+          "roundSource": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T145846.756Z+0000_000047",
+          "job": "9f08116f-2dfc-48c2-8550-b47bf0273f6b",
+          "origin": "srv__fcE_WBan4tg",
+          "target": "srv__fcE_WBan4tg",
+          "run": "task_9f08116f-2dfc-48c2-8550-b47bf0273f6b",
+          "project": "prj_6f5960b3fae03170",
+          "status": "canceled",
+          "workerState": "idle",
+          "err": "用户取消了任务",
+          "summary": "",
+          "results": [
+            [
+              "task_9f08116f-2dfc-48c2-8550-b47bf0273f6b",
+              "canceled",
+              null,
+              "2026-12-26T14:59:06.756Z",
+              ""
+            ]
+          ],
+          "depends": [
+            "task_755900b4-946e-44cb-aee1-839c2276c205"
+          ],
+          "group": "wf_e6adf039a4",
+          "created": "2026-12-26T14:58:46.777Z",
+          "updated": "2026-12-26T14:59:06.756Z",
+          "events": []
+        }
+      ],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "53d5d5230bd267275f59ed6f80a2995694b258e4f84388bb62cf7ec5bffbc471",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "92d005a7a9eedfc433b8ebd783f5846c263761ad68825b3f526224f9c605118e",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "5bb4e3a38ef4dea1d8c8de5d87ccd206651c69b51c6ef9059c79bfffcf79efa4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "a1cb6519c563f3539bec16c132d5074556c5435ee3c95fe52ea52d3c0a277aae",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 11
+    },
+    "end": "2026-12-26T14:59:07.653Z"
+  }
+}

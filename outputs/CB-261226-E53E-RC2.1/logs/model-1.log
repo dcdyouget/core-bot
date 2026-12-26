@@ -1,0 +1,19 @@
+PASS empty isolated home, explicit unauthenticated, zero HTTP requests, ms 59
+Loopback model gpt-5.4 tool names ["message_user"]
+PASS real local CLI, verified thread/start readOnly, networkAccess=false, no environments, no MCP, turn/completed, synthetic SSE only
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: browser adapter failed; exit 2 
+    at browserInputs (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/scripts/rc21-web-input.mjs:77:9)
+    at async file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/scripts/rc2-cli-probe.mjs:94:17 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.17.0

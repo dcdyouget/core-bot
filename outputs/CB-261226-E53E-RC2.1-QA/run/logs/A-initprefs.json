@@ -1,0 +1,129 @@
+{
+  "d": "A",
+  "at": "2026-12-26T15:10:34.736Z",
+  "tag": "initprefs",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_6v2pejySoD7k",
+    "at": "2026-12-26T15:10:34.990Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv_6v2pejySoD7k",
+      "at": "2026-12-26T15:10:34.998Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "908e152e-c6d6-4df4-85a0-0e159e8460a7",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 42,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [
+      [
+        "mem_59ea313e8dc6a4bd2b48e48e95f7f98277560563857073e561e22dd6c5081484",
+        "srv_6v2pejySoD7k:78474d61-4d2e-4928-9c18-b79531d9cacf",
+        "咖啡点单需要燕麦奶RCPREFA-6f15302e"
+      ]
+    ],
+    "search": [
+      [
+        "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151027.276Z+0000_000214",
+        "咖啡点单需要燕麦奶RCPREFA-6f15302e"
+      ]
+    ],
+    "messages": [
+      [
+        "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151027.276Z+0000_000214",
+        "咖啡点单需要燕麦奶RCPREFA-6f15302e",
+        null,
+        "2026-12-26T15:10:27.276Z"
+      ],
+      [
+        "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T151031.131Z+0000_000216",
+        "RCFORESTA 离线短句",
+        null,
+        "2026-12-26T15:10:31.131Z"
+      ]
+    ],
+    "noDups": true,
+    "metrics": {
+      "pid": 48406,
+      "at": 1798297834052,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "W-out": 5,
+          "W": 3,
+          "M": 3,
+          "M-out": 3
+        },
+        "files": {},
+        "at": 1798297135826
+      }
+    },
+    "published": {
+      "AW": [
+        338,
+        "5394fe17400ec09864c60bab7586b9be4c5653efa85662e20b848adab93ac203"
+      ],
+      "WA": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "AM": [
+        338,
+        "d161fd7b19fbcc2d1f7cd6165b3f9f62b222f4d7a7bce1aa4b7077de71409b8a"
+      ],
+      "MA": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    },
+    "end": "2026-12-26T15:10:35.079Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:10:35.232Z"
+}

@@ -1,0 +1,49 @@
+✔ RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once (401.976292ms)
+✔ RC2 long question allows a short answer and project to start, with scoped memory and frozen model (155.44625ms)
+✔ RC2 stop and status of one model call never stop another or launch a worker (134.930875ms)
+✔ RC1-05 dispose waits for pending async work and releases all jobs (44.966333ms)
+✖ RC2 retained project does not turn greetings, questions or a chat quote into writes (188.557875ms)
+✖ RC2 quote from project A never writes to project B or a renamed root (44.176792ms)
+✔ RC2 unavailable chat model doesn't consume the next request or inherit write access (106.972125ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1212.797333
+
+✖ failing tests:
+
+test at tests/rc2-inbox.test.mjs:100:1
+✖ RC2 retained project does not turn greetings, questions or a chat quote into writes (188.557875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at ask (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:102:132)
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:104:92)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc2-inbox.test.mjs:110:1
+✖ RC2 quote from project A never writes to project B or a renamed root (44.176792ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/rc2-inbox.test.mjs:116:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /不一致|冲突/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

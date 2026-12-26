@@ -1,0 +1,154 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:25:29.542Z",
+  "tag": "file2",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:25:29.767Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:25:29.773Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 11,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [],
+    "search": [
+      [
+        "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142451.715Z+0000_000135",
+        "合成偏好色选RCBLINDA-d2df4473"
+      ],
+      [
+        "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142451.456Z+0000_000193",
+        "合成偏好色选RCBLINDM-5d309ce0"
+      ],
+      [
+        "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142440.922Z+0000_000141",
+        "合成偏好色选RCBLINDW-26a2bcdc"
+      ]
+    ],
+    "messages": [
+      [
+        "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T142440.922Z+0000_000141",
+        "合成偏好色选RCBLINDW-26a2bcdc",
+        null,
+        "2026-12-26T14:24:40.922Z"
+      ],
+      [
+        "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T142451.456Z+0000_000193",
+        "合成偏好色选RCBLINDM-5d309ce0",
+        null,
+        "2026-12-26T14:24:51.456Z"
+      ],
+      [
+        "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142451.715Z+0000_000135",
+        "合成偏好色选RCBLINDA-d2df4473",
+        null,
+        "2026-12-26T14:24:51.715Z"
+      ]
+    ],
+    "noDups": true,
+    "metrics": {
+      "pid": 37761,
+      "at": 1798295128643,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "M": 6,
+          "W": 6,
+          "M-out": 6,
+          "W-out": 8
+        },
+        "files": {
+          "W": {
+            "poll": 24,
+            "added": 254,
+            "identical": 5842,
+            "conflict": 0,
+            "first": 1798295100586,
+            "last": 1798295128359
+          },
+          "M": {
+            "poll": 24,
+            "added": 359,
+            "identical": 8257,
+            "conflict": 0,
+            "first": 1798295100862,
+            "last": 1798295128315
+          }
+        },
+        "at": 1798294847362
+      }
+    },
+    "published": {
+      "AW": [
+        247,
+        "d3ca7324918eeddd1be221a50f044479a8b9cd3c0f652dc171396d8f93482913"
+      ],
+      "WA": [
+        254,
+        "208d5579378ba434c70a4d08374d7762c03624acf0347fd6e317cc75245dd171"
+      ],
+      "AM": [
+        247,
+        "a8c927de45407e145442abae06245491eccddc88c09b532b70bb23a6cac6dd1d"
+      ],
+      "MA": [
+        359,
+        "09eca227b6039d4e1dcd20aed72ce619017607b8966c41d615de7e29aa5ad59d"
+      ]
+    },
+    "end": "2026-12-26T14:25:29.801Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:25:29.962Z"
+}

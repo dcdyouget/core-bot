@@ -1,0 +1,43 @@
+{
+  "rid": "S07-03",
+  "code": "S07",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A→W",
+  "title": "换机后记住新约定",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "源和目标已授权共享记忆和聊天。接收端先打开本地会话并保持打开，各方向使用全新偏好值。",
+  "action": "W 用原生输入明确保存本批全局偏好，确认保存成功。M 清空项目，用连续输入问记忆样例，再用原生输入让本机 CLI 检索同一偏好。",
+  "expected": "两条路径均能给出本轮随机标题前缀，问题中未泄露答案。M 无需重开，能看到 W 的原话。仅历史可见或仅搜索命中不算全通过。",
+  "required": "保存回执、问题全文、两个答案和可见时间",
+  "basis": "V3-06",
+  "module": "主流程与派发",
+  "fact": "已发带随机词的偏好请求，聊天可见。未取得保存工具确认，记忆数为 0，不能用文本出现代替偏好命中。",
+  "paths": [
+    "evidence/links/A-files-one.json",
+    "evidence/links/W-files-one.json",
+    "evidence/links/A-files-blind.json",
+    "evidence/links/W-files-blind.json",
+    "evidence/links/A-files-again.json",
+    "evidence/links/W-files-again.json",
+    "summary/files.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-05",
+  "depth": "部分实测",
+  "next": "在获准的独立测试账户写入可查的随机约定和结果，切机盲答、接续并核对版本。",
+  "ref": "evidence/records/S07-03.json",
+  "assigned": "记忆同步与场景 QA",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:37:31.058Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:37:31 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "源和目标已授权共享记忆和聊天。接收端先打开本地会话并保持打开，各方向使用全新偏好值。 W 用原生输入明确保存本批全局偏好，确认保存成功。M 清空项目，用连续输入问记忆样例，再用原生输入让本机 CLI 检索同一偏好。"
+}

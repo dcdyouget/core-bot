@@ -1,0 +1,141 @@
+{
+  "d": "M",
+  "tag": "relook",
+  "data": {
+    "device": "M",
+    "id": "srv_MQbnvZmnUxNl",
+    "at": "2026-12-26T14:35:03.593Z",
+    "mode": "audit",
+    "ok": true,
+    "stats": {
+      "when": "2026-12-26T14:35:03.611Z",
+      "tasks": {
+        "canceled": 48
+      },
+      "decisions": 0,
+      "jobs": [],
+      "total": 886
+    },
+    "matched": [
+      [
+        "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141723.422Z+0000_000019",
+        null,
+        "RC2ACAP11 请回答序号",
+        null,
+        [
+          [
+            "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141725.349Z+0000_000021",
+            "已停止本条问答。"
+          ]
+        ],
+        [
+          "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T141725.343Z+0000_000020"
+        ]
+      ],
+      [
+        "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141729.455Z+0000_000028",
+        "answered",
+        "RC2MCAP11 请回答序号",
+        null,
+        [
+          [
+            "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141753.625Z+0000_000032",
+            "已停止本条问答。"
+          ]
+        ],
+        [
+          "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141753.612Z+0000_000031"
+        ]
+      ],
+      [
+        "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141729.455Z+0003_000023",
+        null,
+        "RC2WCAP11 请回答序号",
+        null,
+        [
+          [
+            "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141731.423Z+0003_000027",
+            "已停止本条问答。"
+          ]
+        ],
+        [
+          "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141731.423Z+0002_000026"
+        ]
+      ]
+    ],
+    "events": [
+      [
+        "qa-blue",
+        "5f80aa82669b4bd3fb809de232e890a42010439b92c97f395f3adfeb5916bfcc",
+        []
+      ],
+      [
+        "qa-four",
+        "edc76cad7284f6c2bd80ae3601a8f6822650189189b26e53f9db1c76bfdadeec",
+        []
+      ],
+      [
+        "qa-green",
+        "b368133aad99cc14fab1a67eb5b02e970127ec9f67b1408420de5e32c0374db4",
+        []
+      ],
+      [
+        "qa-shop",
+        "235f4bef2eb11f36f08207ce1570a1ae8e8ba38e7cba2abba9e910508a66f3d4",
+        []
+      ]
+    ],
+    "active": {
+      "self": "srv_MQbnvZmnUxNl",
+      "at": "2026-12-26T14:35:03.630Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "e72dcf9e-1cad-4ddb-94a7-10e97a424f62",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_34a593a24ebc3392",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_269761a88bd5b29c",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_ab9dc517974ba1a7",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_504a26e83a8bff2f",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 48,
+      "approvals": 0,
+      "chat": true
+    },
+    "grants": "",
+    "end": "2026-12-26T14:35:03.631Z"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:24:49.417Z",
+  "tag": "deniedWA",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_sxfRHHIE8PLg",
+    "at": "2026-12-26T15:24:38.635Z",
+    "mode": "denied",
+    "ok": true,
+    "before": {
+      "self": "srv_sxfRHHIE8PLg",
+      "at": "2026-12-26T15:24:38.687Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "9deecccb-7600-4f9b-903e-7f1a2265e8b2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_0077308c3d3df147",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_2d134960f9923051",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_7255285de330d108",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_f815ecad13b86949",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_15f695a26866923a",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_9e4196bf9179dd0d",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f587492307f22394",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_bb0ce129c806f1ec",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 4,
+      "approvals": 0,
+      "chat": true
+    },
+    "sent": {
+      "at": "2026-12-26T15:24:38.719Z",
+      "text": "请只运行 node qa-hold.mjs VIEW22WA 6 ，返回 HOST 与 MARKER 和 DONE-VIEW22WA，范围限该测试目录。",
+      "uuid": "ece06137-6192-4838-8374-4f6b524b4143",
+      "message": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152438.703Z+0000_000055",
+      "state": "queued"
+    },
+    "outcome": {
+      "at": "2026-12-26T15:24:40.946Z",
+      "messages": [
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152413.079Z+0000_000051",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs VIEW22MW 6 ，返回 HOST 与 MARKER 和 DONE-VIEW22MW，范围限该测试目录。",
+          "at": "2026-12-26T15:24:13.079Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152413.175Z+0000_000052",
+          "r": "bot",
+          "t": "目标机器未允许接续，请核对项目授权。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152413.079Z+0000_000051",
+          "at": "2026-12-26T15:24:13.175Z"
+        },
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152413.175Z+0001_000035",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs VIEW22WM 6 ，返回 HOST 与 MARKER 和 DONE-VIEW22WM，范围限该测试目录。",
+          "key": "c1751d04-2554-4fbb-b96a-ced0bdd1e1fa",
+          "state": "answered",
+          "at": "2026-12-26T15:24:02.237Z"
+        },
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152413.175Z+0002_000036",
+          "r": "bot",
+          "t": "目标机器未允许接续，请核对项目授权。",
+          "reply": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152413.175Z+0001_000035",
+          "at": "2026-12-26T15:24:02.260Z"
+        },
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152438.703Z+0000_000055",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs VIEW22WA 6 ，返回 HOST 与 MARKER 和 DONE-VIEW22WA，范围限该测试目录。",
+          "key": "ece06137-6192-4838-8374-4f6b524b4143",
+          "state": "answered",
+          "at": "2026-12-26T15:24:38.703Z"
+        },
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152438.755Z+0000_000056",
+          "r": "bot",
+          "t": "目标机器未允许接续，请核对项目授权。",
+          "reply": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152438.703Z+0000_000055",
+          "at": "2026-12-26T15:24:38.755Z"
+        },
+        {
+          "id": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152450.036Z+0000_000033",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs VIEW22AW 6 ，返回 HOST 与 MARKER 和 DONE-VIEW22AW，范围限该测试目录。",
+          "at": "2026-12-26T15:24:50.036Z"
+        },
+        {
+          "id": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152450.121Z+0000_000034",
+          "r": "bot",
+          "t": "目标机器未允许接续，请核对项目授权。",
+          "reply": "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152450.036Z+0000_000033",
+          "at": "2026-12-26T15:24:50.121Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "df8a7e948e9f9ad92e503deced1b9286e6be02f99996629997a4b4b622dfb6c2",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "c5234819a789d950708c9b1fc0c4f63208cef7bb640c0c8c8d1a3a3481b0541f",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "98a8d3957dccd0bf9f2a7cf9e529aaf8ae7e785a05bc0091c886d5d1355f0cce",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "3895bc9f6605a5d34bd3bdb97a9f289d7ab42d78857a9898fb76b69cfaefea36",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 4
+    },
+    "end": "2026-12-26T15:24:40.946Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:24:54.144Z"
+}

@@ -1,0 +1,20 @@
+@getpaseo/client file://<isolated>/runtime-only/core-bot/node_modules/@getpaseo/client/dist/index.js
+node:internal/modules/esm/resolve:314
+  return new ERR_PACKAGE_PATH_NOT_EXPORTED(
+         ^
+
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: No "exports" main defined in <isolated>/runtime-only/core-bot/node_modules/@getpaseo/protocol/package.json imported from <isolated>/runtime-only/core-bot/[eval1]
+    at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+    at packageResolve (node:internal/modules/esm/resolve:774:12)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:992:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    at Object.resolve (node:internal/modules/esm/initialize_import_meta:37:25)
+    at file://<isolated>/runtime-only/core-bot/[eval1]:1:96 {
+  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+}
+
+Node.js v24.17.0

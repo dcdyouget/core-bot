@@ -1,0 +1,20 @@
+TAP version 13
+# F03 {"phase":"accepted","source":"377a33625c1506070612b6fc491497c7a820f4c5b41e6c7ba803246e2e348aea","copy":"377a33625c1506070612b6fc491497c7a820f4c5b41e6c7ba803246e2e348aea","worker":"worker_1","task":"task_3aa4cd1c-e13e-4f01-9f60-da73f7dfb8d2","run":"task_3aa4cd1c-e13e-4f01-9f60-da73f7dfb8d2","status":"running","sessions":1}
+# F03 {"phase":"saved","source":"229622c59157e5ae1820f964f7d990d09ddc399902acf47a973b7ea361d68556","copy":"229622c59157e5ae1820f964f7d990d09ddc399902acf47a973b7ea361d68556","worker":"worker_1","task":"task_3aa4cd1c-e13e-4f01-9f60-da73f7dfb8d2","run":"task_3aa4cd1c-e13e-4f01-9f60-da73f7dfb8d2","status":"completed","results":1,"sessions":1}
+# F03 {"phase":"before-receipt","key":"corebot-result:pc:task_3aa4cd1c-e13e-4f01-9f60-da73f7dfb8d2:task_3aa4cd1c-e13e-4f01-9f60-da73f7dfb8d2","visible":[["24070dbe-a1f0-4660-82e7-4d5c9e64b1f4_20261226T122643.891Z+0000_000001",3508]],"sessions":1}
+# F03 {"phase":"after-receipt","source":"d1a7faeb9b84e347c0baa1fd8b59ea99249312a00076af8dc20bf593809f7dc9","copy":"d1a7faeb9b84e347c0baa1fd8b59ea99249312a00076af8dc20bf593809f7dc9","worker":"worker_1","task":"task_3aa4cd1c-e13e-4f01-9f60-da73f7dfb8d2","run":"task_3aa4cd1c-e13e-4f01-9f60-da73f7dfb8d2","status":"completed","results":1,"sessions":1}
+# Subtest: F03 | reload accepted registration, full result, local delivery and missing receipt
+ok 1 - F03 | reload accepted registration, full result, local delivery and missing receipt
+  ---
+  duration_ms: 268.9103
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 836.2525

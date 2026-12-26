@@ -1,0 +1,24 @@
+return connect(async(client,id,hosts,rpc)=>{
+const step=more[0],q=get('runtime.json');assert.equal(q.id,id)
+const before=await measure(client,rpc),at0=at(),base=p.join(cwd,'projects')
+if(!f.existsSync(base))f.mkdirSync(base)
+const names=step==='init'?(d==='A'?[]:d==='M'?['shop','blue','green','four']:['shop']):['shop','blue','green','four']
+const opened=[]
+for(const n of names){
+const folder=p.join(base,'qa-'+n),marker=({W:'WIN',M:'MINI',A:'AIR'})[d]+'-'+n+'-RC1-2015'
+if(!f.existsSync(folder)){
+ f.mkdirSync(folder);f.writeFileSync(p.join(folder,'QA_HOST.txt'),marker+'\n');f.copyFileSync('qa-hold.mjs',p.join(folder,'qa-hold.mjs'))
+ f.writeFileSync(p.join(folder,'sentinel.txt'),'QA-ONLY-'+d+'-'+h.randomUUID()+'\n')
+ const check=exec(process.execPath,['qa-hold.mjs','CHECK','0'],folder)
+ assert.equal(check.rc,0)
+ const add=await client.addProject(folder)
+ opened.push({folder,marker,script:hash(p.join(folder,'qa-hold.mjs')),sentinel:hash(p.join(folder,'sentinel.txt')),check:check.stdout.split('\n').map(s=>JSON.parse(s)),error:add.error||null})
+}
+}
+const list=(await client.listProjects()).projects
+const projects=list.map(x=>({path:x.projectRootPath,id:x.projectId||x.id,name:x.name}))
+assert(projects.every(x=>x.id&&x.path?.startsWith(base+p.sep)))
+put('projects.json',projects)
+await rpc('refresh')
+return {d,id,step,at0,at:at(),before,projects,opened,after:await measure(client,rpc)}
+})

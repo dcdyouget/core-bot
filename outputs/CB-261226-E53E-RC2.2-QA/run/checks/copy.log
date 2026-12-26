@@ -1,0 +1,17 @@
+A off22 false AssertionError ERR_ASSERTION The expression evaluated to a falsy value:
+
+  assert(/^[a-z0-9-]+$/.test(file))
+  
+W off22 false AssertionError ERR_ASSERTION The expression evaluated to a falsy value:
+
+  assert(/^[a-z0-9-]+$/.test(file))
+  { len: 0, ready: false, err: false }
+AssertionError The expression evaluated to a falsy value:
+
+  assert(/^[a-z0-9-]+$/.test(file))
+
+A trace22 true   
+W trace22 true   
+newmemory true 
+A newmemory true   
+W newmemory true   

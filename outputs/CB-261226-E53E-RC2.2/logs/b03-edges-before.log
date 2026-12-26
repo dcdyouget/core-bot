@@ -1,0 +1,74 @@
+OBS {"phase":"late-idle","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 late-idle #1 (107.033541ms)
+OBS {"phase":"late-contradiction","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✖ B03 late-contradiction #1 (90.994292ms)
+OBS {"phase":"during-connect-turn","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn #1 (73.523833ms)
+OBS {"phase":"during-connect-launch","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-launch #1 (81.141542ms)
+OBS {"phase":"during-connect-pause","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-pause #1 (74.718459ms)
+✖ B03 before-cleanup #1 (62.731416ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 3
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 644.6265
+
+✖ failing tests:
+
+test at tests/rc22-stop.test.mjs:82:5
+✖ B03 late-idle #1 (107.033541ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /已停止/. Input:
+  
+  '停止请求已确认，本轮已停止。'
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc22-stop.test.mjs:391:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '停止请求已确认，本轮已停止。',
+    expected: /已停止/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:82:5
+✖ B03 late-contradiction #1 (90.994292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '停止请求已确认，本轮已停止。'
+  - '原会话或轮次已变化，未确认原轮停止。请核对原任务。'
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc22-stop.test.mjs:407:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '停止请求已确认，本轮已停止。',
+    expected: '原会话或轮次已变化，未确认原轮停止。请核对原任务。',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:82:5
+✖ B03 before-cleanup #1 (62.731416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc22-stop.test.mjs:338:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

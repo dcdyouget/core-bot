@@ -1,0 +1,71 @@
+{
+  "id": "srv_uLSSbVQxfc_u",
+  "port": 17972,
+  "scope": "offline synthetic loopback",
+  "tag": "command2",
+  "build": "CB-261226-E53E-RC2-f1723382de3e",
+  "start": "2026-12-26T14:30:36.855Z",
+  "steps": [
+    {
+      "at": "2026-12-26T14:30:40.836Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T14:30:42.762Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T14:30:43.019Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T14:30:43.210Z",
+      "type": "click",
+      "s": "保存共同记忆"
+    },
+    {
+      "at": "2026-12-26T14:30:43.648Z",
+      "type": "click",
+      "s": "Close plugin"
+    },
+    {
+      "at": "2026-12-26T14:30:46.571Z",
+      "type": "selected",
+      "labels": [
+        "添加附件",
+        "选择模型（GPT-6.2-Sol）",
+        "选择思考选项（Low）",
+        "选择智能体模式（Default permissions）",
+        "Speed: Normal",
+        "Toggle plan mode",
+        "上下文窗口：暂无上下文数据",
+        "上下文窗口：暂无上下文数据",
+        "开始听写",
+        "启用语音模式",
+        "工作区脚本",
+        "复制路径"
+      ]
+    },
+    {
+      "at": "2026-12-26T14:30:47.573Z",
+      "type": "noCommand"
+    }
+  ],
+  "screens": [
+    "open",
+    "held",
+    "selected",
+    "slash"
+  ],
+  "first": {
+    "agent": "b17f2fb6-0314-4029-8fe3-ded78485613a",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 100,
+    "projects": 4
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T14:30:47.573Z"
+}

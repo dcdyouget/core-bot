@@ -1,0 +1,10 @@
+file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/scripts/rc21-web-input.mjs:91
+ const timeout=setTimeout(()=>reject(Error("isolated browser timed out")),20000);
+                                     ^
+
+Error: isolated browser timed out
+    at Timeout.<anonymous> (file:///private/tmp/opencode/core-bot-rc21-ur01.TKe5SIJz/core-bot/scripts/rc21-web-input.mjs:91:38)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+
+Node.js v24.17.0

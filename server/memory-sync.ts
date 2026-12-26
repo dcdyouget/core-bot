@@ -1,3 +1,4 @@
+import { SharedHistory, type Delta } from "./shared-history";
 import { chatPage, clockSchema, type ChatReplica } from "./chat-replica";
 import { readFile } from "node:fs/promises";
 import os from "node:os";
@@ -20,8 +21,8 @@ const Peer = z.object({
 });
 type Peer = z.infer<typeof Peer>;
 const Config = z.object({ serverId: PeerId, peers: z.array(Peer) });
-const Wire = z.object({ sender: PeerId, packet: z.string().max(2_500_000) });
-type Wire = z.infer<typeof Wire>;
+export const Wire = z.object({ sender: PeerId, packet: z.string().max(2_500_000) });
+export type Wire = z.infer<typeof Wire>;
 const method = "core-bot.memory.exchange";
 export const memoryExchangeRpc = defineRpc({ name: method, input: Wire, output: Wire });
 const legacyPage = 8;
@@ -266,6 +267,7 @@ interface Dialer {
 }
 
 export class MemoryLinks {
+  private files?: SharedHistory;
   private peers = new Map<string, Peer>();
   private online = new Set<string>();
   private connections = new Map<string, Connection>();
@@ -298,6 +300,60 @@ export class MemoryLinks {
     const peers = new Map(config.data.peers.map((p) => [p.serverId, p]));
     if (peers.has(this.self) || peers.size !== config.data.peers.length) throw Error("记忆配对主机重复");
     this.peers = peers;
+  }
+
+  paired(peer: string) { return !this.stopped && this.peers.has(peer); }
+  sharesChat(peer: string) {
+    return !!this.chat?.allows(peer) && this.peers.has(peer) && !this.stopped;
+  }
+  async execution(peerId: string, body: unknown, call: (wire: Wire) => Promise<unknown>) {
+    const peer = this.peers.get(peerId);
+    if (!peer || this.stopped) throw Error("该机器尚未获准接续");
+    const packet = seal(this.self, peer, { body, at: Date.now() }, "v3-execution-request");
+    const response = Wire.parse(await call(packet));
+    if (this.stopped || this.peers.get(peerId) !== peer) throw Error("连接已变更");
+    return unseal(this.self, peer, response, "v3-execution-response:" + packet.packet.slice(0, 16));
+  }
+  async receiveExecution(wire: Wire, handle: (peer: string, body: unknown) => Promise<unknown>) {
+    const peer = this.peers.get(wire.sender);
+    if (this.stopped || !peer) throw Error("未授权的设备");
+    const envelope = z.object({ at: z.number(), body: z.unknown() })
+      .parse(unseal(this.self, peer, wire, "v3-execution-request"));
+    if (Math.abs(Date.now() - envelope.at) > 60000) throw Error("请求已过期");
+    const result = await handle(peer.serverId, envelope.body);
+    return seal(this.self, peer, result, "v3-execution-response:" + wire.packet.slice(0, 16));
+  }
+  async useFiles(base: string) {
+    await this.files?.dispose();
+    const channels = [...this.peers.values()].map(peer => ({
+      peer: peer.serverId,
+      outgoing: () => {
+        const changes: Delta[] = [];
+        if (this.chat?.allows(peer.serverId)) {
+          for (const row of this.chat.localChanges())
+            changes.push({ key: "chat:" + row.seq, value: { op: "chat", changes: [row], clock: [] } });
+        }
+        const frame = this.journal().export();
+        for (const row of frame.records) {
+          if (row.originServerId === this.self)
+            changes.push({ key: "memory:" + row.revision, value: { version: frame.version, records: [row] } });
+        }
+        return changes;
+      },
+      seal: (key: string, value: unknown) => seal(this.self, peer, value, "delta:" + key),
+      accept: async (key: string, value: unknown) => {
+        const data = z.union([chatPage, boundedFrame]).parse(
+          unseal(this.self, peer, Wire.parse(value), "delta:" + key));
+        if ("changes" in data) {
+          if (this.chat?.allows(peer.serverId) && data.changes.every(c => c.origin === peer.serverId))
+            await this.chat.receive(data.changes);
+        } else if (data.records.every(r => r.originServerId === peer.serverId))
+          await this.journal().import(data);
+      },
+    }));
+    this.files = new SharedHistory(base, this.self, channels);
+    await this.files.start();
+    return this.files;
   }
 
   // The local daemon owns reachability. Do not probe offline peers on a timer.
@@ -337,6 +393,7 @@ export class MemoryLinks {
     }));
   }
   request() {
+    this.files?.request();
     if (this.stopped || this.wake || !this.timer) return;
     this.wake = setTimeout(() => {
       this.wake = undefined;
@@ -438,9 +495,11 @@ export class MemoryLinks {
   }
   dispose() {
     this.stopped = true;
+    const files = this.files?.dispose();
     clearInterval(this.timer);
     clearTimeout(this.wake);
-    for (const link of this.connections.values()) void link.close().catch(() => {});
+    const closing = [...this.connections.values()].map(link => link.close());
     this.connections.clear();
+    return Promise.allSettled([files, ...closing]);
   }
 }

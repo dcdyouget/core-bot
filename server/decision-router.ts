@@ -1,10 +1,11 @@
-import { resolveWorkerMode, verifiedWorker } from "./worker-ownership";
+import { readOnlyUnavailable, requiresReadOnly, resolveWorkerMode, verifiedWorker } from "./worker-ownership";
 import crypto from "node:crypto";
 import type { PluginNotifications } from "@getpaseo/plugin/server";
 import type { AgentPermissionRequest, AgentPermissionResponse, JsonValue, PaseoApi } from "./paseo-types";
 import {
   CORE_BOT_DECISION_TIMELINE_KIND,
   CORE_BOT_DECISION_TIMELINE_VERSION,
+  type TaskRecord,
   type DecisionOption,
   type DecisionRecord,
   type DecisionTimelineData,
@@ -44,6 +45,16 @@ function summarizePermissionDetail(request: AgentPermissionRequest): string | un
     }
   }
   return undefined;
+}
+
+// Hash the complete structured payload. A display summary may omit the
+// changed part of a command, edit or plan even when the request ID matches.
+export function requestFingerprint(request: AgentPermissionRequest) {
+  const { id, provider, name, kind, input, detail, title, description, actions } = request;
+  const payload = JSON.stringify({ id, provider, name, kind, input, detail, title, description, actions },
+    (_key, value) => value && typeof value === "object" && !Array.isArray(value)
+      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])) : value);
+  return crypto.createHash("sha256").update(payload).digest("hex");
 }
 
 function mapPermissionOptions(request: AgentPermissionRequest): DecisionOption[] {
@@ -143,9 +154,10 @@ export class DecisionRouter {
     this.getSettings = options.getSettings;
   }
 
-  async publishDecisionCard(decision: DecisionRecord): Promise<void> {
+  async publishDecisionCard(decision: DecisionRecord, expectedAgent?: string): Promise<void> {
     const botAgentId =
       this.botSession.getState().agentId ?? (!decision.taskId ? decision.botAgentId : undefined);
+    if (expectedAgent && expectedAgent !== botAgentId) throw Error("决策已保存，原会话已切换，未发送卡片");
     if (!botAgentId) return;
 
     const payload = toTimelineData(decision);
@@ -158,10 +170,12 @@ export class DecisionRouter {
         data: payload as unknown as JsonValue,
       });
     } catch (err) {
+      if (expectedAgent) throw Error("决策已保存，卡片未确认送达，请查看需要我关注");
       console.error("[core-bot] failed to append decision timeline card:", err);
     }
   }
 
+  authorize?: (task: TaskRecord) => Promise<boolean>;
   private pending = new Map<string, Promise<DecisionRecord>>();
 
   async createFromPermissionRequest(input: Parameters<DecisionRouter["createPermission"]>[0]) {
@@ -205,6 +219,7 @@ export class DecisionRouter {
       projectName: input.projectName,
       workerAgentId: input.workerAgentId,
       permissionRequestId: input.request.id,
+      ...(input.taskId && this.eventStore.getTask(input.taskId)?.jobId && { requestFingerprint: requestFingerprint(input.request) }),
       title: input.request.title || `需要审批：${input.request.name}`,
       description:
         input.request.description ||
@@ -251,7 +266,7 @@ export class DecisionRouter {
     detailSummary?: string;
     options: DecisionOption[];
     allowCustomReply?: boolean;
-  }): Promise<DecisionRecord> {
+  }, expectedAgent?: string): Promise<DecisionRecord> {
     const now = new Date().toISOString();
     const self = this.hostRegistry.getSelf();
     const normalizedOptions =
@@ -294,7 +309,7 @@ export class DecisionRouter {
     ) {
       await this.eventStore.updateTask(task.id, { status: "waiting_decision" }, task);
     }
-    await this.publishDecisionCard(stored);
+    await this.publishDecisionCard(stored, expectedAgent);
 
     if (this.getSettings().autoNotifyOnDecision) {
       void this.notifications
@@ -397,6 +412,14 @@ export class DecisionRouter {
         const self = this.hostRegistry.getSelf().serverId;
         const task = decision.taskId ? this.eventStore.getTask(decision.taskId) : undefined;
         if (decision.originServerId !== self) throw new Error("该决策不属于本机");
+        if (task?.jobId && (decision.sourceType !== "permission" || !decision.runId ||
+            decision.botAgentId !== task.botAgentId || !await this.authorize?.(task)))
+          throw Error("该任务授权已变化");
+        const denyOnly = decision.sourceType === "permission" &&
+          (chosenOption?.behavior === "deny" || !!customText);
+        if (task && !denyOnly && this.botSession.messages?.readOnly) throw Error("本机身份待核对，已暂停派发");
+        if (task && !denyOnly && requiresReadOnly(task)) throw Error(readOnlyUnavailable);
+        const purpose = denyOnly ? "stop_or_deny" : "live";
         const completed = task?.status === "completed";
         if (
           completed &&
@@ -433,12 +456,16 @@ export class DecisionRouter {
         let workerRef;
         if (task) {
           const api = await this.hostRegistry.getClient(task.targetServerId);
-          const verified = await verifiedWorker(api, task, self);
+          const verified = await verifiedWorker(api, task, self, purpose);
           const mainId = this.botSession.getState().agentId;
           if (!mainId) throw new Error("主会话已变更");
           const main = (await (this.botSession.paseo ?? this.localPaseo).agents.ref(mainId).refresh())?.agent;
           if (!main || main.id !== mainId || main.archivedAt) throw new Error("主会话已变更");
-          const mode = await resolveWorkerMode(api, verified.agent.provider, task.projectPath, main);
+          if (task.jobId && !denyOnly && (main.provider !== verified.agent.provider ||
+              (main.currentModeId !== "full-access" && main.currentModeId !== task.modeCeiling)))
+            throw Error("主会话权限已变更");
+          const mode = denyOnly ? undefined : task.jobId ? task.modeCeiling :
+            await resolveWorkerMode(api, verified.agent.provider, task.projectPath, main);
           if (mode && mode !== verified.agent.currentModeId)
             throw new Error("权限模式已变更，请核实子会话权限");
           workerRef = verified.ref;
@@ -447,8 +474,15 @@ export class DecisionRouter {
           throw new Error("缺少审批请求标识");
 
         if (decision.sourceType === "permission" && decision.permissionRequestId) {
-          const live = (await workerRef.refresh())?.agent;
-          if (!live?.pendingPermissions?.some((p) => p.id === decision.permissionRequestId))
+          const live = task?.jobId ? (await verifiedWorker(this.localPaseo, task, self, purpose)).agent :
+            (await workerRef.refresh())?.agent;
+          if (task && (this.eventStore.getTask(task.id)?.runId !== task.runId ||
+              this.eventStore.getTask(task.id)?.attempt !== task.attempt)) throw Error("原轮次已变更");
+          const request = live?.pendingPermissions?.find((p) => p.id === decision.permissionRequestId);
+          if (!request || (task?.jobId && (requestFingerprint(request) !== decision.requestFingerprint ||
+              JSON.stringify(mapPermissionOptions(request)) !== JSON.stringify(decision.options) ||
+              (request.title || `需要审批：${request.name}`) !== decision.title ||
+              summarizePermissionDetail(request) !== decision.detailSummary)))
             throw new Error("审批请求已失效");
           const behavior = chosenOption?.behavior ?? (customText ? "deny" : "allow");
           const response: AgentPermissionResponse =
@@ -463,6 +497,11 @@ export class DecisionRouter {
                   ...(customText ? { message: customText } : {}),
                 };
 
+          if (task?.jobId) {
+            if (!await this.authorize?.(task)) throw Error("该任务授权已变化");
+            const key = JSON.stringify([self, task.workerAgentId, decision.permissionRequestId]);
+            await this.botSession.messages.claim(key, JSON.stringify([task.runId, task.attempt, response]));
+          }
           await workerRef.respondToPermission({ requestId: decision.permissionRequestId, response });
         } else {
           const lines: string[] = [`[Core Bot 用户决策回复] 针对「${decision.title}」：`];

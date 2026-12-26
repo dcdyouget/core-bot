@@ -1,0 +1,4402 @@
+diff --git a/OVERVIEW.md b/OVERVIEW.md
+index abe15db..0d8a315 100644
+--- a/OVERVIEW.md
++++ b/OVERVIEW.md
+@@ -4,7 +4,7 @@ Each machine runs its own Core Bot and CLI. Chat requires no registered project.
+ 
+ The details panel starts closed. **需要我关注** shows actionable approvals, choices, ambiguous requests and manual recovery. It collapses when empty. **正在运行的会话** groups recently verified sessions by machine and project. Open a row to inspect that exact session. Native sessions and V3 workers open for viewing. The plugin never automatically answers native approvals. Drag the divider to resize it, double-click to reset or use Escape to close. On narrow screens switch between chat and details.
+ 
+-**RC2 has one text input.** Send each message immediately, even when another reply is in progress. On desktop, Enter sends and Shift+Enter adds a line unless the host shortcut uses a modifier. On mobile, use the send button and the keyboard for dictation. The paperclip explains current limits. The standalone field cannot upload images or files through SDK 0.22.4. Web file paste is rejected before submission. There is no hidden host composer. Worker details may show the underlying timeline.
++**RC2.1 has one input.** Send each message immediately, even when another reply is in progress. On desktop, Enter sends and Shift+Enter adds a line unless the host shortcut uses a modifier. On mobile, use the send button and the keyboard for dictation. On supported desktop web clients the paperclip and file paste accept a single small UTF-8 text file or PNG/JPEG for an ephemeral question to the selected Core Bot host's restricted CLI. The preview is the payload. No project or quote may be active. Confirm system dictation into the draft before sending. See [limits and retry behavior](docs/RC2.md). There is no hidden host composer. Worker details may show the underlying timeline.
+ 
+ Pick a local Codex model beside the field. If the catalog is empty, refresh it and check the local CLI setup. Each question uses an independent ephemeral CLI thread with no project workspace, with up to ten concurrent questions. A selected remote project limits which notes and prior messages are included. The CLI runs on the sending machine. It must confirm read-only isolation before receiving text. A failed check stops this request. No alternate provider or privilege escalation is used. Quoting a chat answer continues the conversation. From another local Paseo agent, `/corebot <text>` opens Core Bot and submits just the text using the same RPC.
+ 
+diff --git a/client/conversation.tsx b/client/conversation.tsx
+index f1f71c0..313ed4e 100644
+--- a/client/conversation.tsx
++++ b/client/conversation.tsx
+@@ -2,7 +2,7 @@ import { useRpc, type PluginScreenProps } from "@getpaseo/plugin/client";
+ import { Icon, ScrollView, useToast } from "@getpaseo/plugin/client/ui";
+ import { useQuery } from "@tanstack/react-query";
+ import { useMemo, useEffect, useRef, useState, useSyncExternalStore } from "react";
+-import { Platform, Text, TextInput, View, type ScrollView as NativeScrollView } from "react-native";
++import { Image, Platform, Text, TextInput, View, type ScrollView as NativeScrollView } from "react-native";
+ import {
+   refreshStateRpc,
+   previousMessagesRpc,
+@@ -20,6 +20,7 @@ import { requestsReadOnly } from "../shared/intent";
+ import { ActionButton } from "./controls";
+ import { DecisionMessage } from "./decision-card";
+ import {
++  privateSend,
+   takeSubmission,
+   conversationState,
+   deliver,
+@@ -35,7 +36,8 @@ import {
+ } from "./state";
+ import { Excerpt, Message } from "./message";
+ import { MessageSearch } from "./message-search";
+-import { composerKeyPress, protectPaste } from "./web";
++import { composerKeyPress, protectPaste, canAttach, pickFile, readAttachment } from "./web";
++import { privateQuestionRpc, safeQuestionText } from "../shared/attachments";
+ 
+ type Props = Pick<PluginScreenProps, "theme"> & {
+   openWorker: (task: WorkerLink) => void;
+@@ -48,7 +50,9 @@ type Props = Pick<PluginScreenProps, "theme"> & {
+   updatingTarget: boolean;
+ };
+ 
+-const attachmentNote = "当前 SDK 不能从独立输入框上传图片或附件，内容未发送。可粘贴文字或使用系统键盘听写。";
++const unsupported = "此设备暂不支持附件。请在支持文件选择的桌面 Web 使用，草稿已保留。";
++const limits =
++  "每次一个文件。粘贴须带对应文件后缀。UTF-8 TXT ≤16 KiB，PNG / JPEG ≤192 KiB，边长 ≤1024，转为 PNG 预览后也须符合上限。";
+ 
+ export function Conversation(props: Props) {
+   const { snapshot: s, theme, compact, hidden, disabled, updatingTarget } = props;
+@@ -60,6 +64,14 @@ export function Conversation(props: Props) {
+   );
+   const field = useRef<TextInput>(null);
+   const send = useRpc(sendMessageRpc);
++  const localQuestion = useRpc(privateQuestionRpc);
++  const { attachment, attachmentIssue, reading, dictation, privateCards } = store.get();
++  const dictating = dictation !== undefined;
++  const localOnly =
++    !quote &&
++    !store.get().tool &&
++    !target.projectId &&
++    (!target.serverId || target.serverId === s.selfServerId);
+   const refresh = useRpc(refreshStateRpc);
+   const toast = useToast();
+   const [locating, locate] = useState("");
+@@ -86,7 +98,16 @@ export function Conversation(props: Props) {
+   const available = models.find((p) => p.id === selected);
+   const focus = () => field.current?.focus();
+   useEffect(() => reconcile(store, s.messages), [s.messages, store]);
+-  useEffect(() => protectPaste(field.current, () => toast.show(attachmentNote)), [toast]);
++  const receive: Parameters<typeof protectPaste>[1] = async (files) => {
++    const current = store.get();
++    if (current.attachment || current.reading || current.dictation !== undefined)
++      return toast.show("请先处理当前附件或听写，原草稿已保留。");
++    store.set({ reading: true, attachmentIssue: undefined });
++    const file = await readAttachment(files);
++    const problem = file ? undefined : "未添加附件，请检查格式、大小或敏感信息。" + limits;
++    store.set({ attachment: file, reading: false, attachmentIssue: problem });
++  };
++  useEffect(() => protectPaste(field.current, receive), [toast, store]);
+   const lastTarget = useRef(target);
+   useEffect(() => {
+     if (!hidden && !updatingTarget && lastTarget.current !== target) {
+@@ -98,31 +119,53 @@ export function Conversation(props: Props) {
+     store.set({ quote: next, tool: undefined });
+     focus();
+   };
+-  const retry = (o: Outgoing) => {
++  const retry = (o: Outgoing, model?: string) => {
++    if (model && store.get().forbidWrites) return toast.error("当前禁止项目写入，未派发");
+     if (!ready || !isValidTarget(s, o.target)) return toast.error("原发送目标不可用，请核对后重试");
+     const { message: m, target } = o;
+-    void deliver(store, o, () =>
+-      send({
+-        agentId,
+-        text: m.text,
+-        clientMessageId: m.id,
+-        provider: o.provider,
+-        mode: o.mode,
+-        tool: o.tool,
+-        serverId: target.serverId,
+-        projectId: target.projectId,
+-        expectedRoot: target.rootPath,
+-        replyToMessageId: m.replyToMessageId,
+-        quotedText: m.quotedText,
+-        quotedEditedAt: m.quotedEditedAt,
+-      }),
++    void deliver(
++      store,
++      o,
++      () =>
++        send({
++          agentId,
++          text: m.text,
++          clientMessageId: m.id,
++          provider: model ?? o.provider,
++          mode: o.mode,
++          tool: o.tool,
++          serverId: target.serverId,
++          projectId: target.projectId,
++          expectedRoot: target.rootPath,
++          replyToMessageId: m.replyToMessageId,
++          quotedText: m.quotedText,
++          quotedEditedAt: m.quotedEditedAt,
++        }),
++      model,
+     );
+   };
+   const submit = () => {
+     const latest = store.get();
++    if (latest.dictation !== undefined || latest.reading) return;
++    if (latest.attachmentIssue) return toast.show("附件未能添加，请重选或明确取消。");
+     if (!latest.draft.trim() || !ready) return;
+     if (!valid || latest.target !== target) return toast.error("目标已变化，请确认后重发。草稿已保留");
+     if (latest.draft.trim().length > 32000) return toast.show("消息超过 32000 字，请分段发送。草稿已保留");
++    if (latest.uncertainAttachment) return toast.show("上次可能已发送，请先核对原回执。");
++    if (latest.attachment) {
++      if (Platform.OS !== "web" || !canAttach()) return toast.show(unsupported);
++      if (!localOnly || latest.quote || latest.tool || latest.draft.trimStart().startsWith("/"))
++        return toast.show("附件仅限本机问答，请取消项目、远程目标、引用或操作。草稿已保留。");
++      if (!safeQuestionText(latest.draft)) return toast.show("请检查问题中的敏感信息，草稿已保留。");
++      if (!available || latest.provider !== provider) {
++        showOptions(true);
++        return toast.show("请选择可用的本机 Codex 模型，草稿已保留。");
++      }
++      if (latest.privateCards.length >= 10) return toast.show("请先关闭已完成的临时答复。草稿已保留。");
++      void privateSend(store, s.selfServerId, agentId, available.id, localQuestion);
++      focus();
++      return;
++    }
+     const control =
+       !!latest.quote &&
+       /^(进度|状态|停止|取消|终止|进展|怎么样了)(任务|执行)?[。！!？? ]*$/.test(latest.draft.trim());
+@@ -199,6 +242,159 @@ export function Conversation(props: Props) {
+           gap: 6,
+         }}
+       >
++        {!!privateCards.length && (
++          <ScrollView style={{ maxHeight: compact ? 128 : 210 }} keyboardShouldPersistTaps="handled">
++            {privateCards.map((card) => (
++              <View key={card.id} style={{ padding: 8, gap: 6, backgroundColor: c.surface1 }}>
++                <Text style={small}>
++                  仅本机 · {card.provider} ·{" "}
++                  {card.status === "pending" ? "正在处理" : card.answer ? "已回答" : "草稿保留"}
++                </Text>
++                <Text selectable style={{ color: c.foreground }}>
++                  {card.text}
++                </Text>
++                {card.answer && (
++                  <Text selectable style={{ color: c.foreground }}>
++                    {card.answer}
++                  </Text>
++                )}
++                {card.notice && <Text style={small}>{card.notice}</Text>}
++                <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
++                  {card.status === "unknown" && (
++                    <ActionButton
++                      theme={theme}
++                      label="只查回执"
++                      showLabel
++                      onPress={() =>
++                        void privateSend(
++                          store,
++                          s.selfServerId,
++                          agentId,
++                          card.provider,
++                          localQuestion,
++                          card.id,
++                        )
++                      }
++                    />
++                  )}
++                  {(card.status === "rejected" || card.status === "unknown") && (
++                    <ActionButton
++                      theme={theme}
++                      label={card.status === "unknown" ? "取回草稿（上次可能已发送）" : "取回草稿"}
++                      showLabel
++                      onPress={() => {
++                        const st = store.get();
++                        if (
++                          st.draft ||
++                          st.quote ||
++                          st.tool ||
++                          st.attachment ||
++                          st.attachmentIssue ||
++                          st.reading ||
++                          st.dictation !== undefined ||
++                          !st.privateCards.includes(card)
++                        )
++                          return toast.show("请先处理当前草稿");
++                        store.set({
++                          privateCards: st.privateCards.filter((c) => c !== card),
++                          draft: card.text,
++                          attachment: card.attachment,
++                          attachmentIssue: undefined,
++                          uncertainAttachment: card.status === "unknown",
++                        });
++                        focus();
++                      }}
++                    />
++                  )}
++                  {card.status !== "pending" && (
++                    <ActionButton
++                      theme={theme}
++                      showLabel
++                      label={card.answer ? "关闭临时答复" : "丢弃此草稿"}
++                      onPress={() =>
++                        store.set({ privateCards: store.get().privateCards.filter((c) => c !== card) })
++                      }
++                    />
++                  )}
++                </View>
++              </View>
++            ))}
++          </ScrollView>
++        )}
++        {(reading || attachment || attachmentIssue) && (
++          <ScrollView style={{ maxHeight: compact ? 124 : 194 }} keyboardShouldPersistTaps="handled">
++            <Text style={small}>
++              {reading
++                ? "正在检查附件…"
++                : attachmentIssue ||
++                  (localOnly
++                    ? "随问题发给当前主机 " +
++                      (s.hosts.find((h) => h.serverId === s.selfServerId)?.label || s.selfServerId) +
++                      " 的只读模型服务。仅临时显示，请勿发送敏感内容。"
++                    : "附件仅限本机问答，请取消项目、远程目标、引用和工具。")}
++            </Text>
++            {attachment?.kind === "text" && (
++              <Text selectable style={{ color: c.foreground }}>
++                {attachment.text}
++              </Text>
++            )}
++            {attachment?.kind === "png" && (
++              <Image
++                accessibilityLabel="实际发送的 PNG 预览"
++                resizeMode="contain"
++                style={{ width: "100%", height: 82 }}
++                source={{ uri: "data:image/png;base64," + attachment.data }}
++              />
++            )}
++            {store.get().uncertainAttachment && (
++              <View>
++                <Text style={{ ...small, color: c.statusDanger }}>
++                  上次可能已发送，重新提交可能重复。请先核对。
++                </Text>
++                <ActionButton
++                  theme={theme}
++                  showLabel
++                  label="已核对，允许再次提交"
++                  onPress={() => store.set({ uncertainAttachment: false })}
++                />
++              </View>
++            )}
++            {!reading && (
++              <ActionButton
++                theme={theme}
++                showLabel
++                icon="X"
++                label={attachment ? "移除附件" : "取消附件"}
++                onPress={() =>
++                  store.set({ attachment: undefined, attachmentIssue: undefined, uncertainAttachment: false })
++                }
++              />
++            )}
++          </ScrollView>
++        )}
++        {dictating && (
++          <View style={{ gap: 3 }}>
++            <Text style={small}>请使用系统键盘听写，可继续编辑。确认仅写入草稿，发送需另按发送键。</Text>
++            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
++              <ActionButton
++                theme={theme}
++                label="取消听写"
++                showLabel
++                onPress={() => store.set({ dictation: undefined })}
++              />
++              <ActionButton
++                theme={theme}
++                label="确认写入草稿"
++                showLabel
++                onPress={() => {
++                  const next = store.get().dictation;
++                  if (next !== undefined) store.set({ dictation: undefined, draft: next });
++                  focus();
++                }}
++              />
++            </View>
++          </View>
++        )}
+         {quote && <Excerpt quote={quote} theme={theme} locate={locate} cancel={() => setQuote()} />}
+         {s.historyReadOnly && <Text style={small}>本机身份待核对，暂时只能查看历史</Text>}
+         {!valid && <Text style={small}>目标不可用，请重新选择。草稿已保留</Text>}
+@@ -325,9 +521,12 @@ export function Conversation(props: Props) {
+             accessibilityLabel="给 Core Bot 发消息"
+             ref={field}
+             multiline
+-            value={draft}
+-            onChangeText={(text) => store.set({ draft: text })}
+-            onKeyPress={composerKeyPress(submit)}
++            value={dictation ?? draft}
++            onChangeText={(text) => {
++              if (dictating !== (store.get().dictation !== undefined)) return;
++              store.set(dictating ? { dictation: text } : { draft: text });
++            }}
++            onKeyPress={dictating ? undefined : composerKeyPress(submit)}
+             submitBehavior="newline"
+             placeholder={
+               quote
+@@ -362,9 +561,26 @@ export function Conversation(props: Props) {
+             />
+             <ActionButton
+               theme={theme}
+-              label="图片、附件与听写说明"
++              label="添加本机问答附件"
+               icon="Paperclip"
+-              onPress={() => toast.show(attachmentNote)}
++              disabled={!!attachment || !!reading || dictating}
++              onPress={() => {
++                if (Platform.OS !== "web" || !canAttach()) return toast.show(unsupported);
++                toast.show(limits);
++                if (!pickFile(receive)) return toast.show(unsupported);
++              }}
++            />
++            <ActionButton
++              theme={theme}
++              label="听写确认"
++              icon="Mic"
++              active={dictating}
++              disabled={reading}
++              onPress={() => {
++                if (store.get().reading) return;
++                if (store.get().dictation === undefined) store.set({ dictation: store.get().draft });
++                focus();
++              }}
+             />
+             <View style={{ flexShrink: 1 }}>
+               <ActionButton
+@@ -387,14 +603,25 @@ export function Conversation(props: Props) {
+               label="发送"
+               icon="ArrowUp"
+               primary
+-              disabled={!ready || !draft.trim()}
++              disabled={
++                !ready ||
++                !draft.trim() ||
++                dictating ||
++                reading ||
++                !!attachmentIssue ||
++                store.get().uncertainAttachment
++              }
+               onPress={submit}
+             />
+           </View>
+         </View>
+-        {(Platform.OS !== "web" || draft.length > 31000) && (
++        {(Platform.OS !== "web" || draft.length > 31000 || !!attachment) && (
+           <Text style={small}>
+-            {draft.length > 31000 ? draft.length + " / 32000" : "回车换行 · 支持键盘听写 · 仅发送文字"}
++            {draft.length > 31000
++              ? draft.length + " / 32000"
++              : Platform.OS === "web"
++                ? "附件仅限本机问答 · 支持系统键盘听写"
++                : "回车换行 · 支持系统键盘听写 · 此设备暂不支持附件"}
+           </Text>
+         )}
+       </View>
+@@ -438,7 +665,7 @@ function Transcript({
+   reduced: boolean;
+   locate: (id: string) => void;
+   locating: string;
+-  retry: (o: Outgoing) => void;
++  retry: (o: Outgoing, model?: string) => void;
+   chatMaxWidth: number;
+   chatPadding: number;
+   onQuote: (q: Quote) => void;
+@@ -628,7 +855,7 @@ function Transcript({
+                         openWorker={openWorker}
+                         task={workerForMessage(item, snapshot)}
+                         local={local}
+-                        retry={() => local && retry(local)}
++                        retry={(model) => local && retry(local, model)}
+                         disabled={disabled}
+                         quote={onQuote}
+                         locate={locate}
+diff --git a/client/message.tsx b/client/message.tsx
+index 3c7daa1..97df021 100644
+--- a/client/message.tsx
++++ b/client/message.tsx
+@@ -1,6 +1,6 @@
+ import type { PluginTheme } from "@getpaseo/plugin";
+ import type { PluginScreenProps } from "@getpaseo/plugin/client";
+-import { Markdown, copyText, Modal, TextInput, useToast } from "@getpaseo/plugin/client/ui";
++import { ScrollView, Markdown, copyText, Modal, TextInput, useToast } from "@getpaseo/plugin/client/ui";
+ import { useEffect, useRef, useState } from "react";
+ import { Platform, Pressable, Text, View } from "react-native";
+ import type { ChatMessage, WorkerLink } from "../shared/contracts";
+@@ -68,7 +68,7 @@ export function Message({
+   message: ChatMessage;
+   task?: WorkerLink;
+   local?: Outgoing;
+-  retry: () => void;
++  retry: (model?: string) => void;
+   quote: (q: Quote) => void;
+   locate: (id: string) => void;
+   disabled: boolean;
+@@ -213,14 +213,14 @@ export function Message({
+               .join("  ·  ")}
+           </Text>
+         )}
+-        {failed && (
++        {failed && !local.models && (
+           <ActionButton
+             theme={theme}
+             icon="RefreshCw"
+             label="重试"
+             showLabel
+             disabled={disabled}
+-            onPress={retry}
++            onPress={() => retry()}
+           />
+         )}
+         {native && !menu && (
+@@ -262,6 +262,21 @@ export function Message({
+           {local.error}
+         </Text>
+       )}
++      {failed && local.models && (
++        <ScrollView style={{ maxHeight: 150 }}>
++          {local.models.map((model) => (
++            <View key={model} style={{ alignItems: "flex-start" }}>
++              <ActionButton
++                theme={theme}
++                label={"用 " + model + " 发送原文"}
++                showLabel
++                disabled={disabled}
++                onPress={() => retry(model)}
++              />
++            </View>
++          ))}
++        </ScrollView>
++      )}
+       {selecting && (
+         <Modal open title="选择要引用的文字" onOpenChange={setSelecting}>
+           <Modal.Content contentContainerStyle={{ padding: 16, gap: 8 }}>
+diff --git a/client/state.ts b/client/state.ts
+index 76fd065..8aa6b00 100644
+--- a/client/state.ts
++++ b/client/state.ts
+@@ -1,4 +1,12 @@
+-import type { DecisionRecord, ChatMessage, MonitorSnapshot,UserTool } from "../shared/contracts";
++import type {
++  DecisionRecord,
++  ChatMessage,
++  MonitorSnapshot,
++  UserTool,
++  RemoteModelChoice,
++} from "../shared/contracts";
++
++import type { LocalAttachment, PrivateInput, PrivateResult } from "../shared/attachments";
+ 
+ // One synchronous store per resource. Both card copies see a lock before the
+ // RPC starts, even when two handlers run in the same React batch.
+@@ -69,10 +77,26 @@ export type Outgoing = {
+   mode?: "auto" | "auto-review" | "chat";
+   tool?: UserTool;
+   target: Target;
++  models?: string[];
+   status: "sending" | "failed" | "accepted";
+   error?: string;
+ };
++export type PrivateCard = {
++  id: string;
++  provider: string;
++  text: string;
++  attachment?: LocalAttachment;
++  status: PrivateResult["status"];
++  notice?: string;
++  answer?: string;
++};
+ interface Draft {
++  attachment?: LocalAttachment;
++  reading?: boolean;
++  attachmentIssue?: string;
++  uncertainAttachment?: boolean;
++  dictation?: string;
++  privateCards: PrivateCard[];
+   draft: string;
+   provider?: string;
+   forbidWrites?: boolean;
+@@ -83,7 +107,7 @@ interface Draft {
+ }
+ function createSession() {
+   return {
+-    ...atom<Draft>({ draft: "", target: auto, outbox: [] }),
++    ...atom<Draft>({ draft: "", target: auto, outbox: [], privateCards: [] }),
+     scroll: { follow: true, y: 0, pages: 0, anchor: "", delta: 0 },
+     read: atom<{ at?: string }>({}),
+   };
+@@ -167,9 +191,18 @@ function messageId() {
+ }
+ // A slash command in another composer owns its own text. Never inherit
+ // or consume a draft, quote or selected project in the Core Bot screen.
+-export function takeSubmission(store: Session, blocked: boolean, externalText?: string,
+-  options?: Pick<Outgoing, "provider" | "mode">) {
++export function takeSubmission(
++  store: Session,
++  blocked: boolean,
++  externalText?: string,
++  options?: Pick<Outgoing, "provider" | "mode">,
++) {
+   const current = store.get();
++  if (
++    externalText === undefined &&
++    (current.reading || current.attachmentIssue || current.attachment || current.dictation !== undefined)
++  )
++    return;
+   const { draft, target, quote } =
+     externalText === undefined ? current : { draft: externalText, target: auto, quote: undefined };
+   if (blocked || !draft.trim() || draft.trim().length > 32000) return;
+@@ -188,7 +221,7 @@ export function takeSubmission(store: Session, blocked: boolean, externalText?:
+     status: "sending",
+   };
+   store.set({
+-    ...(externalText === undefined ? { draft: "", quote: undefined,tool:undefined } : {}),
++    ...(externalText === undefined ? { draft: "", quote: undefined, tool: undefined } : {}),
+     outbox: [...current.outbox, item],
+   });
+   return item;
+@@ -196,24 +229,49 @@ export function takeSubmission(store: Session, blocked: boolean, externalText?:
+ export function reconcile(store: Session, live: ChatMessage[]) {
+   const current = store.get().outbox;
+   if (!current.length) return;
+-  const outbox = current.filter((o) => !live.some((m) => m.id === o.message.id || m.clientMessageId === o.message.id));
++  const outbox = current.filter(
++    (o) => !live.some((m) => m.id === o.message.id || m.clientMessageId === o.message.id),
++  );
+   if (current.length !== outbox.length) store.set({ outbox });
+ }
+ export async function deliver(
+   store: Session,
+   item: Outgoing,
+-  request: () => Promise<{ messageId: string; message?: ChatMessage }>,
++  request: () => Promise<{ messageId: string; message?: ChatMessage } | RemoteModelChoice>,
++  model?: string,
+ ) {
+   const id = item.message.id;
+   const update = (patch: Partial<Outgoing>) =>
+     store.set({ outbox: store.get().outbox.map((o) => (o.message.id === id ? { ...o, ...patch } : o)) });
+   if (item.status === "failed") {
+-    if (store.get().outbox.find((o) => o.message.id === id)?.status !== "failed") return;
+-    update({ status: "sending", error: undefined });
++    if (store.get().outbox.find((o) => o.message.id === id) !== item) return;
++    if (item.models ? !model || !item.models.includes(model) : model !== undefined) return;
++    update({ status: "sending", error: undefined, provider: model ?? item.provider, models: undefined });
+   }
+   try {
+     const ack = await request();
+-    if (ack.messageId !== id && !(ack.message?.clientMessageId === id && ack.message.id === ack.messageId)) throw new Error("回执编号不匹配");
++    if ("kind" in ack) {
++      if (
++        ack.kind !== "remote-model" ||
++        id !== ack.clientMessageId ||
++        ack.serverId !== item.target.serverId ||
++        ack.provider !== (model ?? item.provider) ||
++        !ack.models.length
++      )
++        throw Error("回执编号不匹配");
++      update({
++        status: "failed",
++        error:
++          item.target.label +
++          " 不提供 " +
++          ack.provider +
++          "，尚未派发。请选择下方模型发送这条原文，本机默认模型不变。",
++        models: ack.models,
++      });
++      return;
++    }
++    if (ack.messageId !== id && !(ack.message?.clientMessageId === id && ack.message.id === ack.messageId))
++      throw new Error("回执编号不匹配");
+     update({ status: "accepted", message: ack.message ?? { ...item.message, delivery: "sent" } });
+   } catch (e) {
+     update({ status: "failed", error: e instanceof Error ? e.message : "未收到回执" });
+@@ -222,7 +280,7 @@ export async function deliver(
+ export function mergedMessages(earlier: ChatMessage[], live: ChatMessage[], outbox: Outgoing[]) {
+   const messages = new Map(earlier.map((m) => [m.id, m]));
+   for (const m of live) messages.set(m.id, m);
+-  const ids = new Set([...messages.values()].map(m => m.clientMessageId));
++  const ids = new Set([...messages.values()].map((m) => m.clientMessageId));
+   for (const { message } of outbox)
+     if (!messages.has(message.id) && !ids.has(message.id)) messages.set(message.id, message);
+   return [...messages.values()];
+@@ -235,7 +293,8 @@ export function readAnchor(message?: ChatMessage) {
+ export function visibleUnread(messages: ChatMessage[], at?: string) {
+   if (!at) return 0;
+   const ordered = at.startsWith("v3\0");
+-  return messages.filter(m => m.role === "bot" && (ordered ? (readAnchor(m) ?? "") : m.createdAt) > at).length;
++  return messages.filter((m) => m.role === "bot" && (ordered ? (readAnchor(m) ?? "") : m.createdAt) > at)
++    .length;
+ }
+ export function shouldFollow(previous: boolean, last: number, y: number, remaining: number) {
+   return remaining < 24 || (previous && y >= last - 1);
+@@ -274,7 +333,96 @@ export function cachedSnapshot(hostId: string) {
+ export function activityCounts(snapshot?: MonitorSnapshot) {
+   const a = snapshot?.activity;
+   return {
+-    pending: a ? a.decisions.length + a.recoveries.length + (a.questions?.length ?? 0) + Number(a.primary) : 0,
++    pending: a
++      ? a.decisions.length + a.recoveries.length + (a.questions?.length ?? 0) + Number(a.primary)
++      : 0,
+     running: a?.sessions.length ?? 0,
+   };
+ }
++
++// Ephemeral, per-screen only. Never merge an attachment or its answer into
++// the ordinary outbox. After the first attempt only poll by the opaque id.
++export async function privateSend(
++  store: Session,
++  hostId: string,
++  agentId: string,
++  provider: string,
++  rpc: (input: PrivateInput) => Promise<PrivateResult>,
++  lookupId?: string,
++) {
++  const state = store.get();
++  let request: PrivateInput;
++  if (lookupId) {
++    const card = state.privateCards.find((c) => c.id === lookupId);
++    if (!card || card.status !== "unknown") return;
++    request = { op: "read", clientMessageId: lookupId, agentId, hostId };
++    store.set({
++      privateCards: state.privateCards.map((c) =>
++        c === card ? { ...card, status: "pending", notice: undefined } : c,
++      ),
++    });
++  } else {
++    if (
++      state.uncertainAttachment ||
++      !state.attachment ||
++      !state.draft.trim() ||
++      state.reading ||
++      state.dictation !== undefined ||
++      !provider ||
++      state.quote ||
++      state.tool ||
++      state.target.projectId ||
++      (state.target.serverId && state.target.serverId !== hostId) ||
++      state.draft.trimStart().startsWith("/") ||
++      !globalThis.crypto?.randomUUID
++    )
++      return;
++    const id = globalThis.crypto.randomUUID();
++    request = {
++      op: "submit",
++      clientMessageId: id,
++      agentId,
++      hostId,
++      text: state.draft,
++      provider,
++      attachment: state.attachment,
++    };
++    store.set({
++      draft: "",
++      attachment: undefined,
++      privateCards: [
++        { id, provider, text: state.draft, attachment: state.attachment, status: "pending" },
++        ...state.privateCards,
++      ],
++    });
++  }
++  const id = request.clientMessageId;
++  const update = (patch: Partial<PrivateCard>) =>
++    store.set({ privateCards: store.get().privateCards.map((c) => (c.id === id ? { ...c, ...patch } : c)) });
++  try {
++    let result = await rpc(request);
++    for (let i = 0; result.clientMessageId === id && result.status === "pending" && i < 200; i++) {
++      await new Promise((resolve) => setTimeout(resolve, 1000));
++      if (!store.get().privateCards.some((c) => c.id === id)) return;
++      result = await rpc({ op: "read", clientMessageId: id, hostId, agentId });
++    }
++    if (result.clientMessageId !== id || result.status === "pending") throw Error();
++    if (result.status === "unknown") {
++      update({
++        status: "unknown",
++        notice: (result.error || "未能确认本机结果。") + " 取回草稿不会重发，再次提交可能重复。",
++      });
++      return;
++    }
++    if (result.status === "done" && result.answer) {
++      update({ status: "done", answer: result.answer, attachment: undefined });
++      return;
++    }
++    update({ status: "rejected", notice: result.error || "未取得答复，草稿已保留。" });
++  } catch {
++    update({
++      status: "unknown",
++      notice: "上次可能已发送。可按原编号查回执，或取回草稿。取回不会重发，再次提交可能重复。",
++    });
++  }
++}
+diff --git a/client/web.ts b/client/web.ts
+index c1dd459..96df3c5 100644
+--- a/client/web.ts
++++ b/client/web.ts
+@@ -1,4 +1,11 @@
+ import { Platform, type TextInputProps } from "react-native";
++import {
++  maxImageBytes,
++  maxSide,
++  maxTextBytes,
++  safeQuestionText,
++  type LocalAttachment,
++} from "../shared/attachments";
+ import { parseSendShortcut, shouldSubmit } from "./state";
+ 
+ const preference = "core-bot.panel-width";
+@@ -161,25 +168,152 @@ export function contextActions(element: unknown, show: () => void) {
+   return () => target?.removeEventListener?.("contextmenu", open);
+ }
+ 
+-// React Native has no cross-platform binary paste event. Intercept file
+-// pastes on our own web field only. Leave text paste and selection untouched.
+-export function protectPaste(field: unknown, warn: () => void) {
++// Only user gestures on our own control. Never inspect the host composer,
++// read the clipboard programmatically, or send a filename, path or URL.
++type PickedFile = { name: string; type: string; size: number; arrayBuffer(): Promise<ArrayBuffer> };
++type Bitmap = { width: number; height: number; close(): void };
++type Picker = {
++  type: string;
++  accept: string;
++  files?: ArrayLike<PickedFile>;
++  click(): void;
++  onchange?: () => void;
++  oncancel?: () => void;
++};
++type Canvas = {
++  width: number;
++  height: number;
++  toDataURL(type: string): string;
++  getContext(type: string): { drawImage(bitmap: Bitmap, x: number, y: number): void } | null;
++};
++const browser =
++  Platform.OS === "web"
++    ? (globalThis as unknown as {
++        document?: { createElement(name: "input"): Picker; createElement(name: "canvas"): Canvas };
++        createImageBitmap?: (file: PickedFile) => Promise<Bitmap>;
++      })
++    : undefined;
++export function canAttach() {
++  return (
++    Platform.OS === "web" &&
++    !!browser?.document?.createElement &&
++    !!globalThis.crypto?.randomUUID &&
++    typeof TextDecoder === "function"
++  );
++}
++export function pickFile(receive: (files: PickedFile[]) => void) {
++  if (!canAttach() || !browser?.document) return false;
++  try {
++    const picker = browser.document.createElement("input");
++    picker.type = "file";
++    picker.accept = ".txt,.png,.jpg,.jpeg,text/plain,image/png,image/jpeg";
++    picker.onchange = () => receive(Array.from(picker.files ?? []));
++    picker.click();
++    return true;
++  } catch {
++    return false;
++  }
++}
++function smallRaster(bytes: Uint8Array, png: boolean) {
++  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
++  const small = (x: number, y: number) => x > 0 && y > 0 && x <= maxSide && y <= maxSide;
++  if (png) {
++    if (
++      view.getUint32(0) !== 0x89504e47 ||
++      view.getUint32(4) !== 0x0d0a1a0a ||
++      view.getUint32(8) !== 13 ||
++      view.getUint32(12) !== 0x49484452 ||
++      !small(view.getUint32(16), view.getUint32(20))
++    )
++      return false;
++    for (let pos = 33; pos + 12 <= bytes.length; ) {
++      const length = view.getUint32(pos),
++        kind = view.getUint32(pos + 4);
++      if (kind === 0x6163544c) return false; // no animations
++      pos += length + 12;
++      if (kind === 0x49454e44) return !length && pos === bytes.length;
++    }
++    return false;
++  }
++  if (view.getUint16(0) !== 0xffd8 || view.getUint16(bytes.length - 2) !== 0xffd9) return false;
++  for (let pos = 2; pos + 9 < bytes.length; ) {
++    if (bytes[pos++] !== 255) return false;
++    const marker = bytes[pos++],
++      size = view.getUint16(pos);
++    if (size < 2 || pos + size > bytes.length || marker === 0xda) return false;
++    if (marker === 0xc0 || marker === 0xc2)
++      return size >= 8 && small(view.getUint16(pos + 3), view.getUint16(pos + 5));
++    pos += size;
++  }
++  return false;
++}
++
++export async function readAttachment(files: PickedFile[]): Promise<LocalAttachment | undefined> {
++  if (!canAttach() || files.length !== 1) return;
++  try {
++    const f = files[0];
++    const txt = f.type === "text/plain" && /\.txt$/i.test(f.name);
++    const png = f.type === "image/png" && /\.png$/i.test(f.name);
++    const jpg = f.type === "image/jpeg" && /\.jpe?g$/i.test(f.name);
++    if (!(txt || png || jpg) || !(f.size > 0 && f.size <= (txt ? maxTextBytes : maxImageBytes))) return;
++    const bytes = new Uint8Array(await f.arrayBuffer());
++    if (bytes.byteLength !== f.size) return;
++    if (txt) {
++      const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
++      if (safeQuestionText(text)) return { kind: "text", text };
++      return;
++    }
++    if (!browser?.createImageBitmap || !browser.document || !smallRaster(bytes, png)) return;
++    const image = await browser.createImageBitmap(f);
++    try {
++      if (!image.width || !image.height || image.width > maxSide || image.height > maxSide) return;
++      const canvas = browser.document.createElement("canvas");
++      canvas.width = image.width;
++      canvas.height = image.height;
++      const ctx = canvas.getContext("2d");
++      if (!ctx) return;
++      ctx.drawImage(image, 0, 0);
++      const url = canvas.toDataURL("image/png");
++      const prefix = "data:image/png;base64,";
++      if (!url.startsWith(prefix) || url.length - prefix.length > 4 * Math.ceil(maxImageBytes / 3)) return;
++      return { kind: "png", data: url.slice(prefix.length) };
++    } finally {
++      image.close();
++    }
++  } catch {
++    return;
++  }
++}
++
++// Keep plain text paste native, including IME and selection behavior.
++export function protectPaste(field: unknown, receive: (files: PickedFile[]) => void) {
+   if (Platform.OS !== "web") return;
+   type Paste = {
+-    clipboardData?: { files?: { length: number }; items?: ArrayLike<{ kind: string }> };
++    clipboardData?: {
++      files?: ArrayLike<PickedFile>;
++      items?: ArrayLike<{ kind: string; getAsFile?(): PickedFile | null }>;
++    };
+     preventDefault(): void;
++    stopPropagation?(): void;
+   };
+   const input = field as {
+     addEventListener?(name: string, cb: (event: Paste) => void): void;
+     removeEventListener?(name: string, cb: (event: Paste) => void): void;
+   } | null;
+   const paste = (event: Paste) => {
+-    if (
+-      event.clipboardData?.files?.length ||
+-      Array.from(event.clipboardData?.items ?? []).some((item) => item.kind === "file")
+-    ) {
+-      event.preventDefault();
+-      warn();
++    const files = Array.from(event.clipboardData?.files ?? []);
++    const items = Array.from(event.clipboardData?.items ?? []).filter((i) => i.kind === "file");
++    if (!files.length && !items.length) return;
++    event.preventDefault();
++    event.stopPropagation?.();
++    try {
++      if (!files.length && items.length === 1) {
++        const file = items[0].getAsFile?.();
++        if (file) files.push(file);
++      }
++      receive(items.length > 1 ? [] : files);
++    } catch {
++      receive([]);
+     }
+   };
+   input?.addEventListener?.("paste", paste);
+diff --git a/docs/RC2.md b/docs/RC2.md
+index 59124ea..5cb545b 100644
+--- a/docs/RC2.md
++++ b/docs/RC2.md
+@@ -1,4 +1,4 @@
+-# Core Bot RC2 使用与验证边界
++# Core Bot RC2.1 使用与验证边界
+ 
+ ## 一处聊天
+ 
+@@ -23,7 +23,15 @@ SDK 0.22.4 的 `plugin/dist/server/lifecycle.d.ts` 中 `PluginSessionOpenCapabil
+ 
+ **CLI。** 每问独立启动 Codex app-server，临时空目录、严格配置、临时线程、禁止审批，禁工作区、网络工具、Shell、插件、MCP、子代理等，核对本机目录、线程、提供方及实际模型后才提交正文。拒绝所有工具和授权请求，按线程与轮次等待成功结束。只使用 CLI 自身的登录状态，模型服务仍须可达。默认用户目录的自定义指令、MCP、未知配置、代理认证或 CLI 版本不兼容可能触发拒绝。允许系统路径、证书及不带凭据的代理，禁止转交 API 密钥。Windows 只解析原生 codex.exe 和 npm 的相应平台二进制，未用命令解释器。未验证实际 Windows 环境。
+ 
+-**SDK。** SDK 0.22.4 未提供分离的宿主附件上传和听写提交接口。回形针提供说明，Web 文件粘贴被拦截，系统键盘可输入听写文字。移动端二进制粘贴事件、物理键盘和听写须真机复核。没有原生编辑器回退。应用进程退出前尚未收到持久化确认的本地草稿和气泡不能保证跨进程恢复。已受理但中途崩溃的问答优先恢复已保存正文，缺失时说明中断，不自动重放。
++## RC2.1 单条控制和临时问答
++
++- 明确发往其他机器的新项目任务先查目标模型目录。所选模型不可用时，原文保留在未派发气泡，点「用…发送原文」才按原编号提交。本机默认模型不变。已受理、旧轮、引用和普通聊天不走这个换模入口。目录不明时不派发。执行机仍会核对实际权限、模型和项目。
++- 引用任务发「停止」后，指令回执与任务终答各有自己的引用。只有核实同一任务、轮次、尝试和会话的取消结果才提示已停止。未提交时可以稍后重试，结果未明时请查进度。计划登记后可引用原计划查进度或整组停止。执行前的权限或目标问题、登记异常和登记后的启动异常分别提示。历史旧计划不自动接管。
++- 本机 Codex 使用 `account/read` 且 `refreshToken: false`。仅在明确要求认证且没有账号时提示尚未登录。超时、通用错误、配置异常不会被解释为未登录。认证信息不用于选模。
++- 使用支持文件和安全随机编号的桌面 Web。取消项目、远程目标、工具及引用，点回形针或在输入框粘贴文件。一次一个，TXT 须是 UTF-8 且不超过 16 KiB。PNG、JPG、JPEG 原图和转码后的 PNG 各不超过 192 KiB，宽高各不超过 1024。要求扩展名和 MIME 相符，无后缀的剪贴板文件拒绝。图片在浏览器解码并转成 PNG，发送预览像素。可移除，超限或无解码能力时保留文字并要求重选或取消。直接粘贴纯文字是普通聊天，贴入附件请使用文件。移动原生客户端和其他入口不支持附件。
++- 附件、提问和答复仅用于当前 Core Bot 主机的独立受限问答，不进共享消息、项目、记忆和常规聊天日志。模型服务仍会收到问题和附件，SDK 不证明浏览器与所选主机物理同机。不要上传敏感资料。服务只持久化不含内容的受理凭据，内存回执保留五分钟，退出界面进程可能失去草稿和临时答复。断线后「只查回执」不上传原件。取回未知草稿前请注意上次可能已发，核对后才能再次提交。
++- 点麦克风图标打开「听写确认」，用系统键盘听写并编辑。取消恢复原草稿，确认只写入草稿，另按发送。插件不请求录音权限。SDK 0.22.4 的宿主附件源只能提供文本快照，独立输入框不使用宿主编辑器。
++- 参考 [Paseo 插件接口](https://paseo.sh/docs/reference/plugins.md)、[Codex App Server](https://developers.openai.com/codex/app-server/) 与 [CLI 配置](https://developers.openai.com/codex/config-reference/)。
+ 
+ ## 离线开发复验
+ 
+@@ -31,7 +39,7 @@ SDK 0.22.4 的 `plugin/dist/server/lifecycle.d.ts` 中 `PluginSessionOpenCapabil
+ 
+ ```sh
+ node --experimental-strip-types --test tests/rc2-*.test.mjs tests/v3-inbox.test.mjs tests/v3-execution.test.mjs
+-node --experimental-strip-types scripts/rc2-cli-probe.mjs
++node --experimental-strip-types scripts/rc2-cli-probe.mjs --fixtures
+ ```
+ 
+ 回环探针只证明真实二进制的握手、限制回读、事件与清理。回环返回的固定合成文本不能计作 AI 生成。CLI 仍可能声明 message_user，客户端拒绝响应工具调用。真实模型生成、三机、手机与宿主权限验证须由 QA 在相应授权环境复验。
+diff --git a/index.server.ts b/index.server.ts
+index faac5f4..08b3b4e 100644
+--- a/index.server.ts
++++ b/index.server.ts
+@@ -36,7 +36,8 @@ import { MemoryLinks, memoryExchangeRpc } from "./server/memory-sync";
+ import { matchesWorker, verifiedWorker } from "./server/worker-ownership";
+ import { ExecutionRegistry, executionRpc } from "./server/execution-registry";
+ import { manageMemory } from "./server/memory-tools";
+-import { restrictedChat } from "./server/restricted-chat";
++import { privateQuestionRpc } from "./shared/attachments";
++import { ChatUnavailable, restrictedChat } from "./server/restricted-chat";
+ import { ParallelScheduler } from "./server/parallel-scheduler";
+ import { MessageInbox } from "./server/message-inbox";
+ import { MessageIdentityLog } from "./server/message-identity";
+@@ -168,7 +169,7 @@ export default function contribute(server: PluginServerContext) {
+           entry.status === "error" ||
+           !entry.models?.some((m) => m.isSelectable !== false && "codex/" + m.id === input.provider)
+         )
+-          return "未能核实本机 Codex 模型，请刷新模型列表后重试。";
++          throw new ChatUnavailable("未能核实本机 Codex 模型，请刷新模型列表后重试。");
+         if (messages.readOnly || input.signal.aborted) throw Error("已暂停");
+         return restrictedChat(input);
+       });
+@@ -670,6 +671,11 @@ export default function contribute(server: PluginServerContext) {
+     if (input.op !== "search") rt.broadcast();
+     return rows;
+   });
++  server.handle(privateQuestionRpc, async (input, { paseo }) => {
++    const rt = await ensureRuntime(paseo);
++    await rt.botSession.assertSendable(input.agentId);
++    return rt.inbox.privateQuestion(input);
++  });
+   server.handle(sendMessageRpc, async (input, { paseo }) => {
+     const rt = await ensureRuntime(paseo);
+     if (rt.messages.readOnly) throw Error("本机身份待核对，暂时只能查看历史");
+diff --git a/scripts/rc2-cli-probe.mjs b/scripts/rc2-cli-probe.mjs
+index 47b160e..29812f1 100644
+--- a/scripts/rc2-cli-probe.mjs
++++ b/scripts/rc2-cli-probe.mjs
+@@ -1,12 +1,51 @@
+ // Optional developer probe. Only synthetic prompts and a loopback model.
+ // Run from an isolated test copy. No daemon, project, login or API key required.
+ import assert from "node:assert/strict";
+-import { mkdtemp, writeFile, mkdir, rm } from "node:fs/promises";
++import { crc32, deflateSync } from "node:zlib";
++import { randomUUID } from "node:crypto";
++import { setTimeout as delay } from "node:timers/promises";
++import { mkdtemp, writeFile, mkdir, rm, readFile, readdir, stat } from "node:fs/promises";
+ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+ import { createServer } from "node:http";
+ import { restrictedChat } from "../server/restricted-chat.ts";
+-const base = await mkdtemp(join(tmpdir(), "qa-rc2-cli-"));
++// A deterministic small RGB image when no browser is available. This
++// exercises the CLI transport independently of the web decoding adapter.
++function fixtureImage() {
++  const chunk = (kind, data) => {
++    const b = Buffer.alloc(data.length + 12);
++    b.writeUInt32BE(data.length);
++    b.write(kind, 4);
++    data.copy(b, 8);
++    b.writeUInt32BE(crc32(b.subarray(4, -4)), b.length - 4);
++    return b;
++  };
++  const header = Buffer.from([0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0, 0, 0]);
++  return Buffer.concat([
++    Buffer.from("89504e470d0a1a0a", "hex"),
++    chunk("IHDR", header),
++    chunk("IDAT", deflateSync(Buffer.from([0, 30, 45, 57]))),
++    chunk("IEND", Buffer.alloc(0)),
++  ]).toString("base64");
++}
++const files =
++  process.argv[2] === "--fixtures"
++    ? [
++        { kind: "text", text: "SYNTHETIC_ATTACHMENT_2189" },
++        { kind: "png", data: fixtureImage() },
++      ]
++    : process.argv[2]
++      ? await (async () => {
++          const dir = await mkdtemp(join(tmpdir(), "chrome-"));
++          try {
++            const { browserInputs } = await import("./rc21-web-input.mjs");
++            return await browserInputs(dir, process.argv[2]);
++          } finally {
++            await rm(dir, { recursive: true, force: true, maxRetries: 4 });
++          }
++        })()
++      : null;
++const base = await mkdtemp(join(tmpdir(), "cb-"));
+ const home = join(base, "config");
+ await mkdir(home);
+ Object.assign(process.env, {
+@@ -17,6 +56,8 @@ Object.assign(process.env, {
+   LOCALAPPDATA: base,
+ });
+ let requestCount = 0;
++let expected;
++let matches = 0;
+ const server = createServer(async (req, res) => {
+   if (req.method !== "POST" || req.url !== "/v1/responses") {
+     res.writeHead(404);
+@@ -31,13 +72,31 @@ const server = createServer(async (req, res) => {
+   console.log("Loopback model", body.model, "tool names", JSON.stringify(tools));
+   assert.ok(tools.every((t) => t === "message_user"));
+   assert.ok(JSON.stringify(body.input).includes("QA_ONLY"));
++  if (expected) {
++    const content = body.input.flatMap((item) => (Array.isArray(item.content) ? item.content : []));
++    const data = content.filter((item) => item.type === "input_text").map((item) => item.text);
++    const images = content.filter((item) => item.type === "input_image");
++    const question = data.find((text) => text.includes("QA_ONLY_PRIVATE_"));
++    const parsed = question && JSON.parse(question);
++    assert.ok(parsed?.question === expected.text);
++    assert.ok(!JSON.stringify(body.input).includes("private_filename"));
++    if (expected.attachment.kind === "text") {
++      assert.ok(parsed.attachment === expected.attachment.text && images.length === 0);
++    } else {
++      assert.ok(
++        images.length === 1 && images[0].image_url === "data:image/png;base64," + expected.attachment.data,
++        "wrong preview at model",
++      );
++    }
++    matches++;
++  }
+   res.writeHead(200, { "Content-Type": "text/event-stream" });
+   const item = {
+     type: "message",
+     id: "msg_123",
+     role: "assistant",
+     phase: "final_answer",
+-    content: [{ type: "output_text", text: "QA_ANSWER" }],
++    content: [{ type: "output_text", text: expected ? "QA_PRIVATE_ANSWER" : "QA_ANSWER" }],
+   };
+   for (const event of [
+     { type: "response.created", response: { id: "res_mock", status: "in_progress" } },
+@@ -50,7 +109,10 @@ const server = createServer(async (req, res) => {
+ });
+ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+ try {
+-  const config = 'openai_base_url="http://127.0.0.1:' + server.address().port + '/v1"\n';
++  const config =
++    'cli_auth_credentials_store="file"\nopenai_base_url="http://127.0.0.1:' +
++    server.address().port +
++    '/v1"\n';
+   const run = () =>
+     restrictedChat({
+       text: "QA_ONLY",
+@@ -59,16 +121,101 @@ try {
+       signal: AbortSignal.timeout(45000),
+     });
+   await writeFile(join(home, "config.toml"), config);
++  const start = Date.now();
++  await assert.rejects(run(), /尚未登录/);
++  assert.equal(requestCount, 0);
++  console.log(
++    "PASS empty isolated home, explicit unauthenticated, zero HTTP requests, ms",
++    Date.now() - start,
++  );
++  // Dummy fixture in the disposable file-only home, never a login operation.
++  await writeFile(join(home, "auth.json"), JSON.stringify({ OPENAI_API_KEY: "synthetic-loopback-only" }), {
++    mode: 0o600,
++  });
+   assert.equal(await run(), "QA_ANSWER");
+   assert.equal(requestCount, 1);
+   console.log(
+     "PASS real local CLI, verified thread/start readOnly, networkAccess=false, no environments, no MCP, turn/completed, synthetic SSE only",
+   );
++  if (files) {
++    const { makeHarness } = await import("../tests/orchestration-harness.mjs");
++    const { MessageInbox } = await import("../server/message-inbox.ts");
++    const { privateQuestionRpc } = await import("../shared/attachments.ts");
++    const cleanup = [];
++    const h = await makeHarness({ after: (f) => cleanup.push(f) });
++    const inbox = h.track(
++      new MessageInbox(h.botSession, h.eventStore, h.workerManager, "mini", restrictedChat),
++    );
++    try {
++      const ask = async (data) =>
++        privateQuestionRpc.output.parse(await inbox.privateQuestion(privateQuestionRpc.input.parse(data)));
++      for (const [i, attachment] of files.entries()) {
++        const key = { clientMessageId: randomUUID(), agentId: "bot-main", hostId: "mini" };
++        expected = {
++          ...key,
++          op: "submit",
++          text: "QA_ONLY_PRIVATE_" + i,
++          provider: "codex/gpt-5.4",
++          attachment,
++        };
++        const lookup = { ...key, op: "read" };
++        await Promise.all([ask(expected), ask(expected)]);
++        let ack;
++        for (let count = 0; count < 300; count++) {
++          ack = await ask(lookup);
++          if (ack.status !== "pending") break;
++          await delay(50);
++        }
++        if (ack.status !== "done") throw Error("Private case " + i + ": " + (ack.error ?? "timeout"));
++        assert.ok(ack.answer === "QA_PRIVATE_ANSWER");
++        assert.ok((await ask(expected)).answer === ack.answer);
++        assert.ok((await ask(lookup)).answer === ack.answer);
++        assert.equal(matches, i + 1);
++        assert.equal(requestCount, i + 2);
++        console.log(
++          "PASS model HTTP input matches preview, same ID and receipt rereads, one request",
++          ["UTF-8", "PNG", "JPEG to PNG"][i],
++        );
++      }
++      assert.equal(
++        h.messages.list("bot-main").length + h.eventStore.memory.active().length + h.sessions.length,
++        0,
++      );
++      const markers = [
++        "QA_ONLY_PRIVATE_",
++        "QA_PRIVATE_ANSWER",
++        "private_filename",
++        ...files.map((f) => f.data || f.text),
++      ];
++      for (const root of [home, h.dir]) {
++        for (const name of await readdir(root, { recursive: true })) {
++          if (name === "auth.json") continue;
++          const path = join(root, name);
++          if (!(await stat(path)).isFile()) continue;
++          const data = await readFile(path);
++          assert.ok(
++            !markers.some((marker) => data.includes(marker)),
++            "synthetic content found in " +
++              (root === home ? "CLI" : "plugin") +
++              " persistence " +
++              name.split(".").at(-1),
++          );
++        }
++      }
++      console.log(
++        "PASS no private markers in test plugin storage or CLI files, no shared messages, memory or project workers",
++      );
++    } finally {
++      expected = undefined;
++      for (const close of cleanup) await close();
++    }
++  }
++  const beforeExtra = requestCount;
+   await writeFile(join(home, "config.toml"), config + "unknown_extra_config_for_qa=true\n");
+   await assert.rejects(run(), /隔离|配置/);
+-  assert.equal(requestCount, 1);
++  assert.equal(requestCount, beforeExtra);
+   console.log("PASS extra unsupported CLI configuration stopped before turn");
+ } finally {
+   server.close();
+-  await rm(base, { recursive: true, force: true });
++  await rm(base, { recursive: true, force: true, maxRetries: 4 });
+ }
+diff --git a/scripts/rc21-web-input.mjs b/scripts/rc21-web-input.mjs
+new file mode 100644
+index 0000000..95699d2
+--- /dev/null
++++ b/scripts/rc21-web-input.mjs
+@@ -0,0 +1,191 @@
++// Exercise the shipped web adapter with native File/Canvas/DataTransfer in
++// a disposable Chromium profile. No access to the system clipboard or app.
++import { readFile } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { createServer } from "node:http";
++import { randomUUID } from "node:crypto";
++import { spawn } from "node:child_process";
++import ts from "typescript";
++import assert from "node:assert/strict";
++import { safeQuestionText, maxTextBytes, maxImageBytes, maxSide } from "../shared/attachments.ts";
++export async function browserInputs(base, binary) {
++  const src = await readFile(new URL("../client/web.ts", import.meta.url), "utf8");
++  const code = ts.transpileModule(src, {
++    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
++  }).outputText;
++  const route = "/" + randomUUID();
++  const harness = async () => {
++    const { pickFile, protectPaste, readAttachment } = exports;
++    const area = document.createElement("textarea");
++    document.body.appendChild(area);
++    area.value = "original";
++    const canvas = document.createElement("canvas");
++    canvas.width = 16;
++    canvas.height = 16;
++    const ctx = canvas.getContext("2d");
++    ctx.fillStyle = "blue";
++    ctx.fillRect(0, 0, 12, 12);
++    const raw = (mime) => Uint8Array.from(atob(canvas.toDataURL(mime).split(",")[1]), (c) => c.charCodeAt(0));
++    const files = [
++      new File(["SYNTHETIC_ATTACHMENT_2189"], "private_filename.txt", { type: "text/plain" }),
++      new File([raw("image/png")], "private_filename.png", { type: "image/png" }),
++      new File([raw("image/jpeg")], "private_filename.jpg", { type: "image/jpeg" }),
++    ];
++    const check = (ok, reason) => {
++      if (!ok) throw Error(reason);
++    };
++    let captured;
++    const restore = protectPaste(area, (files) => {
++      captured = files;
++    });
++    const paste = (...files) => {
++      const transfer = new DataTransfer();
++      for (const file of files) transfer.items.add(file);
++      const event = new ClipboardEvent("paste", { clipboardData: transfer, cancelable: true });
++      area.dispatchEvent(event);
++      check(event.defaultPrevented && area.value === "original", "paste");
++      return captured;
++    };
++    const plain = new ClipboardEvent("paste", { clipboardData: new DataTransfer(), cancelable: true });
++    area.dispatchEvent(plain);
++    check(!plain.defaultPrevented, "plain");
++    const out = [];
++    for (const file of files) {
++      const value = await readAttachment(paste(file));
++      check(value && value.kind === (file.type === "text/plain" ? "text" : "png"), "kind");
++      check(!JSON.stringify(value).includes("private_filename"), "filename");
++      out.push(value);
++    }
++    // Substitute only the OS selection step, on the adapter's detached picker.
++    const click = HTMLInputElement.prototype.click;
++    let selected;
++    HTMLInputElement.prototype.click = function () {
++      const dt = new DataTransfer();
++      dt.items.add(files[1]);
++      this.files = dt.files;
++      this.dispatchEvent(new Event("change"));
++    };
++    try {
++      check(
++        pickFile((x) => (selected = x)),
++        "selection",
++      );
++    } finally {
++      HTMLInputElement.prototype.click = click;
++    }
++    check((await readAttachment(selected))?.data === out[1].data, "selection bytes");
++    const invalid = [
++      files,
++      new File(["bad"], "hidden.png", { type: "image/png" }),
++      new File([raw("image/png")], "x.jpg", { type: "image/jpeg" }),
++      new File([raw("image/png")], "x.svg", { type: "image/png" }),
++      new File([Uint8Array.of(255, 254)], "x.txt", { type: "text/plain" }),
++      new File([new Uint8Array(16385)], "x.txt", { type: "text/plain" }),
++      new File([new Uint8Array(196609)], "x.png", { type: "image/png" }),
++      new File(["token=synthetic"], "x.txt", { type: "text/plain" }),
++    ];
++    canvas.width = 1025;
++    invalid.push(new File([raw("image/png")], "x.png", { type: "image/png" }));
++    for (const entry of invalid)
++      check(!(await readAttachment(paste(...(Array.isArray(entry) ? entry : [entry])))), "rejection");
++    restore();
++    await fetch(location.pathname, { method: "POST", body: JSON.stringify(out) });
++  };
++  const pageScript =
++    "const exports={};const require=()=>({Platform:{OS:'web'},safeQuestionText:" +
++    safeQuestionText.toString() +
++    ",maxSide:" +
++    maxSide +
++    ",maxImageBytes:" +
++    maxImageBytes +
++    ",maxTextBytes:" +
++    maxTextBytes +
++    "});\n" +
++    code +
++    "\n(" +
++    harness.toString() +
++    ")().catch(()=>fetch(location.pathname,{method:'POST',body:'[]'}))";
++  // Keep page load pending until the asynchronous bitmap decodes complete.
++  const page =
++    '<!doctype html><body><img src="' + route + '/hold"><script>' + pageScript + "</script></body>";
++  const { promise, resolve, reject } = Promise.withResolvers();
++  let hold,
++    finished = false;
++  const server = createServer(async (req, res) => {
++    if (req.url === route + "/hold" && !finished) {
++      hold = res;
++      return;
++    }
++    if (req.url !== route) {
++      res.writeHead(404);
++      res.end();
++      return;
++    }
++    if (req.method === "GET") {
++      console.log("isolated browser page requested");
++      res.setHeader("Content-Type", "text/html; charset=utf-8");
++      res.setHeader("Cache-Control", "no-store");
++      res.end(page);
++      return;
++    }
++    if (req.method !== "POST" || Number(req.headers["content-length"]) > 12000) {
++      res.writeHead(400);
++      res.end();
++      return;
++    }
++    const chunks = [];
++    for await (const c of req) chunks.push(c);
++    res.end();
++    finished = true;
++    hold?.end();
++    try {
++      resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));
++    } catch {
++      reject(Error("invalid probe response"));
++    }
++  });
++  await new Promise((r) => server.listen(0, "127.0.0.1", r));
++  const chrome = spawn(
++    binary,
++    [
++      "--user-data-dir=" + join(base, "qa-browser"),
++      "--headless",
++      "--disable-background-networking",
++      "--disable-sync",
++      "--disable-component-update",
++      "--no-first-run",
++      "--no-default-browser-check",
++      "--disable-extensions",
++      "--disable-gpu",
++      "--host-resolver-rules=EXCLUDE 127.0.0.1, MAP * ~NOTFOUND",
++      "--dump-dom",
++      "http://127.0.0.1:" + server.address().port + route,
++    ],
++    { env: { HOME: base, PATH: process.env.PATH, TMPDIR: tmpdir() + "/" }, stdio: "ignore" },
++  );
++  const closed = new Promise((r) =>
++    chrome.once("close", (code) => {
++      if (!finished) reject(Error("Chromium exited early " + code));
++      r();
++    }),
++  );
++  const timeout = setTimeout(() => reject(Error("isolated browser timed out")), 20000);
++  chrome.once("error", () => reject(Error("isolated Chromium unavailable")));
++  try {
++    const out = await promise;
++    assert.equal(out.length, 3);
++    console.log(
++      "PASS isolated Chromium, synthetic picker change and paste, text/PNG/JPEG previews, nine rejections and plain paste",
++    );
++    return out;
++  } finally {
++    clearTimeout(timeout);
++    server.close();
++    server.closeAllConnections();
++    chrome.kill();
++    const kill = setTimeout(() => chrome.kill("SIGKILL"), 3000);
++    await closed;
++    clearTimeout(kill);
++  }
++}
+diff --git a/server/attachment.ts b/server/attachment.ts
+new file mode 100644
+index 0000000..368ef9f
+--- /dev/null
++++ b/server/attachment.ts
+@@ -0,0 +1,70 @@
++import { crc32, inflateSync } from "node:zlib";
++import {
++  maxImageBytes,
++  maxSide,
++  maxTextBytes,
++  safeQuestionText,
++  type LocalAttachment,
++} from "../shared/attachments";
++
++// The browser decodes a single frame and exports the exact preview as PNG.
++// Only accept a narrow, metadata-free subset, including from a forged RPC.
++export function validAttachment(file: LocalAttachment) {
++  if (file.kind === "text")
++    return Buffer.byteLength(file.text) <= maxTextBytes && safeQuestionText(file.text);
++  try {
++    const b = Buffer.from(file.data, "base64");
++    if (
++      b.length > maxImageBytes ||
++      b.toString("base64") !== file.data ||
++      b.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a"
++    )
++      return false;
++    let stride = 0,
++      height = 0;
++    const compressed: Buffer[] = [];
++    for (let at = 8; at + 12 <= b.length; ) {
++      const length = b.readUInt32BE(at);
++      const next = at + 12 + length;
++      if (next > b.length || crc32(b.subarray(at + 4, next - 4)) !== b.readUInt32BE(next - 4)) return false;
++      const kind = b.toString("latin1", at + 4, at + 8);
++      const chunk = b.subarray(at + 8, next - 4);
++      if (at === 8) {
++        if (
++          kind !== "IHDR" ||
++          length !== 13 ||
++          chunk[8] !== 8 ||
++          ![2, 6].includes(chunk[9]) ||
++          chunk[10] ||
++          chunk[11] ||
++          chunk[12]
++        )
++          return false;
++        const width = chunk.readUInt32BE(0);
++        height = chunk.readUInt32BE(4);
++        if (!width || !height || width > maxSide || height > maxSide) return false;
++        stride = width * (chunk[9] === 6 ? 4 : 3) + 1;
++      } else if (kind === "IDAT") compressed.push(chunk);
++      else if (kind === "IEND") {
++        if (length || next !== b.length || !compressed.length) return false;
++        const packed = Buffer.concat(compressed);
++        const result = inflateSync(packed, { maxOutputLength: stride * height, info: true }) as unknown as {
++          buffer: Buffer;
++          engine: { bytesWritten: number };
++        };
++        if (result.buffer.length !== stride * height || result.engine.bytesWritten !== packed.length)
++          return false;
++        for (let i = 0; i < height; i++) if (result.buffer[i * stride] > 4) return false;
++        return true;
++      } else if (
++        !(kind === "sRGB" && length === 1 && chunk[0] < 4 && !compressed.length) &&
++        !(kind === "pHYs" && length === 9 && chunk[8] <= 1 && !compressed.length)
++      )
++        return false;
++      at = next;
++    }
++  } catch {
++    return false;
++  }
++  return false;
++}
+diff --git a/server/event-store.ts b/server/event-store.ts
+index 62f232b..95937c6 100644
+--- a/server/event-store.ts
++++ b/server/event-store.ts
+@@ -188,7 +188,11 @@ export class CoreBotEventStore {
+ 
+   private privateEvent(event: CoreBotEvent) {
+     const p = event.payload;
+-    const decision = (p.decision as DecisionRecord | undefined) ??
++    // A staged plan is one atomic event. Its children are not yet in the
++    // projection, so classification must inspect the batch itself.
++    if (event.kind === "plan.created" && Array.isArray(p.tasks)) return p.tasks.some((t) => !!t.jobId);
++    const decision =
++      (p.decision as DecisionRecord | undefined) ??
+       (p.decisionId ? this.getDecision(String(p.decisionId)) : undefined);
+     const task = (p.task as TaskRecord | undefined) ?? this.getTask(String(decision?.taskId ?? p.taskId));
+     return !!task?.jobId;
+@@ -198,14 +202,14 @@ export class CoreBotEventStore {
+     if (this.privateDir) {
+       await fsp.mkdir(this.privateDir, { recursive: true, mode: 0o700 });
+       const file = this.privateFile()!;
+-      const raw = await fsp.readFile(file, "utf8").catch(err => {
++      const raw = await fsp.readFile(file, "utf8").catch((err) => {
+         if (err.code !== "ENOENT") throw err;
+         return "";
+       });
+       if (raw && !raw.endsWith("\n"))
+         await fsp.truncate(file, Buffer.byteLength(raw.slice(0, raw.lastIndexOf("\n") + 1)));
+     }
+-    await fsp.mkdir(this.getEventsDir(), { recursive: true }).catch(err => {
++    await fsp.mkdir(this.getEventsDir(), { recursive: true }).catch((err) => {
+       if (!this.privateDir) throw err;
+     });
+     await fsp.mkdir(this.getCacheDir(), { recursive: true });
+@@ -319,7 +323,44 @@ export class CoreBotEventStore {
+   }
+ 
+   async createPlan(tasks: TaskRecord[]) {
+-    await this.appendEvent("plan.created", { tasks });
++    if (!tasks.some((t) => t.jobId)) {
++      await this.appendEvent("plan.created", { tasks });
++      return;
++    }
++    const [first] = tasks;
++    if (
++      !first.sourceMessageId ||
++      !first.orchestrationGroupId ||
++      new Set(tasks.map((t) => t.id)).size !== tasks.length ||
++      tasks.some(
++        (t) =>
++          !t.jobId ||
++          t.id !== "task_" + t.jobId ||
++          t.originServerId !== this.serverId ||
++          t.targetServerId !== this.serverId ||
++          t.botAgentId !== first.botAgentId ||
++          t.sourceMessageId !== first.sourceMessageId ||
++          t.orchestrationGroupId !== first.orchestrationGroupId,
++      )
++    )
++      throw Error("无效的本机计划");
++    const event = await this.appendEvent(
++      "plan.created",
++      { tasks },
++      () =>
++        !tasks.some((t) => this.getTask(t.id)) &&
++        !this.projection.tasks.some(
++          (t) =>
++            t.jobId &&
++            t.originServerId === this.serverId &&
++            t.botAgentId === first.botAgentId &&
++            t.sourceMessageId === first.sourceMessageId,
++        ),
++      true,
++    );
++    if (!event) throw Error("计划来源已使用");
++    if (tasks.some((t) => this.getTask(t.id)?.orchestrationGroupId !== first.orchestrationGroupId))
++      throw Error("未确认计划登记");
+   }
+ 
+   async appendEvent(
+@@ -355,7 +396,9 @@ export class CoreBotEventStore {
+         try {
+           await fd.writeFile(JSON.stringify(event) + "\n");
+           await fd.sync();
+-        } finally { await fd.close(); }
++        } finally {
++          await fd.close();
++        }
+       } else {
+         await fsp.mkdir(this.getEventsDir(), { recursive: true });
+         await fsp.appendFile(this.getOwnEventFilePath(), `${JSON.stringify(event)}\n`, "utf8");
+@@ -499,7 +542,7 @@ export class CoreBotEventStore {
+     } catch {
+       if (!this.privateDir) return this.projection;
+       sharedOnline = false;
+-      fileNames = [...this.legacyFiles.keys()].map(file => path.basename(file));
++      fileNames = [...this.legacyFiles.keys()].map((file) => path.basename(file));
+     }
+ 
+     const dedup = new Map<string, CoreBotEvent>();
+@@ -507,15 +550,17 @@ export class CoreBotEventStore {
+ 
+     const privateFile = this.privateFile();
+     const nextLegacy = new Map<string, string>();
+-    const files = fileNames.map(name => path.join(eventsDir, name));
++    const files = fileNames.map((name) => path.join(eventsDir, name));
+     if (privateFile) files.unshift(privateFile);
+     const privateTasks = new Set<string>();
+     const privateDecisions = new Set<string>();
+     for (const fullPath of files) {
+       let raw = "";
+       try {
+-        raw = sharedOnline || fullPath === privateFile
+-          ? await fsp.readFile(fullPath, "utf8") : this.legacyFiles.get(fullPath) ?? "";
++        raw =
++          sharedOnline || fullPath === privateFile
++            ? await fsp.readFile(fullPath, "utf8")
++            : (this.legacyFiles.get(fullPath) ?? "");
+       } catch (err) {
+         if (fullPath === privateFile && (err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+         const cached = this.legacyFiles.get(fullPath);
+@@ -547,12 +592,19 @@ export class CoreBotEventStore {
+           if (fullPath === privateFile) {
+             if (event.originServerId !== this.serverId) continue;
+             if (task) privateTasks.add(task.id);
++            if (event.kind === "plan.created" && Array.isArray(p.tasks))
++              for (const child of p.tasks) privateTasks.add(child.id);
+             if (decision) privateDecisions.add(decision.id);
+           } else {
+             if (event.originServerId === this.serverId && fullPath !== this.getOwnEventFilePath()) continue;
+-            if (privateFile && (task?.jobId || privateTasks.has(String(task?.id ?? p.taskId ?? decision?.taskId)) ||
++            if (
++              privateFile &&
++              (task?.jobId ||
++                privateTasks.has(String(task?.id ?? p.taskId ?? decision?.taskId)) ||
+                 privateDecisions.has(String(decision?.id ?? p.decisionId)) ||
+-                (Array.isArray(p.tasks) && p.tasks.some(t => t.jobId || privateTasks.has(t.id))))) continue;
++                (Array.isArray(p.tasks) && p.tasks.some((t) => t.jobId || privateTasks.has(t.id))))
++            )
++              continue;
+           }
+           if (!dedup.has(event.id)) {
+             dedup.set(event.id, event);
+@@ -589,8 +641,13 @@ export class CoreBotEventStore {
+       try {
+         await journal.refresh([...memories.values()], [...digests.values()]);
+       } catch (error) {
+-        if (!privateFile || !["EACCES", "EIO", "ENOENT", "ENOTDIR", "ESTALE", "ENETDOWN", "ETIMEDOUT"]
+-          .includes((error as NodeJS.ErrnoException).code ?? "")) throw error;
++        if (
++          !privateFile ||
++          !["EACCES", "EIO", "ENOENT", "ENOTDIR", "ESTALE", "ENETDOWN", "ETIMEDOUT"].includes(
++            (error as NodeJS.ErrnoException).code ?? "",
++          )
++        )
++          throw error;
+       }
+     }
+     if (journal !== this.memory) return this.projection;
+diff --git a/server/execution-registry.ts b/server/execution-registry.ts
+index 437337e..1e2588d 100644
+--- a/server/execution-registry.ts
++++ b/server/execution-registry.ts
+@@ -12,7 +12,7 @@ import type { RemoteRoute } from "./message-inbox";
+ import { Wire, type MemoryLinks } from "./memory-sync";
+ import { invokePeer } from "./native-session";
+ import { independentBody } from "./result-delivery";
+-import { deliveryFor, ownsSource, reportId, terminal } from "./execution";
++import { deliveryFor, ownsSource, reportId, stopNotice, stopState, stopStates, stopTarget, terminal } from "./execution";
+ 
+ const method = "core-bot.execution.v3";
+ export const executionRpc = defineRpc({ name: method, input: Wire, output: Wire });
+@@ -66,6 +66,8 @@ const request = z.object({
+ type Request = z.infer<typeof request>;
+ const response = z.object({
+   supported: z.boolean(),
++  stop: z.enum(stopStates).optional(),
++  stopTarget: z.string().length(64).optional(),
+   control: z.boolean().optional(),
+   projectName: id.optional(),
+   state: z.string().optional(),
+@@ -236,13 +238,11 @@ export class ExecutionRegistry {
+       publisher,
+       accepted: ownsSource(task, q.message),
+     };
+-    if (control) answer.pauseId = task.pause?.id;
+-    if (
+-      control &&
+-      task.status === "queued" &&
+-      !task.workerAgentId &&
+-      !task.pause
+-    )
++    if (control) {
++      answer.pauseId = task.pause?.id;
++      answer.stopTarget = stopTarget(task);
++    }
++    if (control && task.status === "queued" && !task.workerAgentId && !task.pause)
+       answer.queued = queuedBinding.parse({
+         server: this.self,
+         parent,
+@@ -301,6 +301,8 @@ export class ExecutionRegistry {
+         answer.result.body = await independentBody(bot.messages, result, !!task.workerAgentId);
+       }
+     }
++    if (q.op === "read" && control && answer.stopTarget)
++      answer.stop = stopState(answer.stopTarget, store.getTask(task.id));
+     if (q.op === "read" || q.op === "start" || q.op === "receipt") return answer;
+     if (q.op === "stop" && q.queued) {
+       const fresh = store.getTask(task.id);
+@@ -313,9 +315,15 @@ export class ExecutionRegistry {
+         fresh.workerAgentId
+       )
+         throw Error("等待中的任务已变化");
+-      const stopped = await workers.followupWorker({ taskId: task.id, action: "cancel", queuedOnly: true });
++      const stopped = await workers.followupWorker({
++        taskId: task.id,
++        action: "cancel",
++        queuedOnly: true,
++        expectedStop: stopTarget(task),
++      });
++      if (stopped.stop === "busy") return { supported: true, stop: "busy" };
+       if (!stopped.ok) throw Error("任务已变化，请重新确认");
+-      return { supported: true, state: stopped.pendingStop?"stopping":"canceled" };
++      return { supported: true, state: stopped.pendingStop ? "stopping" : "canceled", stop: stopped.stop };
+     }
+     const card = answer.decisions?.find((d) => d.id === q.decisionId);
+     const restrictive =
+@@ -366,16 +374,32 @@ export class ExecutionRegistry {
+         if (task.runSourceMessageId === q.message || result) return answer;
+         if (!terminal(task.status) || task.results?.some((r) => !r.deliveredAt && r.status !== "canceled"))
+           return { ...answer, busy: true };
+-        await bot.assertAction(parent,"corebot_send_to_worker");
++        await bot.assertAction(parent, "corebot_send_to_worker");
+         if (task.status === "canceled") throw Error("该任务已取消");
+       }
++      if (q.op === "stop") {
++        const key = "remote-stop-" + hash([peer, task.id, q.message]);
++        const expected = stopTarget(task);
++        // A duplicate command after a missing RPC reply may only observe.
++        try {
++          await bot.messages.claim(key, expected);
++        } catch {
++          const same = await bot.messages.hasClaim(key, expected);
++          return {
++            supported: true,
++            stop: same ? (stopState(expected, store.getTask(task.id)) ?? "unknown") : "changed",
++          };
++        }
++      }
+       const done = await workers.followupWorker({
+         taskId: task.id,
+         action: q.op === "stop" ? "cancel" : "send",
++        expectedStop: q.op === "stop" ? stopTarget(task) : undefined,
+         sourceMessageId: q.message,
+         fromServer: peer,
+         message: q.source?.text,
+       });
++      if (q.op === "stop") return { supported: true, stop: done.stop ?? "denied" };
+       if (!done.ok && (done.error === "等待项目可用" || done.error === "任务正在处理，请稍后重试"))
+         return { ...answer, busy: true };
+       if (!done.ok) throw Error("操作未确认");
+@@ -559,6 +583,12 @@ export class ExecutionRegistry {
+       const label = (job.target || "") + " · " + job.text.slice(0, 100);
+       let info = await this.call(q);
+       this.remember(q, info, label);
++      if (job.delivery === "processing" && meta.action === "stop") {
++        // Read only. Legacy peers and lost bindings cannot prove which run stopped.
++        if (!meta.stopTarget || !info.stopTarget || !info.control) return fail(stopNotice.unknown);
++        if (meta.stopTarget !== info.stopTarget) return fail(stopNotice.changed);
++        return fail(stopNotice[info.stop ?? "unknown"]);
++      }
+       if (
+         job.delivery === "processing" &&
+         !info.result &&
+@@ -639,7 +669,8 @@ export class ExecutionRegistry {
+         }
+         // Commit before crossing the network. An uncertain send is read back
+         // by the same task and source only. Never create on a timeout.
+-        await channel.updateJob(agent, job.id, "processing", task);
++        await channel.updateJob(agent, job.id, "processing", task,
++          meta.action === "stop" ? info.stopTarget : undefined);
+         info = await this.call({
+           ...q,
+           source: meta.action === "stop" ? undefined : source,
+@@ -648,11 +679,12 @@ export class ExecutionRegistry {
+           op: meta.action === "stop" ? "stop" : meta.bound ? "follow" : "start",
+         });
+         if (info.binding || info.pauseId) this.remember(q, info, label);
++        if (meta.action === "stop")
++          return fail(stopNotice[info.stop ?? (info.state === "stopping" ? "creating" : "unknown")]);
+         if (info.busy) {
+           await channel.updateJob(agent, job.id, "queued", task);
+           return "pending";
+         }
+-        if (meta.action === "stop") return fail(info.state==="stopping"?"已记录停止请求，创建结果仍待核对。":"已提交停止请求。");
+       }
+       if (
+         info.link &&
+@@ -666,7 +698,6 @@ export class ExecutionRegistry {
+       ) {
+         await channel.linkIndependent(agent, job.id, info.link);
+       }
+-      if (meta.action === "stop" && info.state === "canceled") return fail("任务已停止。");
+       if (info.result && info.publisher === "origin" && !info.result.body) {
+         if (info.result.published && channel.hasMessage(agent, info.result.key)) {
+           await channel.updateJob(agent, job.id, "answered", task);
+diff --git a/server/execution.ts b/server/execution.ts
+index 2b3c4b7..5018716 100644
+--- a/server/execution.ts
++++ b/server/execution.ts
+@@ -1,4 +1,4 @@
+-import { randomUUID } from "node:crypto";
++import { createHash, randomUUID } from "node:crypto";
+ import type { ModelPause, TaskRecord, TaskStatus, RunResult } from "../shared/contracts";
+ 
+ export function terminal(status: TaskStatus): status is RunResult["status"] {
+@@ -13,6 +13,35 @@ export const deliveryFor = (task: TaskRecord, run: string) => task.runOrigins?.[
+ export const reportId = (task: TaskRecord, run: string) =>
+   ["corebot-result", deliveryFor(task, run)?.originServerId ?? task.originServerId, task.id, run].join(":");
+ 
++// Private stop receipt. A later attempt on the same task cannot satisfy it.
++export function stopTarget(t: TaskRecord) {
++  return createHash("sha256").update(JSON.stringify([
++    t.id, t.jobId, runOf(t), t.attempt, sourceOf(t), t.workerAgentId, t.workspaceId,
++    t.botAgentId, t.originServerId, t.targetServerId, t.projectId, t.projectPath,
++  ])).digest("hex");
++}
++export const stopStates = ["canceled", "completed", "failed", "changed", "pending", "unknown", "denied", "creating", "busy"] as const;
++export type StopState = typeof stopStates[number];
++export const stopNotice: Record<StopState, string> = {
++  canceled: "停止请求已确认，本轮已停止。",
++  completed: "本轮已完成，停止请求未改变结果。",
++  failed: "本轮执行失败，请核对原任务结果。",
++  changed: "原会话或轮次已变化，未确认原轮停止。请核对原任务。",
++  pending: "已提交停止请求，等待执行端确认。",
++  unknown: "尚未确认本轮是否停止，请核对原任务进度。",
++  denied: "未能提交停止请求，请核对会话归属和权限。",
++  busy: "原任务正在操作中，本次未提交停止，请稍后重试。",
++  creating: "已记录停止请求，创建结果仍待核对。请勿重复启动。",
++};
++export function stopState(key: string, task?: TaskRecord): StopState | undefined {
++  if (!task || key !== stopTarget(task)) return "changed";
++  if (!terminal(task.status)) return;
++  if (task.jobId && !task.results?.some(r => r.runId === runOf(task) && r.status === task.status &&
++    r.sourceMessageId === sourceOf(task) && (!r.turnId || !task.turnId || r.turnId === task.turnId)))
++    return "unknown";
++  return task.status;
++}
++
+ export function upstreamFor(task: TaskRecord, dep: TaskRecord): TaskRecord | undefined {
+   const runId = task.dependencyRuns?.[dep.id];
+   if (!runId || runOf(dep) === runId) return dep;
+diff --git a/server/message-channel.ts b/server/message-channel.ts
+index 7e6cdb1..608437f 100644
+--- a/server/message-channel.ts
++++ b/server/message-channel.ts
+@@ -673,14 +673,14 @@ export class MessageChannel {
+     });
+   }
+ 
+-  async updateJob(agentId: string, id: string, delivery: ChatMessage["delivery"], taskId?: string) {
++  async updateJob(agentId: string, id: string, delivery: ChatMessage["delivery"], taskId?: string, stopTarget?: string) {
+     return this.write(agentId, log => {
+       const row = log.get(this.alias(id));
+       if (!row?.inbox) throw Error("未知请求");
+       if (row.delivery === "stopped" || row.delivery === "answered" ||
+           (row.delivery === delivery && row.taskId === taskId)) return row;
+       const inbox = delivery === "processing" && row.delivery === "queued"
+-        ? { ...row.inbox, attemptedAt: Date.now() } : row.inbox;
++        ? { ...row.inbox, attemptedAt: Date.now(), ...(stopTarget && { stopTarget }) } : row.inbox;
+       return { ...row, inbox, delivery, taskId: taskId ?? row.taskId };
+     });
+   }
+diff --git a/server/message-identity.ts b/server/message-identity.ts
+index 3d1da17..4f4d7f0 100644
+--- a/server/message-identity.ts
++++ b/server/message-identity.ts
+@@ -20,6 +20,7 @@ export type Entry = ChatMessage & {
+     fingerprint: string;
+     accepted: number;
+     attemptedAt?: number;
++    stopTarget?: string;
+     bound?: string;
+     related?: string;
+     link?: ChatMessage["workerLink"];
+diff --git a/server/message-inbox.ts b/server/message-inbox.ts
+index 27553e0..b1acc3b 100644
+--- a/server/message-inbox.ts
++++ b/server/message-inbox.ts
+@@ -1,7 +1,7 @@
+ import { createHash, randomUUID } from "node:crypto";
+ import type { HostRegistry } from "./host-registry";
+ import { checkText, savePreference } from "./memory-tools";
+-import type { ChatMessage, TargetScope, UserTool } from "../shared/contracts";
++import type { ChatMessage, TargetScope, UserTool, RemoteModelChoice } from "../shared/contracts";
+ import { scopeLabel } from "../shared/native-message";
+ import type { BotSessionManager } from "./bot-session";
+ import type { CoreBotEventStore } from "./event-store";
+@@ -9,8 +9,15 @@ import type { WorkerManager } from "./worker-manager";
+ import type { Entry } from "./message-identity";
+ import { requestsReadOnly } from "./worker-ownership";
+ import { ChatUnavailable, type Answer } from "./restricted-chat";
++import {
++  privateQuestionRpc,
++  safeQuestionText,
++  type PrivateInput,
++  type PrivateResult,
++} from "../shared/attachments";
++import { validAttachment } from "./attachment";
+ import { contextFor } from "./context-builder";
+-import { ownsSource, reportId, terminal } from "./execution";
++import { ownsSource, reportId, stopNotice, stopState, stopTarget, terminal } from "./execution";
+ 
+ export type Request = {
+   clientMessageId: string;
+@@ -23,6 +30,7 @@ export type Request = {
+   quotedText?: string;
+   quotedEditedAt?: string;
+ };
++type PrivateReceipt = { digest: string; result: PrivateResult; timer?: ReturnType<typeof setTimeout> };
+ type Job = Entry & { inbox: NonNullable<Entry["inbox"]>; jobId: string };
+ type Action = Job["inbox"]["action"];
+ export type RemoteRoute = (job: Job, agent: string) => Promise<"pending" | "accepted" | "done">;
+@@ -75,6 +83,7 @@ export class MessageInbox {
+   private pending = new Set<Promise<unknown>>();
+   private calls = new Map<string, AbortController>();
+   private answer?: Answer;
++  private receipts = new Map<string, PrivateReceipt>();
+   private timer?: ReturnType<typeof setInterval>;
+   private closed = false;
+   private bot: BotSessionManager;
+@@ -111,11 +120,90 @@ export class MessageInbox {
+   dispose() {
+     this.closed = true;
+     clearInterval(this.timer);
++    for (const row of this.receipts.values()) clearTimeout(row.timer);
++    this.receipts.clear();
+     for (const controller of this.calls.values()) controller.abort();
+     return Promise.allSettled([...this.pending]);
+   }
+ 
+-  async submit(request: Request, scope?: TargetScope) {
++  // Private attachments never enter the chat journal, history, shared context,
++  // project router or a model retry queue. The only durable value is "accepted".
++  async privateQuestion(input: PrivateInput): Promise<PrivateResult> {
++    const { clientMessageId, agentId, hostId } = input;
++    const reject = (error: string): PrivateResult => ({ clientMessageId, status: "rejected", error });
++    const unknown: PrivateResult = {
++      clientMessageId,
++      status: "unknown",
++      error: "未能核对本机回执，不会重发附件。",
++    };
++    const state = this.bot.getState(),
++      channel = this.bot.messages;
++    const parsed = privateQuestionRpc.input.safeParse(input);
++    if (
++      !parsed.success ||
++      this.closed ||
++      state.initError ||
++      channel.readOnly ||
++      agentId !== state.agentId ||
++      hostId !== this.self
++    )
++      return reject("本机会话或附件范围不可用，请保留草稿。");
++    const key = "private-" + agentId + "-" + clientMessageId;
++    const current = this.receipts.get(key);
++    const data = parsed.data;
++    if (data.op === "read") return current?.result ?? unknown;
++    const { text, attachment, provider } = data;
++    if (!safeQuestionText(text) || text.trimStart().startsWith("/") || !validAttachment(attachment))
++      return reject("仅接受本机只读问题与合规附件，请检查类型、大小和敏感内容。");
++    const digest = createHash("sha256").update(JSON.stringify(data)).digest("hex");
++    if (current) return current.digest === digest ? current.result : reject("请求编号与原问题不一致。");
++    const answer = this.answer;
++    if (!answer || this.calls.size >= 10 || this.receipts.size >= 64)
++      return reject("本机问答暂时没有空位，请保留草稿。");
++    const controller = new AbortController();
++    const row: PrivateReceipt = {
++      digest,
++      result: { clientMessageId, status: "pending" },
++    };
++    this.receipts.set(key, row);
++    this.calls.set(key, controller);
++    const claimed = channel.claim(key, "accepted");
++    const work = (async () => {
++      try {
++        await claimed;
++      } catch {
++        row.result = unknown;
++        return;
++      }
++      try {
++        if (this.closed || channel.readOnly || this.bot.getState().agentId !== agentId) throw Error();
++        const body = await answer({
++          text,
++          attachment,
++          provider,
++          signal: controller.signal,
++          context: { quote: undefined, recent: [], notes: [], matches: [], older: [] },
++        });
++        if (!body.trim() || body.length > 128000 || controller.signal.aborted) throw Error();
++        row.result = { clientMessageId, status: "done", answer: body };
++      } catch (error) {
++        row.result =
++          error instanceof ChatUnavailable ? { ...reject(error.message), status: "unknown" } : unknown;
++      }
++    })().finally(() => {
++      this.calls.delete(key);
++      this.pending.delete(work);
++      if (!this.closed) row.timer = setTimeout(() => this.receipts.delete(key), 5 * 60 * 1000).unref();
++    });
++    this.pending.add(work);
++    await claimed.catch(() => {});
++    return row.result;
++  }
++
++  async submit(
++    request: Request,
++    scope?: TargetScope,
++  ): Promise<{ messageId: string; message: ChatMessage } | RemoteModelChoice> {
+     const { agentId, clientMessageId, text, replyToMessageId } = request;
+     const state = this.bot.getState();
+     if (this.closed || state.agentId !== agentId || state.initError) throw Error("当前会话已切换");
+@@ -311,6 +399,42 @@ export class MessageInbox {
+         throw Error("请先选择可用的本机模型");
+       provider += "/" + main.model;
+     }
++    // Only a fresh, authorized start can change model here. Accepted IDs
++    // above, replies, local Q&A, and the execution/resume protocol never do.
++    if (
++      action === "start" &&
++      !replyToMessageId &&
++      scope?.serverId &&
++      scope.projectId &&
++      scope.projectPath &&
++      scope.serverId !== this.self &&
++      !requestsReadOnly(text) &&
++      this.hosts
++    ) {
++      const catalog = await this.hosts.getProvidersForHost(scope.serverId).catch(() => []);
++      const models = [
++        ...new Set(
++          catalog
++            .filter(
++              (p) =>
++                p.provider === "codex" &&
++                p.model &&
++                p.id === "codex/" + p.model &&
++                p.id.length <= 256 &&
++                !/[\s\x00-\x1f\x7f]/.test(p.id),
++            )
++            .map((p) => p.id),
++        ),
++      ];
++      // A simultaneous submission may have committed while we read the catalog.
++      if (channel.local(agentId, id)) return this.submit(request, scope);
++      if (!models.length) throw Error("未能核实目标机器的可用 Codex 模型，未派发。请核对连接和模型目录。");
++      if (!models.includes(provider)) {
++        return { kind: "remote-model" as const, clientMessageId, serverId: scope.serverId, provider, models };
++      }
++      if (this.closed || this.bot.getState().agentId !== agentId || channel.readOnly)
++        throw Error("本机会话已变化，未派发");
++    }
+     const message = await channel.acceptIndependent(agentId, {
+       id,
+       clientMessageId,
+@@ -337,6 +461,7 @@ export class MessageInbox {
+         accepted: Date.now(),
+         action,
+         bound: taskId,
++        stopTarget: action === "stop" && bound ? stopTarget(bound) : undefined,
+         related: imported?.id,
+         link: link || undefined,
+         remote:
+@@ -457,13 +582,16 @@ export class MessageInbox {
+         job.delivery !== "queued" &&
+         !(
+           job.delivery === "processing" &&
+-          (job.inbox.action === "question" || job.inbox.action === "tool" || job.inbox.remote !== this.self)
++          (job.inbox.action === "question" ||
++            job.inbox.action === "tool" ||
++            (job.inbox.action === "stop" && !!job.inbox.bound) ||
++            job.inbox.remote !== this.self)
+         )
+       )
+         continue;
+       const key =
+         job.delivery === "processing" || job.inbox.action === "status"
+-          ? job.jobId
++          ? (job.inbox.action === "stop" && job.inbox.bound) || job.jobId
+           : job.inbox.bound || job.jobId;
+       if (waiting.has(key)) continue;
+       waiting.add(key);
+@@ -537,7 +665,41 @@ export class MessageInbox {
+     return Promise.all(checks);
+   }
+ 
+-  private async runUserTool(agent: string, job: Job, source: string) {
++  private planRows(agent: string, source: string, scope?: TargetScope) {
++    return this.store
++      .getProjection()
++      .tasks.filter(
++        (t) =>
++          t.sourceMessageId === source &&
++          t.jobId &&
++          t.botAgentId === agent &&
++          t.originServerId === this.self &&
++          t.targetServerId === this.self &&
++          t.projectId === scope?.projectId &&
++          t.projectPath === scope?.projectPath &&
++          t.orchestrationGroupId &&
++          !t.controllerId,
++      );
++  }
++  private async planFailure(agent: string, job: Job, source: string, stage: string, err?: unknown) {
++    // Never log the SDK exception, project, prompt, or registration payload.
++    const reason = err instanceof TypeError ? "TypeError" : err instanceof Error ? "Error" : "unknown";
++    console.warn("[core-bot] plan", stage, reason);
++    if (stage !== "登记" && stage !== "启动" && stage !== "回执")
++      return "计划未开始，" + stage + "未通过。没有登记步骤。";
++    try {
++      await this.store.mergeAll();
++      const rows = this.planRows(agent, source, job.scope);
++      if (
++        rows.length === job.text.split(/\r?\n/).filter((s) => s.trim()).length &&
++        new Set(rows.map((r) => r.orchestrationGroupId)).size === 1 &&
++        (await Promise.all(rows.map((r) => this.workers.registered(r)))).every(Boolean)
++      )
++        return "计划已登记，" + stage + "阶段发生异常。请引用原计划查询进度或停止，不要重复提交。";
++    } catch {}
++    return "计划在" + stage + "阶段中断，未确认登记结果。请核对原计划，不要重复提交。";
++  }
++  private async runUserTool(agent: string, job: Job, source: string, progress: (stage: string) => void) {
+     const { tool, provider, mode } = job.inbox;
+     const scope = job.scope;
+     const hosts = this.hosts;
+@@ -566,6 +728,7 @@ export class MessageInbox {
+         : "存在相近记忆，未覆盖原记录。";
+     }
+     if (!scope?.projectId || scope.serverId !== this.self || !scope.projectPath) return "请选择本机项目。";
++    progress("目标核验");
+     await hosts.refreshLocalProjects();
+     if (
+       !hosts
+@@ -607,12 +770,13 @@ export class MessageInbox {
+           })),
+         },
+         mode,
++        progress,
+       );
+       return result.ok
+         ? "已登记计划，共 " +
+             result.tasks.length +
+             " 步。引用本计划发「进度」或「停止」。每步单独核验权限和反馈结果。"
+-        : "计划未能登记，请核对项目与授权。";
++        : "计划未开始，步骤或目标未通过核验。没有登记步骤。";
+     }
+     if (tool !== "corebot_consult_advisor" && tool !== "corebot_start_committee") return "未知操作，未执行。";
+     const result =
+@@ -644,19 +808,7 @@ export class MessageInbox {
+         original.scope.serverId !== this.self
+       )
+         return reply("无法确认原计划。");
+-      const rows = this.store
+-        .getProjection()
+-        .tasks.filter(
+-          (t) =>
+-            t.sourceMessageId === id &&
+-            t.jobId &&
+-            t.botAgentId === agent &&
+-            t.targetServerId === this.self &&
+-            t.projectId === original.scope?.projectId &&
+-            t.projectPath === original.scope?.projectPath &&
+-            t.orchestrationGroupId &&
+-            !t.controllerId,
+-        );
++      const rows = this.planRows(agent, id, original.scope);
+       if (!rows.length && ["queued", "processing"].includes(original.delivery ?? "")) return;
+       if (
+         !rows.length ||
+@@ -708,12 +860,22 @@ export class MessageInbox {
+     }
+     if (action === "tool") {
+       const key = "user-tool-" + job.jobId;
++      const plan = job.inbox.tool === "corebot_orchestrate_plan";
+       if (job.inbox.attemptedAt)
+-        return reply(await channel.savedPrompt(key).catch(() => "上次工具操作结果待核实，未重新执行。"));
++        return reply(
++          await channel
++            .savedPrompt(key)
++            .catch(() =>
++              plan ? this.planFailure(agent, job, source, "回执") : "上次工具操作结果待核实，未重新执行。",
++            ),
++        );
+       await channel.updateJob(agent, job.id, "processing");
+       await channel.claim(key, source);
+-      const body = await this.runUserTool(agent, job, source).catch(
+-        () => "未能核实工具操作结果，请检查目标和权限。",
++      let stage = "权限核验";
++      const body = await this.runUserTool(agent, job, source, (value) => {
++        stage = value;
++      }).catch((err) =>
++        plan ? this.planFailure(agent, job, source, stage, err) : "未能核实工具操作结果，请检查目标和权限。",
+       );
+       await channel.savePrompt(key, body);
+       return reply(body);
+@@ -821,10 +983,19 @@ export class MessageInbox {
+         );
+       }
+       if (action === "stop") {
+-        const result = await this.workers.followupWorker({ taskId: task.id, action: "cancel" });
+-        if (!result.ok && result.error === "任务正在处理，请稍后重试") return;
+-        if (result.pendingStop) return reply("已记录停止请求，创建结果仍待核对。请勿重复启动。");
+-        return reply(result.ok ? "已提交停止请求。" : "暂时无法停止该会话。");
++        const expected = job.inbox.stopTarget;
++        if (job.delivery === "processing")
++          return reply(stopNotice[(expected && stopState(expected, task)) || "unknown"]);
++        if (expected && expected !== stopTarget(task)) return reply(stopNotice.changed);
++        const key = expected ?? stopTarget(task);
++        // Persist intent before cancel. Recovery can only re-read this run.
++        await channel.updateJob(agent, job.id, "processing", task.id, key);
++        const result = await this.workers.followupWorker({
++          taskId: task.id,
++          action: "cancel",
++          expectedStop: key,
++        });
++        return reply(stopNotice[result.stop ?? "denied"]);
+       }
+       if (task.runSourceMessageId === source || task.results?.some((r) => r.sourceMessageId === source))
+         return channel.updateJob(agent, job.id, "processing", task.id);
+diff --git a/server/restricted-chat.ts b/server/restricted-chat.ts
+index 0f16ced..858bfd7 100644
+--- a/server/restricted-chat.ts
++++ b/server/restricted-chat.ts
+@@ -5,11 +5,13 @@ import { tmpdir } from "node:os";
+ import { join, win32 } from "node:path";
+ import { createInterface } from "node:readline";
+ import { z } from "zod";
++import type { LocalAttachment } from "../shared/attachments";
+ import type { contextFor } from "./context-builder";
+ 
+ export interface ChatInput {
+   text: string;
+   provider: string;
++  attachment?: LocalAttachment;
+   context: ReturnType<typeof contextFor>;
+   signal: AbortSignal;
+ }
+@@ -58,6 +60,11 @@ const started = z.object({
+     cwd: z.string(),
+   }),
+ });
++const readiness = z.object({
++  account: z.object({ type: z.string().min(1) }).nullable(),
++  requiresOpenaiAuth: z.boolean(),
++});
++const notReady = "未能核实本机 Codex 就绪状态，请检查 CLI 版本和连接。";
+ const noServers = z.object({ data: empty, nextCursor: z.null() });
+ const textOnly = z.object({
+   id: z.string(),
+@@ -156,7 +163,7 @@ export function windowsCodex(path: string, arch: string, exists: (file: string)
+ // No client-supplied command, endpoint, token, tool, cwd or sandbox. Each request
+ // gets fresh stdio, a temporary empty directory and an ephemeral thread. CLI
+ // authentication stays with the local CLI. Never export or read a token.
+-export const restrictedChat: Answer = async ({ text, provider, context, signal }) => {
++export const restrictedChat: Answer = async ({ text, provider, context, signal, attachment }) => {
+   if (!/^codex\/[a-zA-Z0-9._-]+$/.test(provider) || signal.aborted) throw new ChatUnavailable(blocked);
+   const model = provider.slice(6);
+   const dir = await mkdtemp(join(tmpdir(), "core-bot-chat-"));
+@@ -175,6 +182,16 @@ export const restrictedChat: Answer = async ({ text, provider, context, signal }
+         'web_search="disabled"',
+         "-c",
+         "mcp_servers={}",
++        ...(attachment
++          ? [
++              'history.persistence="none"',
++              "analytics.enabled=false",
++              "otel.log_user_prompt=false",
++              'otel.exporter="none"',
++              'otel.trace_exporter="none"',
++              'otel.metrics_exporter="none"',
++            ].flatMap((setting) => ["-c", setting])
++          : []),
+         ...disabled.flatMap((flag) => ["--disable", flag]),
+       ],
+       { cwd, env, windowsHide: true, shell: false, stdio: ["pipe", "pipe", "ignore"] },
+@@ -192,11 +209,13 @@ export const restrictedChat: Answer = async ({ text, provider, context, signal }
+           if (done) return;
+           done = true;
+           clearTimeout(timeout);
++          clearTimeout(handshake);
+           signal.removeEventListener("abort", stop);
+           if (answer) resolve(answer);
+           else reject(new ChatUnavailable(error));
+         };
+         const stop = () => finish(undefined, offline);
++        const handshake = setTimeout(() => finish(undefined, notReady), 12000);
+         const timeout = setTimeout(
+           () =>
+             finish(
+@@ -231,6 +250,16 @@ export const restrictedChat: Answer = async ({ text, provider, context, signal }
+           if (done) return;
+           try {
+             const r = JSON.parse(line);
++            if (expected === 0 && r.id === 0 && !r.method) {
++              const auth = readiness.safeParse(r.result);
++              if (r.error || !auth.success) return finish(undefined, notReady);
++              if (auth.data.requiresOpenaiAuth && auth.data.account === null)
++                return finish(undefined, "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。");
++              clearTimeout(handshake);
++              expected = 2;
++              send("mcpServerStatus/list", {}, 2);
++              return;
++            }
+             // This client implements no server requests, approvals or dynamic tools.
+             if (
+               r.error ||
+@@ -243,7 +272,8 @@ export const restrictedChat: Answer = async ({ text, provider, context, signal }
+               if (r.id !== expected++) return finish();
+               if (r.id === 1) {
+                 send("initialized", {});
+-                send("mcpServerStatus/list", {}, 2);
++                expected = 0;
++                send("account/read", { refreshToken: false }, 0);
+               } else if (r.id === 2) {
+                 noServers.parse(r.result);
+                 send(
+@@ -283,7 +313,19 @@ export const restrictedChat: Answer = async ({ text, provider, context, signal }
+                     threadId,
+                     environments: [],
+                     approvalPolicy: "never",
+-                    input: [{ type: "text", text: JSON.stringify({ context, question: text }) }],
++                    input: [
++                      {
++                        type: "text",
++                        text: JSON.stringify({
++                          context,
++                          question: text,
++                          attachment: attachment?.kind === "text" ? attachment.text : undefined,
++                        }),
++                      },
++                      ...(attachment?.kind === "png"
++                        ? [{ type: "image", url: "data:image/png;base64," + attachment.data }]
++                        : []),
++                    ],
+                   },
+                   5,
+                 );
+diff --git a/server/worker-manager.ts b/server/worker-manager.ts
+index c08ad52..cc639b8 100644
+--- a/server/worker-manager.ts
++++ b/server/worker-manager.ts
+@@ -10,6 +10,7 @@ import {
+   pauseFor,
+   runOf,
+   sourceOf,
++  stopTarget, stopState, stopNotice, type StopState,
+   terminal,
+   upstreamFor,
+ } from "./execution";
+@@ -286,10 +287,27 @@ export class WorkerManager {
+   private readonly unarchive: typeof restoreAgent;
+ 
+   private registration(task: TaskRecord) {
+-    return crypto.createHash("sha256").update(JSON.stringify([task.id, task.jobId, task.botAgentId,
+-      task.originServerId, task.targetServerId, task.projectId, task.projectPath, task.sourceMessageId,
+-      task.mandate, task.modeCeiling, task.execution?.originServerId, task.execution?.originAgentId,
+-      task.execution?.publisher, task.execution?.fingerprint])).digest("hex");
++    return crypto
++      .createHash("sha256")
++      .update(
++        JSON.stringify([
++          task.id,
++          task.jobId,
++          task.botAgentId,
++          task.originServerId,
++          task.targetServerId,
++          task.projectId,
++          task.projectPath,
++          task.sourceMessageId,
++          task.mandate,
++          task.modeCeiling,
++          task.execution?.originServerId,
++          task.execution?.originAgentId,
++          task.execution?.publisher,
++          task.execution?.fingerprint,
++        ]),
++      )
++      .digest("hex");
+   }
+ 
+   async registered(task: TaskRecord) {
+@@ -299,8 +317,8 @@ export class WorkerManager {
+     return this.botSession.messages.hasClaim("registration-" + task.id, this.registration(task));
+   }
+ 
+-  canPublish: (task: TaskRecord, run: string) => boolean = t => !t.execution;
+-  canExecute: (task: TaskRecord) => boolean = t => !t.execution;
++  canPublish: (task: TaskRecord, run: string) => boolean = (t) => !t.execution;
++  canExecute: (task: TaskRecord) => boolean = (t) => !t.execution;
+   private readonly scheduler?: ParallelScheduler;
+   private readonly launchingQueued = new Set<string>();
+   private readonly opening = new Map<string, ReturnType<PaseoApi["workspaces"]["create"]>>();
+@@ -327,7 +345,7 @@ export class WorkerManager {
+     this.getSettings = options.getSettings;
+     this.hostRegistry.beforeDisconnect?.(async (serverId) => {
+       for (const w of this.watchers.values()) if (w.serverId === serverId) w.stop();
+-      await Promise.allSettled([...this.releases, ...Array.from(this.settling.values(), s => s.work)]);
++      await Promise.allSettled([...this.releases, ...Array.from(this.settling.values(), (s) => s.work)]);
+     });
+   }
+ 
+@@ -364,9 +382,11 @@ export class WorkerManager {
+         !task.workerAgentId &&
+         (task.pendingDispatch || task.dependsOn?.length)
+       ) {
+-        this.trackBackground(this.tryAdvanceQueuedTask(task.id).catch((err) =>
+-          console.warn("[core-bot] recovering queued task", task.id, err),
+-        ));
++        this.trackBackground(
++          this.tryAdvanceQueuedTask(task.id).catch((err) =>
++            console.warn("[core-bot] recovering queued task", task.id, err),
++          ),
++        );
+       }
+     }
+   }
+@@ -546,7 +566,8 @@ export class WorkerManager {
+   }
+ 
+   async checkSource(task: TaskRecord, purpose: "live" | "stop_or_deny" = "live") {
+-    if (!this.controls(task) || !task.workerAgentId || !await this.registered(task)) throw new Error("无法确认来源任务归属");
++    if (!this.controls(task) || !task.workerAgentId || !(await this.registered(task)))
++      throw new Error("无法确认来源任务归属");
+     const api = await this.hostRegistry.getClient(task.targetServerId);
+     return verifiedWorker(api, task, task.originServerId, purpose);
+   }
+@@ -571,7 +592,7 @@ export class WorkerManager {
+     const self = this.hostRegistry.getSelf();
+ 
+     const primary = this.botSession.getState();
+-    if (this.botSession.messages?.readOnly) return { ok:false, error:"本机身份待核对" };
++    if (this.botSession.messages?.readOnly) return { ok: false, error: "本机身份待核对" };
+     if (!primary.agentId || primary.initError || (input.botAgentId && input.botAgentId !== primary.agentId))
+       return { ok: false, error: "只能从当前 Core Bot 主会话派发任务" };
+ 
+@@ -630,13 +651,19 @@ export class WorkerManager {
+     const taskId = input.jobId ? "task_" + input.jobId : `task_${crypto.randomBytes(6).toString("hex")}`;
+     const previous = input.jobId && this.eventStore.getTask(taskId);
+     if (previous) {
+-      if (previous.sourceMessageId !== input.sourceMessageId || previous.projectId !== projectId ||
+-          previous.targetServerId !== targetServerId || previous.mandate !== input.mandate)
++      if (
++        previous.sourceMessageId !== input.sourceMessageId ||
++        previous.projectId !== projectId ||
++        previous.targetServerId !== targetServerId ||
++        previous.mandate !== input.mandate
++      )
+         return { ok: false, error: "派发编号已被占用" };
+       return { ok: true, task: previous };
+     }
+     const dependsOn = input.dependsOn?.map((id) => id.trim());
+-    if (input.reuse?.jobId || (input.parentTaskId && this.eventStore.getTask(input.parentTaskId)?.jobId) ||
++    if (
++      input.reuse?.jobId ||
++      (input.parentTaskId && this.eventStore.getTask(input.parentTaskId)?.jobId) ||
+       dependsOn?.some((id) => {
+         const prior = staging?.get(id);
+         if (!prior?.jobId) return !!this.eventStore.getTask?.(id)?.jobId;
+@@ -646,7 +673,8 @@ export class WorkerManager {
+           input.orchestrationGroupId !== prior.orchestrationGroupId ||
+           prior.sourceMessageId !== input.sourceMessageId
+         );
+-      }))
++      })
++    )
+       return { ok: false, error: "请从原消息引用该任务进行操作" };
+     if (dependsOn && (dependsOn.some((id) => !id) || new Set(dependsOn).size !== dependsOn.length))
+       return { ok: false, error: "依赖不能重复或为空" };
+@@ -677,11 +705,18 @@ export class WorkerManager {
+         : undefined;
+     const workspaceMode =
+       reuse?.workspaceMode ?? input.workspaceMode ?? settings.workspaceMode ?? "directory";
+-    const source = input.sourceMessageId && this.botSession.messages?.local?.(primary.agentId, input.sourceMessageId);
+-    const isReadOnly = !!input.readOnly || preset.id === "review" || preset.id === "investigate" ||
+-      input.orchestrationKind === "advisor" || input.orchestrationKind === "committee_member" ||
+-      input.taskKind === "advisor" || input.taskKind === "committee" ||
+-      requestsReadOnly(input.mandate) || (!!source && source.role === "user" && requestsReadOnly(source.text));
++    const source =
++      input.sourceMessageId && this.botSession.messages?.local?.(primary.agentId, input.sourceMessageId);
++    const isReadOnly =
++      !!input.readOnly ||
++      preset.id === "review" ||
++      preset.id === "investigate" ||
++      input.orchestrationKind === "advisor" ||
++      input.orchestrationKind === "committee_member" ||
++      input.taskKind === "advisor" ||
++      input.taskKind === "committee" ||
++      requestsReadOnly(input.mandate) ||
++      (!!source && source.role === "user" && requestsReadOnly(source.text));
+     const initialSteps: TaskStep[] =
+       input.initialSteps && input.initialSteps.length > 0
+         ? input.initialSteps.map((title, idx) => ({
+@@ -738,7 +773,8 @@ export class WorkerManager {
+     }
+     const draftTask: TaskRecord = {
+       execution: input.execution,
+-      jobId: input.jobId, modeCeiling: input.modeCeiling,
++      jobId: input.jobId,
++      modeCeiling: input.modeCeiling,
+       id: taskId,
+       runId: taskId,
+       attempt: 0,
+@@ -821,8 +857,12 @@ export class WorkerManager {
+   waitReason(id: string) {
+     return this.scheduler?.waitReason(id);
+   }
+-  private async launchTaskWorker(task: TaskRecord, spec: PendingDispatchSpec, upstream: TaskRecord[]): Promise<DispatchWorkerResult> {
+-    if (this.botSession.messages?.readOnly || !await this.registered(task))
++  private async launchTaskWorker(
++    task: TaskRecord,
++    spec: PendingDispatchSpec,
++    upstream: TaskRecord[],
++  ): Promise<DispatchWorkerResult> {
++    if (this.botSession.messages?.readOnly || !(await this.registered(task)))
+       return { ok: false, error: "本机身份或授权待核对，已暂停派发" };
+     if (!this.scheduler) return this.createWorker(task, spec, upstream);
+     try {
+@@ -832,7 +872,9 @@ export class WorkerManager {
+     }
+     try {
+       return await this.createWorker(task, spec, upstream);
+-    } finally { this.scheduler.finishStarting(task.id); }
++    } finally {
++      this.scheduler.finishStarting(task.id);
++    }
+   }
+ 
+   private async createWorker(
+@@ -844,7 +886,13 @@ export class WorkerManager {
+     const self = this.hostRegistry.getSelf();
+     const primary = this.botSession.getState();
+     const botAgentId = task.botAgentId;
+-    if (!botAgentId || !this.controls(task) || primary.initError || (primary.pause && !task.jobId) || this.disposed) {
++    if (
++      !botAgentId ||
++      !this.controls(task) ||
++      primary.initError ||
++      (primary.pause && !task.jobId) ||
++      this.disposed
++    ) {
+       return { ok: false, error: "主会话不可用或已变化，任务保持等待" };
+     }
+     let providerSpec = spec.provider || task.provider || "";
+@@ -939,7 +987,7 @@ export class WorkerManager {
+       }
+       if (this.scheduler && task.targetServerId === this.hostRegistry.getSelf().serverId) {
+         if (!workspaceHandle.directory) throw Error("无法核实工作目录");
+-        if (!await this.scheduler.bind(task.id, workspaceHandle.directory)) {
++        if (!(await this.scheduler.bind(task.id, workspaceHandle.directory))) {
+           await this.eventStore.updateTask(task.id, { workspaceId: workspaceHandle.id }, task);
+           return { ok: true, task };
+         }
+@@ -959,7 +1007,12 @@ export class WorkerManager {
+         },
+         task,
+       );
+-      if (!bound || this.disposed || !this.controls(task) || (this.botSession.getState().pause && !task.jobId))
++      if (
++        !bound ||
++        this.disposed ||
++        !this.controls(task) ||
++        (this.botSession.getState().pause && !task.jobId)
++      )
+         return { ok: false, error: "任务或主会话已变更" };
+       const systemPromptParts = [
+         preset.systemPrompt,
+@@ -1000,15 +1053,24 @@ export class WorkerManager {
+           ].join("\n");
+ 
+       const titlePrefix = spec.titlePrefix ?? "[Core Bot]";
+-      const agentTitle = task.jobId ? task.title : task.title.startsWith("[") ? task.title : `${titlePrefix} ${task.title}`;
++      const agentTitle = task.jobId
++        ? task.title
++        : task.title.startsWith("[")
++          ? task.title
++          : `${titlePrefix} ${task.title}`;
+ 
+       const confirmed = await this.mainAgent();
+-      if (confirmed.currentModeId !== main.currentModeId || (task.jobId && confirmed.provider !== main.provider))
++      if (
++        confirmed.currentModeId !== main.currentModeId ||
++        (task.jobId && confirmed.provider !== main.provider)
++      )
+         throw new Error("主会话权限模式已变化，请刷新");
+-      if ((task.jobId || requiresReadOnly(task)) &&
+-          (await this.workerMode(task, targetApi, providerSpec, confirmed)) !== modeId)
++      if (
++        (task.jobId || requiresReadOnly(task)) &&
++        (await this.workerMode(task, targetApi, providerSpec, confirmed)) !== modeId
++      )
+         throw new Error("执行权限已变化，请刷新");
+-      if (!await this.registered(task)) throw Error("执行授权已变更");
++      if (!(await this.registered(task))) throw Error("执行授权已变更");
+       if (await this.stopPending(bound)) {
+         await this.handleWorkerCanceled(bound.id);
+         return { ok: false, error: "已停止任务" };
+@@ -1110,7 +1172,7 @@ export class WorkerManager {
+       if (!updatedTask || updatedTask.workerAgentId !== agentHandle.id)
+         return { ok: false, error: "任务状态已变更，等待核对创建结果" };
+ 
+-      if (!await this.stopPending(updatedTask))this.trackBackground(this.startTracking(updatedTask));
++      if (!(await this.stopPending(updatedTask))) this.trackBackground(this.startTracking(updatedTask));
+       return {
+         ok: true,
+         task: updatedTask,
+@@ -1120,10 +1182,17 @@ export class WorkerManager {
+     } catch (err) {
+       const msg = errorText(err);
+       if (err instanceof ReadOnlyIsolationError && !creating) {
+-        const blocked = await this.eventStore.updateTask(task.id, {
+-          status: "blocked", workerStatus: "waiting", lastError: msg,
+-          pause: pauseFor(msg, providerSpec, "permission"),
+-        }, task, live => !live.workerAgentId && this.controls(live));
++        const blocked = await this.eventStore.updateTask(
++          task.id,
++          {
++            status: "blocked",
++            workerStatus: "waiting",
++            lastError: msg,
++            pause: pauseFor(msg, providerSpec, "permission"),
++          },
++          task,
++          (live) => !live.workerAgentId && this.controls(live),
++        );
+         return { ok: false, error: msg, blockedTaskId: blocked?.id };
+       }
+       // A definite pre-allocation refusal has no live session to resume.
+@@ -1158,11 +1227,15 @@ export class WorkerManager {
+     }
+   }
+ 
+-  private async tryAdvanceQueuedTask(taskId: string, resuming = false): Promise<{
++  private async tryAdvanceQueuedTask(
++    taskId: string,
++    resuming = false,
++  ): Promise<{
+     launched?: TaskRecord;
+     failed?: { taskId: string; title: string; reason: string };
+   }> {
+-    if (this.launchingQueued.has(taskId) || (!resuming && this.operating.has(taskId)) || this.disposed) return {};
++    if (this.launchingQueued.has(taskId) || (!resuming && this.operating.has(taskId)) || this.disposed)
++      return {};
+     const task = this.eventStore.getTask?.(taskId);
+     if (
+       !task ||
+@@ -1298,7 +1371,11 @@ export class WorkerManager {
+     return { launched, failedDependents, committeeStatus };
+   }
+ 
+-  async orchestratePlan(input: OrchestratePlanInput, independentMode?: "auto"|"auto-review"): Promise<
++  async orchestratePlan(
++    input: OrchestratePlanInput,
++    independentMode?: "auto" | "auto-review",
++    progress?: (stage: "目标核验" | "步骤校验" | "登记" | "启动") => void,
++  ): Promise<
+     | {
+         ok: true;
+         groupId: string;
+@@ -1390,7 +1467,9 @@ export class WorkerManager {
+     }
+ 
+     // 2. Refresh targets once and pre-validate every node's target before launching anything
+-    await this.hostRegistry.refreshTargets();
++    progress?.("目标核验");
++    if (independentMode) await this.hostRegistry.refreshLocalProjects();
++    else await this.hostRegistry.refreshTargets();
+     for (const item of ordered) {
+       const resolution = this.hostRegistry.resolveTarget({
+         hostQuery: item.hostQuery,
+@@ -1407,6 +1486,7 @@ export class WorkerManager {
+       }
+     }
+ 
++    progress?.("步骤校验");
+     const groupId = `wf_${crypto.randomBytes(5).toString("hex")}`;
+     const keyToTaskId = new Map<string, string>();
+     const staged = new Map<string, TaskRecord>();
+@@ -1414,7 +1494,7 @@ export class WorkerManager {
+       const result = await this.dispatchWorker(
+         {
+           ...item,
+-          ...(independentMode && {jobId: crypto.randomUUID(),modeCeiling:independentMode}),
++          ...(independentMode && { jobId: crypto.randomUUID(), modeCeiling: independentMode }),
+           botAgentId: primary.agentId,
+           scopeHint: input.scopeHint,
+           sourceMessageId: input.sourceMessageId,
+@@ -1437,12 +1517,15 @@ export class WorkerManager {
+           return { ok: false, error: "计划目标已变化" };
+         await this.botSession.messages.claim("registration-" + task.id, this.registration(task), true);
+       }
++    progress?.("登记");
+     await this.eventStore.createPlan([...staged.values()]);
++    progress?.("启动");
+     await Promise.all(
+       [...staged.values()].filter((t) => !t.dependsOn?.length).map((t) => this.tryAdvanceQueuedTask(t.id)),
+     );
+     const taskList = ordered.map(({ key }) => {
+-      const t = this.eventStore.getTask(keyToTaskId.get(key)!)!;
++      const t = this.eventStore.getTask(keyToTaskId.get(key)!);
++      if (!t || t.orchestrationGroupId !== groupId) throw Error("未确认计划步骤");
+       return {
+         key,
+         taskId: t.id,
+@@ -1497,8 +1580,11 @@ export class WorkerManager {
+       }
+     }
+ 
+-    const readOnly = requiresReadOnly(sourceTask) || !!input.readOnly ||
+-      input.presetId === "investigate" || input.presetId === "review";
++    const readOnly =
++      requiresReadOnly(sourceTask) ||
++      !!input.readOnly ||
++      input.presetId === "investigate" ||
++      input.presetId === "review";
+ 
+     const promptOverride = buildHandoffPrompt({
+       fromTask: sourceTask,
+@@ -2053,9 +2139,17 @@ export class WorkerManager {
+   }
+ 
+   // Close stale cards locally. Never answer a permission on the user's behalf.
+-  private async dismissPending(taskId: string, label: string) {
++  private async dismissPending(taskId: string, label: string, stopped?: TaskRecord) {
+     for (const d of this.eventStore.getProjection().decisions) {
+       if (d.taskId !== taskId || d.status !== "pending") continue;
++      if (
++        stopped?.jobId &&
++        (d.runId !== stopped.runId ||
++          d.attempt !== stopped.attempt ||
++          d.workerAgentId !== stopped.workerAgentId ||
++          d.targetServerId !== stopped.targetServerId)
++      )
++        continue;
+       const updated = await this.eventStore.resolveDecision(d.id, "dismissed", {
+         optionLabel: label,
+         resolvedByServerId: this.hostRegistry.getSelf().serverId,
+@@ -2210,7 +2304,14 @@ export class WorkerManager {
+         }
+         if (!("event" in ev)) return;
+         const nowTask = this.eventStore.getTask(task.id);
+-        if (!nowTask || nowTask.attempt !== task.attempt || nowTask.runId !== task.runId) return;
++        if (
++          !nowTask ||
++          nowTask.attempt !== task.attempt ||
++          nowTask.runId !== task.runId ||
++          nowTask.workerAgentId !== workerAgentId ||
++          nowTask.workspaceId !== task.workspaceId
++        )
++          return;
+         const turn = "turnId" in ev.event ? ev.event.turnId : undefined;
+         if (
+           typeof turn === "string" &&
+@@ -2351,7 +2452,7 @@ export class WorkerManager {
+       );
+       if (!committed) return;
+       this.watchers.get(taskId)?.stop();
+-      await this.dismissPending(taskId, "子会话已停止");
++      await this.dismissPending(taskId, "子会话已停止", committed);
+       await this.advanceOrchestrationAfterTask(taskId);
+       if (task.jobId) await this.deliver(committed, runOf(task));
+     });
+@@ -2360,7 +2461,9 @@ export class WorkerManager {
+   handleWorkerFailed(taskId: string, reason: string, turnId?: string | null) {
+     const kind = classifyFailure(reason);
+     if (kind === "quota_query" || kind === "notification") return this.setFailed(taskId, reason, turnId);
+-    return this.settleOnce(taskId, turnId, 2, valid => this.setFailed(taskId, reason, turnId, undefined, valid));
++    return this.settleOnce(taskId, turnId, 2, (valid) =>
++      this.setFailed(taskId, reason, turnId, undefined, valid),
++    );
+   }
+ 
+   handleWorkerTurnSettled(
+@@ -2374,7 +2477,13 @@ export class WorkerManager {
+     );
+   }
+ 
+-  private async setFailed(taskId: string, reason: string, turnId?: string | null, warning?: string, valid = () => true) {
++  private async setFailed(
++    taskId: string,
++    reason: string,
++    turnId?: string | null,
++    warning?: string,
++    valid = () => true,
++  ) {
+     const task = this.eventStore.getTask(taskId);
+     const watcher = this.watchers.get(taskId);
+     if (
+@@ -2433,7 +2542,8 @@ export class WorkerManager {
+             turnId || task.turnId,
+           ),
+         },
+-        task, valid,
++        task,
++        valid,
+       );
+       if (!valid()) return;
+       watcher?.stop();
+@@ -2447,7 +2557,8 @@ export class WorkerManager {
+         workerStatus: "error",
+         lastError: reason,
+       },
+-      task, valid,
++      task,
++      valid,
+     );
+     if (!committed) return;
+     watcher?.stop();
+@@ -2456,7 +2567,13 @@ export class WorkerManager {
+     await this.notifyBotOfWorkerResult(committed, "failed", reason, advance);
+   }
+ 
+-  private async setCompleted(taskId: string, targetApi: PaseoApi, workerAgentId: string, valid: () => boolean, observedTurn?: string | null): Promise<void> {
++  private async setCompleted(
++    taskId: string,
++    targetApi: PaseoApi,
++    workerAgentId: string,
++    valid: () => boolean,
++    observedTurn?: string | null,
++  ): Promise<void> {
+     const task = this.eventStore.getTask(taskId);
+     if (
+       !task ||
+@@ -2484,7 +2601,8 @@ export class WorkerManager {
+     const worker = targetApi.agents.ref(workerAgentId);
+     const current = worker.current();
+     if (current?.nextTurnPending || current?.activeTurn || current?.pendingPermissions?.length) return;
+-    if (current?.status === "error" && current.lastError) return this.setFailed(taskId, current.lastError, observedTurn, undefined, valid);
++    if (current?.status === "error" && current.lastError)
++      return this.setFailed(taskId, current.lastError, observedTurn, undefined, valid);
+     if (current && !matchesWorker(task, current, task.originServerId, task.targetServerId))
+       return this.detachUnverified(taskId);
+     const tail = await worker.timeline
+@@ -2559,7 +2677,8 @@ export class WorkerManager {
+         summary,
+         steps: updatedSteps,
+       },
+-      latest, valid,
++      latest,
++      valid,
+     );
+     if (!committed) return;
+     watcher?.stop();
+@@ -2599,7 +2718,7 @@ export class WorkerManager {
+   }
+ 
+   private async deliver(task: TaskRecord, runId: string, advance?: OrchestrationAdvanceSummary) {
+-    if (task.jobId && !await this.registered(task)) return;
++    if (task.jobId && !(await this.registered(task))) return;
+     return deliverResult(
+       {
+         botSession: this.botSession,
+@@ -2727,16 +2846,43 @@ export class WorkerManager {
+     sourceMessageId?: string;
+     fromServer?: string;
+     queuedOnly?: boolean;
++    expectedStop?: string;
+     message?: string;
+     action: "send" | "cancel" | "archive";
+-  }): Promise<{ ok: boolean; error?: string; runId?: string; pendingStop?: boolean }> {
++  }): Promise<{ ok: boolean; error?: string; runId?: string; pendingStop?: boolean; stop?: StopState }> {
+     const task = this.eventStore.getTask(input.taskId);
+     if (!task || !this.controls(task)) return { ok: false, error: "当前主会话无权操作该任务" };
++    const expected = input.expectedStop ?? stopTarget(task);
++    const stopped = (fallback?: StopState) => {
++      const current = this.eventStore.getTask(task.id);
++      const state =
++        (task.turnId && current?.turnId !== task.turnId ? "changed" : stopState(expected, current)) ??
++        fallback ??
++        "unknown";
++      const ok = state === "canceled" || state === "pending" || state === "creating";
++      return {
++        ok,
++        stop: state,
++        error: ok ? undefined : stopNotice[state],
++        pendingStop: state === "creating",
++      };
++    };
+     if (input.action === "send" && this.botSession.messages?.readOnly)
+       return { ok: false, error: "本机身份待核对，已暂停派发" };
+-    if (!await this.registered(task)) return { ok: false, error: "执行授权已变更" };
+-    if (input.queuedOnly && (!task.jobId || input.action !== "cancel" || task.status !== "queued" ||
+-        task.workerAgentId || task.pause))
++    if (!(await this.registered(task))) return { ok: false, error: "执行授权已变更" };
++    if (
++      input.action === "cancel" &&
++      (expected !== stopTarget(task) || stopState(expected, this.eventStore.getTask(task.id)))
++    )
++      return stopped();
++    if (
++      input.queuedOnly &&
++      (!task.jobId ||
++        input.action !== "cancel" ||
++        task.status !== "queued" ||
++        task.workerAgentId ||
++        task.pause)
++    )
+       return { ok: false, error: "任务已变化，请重新确认" };
+     if (
+       task.jobId &&
+@@ -2749,7 +2895,7 @@ export class WorkerManager {
+       if (!latest || latest.runId !== task.runId || latest.attempt !== task.attempt)
+         return { ok: false, error: "任务已变化" };
+       if (latest.workerAgentId && !this.launchingQueued.has(task.id)) await this.checkCreatedStop(task.id);
+-      return { ok: true, pendingStop: true };
++      return { ok: true, pendingStop: true, stop: "creating" };
+     }
+     if (task.jobId && input.action === "send") {
+       try {
+@@ -2781,45 +2927,76 @@ export class WorkerManager {
+     )
+       return { ok: false, error: "决策已失效" };
+     if (this.launchingQueued.has(task.id) || this.operating.has(task.id))
+-      return { ok: false, error: "任务正在处理，请稍后重试" };
++      return input.action === "cancel" ? stopped("busy") : { ok: false, error: "任务正在处理，请稍后重试" };
+     this.operating.add(task.id);
+     try {
+       if (input.action === "cancel" && !terminal(task.status)) {
+         if (task.jobId && !task.workerAgentId && (task.workerStatus === "creating" || task.pause?.pending))
+           return { ok: false, error: "创建结果待核实" };
+         if (task.workerAgentId) {
+-          const { agent, ref } = await this.checkSource(task, "stop_or_deny");
++          const { agent } = await this.checkSource(task, "stop_or_deny");
++          if (!(await this.registered(task))) return stopped("denied");
+           const current = this.eventStore.getTask(task.id);
+-          if (task.jobId && (current?.runId !== task.runId || current?.attempt !== task.attempt ||
+-              current?.workerAgentId !== agent.id || !await this.registered(task))) throw Error("任务已变化");
++          if (stopState(expected, current) || !current) return stopped();
++          if (
++            (agent.activeTurn?.turnId && current.turnId && current.turnId !== agent.activeTurn.turnId) ||
++            (task.turnId && current.turnId !== task.turnId)
++          )
++            return stopped("changed");
+           if (
+             agent.status === "running" ||
+             agent.activeTurn ||
+             agent.nextTurnPending ||
+             agent.pendingPermissions?.length
+           ) {
+-            await stopAgent(task.originServerId, task.targetServerId, agent.id);
+-            const fresh = (await ref.refresh())?.agent;
+-            if (!fresh || fresh.status === "running" || fresh.activeTurn || fresh.nextTurnPending)
+-              return { ok: true }; // wait for native turn_canceled
++            // cancelAgent only acknowledges submission. The event can win
++            // even when the transport subsequently drops the acknowledgement.
++            try {
++              await stopAgent(task.originServerId, task.targetServerId, agent.id);
++            } catch {
++              return stopped("unknown");
++            }
++            return stopped("pending");
+           }
++          if (this.settling.has(JSON.stringify([task.id, runOf(task), task.attempt, task.workerAgentId])))
++            return stopped("unknown");
++          if (
++            agent.status !== "idle" ||
++            current.status === "waiting_decision" ||
++            this.eventStore
++              .getProjection()
++              .decisions.some(
++                (d) =>
++                  d.taskId === task.id &&
++                  d.status === "pending" &&
++                  d.runId === task.runId &&
++                  d.attempt === task.attempt,
++              )
++          )
++            return stopped("unknown");
+         }
++        // Only queued or already idle work is canceled by us. A concurrent
++        // terminal event owns its own decision cleanup and final delivery.
+         const canceled = await this.eventStore.updateTask(
+           task.id,
+           { status: "canceled", lastError: "用户取消了任务", workerStatus: "idle" },
+           task,
+-          input.queuedOnly ? current => !current.workerAgentId && current.workerStatus !== "creating" : undefined,
++          (current) =>
++            stopTarget(current) === expected &&
++            current.turnId === task.turnId &&
++            (!input.queuedOnly || (!current.workerAgentId && current.workerStatus !== "creating")),
+         );
+-        if (task.jobId && !canceled) return { ok:false, error:"任务已变化，请重新确认" };
++        if (!canceled) return stopped();
+         this.watchers.get(task.id)?.stop();
+-        await this.dismissPending(task.id, "用户取消了任务");
++        await this.dismissPending(task.id, "用户取消了任务", canceled);
+         await this.advanceOrchestrationAfterTask(task.id);
+-        if(canceled?.jobId)await this.deliver(canceled,runOf(canceled));
+-        return { ok: true };
++        if (canceled.jobId) await this.deliver(canceled, runOf(canceled));
++        return stopped();
+       }
+       if (!task.workerAgentId || input.action === "cancel") throw new Error("当前任务无需停止或尚未绑定会话");
+       const api = await this.hostRegistry.getClient(task.targetServerId);
+-      if (input.action === "send" && !requiresReadOnly(task) && requestsReadOnly(input.message)) throw Error(readOnlyUnavailable);
++      if (input.action === "send" && !requiresReadOnly(task) && requestsReadOnly(input.message))
++        throw Error(readOnlyUnavailable);
+       if (input.action === "send" && task.autoArchived && task.workerArchivedAt) {
+         await this.restoreBoundWorker(api, task, task.workerArchivedAt);
+         await this.eventStore.updateTask(task.id, { workerArchivedAt: "", autoArchived: false });
+@@ -2862,15 +3039,19 @@ export class WorkerManager {
+           promptKey: requestId,
+           attempt: 0,
+           runSourceMessageId: input.sourceMessageId || sourceOf(task) || "",
+-          ...(task.jobId && { runOrigins: {
+-            ...task.runOrigins,
+-            [runId]: {
+-              originServerId: input.fromServer ?? task.originServerId,
+-              publisher: input.fromServer === task.execution?.originServerId && task.execution
+-                ? task.execution.publisher : "executor" as const,
+-              sourceText: text.slice(0, 140),
++          ...(task.jobId && {
++            runOrigins: {
++              ...task.runOrigins,
++              [runId]: {
++                originServerId: input.fromServer ?? task.originServerId,
++                publisher:
++                  input.fromServer === task.execution?.originServerId && task.execution
++                    ? task.execution.publisher
++                    : ("executor" as const),
++                sourceText: text.slice(0, 140),
++              },
+             },
+-          } }),
++          }),
+           quotaQueryError: "",
+           status: "running",
+           workerStatus: "sending",
+@@ -2911,8 +3092,8 @@ export class WorkerManager {
+             throw Error("请求所属轮次已变化");
+           const live = await this.checkSource(current);
+           await this.verifyMode(current, api, live.agent);
+-          await this.botSession.assertAction(current.botAgentId,"corebot_send_to_worker");
+-          if (!await this.registered(current)) throw Error("任务授权已变化");
++          await this.botSession.assertAction(current.botAgentId, "corebot_send_to_worker");
++          if (!(await this.registered(current))) throw Error("任务授权已变化");
+         }
+         await ref.send(text, { activeTurnBehavior: "queue", messageId: requestId });
+       } catch (err) {
+@@ -2938,6 +3119,7 @@ export class WorkerManager {
+       if (fresh) this.trackBackground(this.startTracking(fresh));
+       return { ok: true, runId };
+     } catch (err) {
++      if (input.action === "cancel") return stopped("denied");
+       return { ok: false, error: errorText(err) };
+     } finally {
+       this.scheduler?.finishStarting(task.id);
+@@ -2963,11 +3145,18 @@ export class WorkerManager {
+   }
+ 
+   private async restrictedMode(task: TaskRecord, api: PaseoApi, provider: string, main: PaseoAgent) {
+-    await this.botSession.assertAction(task.botAgentId,task.orchestrationGroupId?"corebot_orchestrate_plan":"corebot_dispatch_worker");
++    await this.botSession.assertAction(
++      task.botAgentId,
++      task.orchestrationGroupId ? "corebot_orchestrate_plan" : "corebot_dispatch_worker",
++    );
+     const family = provider.split("/")[0];
+-    if (family !== "codex" || main.provider !== family || !task.modeCeiling ||
+-        !["auto", "auto-review"].includes(task.modeCeiling) ||
+-        ![task.modeCeiling, "full-access"].includes(main.currentModeId ?? ""))
++    if (
++      family !== "codex" ||
++      main.provider !== family ||
++      !task.modeCeiling ||
++      !["auto", "auto-review"].includes(task.modeCeiling) ||
++      ![task.modeCeiling, "full-access"].includes(main.currentModeId ?? "")
++    )
+       throw new RestrictedModeError();
+     return restrictedWorkerMode(api, task, family);
+   }
+@@ -2976,7 +3165,8 @@ export class WorkerManager {
+     // The SDK can select a mode but cannot attest a non-writing boundary for
+     // the initial prompt, shell and tools. Never inherit a mode for this role.
+     if (requiresReadOnly(task)) throw new ReadOnlyIsolationError();
+-    return task.jobId ? this.restrictedMode(task, api, provider, main)
++    return task.jobId
++      ? this.restrictedMode(task, api, provider, main)
+       : resolveWorkerMode(api, provider, task.projectPath, main);
+   }
+ 
+@@ -3141,7 +3331,7 @@ export class WorkerManager {
+     try {
+       let task = input.taskId ? this.eventStore.getTask(input.taskId) : undefined;
+       if (input.taskId && (!task || task.originServerId !== origin)) throw new Error("仅可操作本机任务");
+-      if (task?.jobId && (!await this.registered(task) || ["adopt", "snapshot"].includes(input.action)))
++      if (task?.jobId && (!(await this.registered(task)) || ["adopt", "snapshot"].includes(input.action)))
+         throw Error("无法核实原任务授权");
+       if (task?.jobId && input.action === "resume" && (await this.stopPending(task)))
+         throw Error("该轮已请求停止，禁止重新启动");
+@@ -3389,7 +3579,8 @@ export class WorkerManager {
+       if (input.action !== "resume" || !input.provider || !models.some((m) => m.id === input.provider))
+         throw new Error("模型暂不可用，请刷新");
+       const choice = input.provider;
+-      const mode = task ? await this.workerMode(task, api, choice, main)
++      const mode = task
++        ? await this.workerMode(task, api, choice, main)
+         : await resolveWorkerMode(api, choice, main.cwd, main);
+       if (task && !task.workerAgentId) {
+         const existing = await this.findCreated(task);
+@@ -3775,7 +3966,8 @@ export class WorkerManager {
+           await this.startTracking(task);
+         }
+         for (const result of task.results ?? [])
+-          if (!result.deliveredAt && (task.jobId || result.status !== "canceled")) await this.deliver(task, result.runId);
++          if (!result.deliveredAt && (task.jobId || result.status !== "canceled"))
++            await this.deliver(task, result.runId);
+         this.candidates.delete(task.id);
+         if (!(await this.eligible(task).catch(() => false))) continue;
+         this.candidates.add(task.id);
+diff --git a/shared/attachments.ts b/shared/attachments.ts
+new file mode 100644
+index 0000000..5df426a
+--- /dev/null
++++ b/shared/attachments.ts
+@@ -0,0 +1,55 @@
++import { defineRpc } from "@getpaseo/plugin";
++import { z } from "zod";
++
++export const maxTextBytes = 16 * 1024;
++export const maxImageBytes = 192 * 1024;
++export const maxSide = 1024;
++export function safeQuestionText(text: string) {
++  return (
++    !!text.trim() &&
++    !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\ud800-\udfff]/u.test(text) &&
++    !/(?:-----BEGIN [\w ]*PRIVATE KEY-----|\bBearer\s+\S|\bsk-[\w-]{12,}|(?:password|secret|token|api[_-]?key|密码|密钥)\s*[:=]\s*\S)/i.test(
++      text,
++    )
++  );
++}
++const file = z.discriminatedUnion("kind", [
++  z.strictObject({ kind: z.literal("text"), text: z.string().min(1).max(maxTextBytes) }),
++  z.strictObject({
++    kind: z.literal("png"),
++    data: z
++      .string()
++      .min(1)
++      .max(4 * Math.ceil(maxImageBytes / 3)),
++  }),
++]);
++export type LocalAttachment = z.infer<typeof file>;
++const envelope = {
++  clientMessageId: z.string().uuid(),
++  agentId: z.string().min(1).max(512),
++  hostId: z.string().min(1).max(512),
++};
++export const privateQuestionRpc = defineRpc({
++  name: "core-bot.private-question",
++  input: z.discriminatedUnion("op", [
++    z.strictObject({
++      ...envelope,
++      op: z.literal("submit"),
++      text: z.string().min(1).max(32000),
++      provider: z
++        .string()
++        .max(256)
++        .regex(/^codex\/[a-zA-Z0-9._-]+$/),
++      attachment: file,
++    }),
++    z.strictObject({ ...envelope, op: z.literal("read") }),
++  ]),
++  output: z.strictObject({
++    clientMessageId: z.string().uuid(),
++    status: z.enum(["pending", "done", "rejected", "unknown"]),
++    answer: z.string().min(1).max(128000).optional(),
++    error: z.string().max(200).optional(),
++  }),
++});
++export type PrivateInput = z.infer<typeof privateQuestionRpc.input>;
++export type PrivateResult = z.infer<typeof privateQuestionRpc.output>;
+diff --git a/shared/contracts.ts b/shared/contracts.ts
+index 25e52ba..9a25a84 100644
+--- a/shared/contracts.ts
++++ b/shared/contracts.ts
+@@ -530,9 +530,17 @@ export const UserToolSchema = z.enum([
+   "corebot_start_committee",
+ ]);
+ export type UserTool = z.infer<typeof UserToolSchema>;
++const RemoteModelChoiceSchema = z.object({
++  kind: z.literal("remote-model"),
++  clientMessageId: z.string().uuid(),
++  serverId: z.string().min(1),
++  provider: z.string().max(256),
++  models: z.array(z.string().max(256)).min(1),
++});
++export type RemoteModelChoice = z.infer<typeof RemoteModelChoiceSchema>;
+ export const sendMessageRpc = defineRpc({
+   name: "core-bot.send-message",
+-  input: z.object({
++  input: z.strictObject({
+     agentId: z.string().min(1),
+     text: z.string().trim().min(1).max(32000),
+     clientMessageId: z.string().uuid(),
+@@ -546,7 +554,10 @@ export const sendMessageRpc = defineRpc({
+     serverId: z.string().optional(),
+     projectId: z.string().optional(),
+   }),
+-  output: z.object({ messageId: z.string(), message: ChatMessageSchema.optional() }),
++  output: z.union([
++    z.object({ messageId: z.string(), message: ChatMessageSchema.optional() }),
++    RemoteModelChoiceSchema,
++  ]),
+ });
+ 
+ export const listSessionsRpc = defineRpc({
+diff --git a/tests/V3_ACCEPTANCE.md b/tests/V3_ACCEPTANCE.md
+index a40777c..04677e0 100644
+--- a/tests/V3_ACCEPTANCE.md
++++ b/tests/V3_ACCEPTANCE.md
+@@ -1397,8 +1397,8 @@ P1 / 真机 / V3-12
+ 
+ - **执行范围**　W、M、A
+ - **前置**　已获准使用系统键盘听写，有测试附件和两个可用模型。
+-- **操作**　点回形针查看说明，尝试图片粘贴。系统键盘听写测试词，人工确认发送。模拟模型失效后刷新、选择可用模型再发。
+-- **通过标准**　SDK 无法上传时说明限制并保留草稿。单列附件能力未达。系统听写确认后只发一次。新请求使用所选模型，既有请求不漂移。
++- **操作**　点回形针选择小文件，尝试图片粘贴。系统键盘听写测试词，人工确认发送。模拟模型失效后刷新、选择可用模型再发。
++- **通过标准**　按文末 RC2.1 范围逐项验收。不可用时说明限制并保留草稿。系统听写确认后只发一次。新请求使用所选模型，既有请求不漂移。
+ - **证据**　附件内容对照、听写前后、模型与请求标识
+ 
+ ### N03 中文输入法与移动端
+@@ -1646,3 +1646,12 @@ node --experimental-strip-types --test tests/boundaries.test.mjs tests/memory.te
+ node --experimental-strip-types --test tests/rc2-*.test.mjs tests/v3-inbox.test.mjs tests/v3-execution.test.mjs
+ node --experimental-strip-types --test --test-concurrency=1 tests/*.test.mjs
+ ```
++
++### RC2.1 复测补充
++
++正式三机环境由 QA 按 G01–G08 核对，登录和未登录分开记录。不要让旧计划重新执行。
++
++- **B02** 按正式私有目录配置，用四个隔离项目，每机各五轮单条、1、2、12 步，13 步拒绝。比对原消息完整 ID、组、步骤、依赖、唯一登记和唯一终答。重复提交原键、模拟丢回执、并行两组、第一组在创建和等待中停止，核对第二组和重开后后继零误启动。旧共享事件中的 V3 计划与伪造更新均不能生效，文件原样保留。用真实脚本另核 START、END 与写入范围。
++- **停止** 按 replyToMessageId 逐一核对原请求、停止指令和两条回执。测取消事件先落盘、提交后断线、原轮已完成或失败、换轮换 Worker、未提交忙锁和有审批。跨机重复同键只查原轮，不能用新结果确认旧轮，不能代答审批。
++- **选模** 选中远程项目说你好、引用普通回复仍走本机。选择对端不支持的模型明确派发时，提交前仅在原气泡显示对端候选，无任务。选一个对端独有模型，双击及丢回执应只有一条记录、一个任务。目录未知、权限撤销、已有暂停和跨机恢复分别核验。
++- **UR01 / N01 / N02 / X10 / X12** 在桌面 Web 选择、粘贴、移除 TXT、PNG、JPEG，核对预览和模型收件。测转码超限、无后缀、伪装类型、多文件、错误范围、移动端、断线与重载。检查正文未进入共享记录，旧草稿不覆盖新草稿。听写可编辑、取消、确认后手动发送一次。未登录、认证不需要、失联、配置不兼容分别记录。自动化用 `node --experimental-strip-types --test tests/rc21-plan.test.mjs tests/rc2-*.test.mjs tests/v3-execution.test.mjs tests/surface.test.mjs`。官方 Web、系统剪贴板、真机听写和真实模型须另验。
+diff --git a/tests/rc2-cli.test.mjs b/tests/rc2-cli.test.mjs
+index c22c834..3398ad2 100644
+--- a/tests/rc2-cli.test.mjs
++++ b/tests/rc2-cli.test.mjs
+@@ -41,6 +41,10 @@ test("RC2 Windows executable selection skips .cmd, relative paths, UNC and shell
+ 
+ for (const kind of [
+   "valid",
++  "no account",
++  "account error",
++  "malformed account",
++  "anonymous provider",
+   "early",
+   "item only",
+   "other thread",
+@@ -97,6 +101,18 @@ for (const kind of [
+           const { id, params } = request;
+           if (id === undefined) return;
+           if (id === 1) return emit({ id, result: {} });
++          if (request.method === "account/read") {
++            assert.deepEqual(params, { refreshToken: false });
++            if (kind === "account error") return emit({ id, error: { message: "private failure" } });
++            if (kind === "malformed account") return emit({ id, result: { account: null } });
++            return emit({
++              id,
++              result: {
++                account: kind === "no account" || kind === "anonymous provider" ? null : { type: "apiKey" },
++                requiresOpenaiAuth: kind !== "anonymous provider",
++              },
++            });
++          }
+           if (id === 2 || id === 4)
+             return emit({
+               id,
+@@ -195,10 +211,21 @@ for (const kind of [
+         context: {},
+         signal: abort.signal,
+       });
+-      if (["valid", "early", "item only", "proxy"].includes(kind)) assert.equal(await answer, "fresh");
++      if (kind === "no account") await assert.rejects(answer, /尚未登录/);
++      else if (["account error", "malformed account"].includes(kind))
++        await assert.rejects(
++          answer,
++          (e) => /就绪/.test(e.message) && !/尚未登录|private failure/.test(e.message),
++        );
++      else if (["valid", "early", "item only", "proxy", "anonymous provider"].includes(kind))
++        assert.equal(await answer, "fresh");
+       else await assert.rejects(answer, /本机/);
++      assert.equal(requests.filter((r) => r.method === "account/read").length, 1);
++      if (["no account", "account error", "malformed account"].includes(kind))
++        assert.ok(!requests.some((r) => r.method === "thread/start" || r.method === "turn/start"));
+       const started = [
+         "valid",
++        "anonymous provider",
+         "early",
+         "item only",
+         "other thread",
+diff --git a/tests/rc2-composer.test.mjs b/tests/rc2-composer.test.mjs
+index c1d298e..eaa14bc 100644
+--- a/tests/rc2-composer.test.mjs
++++ b/tests/rc2-composer.test.mjs
+@@ -5,13 +5,14 @@ import { readFileSync } from "node:fs";
+ import ts from "typescript";
+ import "./orchestration-harness.mjs";
+ import { conversationState } from "../client/state.ts";
++const awaitableAttachments = await import("../shared/attachments.ts");
+ const intent = await import("../shared/intent.ts");
+ const state = await import("../client/state.ts");
+ const contracts = await import("../shared/contracts.ts");
+ const source = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+ const flatten = (tree) =>
+   Array.isArray(tree) ? tree.flatMap(flatten) : tree?.props ? [tree, ...flatten(tree.props.children)] : [];
+-function mount(platform, compact, dark, menu = false) {
++function mount(platform, compact, dark, menu = false, handler) {
+   const calls = [],
+     notices = [];
+   let focus = 0;
+@@ -41,8 +42,9 @@ function mount(platform, compact, dark, menu = false) {
+     "react-native": { Platform: { OS: platform }, TextInput: "input", Text: "text", View: "view" },
+     "@getpaseo/plugin/client": {
+       useRpc: (rpc) => async (data) => {
+-        assert.equal(rpc, contracts.sendMessageRpc);
+         calls.push(data);
++        if (handler) return handler(rpc, data);
++        assert.equal(rpc, contracts.sendMessageRpc);
+         return { messageId: data.clientMessageId };
+       },
+     },
+@@ -52,7 +54,8 @@ function mount(platform, compact, dark, menu = false) {
+     "../shared/contracts": contracts,
+     "../shared/intent": intent,
+     "./state": state,
+-    "./web": { composerKeyPress: (fn) => fn },
++    "../shared/attachments": awaitableAttachments,
++    "./web": { composerKeyPress: (fn) => fn, canAttach: () => platform === "web" },
+     "./controls": { ActionButton: "button" },
+     "./chat-motion": { useReducedMotion: () => true },
+   };
+@@ -91,7 +94,22 @@ function mount(platform, compact, dark, menu = false) {
+     tree()
+       .find((x) => x.type === "button" && x.props.label === label)
+       .props.onPress();
+-  return { calls, store, snapshot, input, send, press, notices, focused: () => focus };
++  const renderMessage = (local, retry) => {
++    const component = {};
++    new Function(
++      "exports",
++      "require",
++      ts.transpileModule(source("client/message.tsx"), {
++        compilerOptions: {
++          jsx: ts.JsxEmit.ReactJSX,
++          module: ts.ModuleKind.CommonJS,
++          target: ts.ScriptTarget.ES2022,
++        },
++      }).outputText,
++    )(component, (id) => deps[id] || {});
++    return flatten(component.Message({ message: local.message, theme: { colors: {} }, local, retry }));
++  };
++  return { calls, store, snapshot, input, send, press, notices, focused: () => focus, tree, renderMessage };
+ }
+ test("RC2 no host composer, layout observer, hidden fallback, or send switch", () => {
+   for (const file of [
+@@ -200,3 +218,184 @@ test("RC2 memory lookup stays reachable, private revisions are never displayed",
+   assert.match(code, /确认更正/);
+   assert.match(code, /确认遗忘/);
+ });
++
++test("RC2.1 explicit peer-only model applies just to the unsent bubble, same ID even after ACK loss", async () => {
++  const s = state.conversationState("here", randomUUID());
++  s.set({
++    draft: "执行任务",
++    target: { label: "target", serverId: "there", projectId: "proj" },
++    provider: "codex/here",
++  });
++  const item = state.takeSubmission(s, false, undefined, { provider: "codex/here", mode: "auto" });
++  const id = item.message.id;
++  const response = {
++    kind: "remote-model",
++    clientMessageId: id,
++    serverId: "there",
++    provider: item.provider,
++    models: ["codex/there"],
++  };
++  s.set({ draft: "下一条", target: state.auto });
++  await state.deliver(s, item, async () => response);
++  const blocked = s.get().outbox[0];
++  assert.deepEqual(blocked.models, response.models);
++  assert.match(blocked.error, /未派发/);
++  assert.equal(blocked.message.text, "执行任务");
++  let sends = 0;
++  const choose = (model) =>
++    state.deliver(
++      s,
++      blocked,
++      async () => {
++        sends++;
++        throw Error("ACK lost");
++      },
++      model,
++    );
++  await Promise.all([choose("codex/not-listed"), choose("codex/there"), choose("codex/there")]);
++  assert.equal(sends, 1);
++  const uncertain = s.get().outbox[0];
++  assert.equal(uncertain.provider, "codex/there");
++  assert.equal(uncertain.models, undefined);
++  assert.equal(uncertain.target.serverId, "there");
++  assert.equal(uncertain.message.id, id);
++  await state.deliver(s, uncertain, async () => ({ messageId: id }));
++  assert.equal(s.get().outbox[0].status, "accepted");
++  assert.equal(s.get().provider, "codex/here");
++  assert.equal(s.get().draft, "下一条");
++});
++
++test("RC2.1 confirm dictation independently, retain drafts on unsupported platforms or scoped sends", () => {
++  const ui = mount("ios", true, true);
++  ui.store.set({ draft: "保留" });
++  ui.press("听写确认");
++  ui.input().onChangeText("口述草稿");
++  ui.press("取消听写");
++  assert.equal(ui.store.get().draft, "保留");
++  ui.press("听写确认");
++  ui.input().onChangeText("可编辑口述");
++  ui.input().onKeyPress?.();
++  ui.send();
++  assert.equal(ui.calls.length, 0);
++  ui.press("确认写入草稿");
++  assert.equal(ui.store.get().draft, "可编辑口述");
++  assert.equal(ui.calls.length, 0);
++  ui.press("添加本机问答附件");
++  assert.match(ui.notices.at(-1), /不支持|不可用/);
++  assert.equal(ui.store.get().draft, "可编辑口述");
++  ui.send();
++  ui.send();
++  assert.equal(ui.calls.length, 1);
++  const web = mount("web", false, false);
++  web.snapshot.hosts = [{ serverId: "peer", status: "online" }];
++  const attachment = { kind: "text", text: "private data" };
++  for (const extra of [
++    { target: { serverId: "peer", label: "peer" } },
++    { tool: "corebot_save_memory" },
++    { quote: { replyToMessageId: "x" } },
++    { target: { serverId: "test", projectId: "p", label: "p" } },
++  ]) {
++    web.store.set({
++      draft: "执行脚本",
++      target: state.auto,
++      quote: undefined,
++      tool: undefined,
++      attachment,
++      ...extra,
++    });
++    web.send();
++    assert.equal(web.calls.length, 0);
++    assert.equal(web.store.get().draft, "执行脚本");
++    assert.equal(web.store.get().attachment, attachment);
++  }
++  web.press("移除附件");
++  assert.equal(web.store.get().attachment, undefined);
++});
++
++test("RC2.1 private ACK loss uses only a read by original ID and unknown drafts are recoverable", async () => {
++  const ui = mount("web", true, false),
++    s = ui.store;
++  const attachment = { kind: "text", text: "small" };
++  const calls = [];
++  const ask = async (input) => {
++    calls.push(input);
++    throw Error("connection lost");
++  };
++  s.set({ draft: "本机问题", attachment });
++  await state.privateSend(s, "test", ui.snapshot.botAgentId, "codex/first", ask);
++  const id = calls[0].clientMessageId;
++  await state.privateSend(s, "test", ui.snapshot.botAgentId, "codex/first", ask, id);
++  assert.deepEqual(
++    calls.map((c) => c.op),
++    ["submit", "read"],
++  );
++  assert.equal(calls[1].clientMessageId, id);
++  assert.ok(!("attachment" in calls[1]) && !("text" in calls[1]));
++  s.set({ draft: "新内容" });
++  ui.press("取回草稿（上次可能已发送）");
++  assert.equal(s.get().draft, "新内容");
++  s.set({ draft: "" });
++  ui.press("取回草稿（上次可能已发送）");
++  assert.equal(s.get().draft, "本机问题");
++  assert.equal(s.get().attachment, attachment);
++  ui.send();
++  assert.equal(ui.calls.length, 0);
++  assert.equal(calls.length, 2);
++  s.set({ reading: true });
++  ui.press("听写确认");
++  assert.equal(s.get().dictation, undefined);
++});
++
++test("RC2.1 attachment refusal restores the real composer draft, never invokes ordinary send", async () => {
++  const ui = mount("web", false, true, false, (rpc, data) => {
++    assert.equal(rpc, awaitableAttachments.privateQuestionRpc);
++    return { clientMessageId: data.clientMessageId, status: "rejected", error: "模型暂不可用" };
++  });
++  const attachment = { kind: "text", text: "small" };
++  ui.store.set({ draft: "附件问题", attachment });
++  ui.send();
++  ui.send();
++  await new Promise((resolve) => setImmediate(resolve));
++  assert.equal(ui.calls.length, 1);
++  assert.equal(ui.calls[0].op, "submit");
++  assert.equal(ui.store.get().outbox.length, 0);
++  ui.press("取回草稿");
++  assert.equal(ui.store.get().draft, "附件问题");
++  assert.equal(ui.store.get().attachment, attachment);
++});
++test("RC2.1 remote model action from the rendered bubble keeps frozen destination and original key", async () => {
++  const ui = mount("web", false, false, false, (rpc, data) => {
++    assert.equal(rpc, contracts.sendMessageRpc);
++    return data.provider === "codex/first"
++      ? {
++          kind: "remote-model",
++          clientMessageId: data.clientMessageId,
++          serverId: "peer",
++          provider: data.provider,
++          models: ["codex/remote-only"],
++        }
++      : { messageId: data.clientMessageId };
++  });
++  ui.snapshot.hosts = [{ serverId: "peer", status: "online" }];
++  ui.snapshot.projects = [{ serverId: "peer", projectId: "p", rootPath: "/original" }];
++  ui.store.set({
++    draft: "运行脚本",
++    target: { serverId: "peer", projectId: "p", rootPath: "/original", label: "host P" },
++  });
++  ui.send();
++  await new Promise((resolve) => setImmediate(resolve));
++  ui.store.set({ draft: "下一条", target: state.auto });
++  const local = ui.store.get().outbox[0];
++  const retry = ui.tree().find((x) => x.props.retry).props.retry;
++  const controls = ui.renderMessage(local, (model) => retry(local, model)).filter((x) => x.type === "button");
++  const action = controls.find((b) => b.props.label === "用 codex/remote-only 发送原文");
++  assert.ok(action);
++  assert.ok(!controls.some((b) => b.props.label === "重试"));
++  action.props.onPress();
++  action.props.onPress();
++  await new Promise((resolve) => setImmediate(resolve));
++  assert.equal(ui.calls.length, 2);
++  assert.deepEqual(ui.calls[1], { ...ui.calls[0], provider: "codex/remote-only" });
++  assert.equal(ui.store.get().outbox[0].status, "accepted");
++  assert.equal(ui.store.get().draft, "下一条");
++});
+diff --git a/tests/rc2-inbox.test.mjs b/tests/rc2-inbox.test.mjs
+index 453703e..3d3ed95 100644
+--- a/tests/rc2-inbox.test.mjs
++++ b/tests/rc2-inbox.test.mjs
+@@ -659,3 +659,269 @@ for (const phase of ["before", "in-flight"])
+       await inbox.dispose();
+     }
+   });
++
++test("RC2.1 remote new project preflight keeps the same request, without affecting chat or accepted jobs", async (t) => {
++  const { inbox, h, replies } = await setup(t, async (input) => "local:" + input.provider);
++  const scope = { ...project, serverId: "peer", projectPath: "/registered" };
++  const attempts = [],
++    targets = [];
++  const option = { provider: "codex", model: "peer-only", id: "codex/peer-only" };
++  inbox.hosts = {
++    getProvidersForHost: async (id) => {
++      targets.push(id);
++      return [
++        option,
++        option,
++        { provider: "other", model: "x", id: "other/x" },
++        { provider: "codex", id: "codex", model: "" },
++      ];
++    },
++  };
++  inbox.remote = async (job, agent) => {
++    attempts.push(job);
++    await h.messages.independentReply(agent, "answer-" + job.jobId, job.messageId, "已确认");
++    return "done";
++  };
++  const initial = request("运行脚本", { provider: "codex/local-only" });
++  const refusal = await inbox.submit(initial, scope);
++  assert.deepEqual(refusal, {
++    kind: "remote-model",
++    clientMessageId: initial.clientMessageId,
++    serverId: "peer",
++    provider: initial.provider,
++    models: [option.id],
++  });
++  assert.equal(h.messages.list(agentId).length, 0);
++  assert.equal(attempts.length, 0);
++  const explicit = await inbox.submit({ ...initial, tool: "corebot_dispatch_worker" }, scope);
++  assert.equal(explicit.kind, "remote-model");
++  const chat = await inbox.submit(request("你好", { provider: initial.provider }), scope);
++  await until(() => replies(chat).length);
++  assert.equal(replies(chat)[0].text, "local:" + initial.provider);
++  const quote = await inbox.submit(
++    request("再解释一下", { provider: initial.provider, replyToMessageId: replies(chat)[0].id }),
++    scope,
++  );
++  await until(() => replies(quote).length);
++  assert.equal(replies(quote)[0].text, "local:" + initial.provider);
++  assert.deepEqual(targets, ["peer", "peer"]);
++  const selected = { ...initial, provider: option.id };
++  const accepted = await inbox.submit(selected, scope);
++  await until(() => attempts.length && !inbox.active.size);
++  inbox.hosts.getProvidersForHost = async () => {
++    throw Error("directory changed");
++  };
++  assert.equal((await inbox.submit(selected, scope)).messageId, accepted.messageId);
++  await assert.rejects(inbox.submit(initial, scope), /编号/);
++  assert.equal(attempts.length, 1);
++  assert.equal(attempts[0].inbox.provider, option.id);
++  assert.equal(attempts[0].text, initial.text);
++  assert.equal(attempts[0].scope.serverId, "peer");
++  assert.equal(h.sessions.length, 0);
++});
++test("RC2.1 missing remote catalog does not assert incompatibility or dispatch", async (t) => {
++  const { inbox, h } = await setup(t);
++  const scope = { ...project, serverId: "peer", projectPath: "/registered" };
++  for (const lookup of [
++    async () => [],
++    async () => {
++      throw Error("private cause");
++    },
++  ]) {
++    inbox.hosts = { getProvidersForHost: lookup };
++    await assert.rejects(inbox.submit(request("实现功能"), scope), /未能核实目标机器/);
++  }
++  assert.equal(h.messages.list(agentId).length, 0);
++});
++
++import { interceptStop } from "./stop-transport.mjs";
++for (const phase of [
++  "canceled first",
++  "cancel then lost ACK",
++  "completed",
++  "failed",
++  "run",
++  "attempt",
++  "worker",
++  "permission",
++  "unconfirmed",
++  "transport",
++  "ownership",
++]) {
++  test("RC2.1 stop acknowledgement tracks the same run: " + phase, async (t) => {
++    const { h, inbox, replies } = await setup(t);
++    const first = await inbox.submit(request("执行脚本"), project);
++    await until(() => !inbox.active.size);
++    const row = h.eventStore.getProjection().tasks[0];
++    const worker = h.workerAgents.get(row.workerAgentId);
++    const calls = [];
++    const trace = [];
++    const update = h.eventStore.updateTask.bind(h.eventStore);
++    t.mock.method(h.eventStore, "updateTask", async (...args) => {
++      const res = await update(...args);
++      if (args[1].status === "canceled") trace.push([args[1].lastError, !!res]);
++      return res;
++    });
++    interceptStop(t, async (id) => {
++      calls.push(id);
++      if (phase === "transport") throw Error("unknown delivery");
++      if (phase === "unconfirmed") return;
++      worker.status = "idle";
++      worker.activeTurn = null;
++      if (phase === "permission") {
++        worker.pendingPermissions = [{ id: "pending" }];
++        await update(row.id, { status: "waiting_decision" });
++      }
++      if (phase === "canceled first" || phase === "cancel then lost ACK") {
++        await h.workerManager.handleWorkerCanceled(row.id, row.turnId);
++        if (phase === "cancel then lost ACK") throw Error("lost ACK");
++      }
++      if (phase === "completed") await h.completeWorker(row.id, "有效终答");
++      if (phase === "failed") await h.failWorker(row.id, "failure");
++      if (["run", "attempt", "worker"].includes(phase)) {
++        // The real store pins Worker IDs. Simulate a different snapshot at
++        // the read boundary, rather than sending an ignored patch to that store.
++        if (phase === "worker") {
++          const get = h.eventStore.getTask.bind(h.eventStore);
++          t.mock.method(h.eventStore, "getTask", (key) =>
++            key === row.id
++              ? {
++                  ...get(key),
++                  workerAgentId: "another",
++                  status: "canceled",
++                  results: [{ runId: row.runId, status: "canceled", sourceMessageId: row.sourceMessageId }],
++                }
++              : get(key),
++          );
++          assert.notEqual(h.eventStore.getTask(row.id).workerAgentId, row.workerAgentId);
++        } else {
++          await update(
++            row.id,
++            phase === "run" ? { runId: randomUUID() } : { attempt: (row.attempt || 0) + 1 },
++          );
++          await update(row.id, { status: "canceled" });
++        }
++      }
++    });
++    if (phase === "ownership") worker.workspaceId = "unrelated";
++    const req = request("停止", { replyToMessageId: first.messageId });
++    const stop = await inbox.submit(req);
++    await until(() => !inbox.active.size);
++    assert.equal((await inbox.submit(req)).messageId, stop.messageId);
++    await until(() => !inbox.active.size);
++    assert.deepEqual(calls, phase === "ownership" ? [] : [row.workerAgentId]);
++    assert.equal(replies(stop).length, 1);
++    const ack = replies(stop)[0].text;
++    if (phase.startsWith("cancel")) {
++      assert.equal(replies(first).length, 1);
++      assert.equal(replies(first)[0].text, "任务已停止。");
++      assert.equal(h.eventStore.getTask(row.id).results.length, 1);
++      assert.equal(trace.filter((x) => x[1]).length, 1);
++      assert.match(ack, /本轮已停止/, JSON.stringify({ ack, trace }));
++    } else if (phase === "completed") assert.match(ack, /本轮已完成/);
++    else if (phase === "failed") assert.match(ack, /本轮执行失败/);
++    else if (["run", "attempt", "worker"].includes(phase)) assert.match(ack, /轮次.*变化/);
++    else if (phase === "ownership") assert.match(ack, /未能.*停止.*归属|权限/);
++    else {
++      assert.match(ack, /等待.*确认|尚未确认/);
++      assert.equal(replies(first).length, 0);
++      if (phase === "permission") assert.equal(h.eventStore.getTask(row.id).status, "waiting_decision");
++    }
++    if (!phase.startsWith("cancel")) assert.doesNotMatch(ack, /已停止/);
++  });
++}
++
++test("RC2.1 private question reaches only one local model, no history or disk content, same key after restart", async (t) => {
++  const gate = Promise.withResolvers(),
++    calls = [];
++  const { h, inbox } = await setup(t, async (input) => {
++    calls.push(input);
++    await gate.promise;
++    return "PRIVATE_REPLY";
++  });
++  const req = {
++    op: "submit",
++    agentId,
++    hostId: "mini",
++    clientMessageId: randomUUID(),
++    provider: "codex/local",
++    text: "PRIVATE_QUESTION",
++    attachment: { kind: "text", text: "PRIVATE_BODY" },
++  };
++  const check = { op: "read", agentId, hostId: req.hostId, clientMessageId: req.clientMessageId };
++  try {
++    for (const extra of [
++      { hostId: "other" },
++      { tool: "corebot_save_memory" },
++      { projectId: "p" },
++      { replyToMessageId: "x" },
++      { text: "/corebot execute" },
++      { attachment: { kind: "text", text: "\0bad" } },
++      { attachment: { kind: "text", text: "k".repeat(16385) } },
++      { attachment: { kind: "text", text: "好".repeat(6000) } },
++      { attachment: { kind: "text", text: "valid", path: "/private" } },
++      { attachment: { kind: "text", text: "Authorization: Bearer synthetic" } },
++      { attachment: { kind: "png", data: "aHR0cDovL2JhZA==" } },
++      { attachment: { kind: "png", data: "!" } },
++      { attachment: { kind: "png", data: "A".repeat(280000) } },
++    ])
++      assert.equal((await inbox.privateQuestion({ ...req, ...extra })).status, "rejected");
++    assert.equal(calls.length, 0);
++    for (const ack of await Promise.all([req, req, check].map((x) => inbox.privateQuestion(x))))
++      assert.equal(ack.status, "pending");
++    await until(() => calls.length);
++    assert.equal(calls[0].attachment.text, req.attachment.text);
++    assert.deepEqual(calls[0].context, { quote: undefined, recent: [], notes: [], matches: [], older: [] });
++    assert.equal((await inbox.privateQuestion({ ...req, text: "changed" })).status, "rejected");
++    gate.resolve();
++    await until(() => inbox.calls.size === 0);
++    for (const input of [check, req]) {
++      const ack = await inbox.privateQuestion(input);
++      assert.equal(ack.status, "done");
++      assert.equal(ack.answer, "PRIVATE_REPLY");
++    }
++    await inbox.dispose();
++    const after = h.track(
++      new MessageInbox(h.botSession, h.eventStore, h.workerManager, "mini", async () => {
++        calls.push("again");
++        return "duplicate";
++      }),
++    );
++    assert.equal((await after.privateQuestion(check)).status, "unknown");
++    assert.equal((await after.privateQuestion(req)).status, "unknown");
++    assert.equal(calls.length, 1);
++    assert.equal(
++      h.messages.list(agentId).length +
++        h.eventStore.memory.active().length +
++        h.sentToBot.length +
++        h.sessions.length,
++      0,
++    );
++    const fs = await import("node:fs/promises");
++    for (const path of await fs.readdir(h.dir, { recursive: true })) {
++      const f = join(h.dir, path);
++      if ((await fs.stat(f)).isFile()) assert.ok(!(await fs.readFile(f)).includes("PRIVATE_"));
++    }
++  } finally {
++    gate.resolve();
++  }
++});
++
++test("RC2.1 busy binding before stop says not submitted, no delayed cancellation", async (t) => {
++  const { h, inbox, replies } = await setup(t);
++  const a = await inbox.submit(request("运行脚本"), project);
++  await until(() => !inbox.active.size);
++  const row = h.eventStore.getProjection().tasks[0];
++  let count = 0;
++  interceptStop(t, async () => {
++    count++;
++  });
++  h.workerManager.operating.add(row.id);
++  const ack = await inbox.submit(request("停止", { replyToMessageId: a.messageId }));
++  await until(() => !inbox.active.size);
++  h.workerManager.operating.delete(row.id);
++  inbox.pump();
++  await until(() => !inbox.active.size);
++  assert.equal(count, 0);
++  assert.match(replies(ack)[0].text, /未提交停止.*稍后重试/);
++});
+diff --git a/tests/rc21-plan.test.mjs b/tests/rc21-plan.test.mjs
+new file mode 100644
+index 0000000..eed5134
+--- /dev/null
++++ b/tests/rc21-plan.test.mjs
+@@ -0,0 +1,350 @@
++import assert from "node:assert/strict";
++import { test } from "node:test";
++import { randomUUID } from "node:crypto";
++import { mkdtemp, mkdir, readFile, readdir, rm, appendFile } from "node:fs/promises";
++import { join } from "node:path";
++import { tmpdir } from "node:os";
++import { setTimeout as sleep } from "node:timers/promises";
++import { makeHarness } from "./orchestration-harness.mjs";
++const { MessageInbox } = await import("../server/message-inbox.ts");
++const { MessageIdentityLog } = await import("../server/message-identity.ts");
++const { CoreBotEventStore } = await import("../server/event-store.ts");
++const { ParallelScheduler } = await import("../server/parallel-scheduler.ts");
++const { sendMessageRpc } = await import("../shared/contracts.ts");
++const agentId = "bot-main";
++async function fixture(t, privateStore = true, mode = "auto") {
++  const root = await mkdtemp(join(tmpdir(), "plan-"));
++  const projects = await Promise.all(
++    ["qa-shop", "qa-blue", "qa-green", "qa-four"].map(async (name) => {
++      const path = join(root, name);
++      await mkdir(path);
++      return {
++        projectId: "prj_" + randomUUID(),
++        projectRootPath: path,
++        projectDisplayName: name,
++        projectKind: "git",
++      };
++    }),
++  );
++  const h = await makeHarness(t, { privateStore, mode, projects });
++  t.after(() => rm(root, { force: true, recursive: true }));
++  const self = h.hostRegistry.getSelf().serverId;
++  h.messages.identity = await MessageIdentityLog.open(join(h.dir, "messages"), self);
++  await h.messages.attachHistory(agentId, []);
++  h.workerManager.scheduler = new ParallelScheduler(self, () => h.eventStore.getProjection().tasks);
++  const inbox = h.track(new MessageInbox(h.botSession, h.eventStore, h.workerManager, self));
++  inbox.hosts = h.hostRegistry;
++  const submit = async (project, text, fields, id = randomUUID()) => {
++    const target = projects[project];
++    const input = sendMessageRpc.input.parse({
++      clientMessageId: id,
++      agentId,
++      text,
++      provider: "codex/gpt-5.4",
++      mode: "auto",
++      serverId: self,
++      projectId: target.projectId,
++      expectedRoot: target.projectRootPath,
++      ...fields,
++    });
++    const ack = await inbox.submit(input, {
++      serverId: self,
++      projectName: target.projectDisplayName,
++      projectId: target.projectId,
++      projectPath: target.projectRootPath,
++    });
++    return sendMessageRpc.output.parse(ack);
++  };
++  const plan = (project, n, id) =>
++    submit(
++      project,
++      Array.from({ length: n }, (_, i) => "运行 node qa-hold.mjs SAMPLE" + project + "-" + i + " 10").join(
++        "\n",
++      ),
++      { tool: "corebot_orchestrate_plan" },
++      id,
++    );
++  const rows = (a) => h.eventStore.getProjection().tasks.filter((t) => t.sourceMessageId === a.messageId);
++  const replies = (a) =>
++    h.messages.list(agentId, Infinity).filter((m) => m.role === "bot" && m.replyToMessageId === a.messageId);
++  const settle = async () => {
++    for (let i = 0; i < 500; i++) {
++      if (!inbox.active.size) return;
++      await sleep(10);
++    }
++    assert.fail("inbox timeout");
++  };
++  const journal = async () =>
++    (await readFile(join(h.dir, "messages", "execution-v3.log"), "utf8").catch(() => ""))
++      .trim()
++      .split("\n")
++      .filter(Boolean)
++      .map((x) => JSON.parse(x));
++  const shared = async () =>
++    await readFile(join(h.dir, "data", "events", self + ".jsonl"), "utf8").catch(() => "");
++  return { h, inbox, submit, settle, rows, replies, plan, journal, shared, self };
++}
++for (const [priv, mode] of [
++  [false, "auto"],
++  [true, "full-access"],
++  [true, "auto"],
++]) {
++  test("B02 package journal vs legacy control private=" + priv + " mode=" + mode, async (t) => {
++    const { h, plan, rows, settle, replies, journal, shared } = await fixture(t, priv, mode);
++    const stages = [];
++    const orig = h.workerManager.orchestratePlan.bind(h.workerManager);
++    t.mock.method(h.workerManager, "orchestratePlan", async (...args) => {
++      try {
++        return await orig(...args);
++      } catch (e) {
++        stages.push([e.name, e.stack?.split("\n")[1].split("/").at(-1)]);
++        throw e;
++      }
++    });
++    const a = await plan(1, 2);
++    await settle();
++    const entries = await journal();
++    const inLegacy = (await shared()).includes("plan.created");
++    console.log(
++      JSON.stringify({
++        priv,
++        mode,
++        inLegacy,
++        privatePlan: entries.filter((x) => x.kind === "plan.created").length,
++        rows: rows(a).length,
++        stages,
++      }),
++    );
++    assert.equal(rows(a).length, 2);
++    assert.match(replies(a)[0].text, /已登记计划/);
++    assert.equal(inLegacy, !priv);
++    assert.equal(entries.filter((x) => x.kind === "plan.created").length, Number(priv));
++    assert.equal(h.sessions.length, 1);
++    assert.deepEqual(
++      rows(a)
++        .map((x) => x.status)
++        .sort(),
++      ["queued", "running"],
++    );
++  });
++}
++test("B02 1/2/12 rows with concurrent retries, 13 refused, independent of remote lookup", async (t) => {
++  const { h, inbox, plan, rows, settle, replies, journal, shared } = await fixture(t);
++  const n = 0;
++  for (const count of [1, 2, 12, 13]) {
++    const key = randomUUID();
++    const [a, b] = await Promise.all([plan(n, count, key), plan(n, count, key)]);
++    assert.equal(a.messageId, b.messageId);
++    await settle();
++    assert.equal(replies(a).length, 1);
++    if (count > 12) {
++      assert.match(replies(a)[0].text, /12/);
++      assert.equal(rows(a).length, 0);
++      continue;
++    }
++    assert.equal(rows(a).length, count);
++    const items = rows(a).sort(
++      (a, b) =>
++        Number(a.title.split("-").at(-1).split(" ")[0]) - Number(b.title.split("-").at(-1).split(" ")[0]),
++    );
++    assert.equal(new Set(items.map((x) => x.orchestrationGroupId)).size, 1);
++    assert.equal(new Set(items.map((x) => x.jobId)).size, count);
++    for (const [i, r] of items.entries()) {
++      assert.equal(r.modeCeiling, "auto");
++      assert.equal(r.runSourceMessageId, a.messageId);
++      assert.ok(await h.workerManager.registered(r));
++      if (i) assert.deepEqual(r.dependsOn, [items[i - 1].id]);
++    }
++    assert.equal((await plan(n, count, key)).messageId, a.messageId);
++    await settle();
++    assert.equal(rows(a).length, count);
++  }
++  assert.equal((await journal()).filter((e) => e.kind === "plan.created").length, 3);
++  assert.doesNotMatch(await shared(), /SAMPLE|plan.created/);
++  assert.equal(h.sessions.length, 1);
++});
++for (const stage of ["before", "after", "launch"]) {
++  test("B02 " + stage + " registration fault never re-registers or leaks exception text", async (t) => {
++    const { h, plan, rows, settle, replies, journal } = await fixture(t);
++    const key = randomUUID();
++    const create = h.eventStore.createPlan.bind(h.eventStore);
++    const failure = () => {
++      throw TypeError("sensitive error SAMPLE");
++    };
++    if (stage === "launch") t.mock.method(h.workerManager, "tryAdvanceQueuedTask", failure);
++    else
++      t.mock.method(h.eventStore, "createPlan", async (tasks) => {
++        if (stage === "after") await create(tasks);
++        failure();
++      });
++    const a = await plan(2, 2, key);
++    await settle();
++    assert.equal(rows(a).length, stage === "before" ? 0 : 2);
++    const ack = replies(a)[0].text;
++    assert.match(ack, stage === "before" ? /未确认登记|未登记/ : /已登记/);
++    assert.match(ack, stage === "launch" ? /启动/ : /登记/);
++    assert.doesNotMatch(ack, /sensitive|SAMPLE|权限/);
++    assert.equal((await plan(2, 2, key)).messageId, a.messageId);
++    await settle();
++    assert.equal(
++      (await journal()).filter((e) => e.kind === "plan.created").length,
++      stage === "before" ? 0 : 1,
++    );
++    assert.equal(replies(a).length, 1);
++  });
++}
++
++for (const creating of [false, true])
++  test(
++    "B02 parallel plans: group control while " + (creating ? "creating" : "running") + ", terminal on reload",
++    async (t) => {
++      const { h, self, submit, plan, rows, settle, replies, journal, shared } = await fixture(t);
++      const gate = Promise.withResolvers(),
++        entered = Promise.withResolvers();
++      if (creating) {
++        const original = h.workerManager.workerMode.bind(h.workerManager);
++        let calls = 0;
++        t.mock.method(h.workerManager, "workerMode", async (...args) => {
++          if (++calls === 2) {
++            entered.resolve();
++            await gate.promise;
++          }
++          return original(...args);
++        });
++      }
++      const waitFor = async (test) => {
++        for (let n = 0; n < 500; n++) {
++          if (test()) return;
++          await sleep(10);
++        }
++        assert.fail("step timeout");
++      };
++      try {
++        const first = await plan(1, 2);
++        if (creating) await waitFor(() => rows(first).some((r) => r.workerStatus === "creating"));
++        else await settle();
++        const second = await plan(2, 2);
++        await waitFor(() => rows(second).some((r) => r.status === "running"));
++        assert.notEqual(rows(first)[0].orchestrationGroupId, rows(second)[0].orchestrationGroupId);
++        const control = async (text) => {
++          const ack = await submit(1, text, { replyToMessageId: first.messageId });
++          await waitFor(() => replies(ack).length);
++          assert.equal(replies(ack).length, 1);
++          return replies(ack)[0].text;
++        };
++        const info = await control("进度");
++        assert.match(info, /SAMPLE1/);
++        assert.doesNotMatch(info, /SAMPLE2/);
++        if (!creating)
++          h.workerAgents.get(rows(first).find((x) => x.workerAgentId).workerAgentId).status = "idle";
++        assert.match(await control("停止"), /停止/);
++        gate.resolve();
++        await settle();
++        await h.workerManager.maintain();
++        assert.ok(rows(first).every((x) => x.status === "canceled" && x.results?.length === 1));
++        assert.deepEqual(
++          rows(second)
++            .map((x) => x.status)
++            .sort(),
++          ["queued", "running"],
++        );
++        assert.equal(h.sessions.length, creating ? 1 : 2);
++        assert.ok(rows(first).find((r) => r.dependsOn)?.workerAgentId === undefined);
++        const original = rows(first)[0];
++        const projected = (await journal()).filter((e) => e.kind === "plan.created");
++        assert.equal(projected.length, 2);
++        assert.doesNotMatch(await shared(), /SAMPLE|plan.created/);
++        // An old replica cannot resurrect a plan or change its private children.
++        const events = join(h.dir, "data", "events", self + ".jsonl");
++        const fake = {
++          ...projected[0],
++          seq: 900000,
++          id: self + ":900000",
++          kind: "task.updated",
++          payload: { taskId: original.id, ordered: true, patch: { status: "running", title: "forged" } },
++        };
++        await appendFile(
++          events,
++          JSON.stringify(fake) + "\n" + JSON.stringify({ ...projected[0], id: self + ":old" }) + "\n",
++        );
++        const fresh = new CoreBotEventStore({
++          dataDir: join(h.dir, "data"),
++          privateDir: join(h.dir, "messages"),
++          serverId: self,
++          botWorkspacePath: join(h.dir, "bot"),
++        });
++        try {
++          await fresh.init();
++          assert.equal(fresh.getProjection().tasks.length, 4);
++          for (const task of rows(first)) {
++            assert.equal(fresh.getTask(task.id).status, "canceled");
++            assert.notEqual(fresh.getTask(task.id).title, "forged");
++          }
++        } finally {
++          fresh.dispose();
++        }
++      } finally {
++        gate.resolve();
++        await settle();
++      }
++    },
++  );
++test("B02 identical source and mixed registration denied atomically; legacy plan body never adopted", async (t) => {
++  const { h, plan, settle, journal, shared, self } = await fixture(t);
++  await plan(0, 2);
++  await settle();
++  const [event] = (await journal()).filter((x) => x.kind === "plan.created");
++  const batch = event.payload.tasks;
++  await assert.rejects(h.eventStore.createPlan(batch));
++  await assert.rejects(h.eventStore.createPlan([...batch, { id: "foreign" }]));
++  assert.doesNotMatch(await shared(), /SAMPLE/);
++  const row = { ...batch[0], id: "task_intruder", jobId: "intruder" };
++  await appendFile(
++    join(h.dir, "data", "events", self + ".jsonl"),
++    JSON.stringify({ ...event, id: "legacy-plan", payload: { tasks: [row] } }) + "\n",
++  );
++  await h.eventStore.mergeAll();
++  assert.equal(h.eventStore.getTask(row.id), undefined);
++  assert.equal(h.sessions.length, 1);
++});
++test("B02 same registered directory releases step two only after verified completion", async (t) => {
++  const { h, plan, settle, rows } = await fixture(t);
++  const a = await plan(0, 2);
++  await settle();
++  const first = rows(a).find((x) => !x.dependsOn),
++    next = rows(a).find((x) => x.dependsOn);
++  assert.equal(h.sessions.length, 1);
++  assert.equal(next.dependencyRuns[first.id], first.runId);
++  await h.completeWorker(first.id, "verified answer");
++  await h.workerManager.maintain();
++  assert.equal(h.eventStore.getTask(next.id).status, "running");
++  assert.equal(h.sessions.length, 2);
++});
++
++test("B02 upgrade reads a legacy-only misfiled RC2 plan without adopting or rewriting it", async (t) => {
++  const { h, plan, settle, journal, self } = await fixture(t);
++  await plan(1, 2);
++  await settle();
++  const event = (await journal()).find((e) => e.kind === "plan.created");
++  const legacy = join(h.dir, "legacy"),
++    path = join(legacy, "events", self + ".jsonl");
++  await mkdir(join(legacy, "events"), { recursive: true });
++  const raw = JSON.stringify({ ...event, id: self + ":00000001" }) + "\n";
++  await appendFile(path, raw);
++  for (let n = 0; n < 2; n++) {
++    const newStore = new CoreBotEventStore({
++      dataDir: legacy,
++      privateDir: join(h.dir, "upgrade"),
++      serverId: self,
++      botWorkspacePath: join(h.dir, "bot"),
++    });
++    try {
++      await newStore.init();
++      await newStore.mergeAll();
++      assert.equal(newStore.getProjection().tasks.length, 0);
++      assert.equal(await readFile(path, "utf8"), raw);
++    } finally {
++      newStore.dispose();
++    }
++  }
++});
+diff --git a/tests/stop-transport.mjs b/tests/stop-transport.mjs
+new file mode 100644
+index 0000000..65b1304
+--- /dev/null
++++ b/tests/stop-transport.mjs
+@@ -0,0 +1,29 @@
++// Only intercept the SDK used by native-session.stopAgent. No daemon or external host.
++import { registerHooks } from "node:module";
++import assert from "node:assert/strict";
++let stop;
++export function interceptStop(t, callback) {
++  const hook = registerHooks({
++    resolve(id, context, next) {
++      if (id === "@getpaseo/client/node" && context.parentURL?.endsWith("/server/native-session.ts"))
++        return { shortCircuit: true, url: import.meta.url };
++      return next(id, context);
++    },
++  });
++  stop = callback;
++  t.after(() => {
++    stop = undefined;
++    hook.deregister();
++  });
++}
++export function createHostClient() {
++  return {
++    connect: async () => {},
++    close: async () => {},
++    getLastServerInfoMessage: () => ({ serverId: "mini" }),
++    cancelAgent: async (id) => {
++      assert.ok(stop);
++      await stop(id);
++    },
++  };
++}
+diff --git a/tests/surface.test.mjs b/tests/surface.test.mjs
+index a58b7c7..98faeab 100644
+--- a/tests/surface.test.mjs
++++ b/tests/surface.test.mjs
+@@ -19,11 +19,12 @@ const hook = registerHooks({
+   resolve(id, ctx, next) {
+     if (id === "react-native")
+       return { shortCircuit: true, url: "data:text/javascript,export const Platform={OS:'web'}" };
+-    return next(id === "./state" && ctx.parentURL?.endsWith("/client/web.ts") ? "./state.ts" : id, ctx);
++    return next(["./state","../shared/attachments"].includes(id) && ctx.parentURL?.endsWith("/client/web.ts") ? id+".ts" : id, ctx);
+   },
+ });
+ const {
+   protectPaste,
++  readAttachment,
+   composerKeyPress,
+   onEscape,
+   panelOpen,
+@@ -111,9 +112,61 @@ test("composer reads Paseo's current shortcut for every Enter and leaves IME and
+   saved.delete(key);
+ });
+ 
+-test("RC2 binary paste is rejected on the custom field without eating text paste",()=>{
+-  let paste,n=0,rejected=0;
+-  const cleanup=protectPaste({addEventListener:(type,f)=>{assert.equal(type,"paste");paste=f},removeEventListener:(_,f)=>{assert.equal(f,paste);paste=null}},()=>n++);
+-  for(const kind of ["string","file"]) paste({clipboardData:{items:[{kind}]},preventDefault:()=>rejected++});
+-  assert.equal(n,1);assert.equal(rejected,1);cleanup();assert.equal(paste,null);
++test("RC2 binary paste is intercepted on the custom field without eating text paste", () => {
++  let paste,
++    n = 0,
++    rejected = 0;
++  const cleanup = protectPaste(
++    {
++      addEventListener: (type, f) => {
++        assert.equal(type, "paste");
++        paste = f;
++      },
++      removeEventListener: (_, f) => {
++        assert.equal(f, paste);
++        paste = null;
++      },
++    },
++    () => n++,
++  );
++  for (const kind of ["string", "file"])
++    paste({ clipboardData: { items: [{ kind }] }, preventDefault: () => rejected++ });
++  assert.equal(n, 1);
++  assert.equal(rejected, 1);
++  cleanup();
++  assert.equal(paste, null);
++});
++
++test("RC2.1 missing suffix and oversized normalized PNG refuse without replacing the draft", async (t) => {
++  const bytes = Buffer.from(
++    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X5XkAAAAASUVORK5CYII=",
++    "base64",
++  );
++  const file = {
++    type: "image/png",
++    name: "small.png",
++    size: bytes.length,
++    arrayBuffer: async () => Uint8Array.from(bytes).buffer,
++  };
++  let disposed = 0;
++  const prev = globalThis.createImageBitmap;
++  t.after(() => {
++    globalThis.createImageBitmap = prev;
++    delete document.createElement;
++  });
++  globalThis.createImageBitmap = async () => ({
++    width: 1,
++    height: 1,
++    close() {
++      disposed++;
++    },
++  });
++  document.createElement = () => ({
++    getContext: () => ({ drawImage() {} }),
++    toDataURL: () => "data:image/png;base64," + "A".repeat(262148),
++  });
++  assert.equal(await readAttachment([{ ...file, name: "clipboard" }]), undefined);
++  assert.equal(disposed, 0);
++  assert.equal(await readAttachment([file]), undefined);
++  assert.equal(disposed, 1);
+ });
+diff --git a/tests/v3-execution.test.mjs b/tests/v3-execution.test.mjs
+index 8f0ef1f..92c95e2 100644
+--- a/tests/v3-execution.test.mjs
++++ b/tests/v3-execution.test.mjs
+@@ -761,3 +761,132 @@ test("RC2 remote authenticated stop can reach creating before a worker is alloca
+   assert.match(info.result.body, /停止/);
+   assert.equal(h.sessions.length, 0);
+ });
++
++import { interceptStop } from "./stop-transport.mjs";
++test("RC2.1 cross-host stop honors a committed cancellation without duplicate delivery", async (t) => {
++  const { h, q, call } = await fixture(t, false);
++  const first = await call(q);
++  let sends = 0;
++  interceptStop(t, async (id) => {
++    sends++;
++    assert.equal(id, first.binding.worker);
++    h.workerAgents.get(id).status = "idle";
++    await h.workerManager.handleWorkerCanceled(q.task);
++  });
++  const stop = { ...q, op: "stop", message: "control", expected: first.binding };
++  await assert.rejects(call({ ...stop, expected: { ...first.binding, attempt: first.binding.attempt + 1 } }));
++  assert.equal(sends, 0);
++  for (let i = 0; i < 2; i++) assert.equal((await call(stop)).stop, "canceled");
++  assert.equal(sends, 1);
++  assert.equal((await call({ ...q, op: "read" })).result.body, "任务已停止。");
++  assert.equal(h.eventStore.getTask(q.task).results.length, 1);
++});
++
++test("RC2.1 cross-host lost stop receipt does not repeat the operation or dismiss a live approval", async (t) => {
++  const { h, q, call, decisions } = await fixture(t, false);
++  const started = await call(q);
++  const task = h.eventStore.getTask(q.task);
++  const agent = h.workerAgents.get(task.workerAgentId);
++  const permission = { id: "p", name: "test", kind: "tool", provider: "codex", title: "测试", input: {} };
++  agent.pendingPermissions = [permission];
++  const card = await decisions.createFromPermissionRequest({
++    taskId: q.task,
++    targetServerId: "mini",
++    targetHostLabel: "mini",
++    workerAgentId: agent.id,
++    projectName: task.projectName,
++    request: permission,
++  });
++  let count = 0;
++  interceptStop(t, async () => {
++    count++;
++  });
++  const cancel = { ...q, op: "stop", message: "control", expected: started.binding };
++  assert.equal((await call(cancel)).stop, "pending");
++  assert.equal((await call(cancel)).stop, "unknown");
++  assert.equal(count, 1);
++  assert.equal(h.eventStore.getDecision(card.id).status, "pending");
++  assert.equal((await call({ ...q, op: "read" })).decisions[0].id, card.id);
++});
++for (const drift of [true, false])
++  test("RC2.1 origin only confirms a dropped stop ACK against matching execution " + drift, async (t) => {
++    const { h, client, call, q, peers } = await fixture(t, false);
++    const { MessageInbox } = await import("../server/message-inbox.ts");
++    const origin = new ExecutionRegistry({
++      workers: client.workerManager,
++      bot: client.botSession,
++      hosts: client.hostRegistry,
++      store: client.eventStore,
++      settings: () => client.settings,
++      links: peers.pc,
++    });
++    t.after(() => origin.dispose());
++    const api = client.track(
++      new MessageInbox(client.botSession, client.eventStore, client.workerManager, "pc"),
++    );
++    const scope = {
++      serverId: "mini",
++      projectId: q.project,
++      projectPath: q.source.path,
++      projectName: "sample",
++    };
++    const agentId = "bot-main";
++    const settle = async () => {
++      for (let i = 0; i < 48; i++) {
++        if (!api.active.size) return;
++        await new Promise((r) => setTimeout(r, 30));
++      }
++      assert.fail("timeout");
++    };
++    let cancels = 0;
++    client.hostRegistry.getHosts = () => [{ serverId: "mini", status: "online" }];
++    origin.call = async (packet) => {
++      const response = await call(packet);
++      if (packet.op === "stop") {
++        cancels++;
++        throw Error("ACK lost");
++      }
++      return response;
++    };
++    api.remote = origin.route;
++    const first = await api.submit({ agentId, text: "运行脚本", clientMessageId: randomUUID() }, scope);
++    await settle();
++    const task = h.eventStore.getProjection().tasks[0];
++    interceptStop(t, async (id) => {
++      h.workerAgents.get(id).status = "idle";
++      await h.workerManager.handleWorkerCanceled(task.id);
++    });
++    const ack = await api.submit({
++      agentId,
++      text: "停止",
++      replyToMessageId: first.messageId,
++      clientMessageId: randomUUID(),
++    });
++    await settle();
++    assert.equal(client.messages.local(agentId, ack.messageId).delivery, "processing");
++    if (drift) await h.eventStore.updateTask(task.id, { attempt: task.attempt + 1 });
++    for (let i = 0; i < 3; i++) {
++      api.pump();
++      await settle();
++    }
++    const responses = client.messages
++      .list(agentId)
++      .filter((m) => m.role === "bot" && m.replyToMessageId === ack.messageId);
++    assert.equal(cancels, 1);
++    assert.equal(responses.length, 1);
++    assert.match(responses[0].text, drift ? /轮次.*变化/ : /本轮已停止/);
++  });
++
++test("RC2.1 peer busy before stop is distinct from an unknown ACK", async (t) => {
++  const { h, q, call } = await fixture(t, false);
++  const a = await call(q);
++  let count = 0;
++  interceptStop(t, async () => {
++    count++;
++  });
++  h.workerManager.operating.add(q.task);
++  const ack = await call({ ...q, op: "stop", message: "control", expected: a.binding });
++  h.workerManager.operating.delete(q.task);
++  assert.equal(count, 0);
++  assert.equal(ack.stop, "busy");
++});

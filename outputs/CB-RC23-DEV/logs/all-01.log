@@ -1,0 +1,1038 @@
+
+> core-bot@0.0.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+✔ the receiving entry loads without a local node_modules or the optional dialer (628.72225ms)
+✖ native client modules contain no HTML, DOM access or node imports (28.575834ms)
+✔ visible messages are scoped to the caller, editable in place and durable (208.332625ms)
+✔ failed sends restore the composer path without leaving phantom messages (26.006458ms)
+✔ only a final answer can be delivered as fallback, scoped to the finished turn (21.799167ms)
+✔ concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace (8.166ms)
+✔ a new primary never consumes legacy results without explicit adoption (6.062042ms)
+✔ explicit targets win over the default and private bot paths are excluded (2.759625ms)
+✔ working indicator stops in the same update as a reply, before the provider finishes (15.992959ms)
+✔ waiting state is cleared on cancellation, error and normal completion without a message tool (4.015959ms)
+✔ the main policy only trusts this plugin's exact Paseo chat and query identities (0.582791ms)
+✔ a new router cannot register its private directory as a project (4.378125ms)
+✔ new workers use full access even when a profile would ask for every command (5.633042ms)
+✔ automatic remote dispatch resolves full access on the destination before starting work (5.656917ms)
+✔ only equivalent unattended modes qualify and Pi receives no mode ID (1.900417ms)
+✔ an unavailable full access mode stops dispatch before creating a worktree (4.631333ms)
+✔ E CONTROL resolves through the registry and reuses a matching root workspace on a later page (1.191042ms)
+✔ missing, ambiguous, removed or contradictory targets never open a workspace or start work (0.523042ms)
+✔ a new directory or worktree always has a registered owner and an authoritative path (0.509375ms)
+✔ failed workspace listing or inconsistent ownership does not start a worker (0.413083ms)
+✔ concurrent tasks share workspace creation and a mid-lookup project removal stops creation (3.142333ms)
+✔ the installed permission hook skips cards only after a matching request succeeds (251.188167ms)
+✔ Windows paths match the registered root only and the host's original spelling wins (1.580625ms)
+✔ manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved (6.232125ms)
+✔ remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion (11.780125ms)
+✔ host reconnect replaces the prior remote watch and only one failure is reported (4.4295ms)
+✔ a worker losing its binding closes only its own cards, with no permission response (1.046292ms)
+✔ idle between queued turns cannot trigger a premature result, even through the hook (1.130875ms)
+✔ a completed fast worker can be recovered without observing the initial running transition (0.255ms)
+✔ cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host (2.955542ms)
+✔ duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route (1.543625ms)
+✔ failed project lists are distinct from an empty project registry and can recover (3.428333ms)
+✔ losing access to the host directory cannot silently dispatch using stale targets (4.055125ms)
+✔ a named search cannot reuse a local-only cache after a Windows host connects (3.601708ms)
+✔ remote project updates refresh the panel automatically and disconnect releases the subscription (3.090625ms)
+✔ the primary open hook actually exposes all-host search, preserves tool restrictions and checks independent inbox input (138.034292ms)
+✔ a stalled desktop cannot delay startup or refreshing the local project list (2.694584ms)
+✔ single-machine mode works without terminal, project creation, or a remote connection (2.582042ms)
+✔ cold passive bootstrap, sessions and sidebar restore the persisted address without opening it (211.48075ms)
+✔ native dispatch records its originating request before the worker reports in a different turn (64.941166ms)
+✔ Enter consumes one draft synchronously, Shift, repeated and composing keys never submit (5.301625ms)
+✔ RPC failure, retry and late ACK leave newer input and quote untouched (1.30325ms)
+✔ live subscription before RPC ACK cannot recreate an optimistic bubble (0.207875ms)
+✔ five active opens, leave/return and a host switch isolate target, position and draft (0.255708ms)
+✔ scroll-up freezes follow mode, unread counts bot only, history and reduced motion never animate (0.309333ms)
+✔ quote whole message or selection, cancel, forward snapshot to model, retain original link after recall (28.514916ms)
+✔ three sends, duplicate retries, a worker turn and two prompts in a single provider turn (379.331875ms)
+✔ explicit reply IDs can reverse the order within a batch and cannot escape this turn (19.47625ms)
+✔ workspace removal leaves read-only history, a stale agent can never submit (31.803ms)
+✔ two mounted decision consumers share a synchronous lock, failure unlocks without losing custom text (0.261ms)
+✔ decision race 1 delivers only one result, including identical retry and conflicting replay (122.820417ms)
+✔ decision race 2 delivers only one result, including identical retry and conflicting replay (73.299959ms)
+✔ decision race 3 delivers only one result, including identical retry and conflicting replay (63.062084ms)
+✔ decision delivery retry after transport and journal errors never double-sends a receipt (83.822625ms)
+✔ a lost daemon ACK with a visible queue item cannot enqueue a duplicate (31.622125ms)
+✔ a late timeline event still links the correct prompt before the reply is published (154.236875ms)
+✔ history and sidebar previews strip formatting, collapse lines and keep emoji intact (0.443792ms)
+✔ simulated permission.after racing custom denial preserves the same refusal on retry (30.269083ms)
+✔ a single main thread searches, pages and quotes legacy messages without editing their source (22.723666ms)
+✔ project groups keep same-named remote projects and legacy paths separate (0.265ms)
+✔ a synced journal shares memory but cannot transfer ownership or reassign a worker (140.692042ms)
+✔ replying in a native draft retains the exact draft and rejects a forged, ambiguous or missing quote (3.410625ms)
+✔ a native user prompt and a steer share the selected project and bind to separate replies (59.537958ms)
+✔ image-only native prompts remain attributable without copying attachments to history (15.054791ms)
+✔ Paseo's slash command keeps the originating agent separate and preserves Core Bot's unfinished draft (3.263084ms)
+✔ an invalid native destination restores only the originating empty composer (0.308208ms)
+✔ native sends bind exactly once to the live primary turn, without replaying worker reports or history (15.711334ms)
+✔ event files merge in the background without opening a panel or calling refresh (271.864166ms)
+✔ header selection reuses the agent's existing target across auto, host and project choices (2.16575ms)
+✔ target picker nests projects under each host, expands on toggle or search, and caches snapshots (0.365584ms)
+✔ atomic snapshot merges with only a temporary-name event or no notification at all (1019.749084ms)
+✔ project lookup errors stay distinct from empty hosts and 本机 matches local targets (0.443792ms)
+✔ preview truncation counts grapheme clusters and respects identifiers and arithmetic (0.285459ms)
+✔ blank message searches never enumerate history (14.732042ms)
+✔ multiple dispatch sources require a matching user ID and an unknown report never borrows another question (36.894375ms)
+✔ old acknowledgements repair mixed and report-only turns exactly once, without editing message bodies (23.424416ms)
+✔ completed question follows up once (custom=true) (31.023375ms)
+✔ completed question follows up once (custom=false) (54.436208ms)
+✔ completed review follows up once (custom=true) (56.905208ms)
+✔ completed review follows up once (custom=false) (52.307542ms)
+✔ V3-02/03 only current sessions and pending attention, compact=true (8.286667ms)
+✔ V3-02/03 only current sessions and pending attention, compact=false (1.665375ms)
+✔ opening a worker checks the exact remote child in a shared workspace and shows a back action (20.083708ms)
+✔ a host with no projects can open synced work and return to its mounted draft, compact=false (1.69275ms)
+✔ a host with no projects can open synced work and return to its mounted draft, compact=true (1.445333ms)
+✔ offline V1 additions rebase on V3, older edits and tombstones survive replay and restart (182.139ms)
+✔ simultaneous V2 compaction and same-time conflicting writes converge regardless of merge order (116.037167ms)
+✔ 32 nodes converge by neighbor exchanges with pagination and duplicate delivery (1059.595708ms)
+✔ a mixed or interrupted snapshot is never committed as a full checkpoint (74.5965ms)
+✔ history folding, torn tail repair, and refusal to overwrite a broken checkpoint (427.703416ms)
+✔ legacy logs stay readable, forgotten rows do not come back after a restart (9.815833ms)
+✔ encrypted, pinned links reject third parties, wrong keys and replayed responses (27.74075ms)
+✔ tools keep same-named projects separate across hosts and only inject relevant facts (34.304625ms)
+✔ tools deduplicate exact notes, suggest similar notes and check revisions on merge, edit and forget (27.4435ms)
+✔ interrupted multi-page push cannot publish a partial version, retry starts cleanly (244.580584ms)
+✔ old stage transcripts remain readable locally but are never paired automatically (66.258292ms)
+✔ Paseo availability pauses all dialing, reconnect exchanges local changes and closes the old link (1184.4855ms)
+✔ launch selects the exact project before bounding memories and work results (375.152125ms)
+✔ memory guards reject embedded credentials in notes, topics, results and merges (91.884625ms)
+✔ a write on every continuation still publishes one whole snapshot and catches up next pass (275.275167ms)
+✔ negotiated pull and push stay atomic on disconnect and keep encrypted packets bounded (185.951709ms)
+✔ new senders negotiate larger pushes but fall back safely with old receivers (106.374041ms)
+✔ retrieval handles inflections, paraphrases and multilingual developer vocabulary (151.786167ms)
+✔ rare terms and query coverage outrank boilerplate and short fragments (86.837333ms)
+✔ two identifier hops recover a bridge without crossing targets or leaking filtered kinds (112.195667ms)
+✔ memory tool filters by UTC date/time, kind, target and limit before ranking (44.422375ms)
+✔ near-duplicate results request review within the same scope and support distinct (94.226708ms)
+✔ encrypted pages honor the wire cap and report completion to passive monitors (241.76925ms)
+✔ three local chats can send concurrently, relay links and quote across devices without replay (307.3575ms)
+✔ chat sync is opt-in, resumes after a partial page and skips unaccepted prompts (138.713917ms)
+✔ multi-model selector handles explicit choice, taskKind auto-selection, profile matching and provider contrast (4.131792ms)
+✔ native receipt completes only after the subscription change is committed (80.963583ms)
+✔ native durable subscription suppresses duplicate plugin reports while fallback still notifies once (146.016084ms)
+✔ serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue (368.489916ms)
+✔ worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator (131.010791ms)
+✔ committee launches two contrasting read-only workers in parallel and supports cross-review exchange (165.414792ms)
+✔ advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context (104.984291ms)
+✔ bot tools expose all orchestration tools and system prompt documents sub-session-only orchestration (33.643416ms)
+✔ QA 02/03/15 - alias diamond persists before launch and archive freezes A (240.006625ms)
+✔ QA 01 - both dependency policies wait for usageLimitExceeded: You have hit your usage limit (43.182167ms)
+✔ QA 01 - both dependency policies wait for model unavailable: provider offline (47.327875ms)
+✔ QA 01 - both dependency policies wait for subscription expired (41.69575ms)
+✔ QA 01 - both dependency policies wait for authentication_error (48.852792ms)
+✔ QA 08/12 - top-level profile wins, invalid and detached sources cannot dispatch (91.817542ms)
+✔ QA 04 - native nested receipt and unsubscribe (83.316834ms)
+✔ QA 02 - plan schema is strict at both levels and dispatch has no side effects for invalid graphs (27.685ms)
+✔ QA 01 - same-session resume, double click, stale failure, and exactly one downstream (146.452ms)
+✔ QA 01 - unavailable explicit model pauses before opening worktree, retry creates exactly once (35.074417ms)
+✔ QA 01/04 - a paused primary holds dispatch and frozen reports, reload keeps pause until native ack (143.120792ms)
+✔ QA 01 - provider switch includes one continuation, same-provider config readback, rejected switch never sends (1.070209ms)
+✔ QA 01/11 - same-provider restricted mode, no elevation across providers or on followups (130.400541ms)
+✔ QA 03/07/14 - old graph consumes frozen summary while a new followup retains its own quote and delivery id (198.2605ms)
+✔ QA 09 - real profile notes mentioning Gemini or MiniMax cannot override fast model ranking (0.309333ms)
+✔ QA 09/16 - deterministic fast and single-family model choice (83.286666ms)
+✔ QA 05 - idle grace, preview, opt-in archive, protection for pending work and persistent agents (350.561458ms)
+✔ QA 04/17 - foreign receipt, old sequence, failed unsubscribe and late fallback are safe (76.633959ms)
+✔ QA 01/02 - graph snapshot and paused model survive disk reload, obsolete attempts rejected (47.571209ms)
+✔ QA 01 - billing probe and notification failure cannot become a model pause (88.726584ms)
+✔ QA 05 - six independent workers share one project directory and have unique native identities (127.652667ms)
+✔ QA 04 - per-run report acknowledgement survives crash before receipt and a later recall (77.939625ms)
+✔ QA 01/02 - missing creation acknowledgement binds the existing worker with zero replays (62.397625ms)
+✔ QA 06/10 - self replica fills missing old records, preserves tombstones and never executes them (45.410459ms)
+✔ QA 14 - todo replaces template steps and unfinished work stays unverified (86.312708ms)
+✔ QA 01/12 - historical quota recovery requires explicit confirmation for the exact archived worker (96.474292ms)
+✔ QA2 recovery never resends a successful send without a visible receipt (154.588125ms)
+✔ QA2 primary legacy queue survives reload and incomplete history (199.952125ms)
+✔ QA2 worker legacy queue survives reload and incomplete history (177.661125ms)
+✔ QA2 provider switch persists before dispatch and blocks replay after lost response (115.769167ms)
+✔ QA2 provider switch persists before dispatch and blocks replay after queued (144.320083ms)
+✔ QA2 earlier timeline receipt wins over an empty queue and a stale pause (119.1975ms)
+✔ QA2 quota worker gates both policies completed (77.498125ms)
+✔ QA2 quota worker gates both policies failed (124.924084ms)
+✔ QA2 quota worker gates both policies error-only (71.653083ms)
+✔ QA2 primary quota through agent.turn.after (294.442833ms)
+✔ QA2 primary early turn acknowledgement survives projection refresh (147.187459ms)
+✔ QA2 worker early turn acknowledgement survives projection refresh (93.433167ms)
+✔ QA2 receipt lookup skips provider discovery and respects timestamp coverage (94.820333ms)
+✔ QA2 explicit send rejection restores model selection while a timeout stays uncertain (171.988709ms)
+✔ QA2 provider refusal permits choosing another model without losing a newer pause (158.471833ms)
+✔ QA2 worker state can be rebuilt during dispatch without losing host acceptance (119.465667ms)
+✔ QA2 stale worker receipt cannot erase a replacement at the same attempt (76.823041ms)
+✔ BUG01 conditional receipt checks a same-attempt replacement inside the task write queue (101.001083ms)
+✔ BUG01 primary receipt rechecks the saved pause while its read is in flight (159.66375ms)
+✔ BUG01 late create receipt binds once after empty lookups and a racing replacement (132.130417ms)
+✔ BUG01 a model error after allocation cannot rotate the launch key or duplicate a hidden worker (91.014291ms)
+✔ BUG01 stale primary receipt leaves a newer persisted pause intact after refresh (176.569541ms)
+✔ BUG01 native creation snapshots: refused (71.256375ms)
+✔ BUG01 native creation snapshots: unknown (76.732417ms)
+✔ BUG01 native creation snapshots: allocated (86.194416ms)
+✔ BUG01 native creation snapshots: prompt (56.0665ms)
+✔ BUG01 native creation snapshots: stale (89.760625ms)
+✔ BUG01 native creation snapshots: foreign (78.828167ms)
+✔ BUG01 native creation snapshots: wrong workspace (100.504792ms)
+✔ BUG01 accepted main requires a fresh, single-use receipt check (214.550167ms)
+✔ BUG01 withdrawn worker queue requires a fresh, single-use receipt check (126.324375ms)
+✔ BUG01 lost launch receipt classifies recovered error: subscription expired (97.588ms)
+✔ BUG01 lost launch receipt classifies recovered error: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s. (73.351083ms)
+✔ BUG01 lost launch receipt classifies recovered error: business API 401 unauthorized (96.536917ms)
+✔ BUG01 lost launch receipt classifies recovered error: network error: connection timed out (126.813083ms)
+✔ BUG01 lost launch receipt classifies recovered error: Worker subscription failed: subscription expired (93.842542ms)
+✔ BUG01 lost launch receipt classifies recovered error: quota query failed: subscription expired (75.7165ms)
+✔ BUG01 lost launch receipt classifies recovered error: no worker detail (55.155125ms)
+✔ BUG-03 validates the exact archived child before reading assistant replies (4.347917ms)
+✔ completed review double click starts one same-worker run and preserves dependency and quote (318.366375ms)
+✔ unconfirmed delivery blocks replay (310.113792ms)
+✔ a new run wins while the router is checking ownership (214.2045ms)
+✔ follow-up settles before send acknowledges the pending review (263.225792ms)
+✔ QA2 committee keeps reviews private and settles both rounds (268.077708ms)
+✔ QA2 fallback upgrades once (183.235167ms)
+✔ QA2 concurrent member finals share a durable message and cannot replay a previous review (342.639625ms)
+✔ QA2 committee suppresses plugin wake for failed review (213.243583ms)
+✔ QA2 committee suppresses plugin wake for different source (281.349625ms)
+✔ QA2 committee suppresses plugin wake for different group (132.446333ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions A (52.932583ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions B (92.101375ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions AB (93.065334ms)
+✔ QA2 ten-minute synthesis reminder with native subscriptions none (98.736584ms)
+✔ QA2 committee failure is local and terminal: native (195.424708ms)
+✔ QA2 committee failure is local and terminal: plugin (260.28125ms)
+✔ QA2 committee failure is local and terminal: muted (204.08775ms)
+✔ QA2 formal upgrade clears the working indicator and repairs an interrupted replica on reload (66.018708ms)
+✔ QA2 canceled synthesis stays quiet until explicit consensus (129.7345ms)
+✔ QA2 fallback respects prior manual edit (76.258958ms)
+✔ QA2 fallback respects prior recall (88.644125ms)
+✔ N4 review overrides implementation and false (181.869667ms)
+✔ N7 opened and busy transitions survive replay (190.79325ms)
+✔ late worker binding survives relays, restart and removal (852.144417ms)
+✔ slow modern Worker verification leaves startup and delivery available (47.899583ms)
+✔ task verification survives first removal, missing rows and explicit detach (98.418125ms)
+✔ BUG01 rejects a stale dispatch when disk changes during the temporary write (51.628083ms)
+✔ BUG01 rejects a stale dispatch when memory changes during the temporary write (57.957791ms)
+✔ BUG01 rejects a stale dispatch when cleared changes during the temporary write (29.755875ms)
+✔ BUG01 a late timeline receipt cannot clear a newer disk pause during the temporary write (93.976875ms)
+✔ BUG01 rename failure cleans the temporary file and leaves the save queue usable (103.077ms)
+✔ BUG01 a corrupt competing write is preserved and blocks dispatch (31.341833ms)
+✔ BUG01 existing two-argument saves preserve null and legacy JSON contents (24.901958ms)
+✔ BUG01 restoreExisting persists the native model pause and the first recovery sends once (33.019584ms)
+✔ BUG01 ensureMainSession persists the native model pause and the first recovery sends once (73.497208ms)
+✔ BUG01 competing disk pause wins while attach is staging the native error (24.353708ms)
+✔ BUG01 a queued primary failure takes priority over a synthesized native pause (35.081459ms)
+✔ BUG01 switching the active primary during attach cancels the obsolete write and binding (31.82875ms)
+✔ BUG01 attach leaves closed / subscription expired without a synthesized pause (17.058875ms)
+✔ BUG01 attach leaves idle / subscription expired without a synthesized pause (16.324583ms)
+✔ BUG01 attach leaves error / network timeout without a synthesized pause (22.977292ms)
+✔ BUG01 attach leaves error / business API 401 unauthorized without a synthesized pause (13.196125ms)
+✔ BUG01 attach leaves error / worker subscription failed: subscription expired without a synthesized pause (24.769667ms)
+✔ BUG01 an explicit clear while reattaching wins even when the old pause was null (54.930959ms)
+✔ BUG01 failed native pause persistence does not publish an unusable ID or poison the queue (33.861375ms)
+✔ passive primary read corrects only stale closed status, once (8.402333ms)
+✔ passive idle reads reflect a verified closed primary without waking it (4.274458ms)
+✔ idle to closed rejects activity, permissions, conflicting identity and stale responses (17.004917ms)
+✔ native running and error statuses are preserved without starting work (1.6155ms)
+✔ closed, offline, unbound or unauthorized snapshots leave the primary untouched (24.278792ms)
+✔ late idle cannot overwrite newer binding, permission, live update, invalidation or pause (4.029083ms)
+✔ worker quota completed (4.180542ms)
+✔ worker quota failed (5.615791ms)
+✔ main channel checks the exact turn and local user source (5.931ms)
+✔ quotes, echoes, tool output and diagnostics (2.319375ms)
+✔ original request recovery send (35.869458ms)
+✔ original request recovery completed (42.50825ms)
+✔ original request recovery failed (35.461375ms)
+✔ original request recovery canceled (24.486125ms)
+✔ coded failure alone requires trusted error context (0.289625ms)
+✔ trusted worker failure without turn (41.19725ms)
+✔ trusted worker failure offline (26.55875ms)
+✔ trusted worker failure provider_error without turn (32.455208ms)
+✔ trusted worker failure provider_error offline (34.258167ms)
+✔ trusted worker failure 429 without turn (54.227166ms)
+✔ trusted worker failure 429 offline (72.149666ms)
+✔ trusted worker failure provider_error: 429 without turn (29.248083ms)
+✔ trusted worker failure provider_error: 429 offline (40.809ms)
+✔ execution fallback rejects quoted warnings and unrelated services (0.965375ms)
+✔ primary agent.turn.after handles exact host failures with offline timeline (213.277875ms)
+✔ P1-12 snapshot validates the local result before dispatch (91.085875ms)
+✔ N3 stopped request cannot authorize a subscription turn or a new native batch (1558.250792ms)
+✔ RC2 Windows executable selection skips .cmd, relative paths, UNC and shell wrappers (0.943625ms)
+✔ RC2 simulated app-server transport valid (22.159208ms)
+✔ RC2 simulated app-server transport no account (5.844041ms)
+✔ RC2 simulated app-server transport account error (21.7695ms)
+✔ RC2 simulated app-server transport malformed account (7.196042ms)
+✔ RC2 simulated app-server transport anonymous provider (5.683709ms)
+✔ RC2 simulated app-server transport early (7.858125ms)
+✔ RC2 simulated app-server transport item only (5.961875ms)
+✔ RC2 simulated app-server transport other thread (7.579792ms)
+✔ RC2 simulated app-server transport proxy (11.528125ms)
+✔ RC2 simulated app-server transport sandbox (5.662375ms)
+✔ RC2 simulated app-server transport network (6.558292ms)
+✔ RC2 simulated app-server transport approval (8.815541ms)
+✔ RC2 simulated app-server transport environment (7.037417ms)
+✔ RC2 simulated app-server transport instructions (10.985375ms)
+✔ RC2 simulated app-server transport model (7.020417ms)
+✔ RC2 simulated app-server transport provider (10.86875ms)
+✔ RC2 simulated app-server transport MCP (12.215625ms)
+✔ RC2 simulated app-server transport approval event (4.943292ms)
+✔ RC2 simulated app-server transport tool (2.306875ms)
+✔ RC2 simulated app-server transport wrong turn (2.985125ms)
+✔ RC2 simulated app-server transport no final (7.637625ms)
+✔ RC2 simulated app-server transport stop (2.207625ms)
+✔ RC2 system paths and unauthenticated proxies only, no credential passthrough or error echo (0.189625ms)
+✔ RC2 no host composer, layout observer, hidden fallback, or send switch (3.196292ms)
+✖ RC2 actual RN input web clears synchronously, retains focus and freezes requests (100.327583ms)
+✖ RC2 actual RN input ios clears synchronously, retains focus and freezes requests (38.472875ms)
+✖ RC2 actual RN input android clears synchronously, retains focus and freezes requests (35.674875ms)
+✖ RC2 UI tools are explicit and consumed on exactly one send (45.055792ms)
+✖ RC2 no project write still permits personal memory, review drafts are preserved before submission (52.709583ms)
+✖ RC2 memory lookup stays reachable, private revisions are never displayed (21.773ms)
+✔ RC2.1 explicit peer-only model applies just to the unsent bubble, same ID even after ACK loss (4.852958ms)
+✖ RC2.1 confirm dictation independently, retain drafts on unsupported platforms or scoped sends (25.493375ms)
+✖ RC2.1 private ACK loss uses only a read by original ID and unknown drafts are recoverable (18.799542ms)
+✖ RC2.1 attachment refusal restores the real composer draft, never invokes ordinary send (18.089417ms)
+✖ RC2.1 remote model action from the rendered bubble keeps frozen destination and original key (27.69125ms)
+✖ UX04 visible quote conflict A to B preserves draft, same target sends once (16.623541ms)
+✖ UX04 visible quote conflict B to A preserves draft, same target sends once (22.587542ms)
+✖ UX04 wrapped RPC project refusal, newer draft true (18.290333ms)
+✖ UX04 wrapped RPC project refusal, newer draft false (17.65625ms)
+✖ UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings (22.072ms)
+✔ RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once (1018.2255ms)
+✔ RC2 long question allows a short answer and project to start, with scoped memory and frozen model (535.802417ms)
+✔ RC2 stop and status of one model call never stop another or launch a worker (696.697125ms)
+✔ RC1-05 dispose waits for pending async work and releases all jobs (199.382291ms)
+✔ RC2 retained project does not turn greetings, questions or a chat quote into writes (4345.218083ms)
+✔ RC2 quote from project A never writes to project B or a renamed root (90.823958ms)
+✔ RC2 unavailable chat model doesn't consume the next request or inherit write access (304.771375ms)
+✔ RC2 W answers locally in M project scope including quoted chat, no remote dispatch (344.632916ms)
+✔ RC2 explicit tools save one preference, run a restricted two-step plan, refuse unsafe review (813.871833ms)
+✔ RC2 lost ACK, process reload and repeated receipt keep one question and one reply (233.10025ms)
+✔ RC2 fourth message quotes the first of three concurrent project workers (372.06975ms)
+✔ RC2 host disabled tools are rejected without mutating memory or creating workers (31.873167ms)
+✔ RC2 waiting question stopped before slot release never runs or answers twice (1039.775666ms)
+✔ RC2 default intent keeps conceptual, historical and ambiguous noun phrases in chat (1562.243125ms)
+✔ RC2 cold policy: no hook, disabled, revoked, malformed, unrelated and restored direct actions (251.457125ms)
+✔ RC2 plan progress and stop bind only the source plan including pending children (368.428458ms)
+✔ RC2 memory search, confirm, revision conflict, scope, update and forget (58.22725ms)
+✔ RC2 durable cancel during worker creation before (147.291041ms)
+✔ RC2 durable cancel during worker creation in-flight (146.758875ms)
+✔ RC2.1 remote new project preflight keeps the same request, without affecting chat or accepted jobs (196.300875ms)
+✔ RC2.1 missing remote catalog does not assert incompatibility or dispatch (17.442833ms)
+✔ RC2.1 stop acknowledgement tracks the same run: canceled first (157.85025ms)
+✔ RC2.1 stop acknowledgement tracks the same run: cancel then lost ACK (154.975667ms)
+✔ RC2.1 stop acknowledgement tracks the same run: completed (169.172667ms)
+✔ RC2.1 stop acknowledgement tracks the same run: failed (200.561083ms)
+✔ RC2.1 stop acknowledgement tracks the same run: run (113.132333ms)
+✔ RC2.1 stop acknowledgement tracks the same run: attempt (131.045625ms)
+✔ RC2.1 stop acknowledgement tracks the same run: worker (133.097542ms)
+✔ RC2.1 stop acknowledgement tracks the same run: permission (118.873792ms)
+✔ RC2.1 stop acknowledgement tracks the same run: unconfirmed (124.777334ms)
+✔ RC2.1 stop acknowledgement tracks the same run: transport (93.823292ms)
+✔ RC2.1 stop acknowledgement tracks the same run: ownership (72.425458ms)
+✔ RC2.1 private question reaches only one local model, no history or disk content, same key after restart (24.167333ms)
+✔ RC2.1 busy binding before stop says not submitted, no delayed cancellation (73.338875ms)
+✔ RC1-01 during timeline.refetch cancel (134.921667ms)
+✔ RC1-01 during timeline.refetch failed (136.60775ms)
+✔ RC1-01 during timeline.refetch stale (145.386083ms)
+✔ RC1-01 during timeline.refetch next (78.442667ms)
+✔ RC1-01 empty (94.96225ms)
+✔ RC1-01 instructions only (116.184ms)
+✔ RC1-01 commentary (120.569875ms)
+✔ RC1-01 answer (140.562959ms)
+✔ RC1-02 model catalog must be ready, complete and selectable (927.485041ms)
+✔ RC1-03 reject without a worker does not reveal internals or suggest opening it (0.211542ms)
+{"priv":false,"mode":"auto","inLegacy":true,"privatePlan":0,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=false mode=auto (263.304833ms)
+{"priv":true,"mode":"full-access","inLegacy":false,"privatePlan":1,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=true mode=full-access (251.553667ms)
+{"priv":true,"mode":"auto","inLegacy":false,"privatePlan":1,"rows":2,"stages":[]}
+✔ B02 package journal vs legacy control private=true mode=auto (238.617625ms)
+✔ B02 1/2/12 rows with concurrent retries, 13 refused, independent of remote lookup (1200.922625ms)
+[core-bot] plan 登记 TypeError
+✔ B02 before registration fault never re-registers or leaks exception text (282.373917ms)
+[core-bot] plan 登记 TypeError
+✔ B02 after registration fault never re-registers or leaks exception text (380.450542ms)
+[core-bot] plan 启动 TypeError
+✔ B02 launch registration fault never re-registers or leaks exception text (390.961333ms)
+✔ B02 parallel plans: group control while running, terminal on reload (1147.624167ms)
+✔ B02 parallel plans: group control while creating, terminal on reload (1042.041833ms)
+✔ B02 identical source and mixed registration denied atomically; legacy plan body never adopted (389.426542ms)
+✔ B02 same registered directory releases step two only after verified completion (380.038333ms)
+✔ B02 upgrade reads a legacy-only misfiled RC2 plan without adopting or rewriting it (267.96025ms)
+OBS {"phase":"late","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #1 (362.048416ms)
+OBS {"phase":"late","trial":2,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #2 (349.497792ms)
+OBS {"phase":"late","trial":3,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #3 (546.331ms)
+OBS {"phase":"late","trial":4,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #4 (481.178709ms)
+OBS {"phase":"late","trial":5,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #5 (536.294292ms)
+OBS {"phase":"late","trial":6,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #6 (457.577416ms)
+OBS {"phase":"late","trial":7,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #7 (481.143125ms)
+OBS {"phase":"late","trial":8,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #8 (628.135459ms)
+OBS {"phase":"late","trial":9,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #9 (461.384083ms)
+OBS {"phase":"late","trial":10,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #10 (577.882416ms)
+OBS {"phase":"late","trial":11,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #11 (449.83075ms)
+OBS {"phase":"late","trial":12,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 late #12 (387.984792ms)
+OBS {"phase":"consume-first","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","create returned","followup cancel","SDK cancel"],"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","strippedMatches":true,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 consume-first #1 (257.725125ms)
+OBS {"phase":"bound-first","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 bound-first #1 (243.88325ms)
+OBS {"phase":"run","trial":1,"changed":["run"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 run #1 (232.612917ms)
+OBS {"phase":"attempt","trial":1,"changed":["attempt"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 attempt #1 (210.645708ms)
+OBS {"phase":"worker","trial":1,"changed":["worker"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 worker #1 (183.7365ms)
+OBS {"phase":"workspace","trial":1,"changed":["workspace"],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 workspace #1 (174.245083ms)
+OBS {"phase":"late-run","trial":1,"changed":["run","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-run #1 (181.736167ms)
+OBS {"phase":"late-attempt","trial":1,"changed":["attempt","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-attempt #1 (154.05ms)
+OBS {"phase":"late-worker","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-worker #1 (141.025542ms)
+OBS {"phase":"late-workspace","trial":1,"changed":["worker","workspace"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-workspace #1 (139.408042ms)
+OBS {"phase":"during-update","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","stop processing","create returned","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-update #1 (216.650917ms)
+OBS {"phase":"during-authorization","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","registration checked","create returned","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-authorization #1 (250.520583ms)
+OBS {"phase":"during-claim","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","claim in flight","create returned","followup cancel","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":true,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-claim #1 (212.09675ms)
+OBS {"phase":"during-connect-run","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-run #1 (214.822666ms)
+OBS {"phase":"during-connect-permission","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-permission #1 (224.80925ms)
+OBS {"phase":"during-connect-workspace","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-workspace #1 (211.384042ms)
+OBS {"phase":"during-connect-attempt","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-attempt #1 (222.123333ms)
+OBS {"phase":"during-connect-archived","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-archived #1 (190.408791ms)
+OBS {"phase":"during-connect-completed","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"本轮已完成，停止请求未改变结果。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"completed","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-completed #1 (308.318875ms)
+OBS {"phase":"late-launch","trial":1,"changed":["launch","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-launch #1 (207.144875ms)
+OBS {"phase":"late-request","trial":1,"changed":["request","worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-request #1 (197.386208ms)
+OBS {"phase":"late-pause","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"paused_model","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-pause #1 (167.901709ms)
+OBS {"phase":"late-unknown","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel","SDK cancel"],"ack":"尚未确认本轮是否停止，请核对原任务进度。","strippedMatches":true,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-unknown #1 (205.356959ms)
+OBS {"phase":"late-idle","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop","followup cancel"],"ack":"尚未确认本轮是否停止，请核对原任务进度。","strippedMatches":true,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"idle","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-idle #1 (185.329875ms)
+OBS {"phase":"late-contradiction","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-contradiction #1 (121.939375ms)
+OBS {"phase":"during-connect-turn","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn #1 (116.604042ms)
+OBS {"phase":"during-connect-first-turn","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected","SDK cancel"],"ack":"停止请求已确认，本轮已停止。","strippedMatches":false,"cancelEntries":1,"sdkCalls":1,"attempted":true,"creatingIntent":false,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-first-turn #1 (184.304958ms)
+OBS {"phase":"during-connect-turn-replaced","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn-replaced #1 (141.050958ms)
+OBS {"phase":"during-connect-turn-disagrees","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn-disagrees #1 (131.556834ms)
+OBS {"phase":"during-connect-turn-unseen","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"未能提交停止请求，请核对会话归属和权限。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-turn-unseen #1 (137.6705ms)
+OBS {"phase":"during-connect-launch","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-launch #1 (129.628125ms)
+OBS {"phase":"during-connect-pause","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","SDK connected"],"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","strippedMatches":false,"cancelEntries":1,"sdkCalls":0,"attempted":true,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 during-connect-pause #1 (138.315125ms)
+OBS {"phase":"before-cleanup","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop","followup cancel","followup cancel","SDK cancel"],"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","strippedMatches":false,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"canceled","worker":"idle","stopReplies":1,"taskReplies":1,"sameKeyReplay":true,"registered":true}
+✔ B03 before-cleanup #1 (150.7395ms)
+OBS {"phase":"consume-unknown","trial":1,"changed":[],"trace":["creating","stop persisted","resume stop","followup cancel","create returned","followup cancel","SDK cancel"],"ack":"已记录停止请求，创建结果仍待核对。请勿重复启动。","strippedMatches":true,"cancelEntries":2,"sdkCalls":1,"attempted":true,"creatingIntent":true,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 consume-unknown #1 (143.867791ms)
+OBS {"phase":"restart","trial":1,"changed":[],"trace":["creating","create returned","stop persisted","resume stop"],"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","strippedMatches":false,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 restart #1 (102.971208ms)
+OBS {"phase":"late-restart","trial":1,"changed":["worker"],"trace":["creating","stop persisted","create returned","first Worker bound","resume stop"],"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","strippedMatches":true,"cancelEntries":0,"sdkCalls":0,"attempted":false,"creatingIntent":false,"task":"running","worker":"running","stopReplies":1,"taskReplies":0,"sameKeyReplay":true,"registered":true}
+✔ B03 late-restart #1 (104.108042ms)
+EARLY {"phase":"before-register","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace before-register (170.169292ms)
+EARLY {"phase":"registered-queued","queued":true,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace registered-queued (153.209958ms)
+EARLY {"phase":"wait-register","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace wait-register (235.321042ms)
+EARLY {"phase":"early-claim","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace early-claim (166.230708ms)
+EARLY {"phase":"creating-write","queued":false,"calls":1,"ack":"停止请求已确认，本轮已停止。","state":"canceled"}
+✔ B03 original message before workspace creating-write (149.025166ms)
+EARLY {"phase":"non-start-creating","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace non-start-creating (138.861584ms)
+EARLY {"phase":"non-start-sdk","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace non-start-sdk (130.493041ms)
+EARLY {"phase":"unproven","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace unproven (1592.106291ms)
+EARLY {"phase":"different-source","queued":false,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✔ B03 original message before workspace different-source (60.660458ms)
+EARLY {"phase":"different-job","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace different-job (55.949959ms)
+EARLY {"phase":"non-start","queued":true,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace non-start (81.977208ms)
+EARLY {"phase":"new-attempt","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace new-attempt (54.843708ms)
+EARLY {"phase":"switched-project","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace switched-project (57.872459ms)
+EARLY {"phase":"reopened","queued":false,"calls":0,"ack":"尚未核实原任务的启动登记，本次未提交停止。请查看进度，引用原任务重试停止。","state":"running"}
+✔ B03 original message before workspace reopened (57.916583ms)
+✔ RC23 rejects unknown effort before spawn false (1.635792ms)
+✔ RC23 rejects unknown effort before spawn true (0.360834ms)
+✔ RC23 preflight MCP (21.300959ms)
+✔ RC23 preflight late-MCP (37.744625ms)
+✔ RC23 preflight thread-error (16.211083ms)
+✔ RC23 preflight auth (20.022875ms)
+✔ RC23 preflight order (17.918ms)
+✔ RC23 preflight cycle (15.819416ms)
+✔ RC23 preflight bound (14.617625ms)
+✔ RC23 preflight error (5.750833ms)
+✔ RC23 preflight legacy (11.841834ms)
+✔ RC23 preflight tier (12.702542ms)
+✔ RC23 preflight effort (24.704125ms)
+✔ RC23 preflight cancel (10.151125ms)
+✔ RC23 filtered context and options {"privateChat":true,"includeContext":true} (9.866667ms)
+✔ RC23 filtered context and options {"privateChat":true,"includeContext":false} (14.752166ms)
+✔ RC23 filtered context and options {"privateChat":false,"includeContext":true} (14.960083ms)
+✔ RC23 filtered context and options {"privateChat":false,"includeContext":false} (21.117084ms)
+✔ RC23 rejects alias before spawn (46.767208ms)
+✔ RC23 normal no overrides skips catalog and keeps defaults (16.976708ms)
+✔ RC23 rejects unadvertised effort before thread creation (17.02575ms)
+✔ permission races, explicit finish, held audio and stale responses (99.576875ms)
+✔ local dictation identity, replay, concurrency and synthetic PCM framing (78.465ms)
+✔ RC23 provider catalog keeps verified controls, no invented defaults, local Codex fallback only when implicit (81.472167ms)
+✔ RC23 frozen outgoing and same-key retry, safe refusal recovery never overwrites newer text (2.046167ms)
+✔ RC23 independent calls, quote-only context, frozen inbox, dedup and no project dispatch on local Q&A (533.040791ms)
+✔ RC23 private question gets frozen effort/speed but no history, read recovery never resends (117.108375ms)
+✔ RC23 LIVE-02 non-Codex primary allows local chat and refuses new project and plan before local or remote registration (240.153167ms)
+✔ RC23 new local worker config applies frozen supported options, fast=true (193.025583ms)
+✔ RC23 new local worker config applies frozen supported options, fast=false (216.323875ms)
+✔ RC23 options fail before inbox on unsupported scope, invalid model capability or changed permissions (58.605958ms)
+node:internal/modules/esm/resolve:271
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/gongshaojie/Project/core-bot/shared/contracts' imported from /Users/gongshaojie/Project/core-bot/shared/attachments.ts
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:992:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolve (file:///Users/gongshaojie/Project/core-bot/tests/surface.test.mjs:22:12)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:417:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:730:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/gongshaojie/Project/core-bot/shared/contracts'
+}
+
+Node.js v24.17.0
+✖ tests/surface.test.mjs (105.248333ms)
+✖ CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project (296.968167ms)
+✖ CB-02 A05 | task snapshot refuses workspace conflict before timeline (226.479209ms)
+✖ CB-02 A05 | task snapshot refuses host conflict before timeline (188.296334ms)
+✖ CB-02 A05 | task snapshot refuses missing conflict before timeline (146.89475ms)
+✖ CB-02 A05 | task snapshot refuses same name conflict before timeline (187.017583ms)
+✖ CB-02 A05 | replica → message action → archived worker uses verified renamed project (182.128417ms)
+✖ CB-02 A05 | replica refuses workspace conflict before timeline (193.322209ms)
+✖ CB-02 A05 | replica refuses host conflict before timeline (191.590625ms)
+✖ CB-02 A05 | replica refuses missing conflict before timeline (147.690792ms)
+✖ CB-02 A05 | replica refuses same name conflict before timeline (143.430833ms)
+✖ CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name (155.936959ms)
+✖ CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck (162.177833ms)
+✖ CB-02 | message and authoritative snapshot cannot silently override one another (136.484458ms)
+✖ CB-02 | workspace changes during fetch discard the reply (167.76775ms)
+✖ CB-02 | archive agent changes workspace during fetch, no old body survives (176.718708ms)
+✖ CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID (134.897292ms)
+✔ CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn (247.285916ms)
+✔ CB-04 U08 | completed tool transport cannot stand in for a failed card (171.514708ms)
+✔ CB-04 U08 | finish during append cannot steal next turn or create fallback (220.991916ms)
+✔ CB-04 | ordinary completion is single even with concurrent re-entry and reload (127.045666ms)
+✔ CB-04 | a real plugin card alone survives reload even if the private receipt is lost (135.355167ms)
+✔ CB-04 | a card for another task cannot suppress an ordinary answer after reload (140.759541ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=true (400.866125ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=false (426.759042ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=true (372.108709ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=false (336.028166ms)
+✔ V3-11 two callers race one real pending id, stale or elevated bindings fail (414.300291ms)
+✔ V3-10 revoke publish permission while executor finishes (314.253542ms)
+✔ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (778.773666ms)
+✔ V3-05/11 shared task edits never authorize a private execution and registrations survive reopen (317.208959ms)
+✔ V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker (928.347333ms)
+✔ V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker (110.001ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///Users/gongshaojie/Project/core-bot/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///Users/gongshaojie/Project/core-bot/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-execution.test.mjs:473:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ V3-11 only deny and stop remain available on mode drift with the same live bindings (205.851125ms)
+✔ V3-10 lost request before acceptance pauses with a read-only recheck (225.129834ms)
+✔ V3-01/10 unavailable shared event directory preserves local registration and settlement (230.808458ms)
+✔ V3-09/11 an independent caller queues on the same directory and can stop only its pending run (343.830083ms)
+✔ V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full (176.340917ms)
+✔ V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial (165.674333ms)
+✔ RC1-03 remote mode unknown never opens a worker or directs the user to a missing session (85.996125ms)
+✔ RC2 executor checks cold named policy on start and follow, keeping read and stop (104.790375ms)
+✔ RC2 remote authenticated stop can reach creating before a worker is allocated (101.109208ms)
+✔ RC2.1 cross-host stop honors a committed cancellation without duplicate delivery (120.149583ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///Users/gongshaojie/Project/core-bot/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///Users/gongshaojie/Project/core-bot/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-execution.test.mjs:792:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ RC2.1 cross-host lost stop receipt does not repeat the operation or dismiss a live approval (129.531458ms)
+✔ RC2.1 origin only confirms a dropped stop ACK against matching execution true (376.882333ms)
+✔ RC2.1 origin only confirms a dropped stop ACK against matching execution false (399.007666ms)
+✔ RC2.1 peer busy before stop is distinct from an unknown ACK (141.460708ms)
+UX02 {"fault":"read-offline","reads":8,"receipts":0,"cycles":3,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery read-offline (444.502541ms)
+UX02 {"fault":"receipt-lost","reads":8,"receipts":8,"cycles":3,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery receipt-lost (455.79425ms)
+UX02 {"fault":"receipt-offline","reads":8,"receipts":8,"cycles":3,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery receipt-offline (445.93625ms)
+UX02 {"fault":"reconnect","reads":8,"receipts":0,"cycles":1,"starts":2,"finals":1,"other":1}
+✔ UX02 per-request retry bound, independent delivery and recovery reconnect (426.846625ms)
+✔ V3-04 durable device clock, rollback, cut tail, clone and causal merge (229.484125ms)
+✔ V3-05 old messages, links, edits and aliases survive restart without rewriting the source (234.089833ms)
+✔ V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall (717.344292ms)
+✔ V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded (256.683459ms)
+✔ V3-04/05 a migration mapping arriving before the legacy body still closes the gap (157.179959ms)
+[core-bot] chat export unavailable
+[core-bot] chat export unavailable
+[core-bot] chat export unavailable
+✔ V3-04 publication retry reads the newest local revision and restarts without replay (242.049334ms)
+✔ CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore (362.990583ms)
+✔ CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore (272.485333ms)
+✔ CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore (268.429708ms)
+✔ CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore (328.348042ms)
+✔ CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore (350.039333ms)
+✔ CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore (265.267917ms)
+✔ CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore (289.277334ms)
+✔ CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore (340.871958ms)
+✔ CB-01 | private only, losing committed rows without a replica still stops allocation (149.787458ms)
+✔ CB-01 | blank and legacy-only migration allocate exactly once without replay (110.22425ms)
+✔ CB-01 | a live writer never recreates a missing file and private execution evidence survives restart (209.397375ms)
+✔ CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work (176.534875ms)
+✔ CB-01 | an interrupted replica and missing identity are not an empty first launch (171.93725ms)
+✔ CB-01 | a header alone with pre-checkpoint execution history is not a blank device (140.01ms)
+✔ V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer (1091.312875ms)
+✔ V3-09 real temporary directories, symlink and concurrent reservations (61.596083ms)
+✔ V3-12 subscription before ACK reconciles the client alias to one canonical bubble (0.685625ms)
+✔ V3-07/09 three live workers overlap, fourth waits, independent data query unaffected (944.846792ms)
+✔ V3-07 selection consumes an ambiguous request once and rechecks the local registration (196.380334ms)
+✔ V3-09 real temporary Git worktrees, plan quota and approval release (463.484167ms)
+✔ V3-11 the mode name alone cannot authorize automated work (14.995875ms)
+✔ V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier (1.706167ms)
+✔ V3-12 legacy receipt compatibility matches the canonical ACK and the early subscription on retries (83.126833ms)
+✔ V3-07/11 explicitly read-only requests cannot start a project writer (104.06375ms)
+✔ V3-09 a removed workspace cannot block healthy directories or give up its compute slot (25.977917ms)
+✔ V3-07/11 an earlier waiting follow-up cannot block status and stop (427.821375ms)
+✔ V3-07 a transient worker lock leaves the follow-up queued with its original id (272.083959ms)
+✔ RC2 receipted is distinct from waiting and a recheck keeps the last verified reason (25.85625ms)
+✔ V3-03 paged snapshots, slow host, same names, expiring approvals and offline (3.021375ms)
+✔ V3-02/03 native subscribe changes state immediately and disconnect releases the stream (1.008584ms)
+✔ V3-04 unread anchors follow the logical clock even after recall and physical clock rollback (0.200792ms)
+✔ CB-03 A09 | full-access directory labels a review but never starts an unverified writer (78.58825ms)
+✔ CB-03 A09 | full-access worktree labels a review but never starts an unverified writer (73.561125ms)
+✔ CB-03 A09 | auto directory labels a review but never starts an unverified writer (68.572833ms)
+✔ CB-03 A09 | auto worktree labels a review but never starts an unverified writer (66.758459ms)
+✔ CB-03 A09 | native source promise survives a false flag and a substituted implement preset (97.256291ms)
+✔ CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only (338.1665ms)
+✔ CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive (111.039583ms)
+✔ CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable (187.4555ms)
+✔ CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker (135.911875ms)
+ℹ tests 542
+ℹ suites 0
+ℹ pass 509
+ℹ fail 33
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18546.122292
+
+✖ failing tests:
+
+test at tests/boundaries.test.mjs:40:1
+✖ native client modules contain no HTML, DOM access or node imports (28.575834ms)
+  AssertionError [ERR_ASSERTION]: composer-bar.tsx
+      at inspect (file:///Users/gongshaojie/Project/core-bot/tests/boundaries.test.mjs:50:16)
+      at visitNode2 (/Users/gongshaojie/Project/core-bot/node_modules/typescript/lib/typescript.js:32449:18)
+      at forEachChildInPropertySignature (/Users/gongshaojie/Project/core-bot/node_modules/typescript/lib/typescript.js:32505:59)
+      at Object.forEachChild (/Users/gongshaojie/Project/core-bot/node_modules/typescript/lib/typescript.js:32970:35)
+      at inspect (file:///Users/gongshaojie/Project/core-bot/tests/boundaries.test.mjs:52:10)
+      at visitNodes (/Users/gongshaojie/Project/core-bot/node_modules/typescript/lib/typescript.js:32457:22)
+      at forEachChildInTypeLiteral (/Users/gongshaojie/Project/core-bot/node_modules/typescript/lib/typescript.js:32564:12)
+      at Object.forEachChild (/Users/gongshaojie/Project/core-bot/node_modules/typescript/lib/typescript.js:32970:35)
+      at inspect (file:///Users/gongshaojie/Project/core-bot/tests/boundaries.test.mjs:52:10)
+      at visitNode2 (/Users/gongshaojie/Project/core-bot/node_modules/typescript/lib/typescript.js:32449:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'document',
+    expected: /^(document|window|HTMLElement|localStorage|className|onClick)$/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests/rc2-composer.test.mjs:135:3
+✖ RC2 actual RN input web clears synchronously, retains focus and freezes requests (100.327583ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.input (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:85:15)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:139:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/rc2-composer.test.mjs:135:3
+✖ RC2 actual RN input ios clears synchronously, retains focus and freezes requests (38.472875ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.input (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:85:15)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:139:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:135:3
+✖ RC2 actual RN input android clears synchronously, retains focus and freezes requests (35.674875ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.input (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:85:15)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:139:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:170:1
+✖ RC2 UI tools are explicit and consumed on exactly one send (45.055792ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.press (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:94:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:182:8)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:191:1
+✖ RC2 no project write still permits personal memory, review drafts are preserved before submission (52.709583ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.press (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:94:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:194:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:210:1
+✖ RC2 memory lookup stays reachable, private revisions are never displayed (21.773ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.press (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:94:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:213:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:268:1
+✖ RC2.1 confirm dictation independently, retain drafts on unsupported platforms or scoped sends (25.493375ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.press (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:94:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:271:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:315:1
+✖ RC2.1 private ACK loss uses only a read by original ID and unknown drafts are recoverable (18.799542ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.press (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:94:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:335:6)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:349:1
+✖ RC2.1 attachment refusal restores the real composer draft, never invokes ordinary send (18.089417ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.send (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:90:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:356:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:366:1
+✖ RC2.1 remote model action from the rendered bubble keeps frozen destination and original key (27.69125ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.send (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:90:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:385:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:407:3
+✖ UX04 visible quote conflict A to B preserves draft, same target sends once (16.623541ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.send (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:90:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:436:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:407:3
+✖ UX04 visible quote conflict B to A preserves draft, same target sends once (22.587542ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.send (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:90:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:436:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:453:3
+✖ UX04 wrapped RPC project refusal, newer draft true (18.290333ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.send (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:90:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:459:8)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:453:3
+✖ UX04 wrapped RPC project refusal, newer draft false (17.65625ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.send (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:90:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:459:8)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/rc2-composer.test.mjs:490:1
+✖ UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings (22.072ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Object.Conversation (eval at mount (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:63:3), <anonymous>:67:52)
+      at tree (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:76:15)
+      at Object.send (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:90:5)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc2-composer.test.mjs:498:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/surface.test.mjs:1:1
+✖ tests/surface.test.mjs (105.248333ms)
+  'test failed'
+
+test at tests/v3-archive-entry.test.mjs:209:3
+✖ CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project (296.968167ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:213:22)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/v3-archive-entry.test.mjs:223:5
+✖ CB-02 A05 | task snapshot refuses workspace conflict before timeline (226.479209ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:233:19)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:223:5
+✖ CB-02 A05 | task snapshot refuses host conflict before timeline (188.296334ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:233:19)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:223:5
+✖ CB-02 A05 | task snapshot refuses missing conflict before timeline (146.89475ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:233:19)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:223:5
+✖ CB-02 A05 | task snapshot refuses same name conflict before timeline (187.017583ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:233:19)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:209:3
+✖ CB-02 A05 | replica → message action → archived worker uses verified renamed project (182.128417ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:213:22)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:223:5
+✖ CB-02 A05 | replica refuses workspace conflict before timeline (193.322209ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:233:19)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:223:5
+✖ CB-02 A05 | replica refuses host conflict before timeline (191.590625ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:233:19)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:223:5
+✖ CB-02 A05 | replica refuses missing conflict before timeline (147.690792ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:233:19)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:223:5
+✖ CB-02 A05 | replica refuses same name conflict before timeline (143.430833ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:233:19)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:240:1
+✖ CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name (155.936959ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:242:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:249:1
+✖ CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck (162.177833ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:251:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:267:1
+✖ CB-02 | message and authoritative snapshot cannot silently override one another (136.484458ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:270:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:274:1
+✖ CB-02 | workspace changes during fetch discard the reply (167.76775ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:276:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:284:1
+✖ CB-02 | archive agent changes workspace during fetch, no old body survives (176.718708ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:286:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at tests/v3-archive-entry.test.mjs:294:1
+✖ CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID (134.897292ms)
+  TypeError: (0 , dictation_1.useCoreDictation) is not a function
+      at Conversation (eval at compile (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:34:3), <anonymous>:67:52)
+      at state.open (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:187:24)
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/v3-archive-entry.test.mjs:301:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)

@@ -1,0 +1,1610 @@
+[
+  {
+    "name": "boundaries / the receiving entry loads without a local node_modules or the optional dialer",
+    "status": "passed"
+  },
+  {
+    "name": "boundaries / native client modules contain no HTML, DOM access or node imports",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / visible messages are scoped to the caller, editable in place and durable",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / failed sends restore the composer path without leaving phantom messages",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / only a final answer can be delivered as fallback, scoped to the finished turn",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / a new primary never consumes legacy results without explicit adoption",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / explicit targets win over the default and private bot paths are excluded",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / working indicator stops in the same update as a reply, before the provider finishes",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / waiting state is cleared on cancellation, error and normal completion without a message tool",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / the main policy only trusts this plugin's exact Paseo chat and query identities",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / a new router cannot register its private directory as a project",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / new workers use full access even when a profile would ask for every command",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / automatic remote dispatch resolves full access on the destination before starting work",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / only equivalent unattended modes qualify and Pi receives no mode ID",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / an unavailable full access mode stops dispatch before creating a worktree",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / E CONTROL resolves through the registry and reuses a matching root workspace on a later page",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / missing, ambiguous, removed or contradictory targets never open a workspace or start work",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / a new directory or worktree always has a registered owner and an authoritative path",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / failed workspace listing or inconsistent ownership does not start a worker",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / concurrent tasks share workspace creation and a mid-lookup project removal stops creation",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / the installed permission hook skips cards only after a matching request succeeds",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / Windows paths match the registered root only and the host's original spelling wins",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / host reconnect replaces the prior remote watch and only one failure is reported",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / a worker losing its binding closes only its own cards, with no permission response",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / idle between queued turns cannot trigger a premature result, even through the hook",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / a completed fast worker can be recovered without observing the initial running transition",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / failed project lists are distinct from an empty project registry and can recover",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / losing access to the host directory cannot silently dispatch using stale targets",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / a named search cannot reuse a local-only cache after a Windows host connects",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / remote project updates refresh the panel automatically and disconnect releases the subscription",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / the primary open hook actually exposes all-host search, preserves tool restrictions and checks independent inbox input",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / a stalled desktop cannot delay startup or refreshing the local project list",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / single-machine mode works without terminal, project creation, or a remote connection",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / cold passive bootstrap, sessions and sidebar restore the persisted address without opening it",
+    "status": "passed"
+  },
+  {
+    "name": "core-bot / native dispatch records its originating request before the worker reports in a different turn",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / Enter consumes one draft synchronously, Shift, repeated and composing keys never submit",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / RPC failure, retry and late ACK leave newer input and quote untouched",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / live subscription before RPC ACK cannot recreate an optimistic bubble",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / five active opens, leave/return and a host switch isolate target, position and draft",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / scroll-up freezes follow mode, unread counts bot only, history and reduced motion never animate",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / quote whole message or selection, cancel, forward snapshot to model, retain original link after recall",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / three sends, duplicate retries, a worker turn and two prompts in a single provider turn",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / explicit reply IDs can reverse the order within a batch and cannot escape this turn",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / workspace removal leaves read-only history, a stale agent can never submit",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / two mounted decision consumers share a synchronous lock, failure unlocks without losing custom text",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / decision race 1 delivers only one result, including identical retry and conflicting replay",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / decision race 2 delivers only one result, including identical retry and conflicting replay",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / decision race 3 delivers only one result, including identical retry and conflicting replay",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / decision delivery retry after transport and journal errors never double-sends a receipt",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / a lost daemon ACK with a visible queue item cannot enqueue a duplicate",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / a late timeline event still links the correct prompt before the reply is published",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / history and sidebar previews strip formatting, collapse lines and keep emoji intact",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / simulated permission.after racing custom denial preserves the same refusal on retry",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / a single main thread searches, pages and quotes legacy messages without editing their source",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / project groups keep same-named remote projects and legacy paths separate",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / a synced journal shares memory but cannot transfer ownership or reassign a worker",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / replying in a native draft retains the exact draft and rejects a forged, ambiguous or missing quote",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / a native user prompt and a steer share the selected project and bind to separate replies",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / image-only native prompts remain attributable without copying attachments to history",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / Paseo's slash command keeps the originating agent separate and preserves Core Bot's unfinished draft",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / an invalid native destination restores only the originating empty composer",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / native sends bind exactly once to the live primary turn, without replaying worker reports or history",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / event files merge in the background without opening a panel or calling refresh",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / header selection reuses the agent's existing target across auto, host and project choices",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / target picker nests projects under each host, expands on toggle or search, and caches snapshots",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / atomic snapshot merges with only a temporary-name event or no notification at all",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / project lookup errors stay distinct from empty hosts and 本机 matches local targets",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / preview truncation counts grapheme clusters and respects identifiers and arithmetic",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / blank message searches never enumerate history",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / multiple dispatch sources require a matching user ID and an unknown report never borrows another question",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / old acknowledgements repair mixed and report-only turns exactly once, without editing message bodies",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / completed question follows up once (custom=true)",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / completed question follows up once (custom=false)",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / completed review follows up once (custom=true)",
+    "status": "passed"
+  },
+  {
+    "name": "interaction / completed review follows up once (custom=false)",
+    "status": "passed"
+  },
+  {
+    "name": "memory-panel / V3-02/03 only current sessions and pending attention, compact=true",
+    "status": "passed"
+  },
+  {
+    "name": "memory-panel / V3-02/03 only current sessions and pending attention, compact=false",
+    "status": "passed"
+  },
+  {
+    "name": "memory-panel / opening a worker checks the exact remote child in a shared workspace and shows a back action",
+    "status": "passed"
+  },
+  {
+    "name": "memory-panel / a host with no projects can open synced work and return to its mounted draft, compact=false",
+    "status": "passed"
+  },
+  {
+    "name": "memory-panel / a host with no projects can open synced work and return to its mounted draft, compact=true",
+    "status": "passed"
+  },
+  {
+    "name": "memory / offline V1 additions rebase on V3, older edits and tombstones survive replay and restart",
+    "status": "passed"
+  },
+  {
+    "name": "memory / simultaneous V2 compaction and same-time conflicting writes converge regardless of merge order",
+    "status": "passed"
+  },
+  {
+    "name": "memory / 32 nodes converge by neighbor exchanges with pagination and duplicate delivery",
+    "status": "passed"
+  },
+  {
+    "name": "memory / a mixed or interrupted snapshot is never committed as a full checkpoint",
+    "status": "passed"
+  },
+  {
+    "name": "memory / history folding, torn tail repair, and refusal to overwrite a broken checkpoint",
+    "status": "passed"
+  },
+  {
+    "name": "memory / legacy logs stay readable, forgotten rows do not come back after a restart",
+    "status": "passed"
+  },
+  {
+    "name": "memory / encrypted, pinned links reject third parties, wrong keys and replayed responses",
+    "status": "passed"
+  },
+  {
+    "name": "memory / tools keep same-named projects separate across hosts and only inject relevant facts",
+    "status": "passed"
+  },
+  {
+    "name": "memory / tools deduplicate exact notes, suggest similar notes and check revisions on merge, edit and forget",
+    "status": "passed"
+  },
+  {
+    "name": "memory / interrupted multi-page push cannot publish a partial version, retry starts cleanly",
+    "status": "passed"
+  },
+  {
+    "name": "memory / old stage transcripts remain readable locally but are never paired automatically",
+    "status": "passed"
+  },
+  {
+    "name": "memory / Paseo availability pauses all dialing, reconnect exchanges local changes and closes the old link",
+    "status": "passed"
+  },
+  {
+    "name": "memory / launch selects the exact project before bounding memories and work results",
+    "status": "passed"
+  },
+  {
+    "name": "memory / memory guards reject embedded credentials in notes, topics, results and merges",
+    "status": "passed"
+  },
+  {
+    "name": "memory / a write on every continuation still publishes one whole snapshot and catches up next pass",
+    "status": "passed"
+  },
+  {
+    "name": "memory / negotiated pull and push stay atomic on disconnect and keep encrypted packets bounded",
+    "status": "passed"
+  },
+  {
+    "name": "memory / new senders negotiate larger pushes but fall back safely with old receivers",
+    "status": "passed"
+  },
+  {
+    "name": "memory / retrieval handles inflections, paraphrases and multilingual developer vocabulary",
+    "status": "passed"
+  },
+  {
+    "name": "memory / rare terms and query coverage outrank boilerplate and short fragments",
+    "status": "passed"
+  },
+  {
+    "name": "memory / two identifier hops recover a bridge without crossing targets or leaking filtered kinds",
+    "status": "passed"
+  },
+  {
+    "name": "memory / memory tool filters by UTC date/time, kind, target and limit before ranking",
+    "status": "passed"
+  },
+  {
+    "name": "memory / near-duplicate results request review within the same scope and support distinct",
+    "status": "passed"
+  },
+  {
+    "name": "memory / encrypted pages honor the wire cap and report completion to passive monitors",
+    "status": "passed"
+  },
+  {
+    "name": "memory / three local chats can send concurrently, relay links and quote across devices without replay",
+    "status": "passed"
+  },
+  {
+    "name": "memory / chat sync is opt-in, resumes after a partial page and skips unaccepted prompts",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / multi-model selector handles explicit choice, taskKind auto-selection, profile matching and provider contrast",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / native receipt completes only after the subscription change is committed",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / native durable subscription suppresses duplicate plugin reports while fallback still notifies once",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / serial and parallel DAG launches roots in parallel, injects upstream summaries, and handles fail_fast / continue",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / worker handoff transfers full context to a fresh worker sub-session while main bot stays orchestrator",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / committee launches two contrasting read-only workers in parallel and supports cross-review exchange",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / advisor launches a contrasting read-only second-opinion worker with forwarded skill and source context",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / bot tools expose all orchestration tools and system prompt documents sub-session-only orchestration",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 02/03/15 - alias diamond persists before launch and archive freezes A",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01 - both dependency policies wait for usageLimitExceeded: You have hit your usage limit",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01 - both dependency policies wait for model unavailable: provider offline",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01 - both dependency policies wait for subscription expired",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01 - both dependency policies wait for authentication_error",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 08/12 - top-level profile wins, invalid and detached sources cannot dispatch",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 04 - native nested receipt and unsubscribe",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 02 - plan schema is strict at both levels and dispatch has no side effects for invalid graphs",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01 - same-session resume, double click, stale failure, and exactly one downstream",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01 - unavailable explicit model pauses before opening worktree, retry creates exactly once",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01/04 - a paused primary holds dispatch and frozen reports, reload keeps pause until native ack",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01 - provider switch includes one continuation, same-provider config readback, rejected switch never sends",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01/11 - same-provider restricted mode, no elevation across providers or on followups",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 03/07/14 - old graph consumes frozen summary while a new followup retains its own quote and delivery id",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 09 - real profile notes mentioning Gemini or MiniMax cannot override fast model ranking",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 09/16 - deterministic fast and single-family model choice",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 05 - idle grace, preview, opt-in archive, protection for pending work and persistent agents",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 04/17 - foreign receipt, old sequence, failed unsubscribe and late fallback are safe",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01/02 - graph snapshot and paused model survive disk reload, obsolete attempts rejected",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01 - billing probe and notification failure cannot become a model pause",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 05 - six independent workers share one project directory and have unique native identities",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 04 - per-run report acknowledgement survives crash before receipt and a later recall",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01/02 - missing creation acknowledgement binds the existing worker with zero replays",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 06/10 - self replica fills missing old records, preserves tombstones and never executes them",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 14 - todo replaces template steps and unfinished work stays unverified",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA 01/12 - historical quota recovery requires explicit confirmation for the exact archived worker",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 recovery never resends a successful send without a visible receipt",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 primary legacy queue survives reload and incomplete history",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 worker legacy queue survives reload and incomplete history",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 provider switch persists before dispatch and blocks replay after lost response",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 provider switch persists before dispatch and blocks replay after queued",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 earlier timeline receipt wins over an empty queue and a stale pause",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 quota worker gates both policies completed",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 quota worker gates both policies failed",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 quota worker gates both policies error-only",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 primary quota through agent.turn.after",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 primary early turn acknowledgement survives projection refresh",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 worker early turn acknowledgement survives projection refresh",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 receipt lookup skips provider discovery and respects timestamp coverage",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 explicit send rejection restores model selection while a timeout stays uncertain",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 provider refusal permits choosing another model without losing a newer pause",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 worker state can be rebuilt during dispatch without losing host acceptance",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / QA2 stale worker receipt cannot erase a replacement at the same attempt",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 conditional receipt checks a same-attempt replacement inside the task write queue",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 primary receipt rechecks the saved pause while its read is in flight",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 late create receipt binds once after empty lookups and a racing replacement",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 a model error after allocation cannot rotate the launch key or duplicate a hidden worker",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 stale primary receipt leaves a newer persisted pause intact after refresh",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 native creation snapshots: refused",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 native creation snapshots: unknown",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 native creation snapshots: allocated",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 native creation snapshots: prompt",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 native creation snapshots: stale",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 native creation snapshots: foreign",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 native creation snapshots: wrong workspace",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 accepted main requires a fresh, single-use receipt check",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 withdrawn worker queue requires a fresh, single-use receipt check",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 lost launch receipt classifies recovered error: subscription expired",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 lost launch receipt classifies recovered error: ⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m55s.",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 lost launch receipt classifies recovered error: business API 401 unauthorized",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 lost launch receipt classifies recovered error: network error: connection timed out",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 lost launch receipt classifies recovered error: Worker subscription failed: subscription expired",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 lost launch receipt classifies recovered error: quota query failed: subscription expired",
+    "status": "passed"
+  },
+  {
+    "name": "orchestration / BUG01 lost launch receipt classifies recovered error: no worker detail",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-archived / BUG-03 validates the exact archived child before reading assistant replies",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-decisions / completed review double click starts one same-worker run and preserves dependency and quote",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-decisions / unconfirmed delivery blocks replay",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-decisions / a new run wins while the router is checking ownership",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-decisions / follow-up settles before send acknowledges the pending review",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 committee keeps reviews private and settles both rounds",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 fallback upgrades once",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 concurrent member finals share a durable message and cannot replay a previous review",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 committee suppresses plugin wake for failed review",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 committee suppresses plugin wake for different source",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 committee suppresses plugin wake for different group",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 ten-minute synthesis reminder with native subscriptions A",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 ten-minute synthesis reminder with native subscriptions B",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 ten-minute synthesis reminder with native subscriptions AB",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 ten-minute synthesis reminder with native subscriptions none",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 committee failure is local and terminal: native",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 committee failure is local and terminal: plugin",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 committee failure is local and terminal: muted",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 formal upgrade clears the working indicator and repairs an interrupted replica on reload",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 canceled synthesis stays quiet until explicit consensus",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 fallback respects prior manual edit",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-delivery / QA2 fallback respects prior recall",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-idle / N4 review overrides implementation and false",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-idle / N7 opened and busy transitions survive replay",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-links / late worker binding survives relays, restart and removal",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-links / slow modern Worker verification leaves startup and delivery available",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-links / task verification survives first removal, missing rows and explicit detach",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 rejects a stale dispatch when disk changes during the temporary write",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 rejects a stale dispatch when memory changes during the temporary write",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 rejects a stale dispatch when cleared changes during the temporary write",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 a late timeline receipt cannot clear a newer disk pause during the temporary write",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 rename failure cleans the temporary file and leaves the save queue usable",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 a corrupt competing write is preserved and blocks dispatch",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 existing two-argument saves preserve null and legacy JSON contents",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 restoreExisting persists the native model pause and the first recovery sends once",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 ensureMainSession persists the native model pause and the first recovery sends once",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 competing disk pause wins while attach is staging the native error",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 a queued primary failure takes priority over a synthesized native pause",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 switching the active primary during attach cancels the obsolete write and binding",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 attach leaves closed / subscription expired without a synthesized pause",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 attach leaves idle / subscription expired without a synthesized pause",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 attach leaves error / network timeout without a synthesized pause",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 attach leaves error / business API 401 unauthorized without a synthesized pause",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 attach leaves error / worker subscription failed: subscription expired without a synthesized pause",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 an explicit clear while reattaching wins even when the old pause was null",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-pause-write / BUG01 failed native pause persistence does not publish an unusable ID or poison the queue",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-primary-status / passive primary read corrects only stale closed status, once",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-primary-status / passive idle reads reflect a verified closed primary without waking it",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-primary-status / idle to closed rejects activity, permissions, conflicting identity and stale responses",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-primary-status / native running and error statuses are preserved without starting work",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-primary-status / closed, offline, unbound or unauthorized snapshots leave the primary untouched",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-primary-status / late idle cannot overwrite newer binding, permission, live update, invalidation or pause",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / worker quota completed",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / worker quota failed",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / main channel checks the exact turn and local user source",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / quotes, echoes, tool output and diagnostics",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / original request recovery send",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / original request recovery completed",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / original request recovery failed",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / original request recovery canceled",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / coded failure alone requires trusted error context",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / trusted worker failure without turn",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / trusted worker failure offline",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / trusted worker failure provider_error without turn",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / trusted worker failure provider_error offline",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / trusted worker failure 429 without turn",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / trusted worker failure 429 offline",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / trusted worker failure provider_error: 429 without turn",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / trusted worker failure provider_error: 429 offline",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / execution fallback rejects quoted warnings and unrelated services",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-quota / primary agent.turn.after handles exact host failures with offline timeline",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-snapshot / P1-12 snapshot validates the local result before dispatch",
+    "status": "passed"
+  },
+  {
+    "name": "qa2-source / N3 stopped request cannot authorize a subscription turn or a new native batch",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 Windows executable selection skips .cmd, relative paths, UNC and shell wrappers",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport valid",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport early",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport item only",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport other thread",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport proxy",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport sandbox",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport network",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport approval",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport environment",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport instructions",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport model",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport provider",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport MCP",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport approval event",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport tool",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport wrong turn",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport no final",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 simulated app-server transport stop",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-cli / RC2 system paths and unauthenticated proxies only, no credential passthrough or error echo",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-composer / RC2 no host composer, layout observer, hidden fallback, or send switch",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-composer / RC2 actual RN input web clears synchronously, retains focus and freezes requests",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-composer / RC2 actual RN input ios clears synchronously, retains focus and freezes requests",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-composer / RC2 actual RN input android clears synchronously, retains focus and freezes requests",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-composer / RC2 UI tools are explicit and consumed on exactly one send",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-composer / RC2 no project write still permits personal memory, review drafts are preserved before submission",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-composer / RC2 memory lookup stays reachable, private revisions are never displayed",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 ten simultaneous messages use ten independent calls, same-key replay and receipts settle once",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 long question allows a short answer and project to start, with scoped memory and frozen model",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 stop and status of one model call never stop another or launch a worker",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC1-05 dispose waits for pending async work and releases all jobs",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 retained project does not turn greetings, questions or a chat quote into writes",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 quote from project A never writes to project B or a renamed root",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 unavailable chat model doesn't consume the next request or inherit write access",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 W answers locally in M project scope including quoted chat, no remote dispatch",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 explicit tools save one preference, run a restricted two-step plan, refuse unsafe review",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 lost ACK, process reload and repeated receipt keep one question and one reply",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 fourth message quotes the first of three concurrent project workers",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 host disabled tools are rejected without mutating memory or creating workers",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 waiting question stopped before slot release never runs or answers twice",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 default intent keeps conceptual, historical and ambiguous noun phrases in chat",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 cold policy: no hook, disabled, revoked, malformed, unrelated and restored direct actions",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 plan progress and stop bind only the source plan including pending children",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 memory search, confirm, revision conflict, scope, update and forget",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 durable cancel during worker creation before",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-inbox / RC2 durable cancel during worker creation in-flight",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-terminal / RC1-01 during timeline.refetch cancel",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-terminal / RC1-01 during timeline.refetch failed",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-terminal / RC1-01 during timeline.refetch stale",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-terminal / RC1-01 during timeline.refetch next",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-terminal / RC1-01 empty",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-terminal / RC1-01 instructions only",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-terminal / RC1-01 commentary",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-terminal / RC1-01 answer",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-terminal / RC1-02 model catalog must be ready, complete and selectable",
+    "status": "passed"
+  },
+  {
+    "name": "rc2-terminal / RC1-03 reject without a worker does not reveal internals or suggest opening it",
+    "status": "passed"
+  },
+  {
+    "name": "surface / Escape reaches a focused input in capture phase but leaves modal and composition keys alone",
+    "status": "passed"
+  },
+  {
+    "name": "surface / panel is opt-in, remembers width and expansion per host, and resets independently",
+    "status": "passed"
+  },
+  {
+    "name": "surface / composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone",
+    "status": "passed"
+  },
+  {
+    "name": "surface / RC2 binary paste is rejected on the custom field without eating text paste",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 A05 | task snapshot refuses workspace conflict before timeline",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 A05 | task snapshot refuses host conflict before timeline",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 A05 | task snapshot refuses missing conflict before timeline",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 A05 | task snapshot refuses same name conflict before timeline",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 A05 | replica → message action → archived worker uses verified renamed project",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 A05 | replica refuses workspace conflict before timeline",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 A05 | replica refuses host conflict before timeline",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 A05 | replica refuses missing conflict before timeline",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 A05 | replica refuses same name conflict before timeline",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 | message and authoritative snapshot cannot silently override one another",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 | workspace changes during fetch discard the reply",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 | archive agent changes workspace during fetch, no old body survives",
+    "status": "passed"
+  },
+  {
+    "name": "v3-archive-entry / CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID",
+    "status": "passed"
+  },
+  {
+    "name": "v3-card-delivery / CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn",
+    "status": "passed"
+  },
+  {
+    "name": "v3-card-delivery / CB-04 U08 | completed tool transport cannot stand in for a failed card",
+    "status": "passed"
+  },
+  {
+    "name": "v3-card-delivery / CB-04 U08 | finish during append cannot steal next turn or create fallback",
+    "status": "passed"
+  },
+  {
+    "name": "v3-card-delivery / CB-04 | ordinary completion is single even with concurrent re-entry and reload",
+    "status": "passed"
+  },
+  {
+    "name": "v3-card-delivery / CB-04 | a real plugin card alone survives reload even if the private receipt is lost",
+    "status": "passed"
+  },
+  {
+    "name": "v3-card-delivery / CB-04 | a card for another task cannot suppress an ordinary answer after reload",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-01/10 authenticated execution and one publisher, share=true offline=true",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-01/10 authenticated execution and one publisher, share=true offline=false",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-01/10 authenticated execution and one publisher, share=false offline=true",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-01/10 authenticated execution and one publisher, share=false offline=false",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-11 two callers race one real pending id, stale or elevated bindings fail",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-10 revoke publish permission while executor finishes",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-05/11 shared task edits never authorize a private execution and registrations survive reopen",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-11 only deny and stop remain available on mode drift with the same live bindings",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-10 lost request before acceptance pauses with a read-only recheck",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-01/10 unavailable shared event directory preserves local registration and settlement",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-09/11 an independent caller queues on the same directory and can stop only its pending run",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / RC1-03 remote mode unknown never opens a worker or directs the user to a missing session",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / RC2 executor checks cold named policy on start and follow, keeping read and stop",
+    "status": "passed"
+  },
+  {
+    "name": "v3-execution / RC2 remote authenticated stop can reach creating before a worker is allocated",
+    "status": "passed"
+  },
+  {
+    "name": "v3-history / V3-04 durable device clock, rollback, cut tail, clone and causal merge",
+    "status": "passed"
+  },
+  {
+    "name": "v3-history / V3-05 old messages, links, edits and aliases survive restart without rewriting the source",
+    "status": "passed"
+  },
+  {
+    "name": "v3-history / V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall",
+    "status": "passed"
+  },
+  {
+    "name": "v3-history / V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded",
+    "status": "passed"
+  },
+  {
+    "name": "v3-history / V3-04/05 a migration mapping arriving before the legacy body still closes the gap",
+    "status": "passed"
+  },
+  {
+    "name": "v3-history / V3-04 publication retry reads the newest local revision and restarts without replay",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 | private only, losing committed rows without a replica still stops allocation",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 | blank and legacy-only migration allocate exactly once without replay",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 | a live writer never recreates a missing file and private execution evidence survives restart",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 | an interrupted replica and missing identity are not an empty first launch",
+    "status": "passed"
+  },
+  {
+    "name": "v3-identity-loss / CB-01 | a header alone with pre-checkpoint execution history is not a blank device",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-09 real temporary directories, symlink and concurrent reservations",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-12 subscription before ACK reconciles the client alias to one canonical bubble",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-07/09 three live workers overlap, fourth waits, independent data query unaffected",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-07 selection consumes an ambiguous request once and rechecks the local registration",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-09 real temporary Git worktrees, plan quota and approval release",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-11 the mode name alone cannot authorize automated work",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-12 legacy receipt compatibility matches the canonical ACK and the early subscription on retries",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-07/11 explicitly read-only requests cannot start a project writer",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-09 a removed workspace cannot block healthy directories or give up its compute slot",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-07/11 an earlier waiting follow-up cannot block status and stop",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / V3-07 a transient worker lock leaves the follow-up queued with its original id",
+    "status": "passed"
+  },
+  {
+    "name": "v3-inbox / RC2 receipted is distinct from waiting and a recheck keeps the last verified reason",
+    "status": "passed"
+  },
+  {
+    "name": "v3-observer / V3-03 paged snapshots, slow host, same names, expiring approvals and offline",
+    "status": "passed"
+  },
+  {
+    "name": "v3-observer / V3-02/03 native subscribe changes state immediately and disconnect releases the stream",
+    "status": "passed"
+  },
+  {
+    "name": "v3-observer / V3-04 unread anchors follow the logical clock even after recall and physical clock rollback",
+    "status": "passed"
+  },
+  {
+    "name": "v3-read-only-boundary / CB-03 A09 | full-access directory labels a review but never starts an unverified writer",
+    "status": "passed"
+  },
+  {
+    "name": "v3-read-only-boundary / CB-03 A09 | full-access worktree labels a review but never starts an unverified writer",
+    "status": "passed"
+  },
+  {
+    "name": "v3-read-only-boundary / CB-03 A09 | auto directory labels a review but never starts an unverified writer",
+    "status": "passed"
+  },
+  {
+    "name": "v3-read-only-boundary / CB-03 A09 | auto worktree labels a review but never starts an unverified writer",
+    "status": "passed"
+  },
+  {
+    "name": "v3-read-only-boundary / CB-03 A09 | native source promise survives a false flag and a substituted implement preset",
+    "status": "passed"
+  },
+  {
+    "name": "v3-read-only-boundary / CB-03 | explicit commitments, advisor and committee stop even with a mode named read-only",
+    "status": "passed"
+  },
+  {
+    "name": "v3-read-only-boundary / CB-03 Q08 | verified snapshot makes a separate blocked task, original and authorized implementation survive",
+    "status": "passed"
+  },
+  {
+    "name": "v3-read-only-boundary / CB-03 | prior read-only worker cannot be resumed on a new model or followed up as writable",
+    "status": "passed"
+  },
+  {
+    "name": "v3-read-only-boundary / CB-03 | pending decisions cannot feed instructions back to a legacy read-only worker",
+    "status": "passed"
+  }
+]

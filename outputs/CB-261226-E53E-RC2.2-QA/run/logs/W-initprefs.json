@@ -1,0 +1,121 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:25:49.396Z",
+  "tag": "initprefs",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_sxfRHHIE8PLg",
+    "at": "2026-12-26T15:25:38.612Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv_sxfRHHIE8PLg",
+      "at": "2026-12-26T15:25:38.623Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "9deecccb-7600-4f9b-903e-7f1a2265e8b2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_0077308c3d3df147",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_2d134960f9923051",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_7255285de330d108",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_f815ecad13b86949",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 7,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [
+      [
+        "mem_b08cb5abe6cfaeb7adced1b6e860d2bba9bfd834ac4f8ba02cb521506b530cd2",
+        "srv_sxfRHHIE8PLg:06cb20bf-9232-4b93-8ddc-c830f4117d7a",
+        "旅行车票优先挑靠窗座位RCPREFW-fde736c9"
+      ]
+    ],
+    "search": [
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152534.681Z+0000_000075",
+        "旅行车票优先挑靠窗座位RCPREFW-fde736c9"
+      ]
+    ],
+    "messages": [
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152534.681Z+0000_000075",
+        "旅行车票优先挑靠窗座位RCPREFW-fde736c9",
+        null,
+        "2026-12-26T15:25:34.681Z"
+      ]
+    ],
+    "noDups": true,
+    "metrics": {
+      "pid": 68684,
+      "at": 1798298737705,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "M": 2,
+          "A-in": 2
+        },
+        "files": {},
+        "at": 1798298450002
+      }
+    },
+    "published": {
+      "WM": [
+        155,
+        "ca9ccc66794e8a3ef732fc4242da9a83045eec3965f1f8397f54b0d8d4a38a88"
+      ],
+      "MW": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "WA": [
+        155,
+        "b2b1d409099bd241e3091fde268de9f7f1fe50f462c0b2634fa71236053ad860"
+      ],
+      "AW": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    },
+    "end": "2026-12-26T15:25:38.673Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:25:51.743Z"
+}

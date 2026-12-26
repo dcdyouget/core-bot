@@ -1,4 +1,7 @@
 import path from "node:path";
+import { composerCapabilities, supportsFast } from "./composer-options";
+import { sameProjectPath } from "../shared/project-binding";
+export { sameProjectPath };
 import type { HostDirectory, PaseoApi } from "./paseo-types";
 import type { FullAgentProfile } from "./model-selector";
 import type {
@@ -20,16 +23,6 @@ function normalizeText(value: string): string {
     .trim()
     .toLowerCase()
     .replace(/[\s_-]+/g, "");
-}
-
-function projectPathKey(value: string) {
-  const windows = /^[a-z]:[\\/]/i.test(value) || /^[\\/]{2}/.test(value);
-  const normalized = windows ? value.replaceAll("\\", "/").toLowerCase() : value;
-  return normalized.replace(/\/+$/, "") || "/";
-}
-
-export function sameProjectPath(a: string, b: string) {
-  return Boolean(a && b) && projectPathKey(a) === projectPathKey(b);
 }
 
 export class HostRegistry {
@@ -441,6 +434,22 @@ export class HostRegistry {
   private async refreshProvidersForHost(serverId: string): Promise<void> {
     const list = await this.fetchProvidersForHost(serverId);
     this.availableProviders = list;
+    // Speed is optional. Do not put a slow draft capability lookup on the
+    // critical path of startup, messaging, or an unrelated Worker launch.
+    const models = list.filter((p) => p.provider === "codex" && p.model);
+    if (!models.length || !this.localPaseo.providers?.listControls) return;
+    let cursor = 0;
+    const probe = async () => {
+      while (!this.disposed && this.availableProviders === list && cursor < models.length) {
+        const model = models[cursor++];
+        const supported = await supportsFast(this.localPaseo, model.id);
+        if (this.disposed || this.availableProviders !== list) return;
+        model.fastModeSupported = supported;
+      }
+    };
+    void Promise.all(Array.from({ length: Math.min(3, models.length) }, probe)).then(() => {
+      if (!this.disposed && this.availableProviders === list) this.emitChange(new Set());
+    });
   }
 
   async fetchProvidersForHost(serverId: string, strict = false): Promise<ProviderOption[]> {
@@ -475,6 +484,7 @@ export class HostRegistry {
             model: model.id,
             isDefault: model.isDefault,
             label: `${entry.label || entry.provider} · ${model.label || model.id}`,
+            ...composerCapabilities(model),
           });
         }
       }

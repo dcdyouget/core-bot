@@ -1,0 +1,646 @@
+{
+  "adapterHash": "db2b6789212d83654df9c9eae69c68d7199fd9a658f734fd32eb33e894c2c19a",
+  "featureHash": "0856f6510bdf12a35e4b4f3907cb91691b9ebd69e1b030c289c3d6b6a21919db",
+  "catalog": "baselines/cli-offline.json",
+  "mode": "Offline real CLI list → installed Paseo projection functions → synthetic snapshot/listControls transport → actual HostRegistry",
+  "available": [
+    {
+      "id": "codex/gpt-6.2-sol",
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "isDefault": true,
+      "label": "Codex · GPT-6.2-sol",
+      "thinkingOptions": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "id": "max",
+          "label": "max"
+        },
+        {
+          "id": "ultra",
+          "label": "ultra"
+        }
+      ],
+      "defaultThinkingOptionId": "low",
+      "fastModeSupported": false
+    },
+    {
+      "id": "codex/gpt-6.2-astra",
+      "provider": "codex",
+      "model": "gpt-6.2-astra",
+      "isDefault": false,
+      "label": "Codex · GPT-6.2-astra",
+      "thinkingOptions": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "id": "max",
+          "label": "max"
+        },
+        {
+          "id": "ultra",
+          "label": "ultra"
+        }
+      ],
+      "defaultThinkingOptionId": "low",
+      "fastModeSupported": false
+    },
+    {
+      "id": "codex/gpt-6.1-terra",
+      "provider": "codex",
+      "model": "gpt-6.1-terra",
+      "isDefault": false,
+      "label": "Codex · GPT-6.1-terra",
+      "thinkingOptions": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "id": "max",
+          "label": "max"
+        },
+        {
+          "id": "ultra",
+          "label": "ultra"
+        }
+      ],
+      "defaultThinkingOptionId": "low",
+      "fastModeSupported": false
+    },
+    {
+      "id": "codex/gpt-6.1-sol",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "isDefault": false,
+      "label": "Codex · GPT-6.1-sol",
+      "thinkingOptions": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "id": "max",
+          "label": "max"
+        },
+        {
+          "id": "ultra",
+          "label": "ultra"
+        }
+      ],
+      "defaultThinkingOptionId": "low",
+      "fastModeSupported": false
+    },
+    {
+      "id": "codex/gpt-6-astra",
+      "provider": "codex",
+      "model": "gpt-6-astra",
+      "isDefault": false,
+      "label": "Codex · GPT-6-astra",
+      "thinkingOptions": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "id": "max",
+          "label": "max"
+        },
+        {
+          "id": "ultra",
+          "label": "ultra"
+        }
+      ],
+      "defaultThinkingOptionId": "low",
+      "fastModeSupported": false
+    },
+    {
+      "id": "codex/gpt-6-sol",
+      "provider": "codex",
+      "model": "gpt-6-sol",
+      "isDefault": false,
+      "label": "Codex · GPT-6-sol",
+      "thinkingOptions": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "id": "max",
+          "label": "max"
+        },
+        {
+          "id": "ultra",
+          "label": "ultra"
+        }
+      ],
+      "defaultThinkingOptionId": "medium",
+      "fastModeSupported": false
+    },
+    {
+      "id": "codex/gpt-6-luna",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "isDefault": false,
+      "label": "Codex · GPT-6-luna",
+      "thinkingOptions": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "id": "max",
+          "label": "max"
+        }
+      ],
+      "defaultThinkingOptionId": "medium",
+      "fastModeSupported": false
+    },
+    {
+      "id": "codex/gpt-5.6-sol",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "isDefault": false,
+      "label": "Codex · GPT-5.6-sol",
+      "thinkingOptions": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "id": "max",
+          "label": "max"
+        },
+        {
+          "id": "ultra",
+          "label": "ultra"
+        }
+      ],
+      "defaultThinkingOptionId": "low",
+      "fastModeSupported": false
+    },
+    {
+      "id": "codex/gpt-5.6-terra",
+      "provider": "codex",
+      "model": "gpt-5.6-terra",
+      "isDefault": false,
+      "label": "Codex · GPT-5.6-terra",
+      "thinkingOptions": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "id": "max",
+          "label": "max"
+        },
+        {
+          "id": "ultra",
+          "label": "ultra"
+        }
+      ],
+      "defaultThinkingOptionId": "medium",
+      "fastModeSupported": false
+    },
+    {
+      "id": "codex/gpt-5.6-luna",
+      "provider": "codex",
+      "model": "gpt-5.6-luna",
+      "isDefault": false,
+      "label": "Codex · GPT-5.6-luna",
+      "thinkingOptions": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        },
+        {
+          "id": "max",
+          "label": "max"
+        }
+      ],
+      "defaultThinkingOptionId": "medium",
+      "fastModeSupported": false
+    },
+    {
+      "id": "codex/gpt-5.5",
+      "provider": "codex",
+      "model": "gpt-5.5",
+      "isDefault": false,
+      "label": "Codex · GPT-5.5",
+      "thinkingOptions": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium"
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        }
+      ],
+      "defaultThinkingOptionId": "medium",
+      "fastModeSupported": false
+    }
+  ],
+  "controls": {
+    "codex/gpt-6.2-sol": [
+      {
+        "type": "select",
+        "key": "service_tier",
+        "label": "Speed",
+        "description": "Choose processing speed. Faster tiers increase usage.",
+        "tooltip": "Select speed",
+        "icon": "zap",
+        "desktopTrigger": "icon",
+        "defaultValue": "default",
+        "choices": [
+          {
+            "value": "default",
+            "label": "Normal"
+          },
+          {
+            "value": "priority",
+            "label": "Fast"
+          }
+        ]
+      }
+    ],
+    "codex/gpt-6.2-astra": [
+      {
+        "type": "select",
+        "key": "service_tier",
+        "label": "Speed",
+        "description": "Choose processing speed. Faster tiers increase usage.",
+        "tooltip": "Select speed",
+        "icon": "zap",
+        "desktopTrigger": "icon",
+        "defaultValue": "default",
+        "choices": [
+          {
+            "value": "default",
+            "label": "Normal"
+          },
+          {
+            "value": "priority",
+            "label": "Fast"
+          }
+        ]
+      }
+    ],
+    "codex/gpt-6.1-terra": [
+      {
+        "type": "select",
+        "key": "service_tier",
+        "label": "Speed",
+        "description": "Choose processing speed. Faster tiers increase usage.",
+        "tooltip": "Select speed",
+        "icon": "zap",
+        "desktopTrigger": "icon",
+        "defaultValue": "default",
+        "choices": [
+          {
+            "value": "default",
+            "label": "Normal"
+          },
+          {
+            "value": "priority",
+            "label": "Fast"
+          }
+        ]
+      }
+    ],
+    "codex/gpt-6.1-sol": [
+      {
+        "type": "select",
+        "key": "service_tier",
+        "label": "Speed",
+        "description": "Choose processing speed. Faster tiers increase usage.",
+        "tooltip": "Select speed",
+        "icon": "zap",
+        "desktopTrigger": "icon",
+        "defaultValue": "default",
+        "choices": [
+          {
+            "value": "default",
+            "label": "Normal"
+          },
+          {
+            "value": "priority",
+            "label": "Fast"
+          }
+        ]
+      }
+    ],
+    "codex/gpt-6-astra": [
+      {
+        "type": "select",
+        "key": "service_tier",
+        "label": "Speed",
+        "description": "Choose processing speed. Faster tiers increase usage.",
+        "tooltip": "Select speed",
+        "icon": "zap",
+        "desktopTrigger": "icon",
+        "defaultValue": "default",
+        "choices": [
+          {
+            "value": "default",
+            "label": "Normal"
+          },
+          {
+            "value": "priority",
+            "label": "Fast"
+          }
+        ]
+      }
+    ],
+    "codex/gpt-6-sol": [
+      {
+        "type": "select",
+        "key": "service_tier",
+        "label": "Speed",
+        "description": "Choose processing speed. Faster tiers increase usage.",
+        "tooltip": "Select speed",
+        "icon": "zap",
+        "desktopTrigger": "icon",
+        "defaultValue": "default",
+        "choices": [
+          {
+            "value": "default",
+            "label": "Normal"
+          },
+          {
+            "value": "priority",
+            "label": "Fast"
+          }
+        ]
+      }
+    ],
+    "codex/gpt-6-luna": [
+      {
+        "type": "select",
+        "key": "service_tier",
+        "label": "Speed",
+        "description": "Choose processing speed. Faster tiers increase usage.",
+        "tooltip": "Select speed",
+        "icon": "zap",
+        "desktopTrigger": "icon",
+        "defaultValue": "default",
+        "choices": [
+          {
+            "value": "default",
+            "label": "Normal"
+          },
+          {
+            "value": "priority",
+            "label": "Fast"
+          }
+        ]
+      }
+    ],
+    "codex/gpt-5.6-sol": [
+      {
+        "type": "select",
+        "key": "service_tier",
+        "label": "Speed",
+        "description": "Choose processing speed. Faster tiers increase usage.",
+        "tooltip": "Select speed",
+        "icon": "zap",
+        "desktopTrigger": "icon",
+        "defaultValue": "default",
+        "choices": [
+          {
+            "value": "default",
+            "label": "Normal"
+          },
+          {
+            "value": "priority",
+            "label": "Fast"
+          }
+        ]
+      }
+    ],
+    "codex/gpt-5.6-terra": [
+      {
+        "type": "select",
+        "key": "service_tier",
+        "label": "Speed",
+        "description": "Choose processing speed. Faster tiers increase usage.",
+        "tooltip": "Select speed",
+        "icon": "zap",
+        "desktopTrigger": "icon",
+        "defaultValue": "default",
+        "choices": [
+          {
+            "value": "default",
+            "label": "Normal"
+          },
+          {
+            "value": "priority",
+            "label": "Fast"
+          }
+        ]
+      }
+    ],
+    "codex/gpt-5.6-luna": [
+      {
+        "type": "select",
+        "key": "service_tier",
+        "label": "Speed",
+        "description": "Choose processing speed. Faster tiers increase usage.",
+        "tooltip": "Select speed",
+        "icon": "zap",
+        "desktopTrigger": "icon",
+        "defaultValue": "default",
+        "choices": [
+          {
+            "value": "default",
+            "label": "Normal"
+          },
+          {
+            "value": "priority",
+            "label": "Fast"
+          }
+        ]
+      }
+    ],
+    "codex/gpt-5.5": [
+      {
+        "type": "select",
+        "key": "service_tier",
+        "label": "Speed",
+        "description": "Choose processing speed. Faster tiers increase usage.",
+        "tooltip": "Select speed",
+        "icon": "zap",
+        "desktopTrigger": "icon",
+        "defaultValue": "default",
+        "choices": [
+          {
+            "value": "default",
+            "label": "Normal"
+          },
+          {
+            "value": "priority",
+            "label": "Fast"
+          }
+        ]
+      }
+    ]
+  },
+  "probe": [
+    {
+      "id": "max",
+      "catalogReject": null,
+      "restrictedReject": "无法启动本机 Codex CLI，请检查安装和可执行路径。"
+    },
+    {
+      "id": "ultra",
+      "catalogReject": null,
+      "restrictedReject": "无法启动本机 Codex CLI，请检查安装和可执行路径。"
+    }
+  ],
+  "speed": {
+    "priority": false,
+    "legacy": true,
+    "error": "无法核实当前模型支持加速设置，请恢复默认速度。"
+  },
+  "reasons": {
+    "speed": "无法核实当前模型支持加速设置，请恢复默认速度。",
+    "model": "未能核实本机 Codex 模型，请刷新并重新选择可用模型。",
+    "effort": "当前模型未提供所选思考程度，请重新选择或恢复默认。",
+    "primary": "当前主会话不是 Codex，单次选择模型无法核验项目执行权限。请使用已获授权的兼容环境，仍可在这里问答。",
+    "unknown": "未能确认主会话提供方，请刷新会话。",
+    "mode": "当前主会话未提供可核验的项目权限，请选择受限模式。"
+  }
+}

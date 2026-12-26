@@ -1,0 +1,26 @@
+TAP version 13
+# M07 {"mode":"count","old":"0efecd6c5e8c9273fb4d099985bffd3500af6691af462901d9e8bca3e799001e","bytes":185,"series":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2],"version":2,"stable":"mem_18d832f717a11bf08dc0425002a2e9878d83c4288245ad2dd2af8041d0f4cad8"}
+# M07 {"mode":"count","valid":"b0527817946e9b7f7d81243b7b053fef221e5017abea7d71303091b613ce2c5a","reopened":"275e0cdabf05ec2a3340b7da732428ccb13f77b4603f51bf48b2be62a455a329","damaged":"refused","restore":"match"}
+# Subtest: M07 | count, silent atomic replacement and bad checkpoint
+ok 1 - M07 | count, silent atomic replacement and bad checkpoint
+  ---
+  duration_ms: 249.9474
+  type: 'test'
+  ...
+# M07 {"mode":"bytes","old":"4c45278fcbc497c1ac19df16ada93f51480c3a1db19fbdaab85c9d45dbe39894","bytes":162012,"series":[1,1,1,1,2,2],"version":2,"stable":"mem_18d832f717a11bf08dc0425002a2e9878d83c4288245ad2dd2af8041d0f4cad8"}
+# M07 {"mode":"bytes","valid":"a0ec11695d22ff91f364618bf469b27ec7839e18fa25e6e63c7622331957e9f9","reopened":"f3e19da8adda2558f32e91d2f2e0018ce4b82a76e6f3d6360be5b8876e3946e6","damaged":"refused","restore":"match"}
+# Subtest: M07 | bytes, silent atomic replacement and bad checkpoint
+ok 2 - M07 | bytes, silent atomic replacement and bad checkpoint
+  ---
+  duration_ms: 58.2707
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 913.2032

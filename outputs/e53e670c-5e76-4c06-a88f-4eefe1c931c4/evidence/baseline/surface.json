@@ -1,0 +1,50 @@
+{
+  "toolset": [
+    "corebot_committee_exchange",
+    "corebot_compact_memory",
+    "corebot_consult_advisor",
+    "corebot_dispatch_worker",
+    "corebot_forget_memory",
+    "corebot_handoff_worker",
+    "corebot_inspect_worker",
+    "corebot_list_messages",
+    "corebot_list_targets",
+    "corebot_list_tasks",
+    "corebot_manage_message",
+    "corebot_orchestrate_plan",
+    "corebot_post_decision",
+    "corebot_save_digest",
+    "corebot_save_memory",
+    "corebot_search_memory",
+    "corebot_send_message",
+    "corebot_send_to_worker",
+    "corebot_start_committee",
+    "corebot_update_task_steps"
+  ],
+  "ui": [
+    [
+      79,
+      "client.addScreen({"
+    ],
+    [
+      84,
+      "client.addSidebarHeaderItem({"
+    ],
+    [
+      89,
+      "client.addTimelineRenderer({"
+    ],
+    [
+      95,
+      "client.addSlashCommand({"
+    ],
+    [
+      102,
+      "client.addSettingsScreen({"
+    ],
+    [
+      108,
+      "client.addCommandCenterItem({"
+    ]
+  ]
+}

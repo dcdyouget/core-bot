@@ -1,0 +1,92 @@
+TAP version 13
+# Q04 {"primary":true,"kind":"accepted","round":1,"requestId":"resume-64e13b09-fc7a-499e-9333-178a7f993b29","notice":"宿主已接收，请等待一分钟后再次核对","queueReads":2,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":true,"kind":"accepted","round":2,"requestId":"resume-64e13b09-fc7a-499e-9333-178a7f993b29","notice":"宿主已接收，请等待一分钟后再次核对","queueReads":4,"reads":2,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":true,"kind":"accepted","round":3,"requestId":"resume-64e13b09-fc7a-499e-9333-178a7f993b29","notice":"已核对原请求","queueReads":5,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":true,"kind":"accepted","round":4,"requestId":"resume-64e13b09-fc7a-499e-9333-178a7f993b29","notice":"暂停记录已变更，请刷新","queueReads":5,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Subtest: Q04 accepted accepted main requires a fresh, single-use receipt check
+ok 1 - Q04 accepted accepted main requires a fresh, single-use receipt check
+  ---
+  duration_ms: 11.901625
+  type: 'test'
+  ...
+# Q04 {"primary":false,"kind":"accepted","round":1,"requestId":"worker-original-message","taskId":"task_74ab5401e107","notice":"宿主已接收，请等待一分钟后再次核对","queueReads":2,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":false,"kind":"accepted","round":2,"requestId":"worker-original-message","taskId":"task_74ab5401e107","notice":"宿主已接收，请等待一分钟后再次核对","queueReads":4,"reads":2,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":false,"kind":"accepted","round":3,"requestId":"worker-original-message","taskId":"task_74ab5401e107","notice":"已核对原请求","queueReads":5,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":false,"kind":"accepted","round":4,"requestId":"worker-original-message","taskId":"task_74ab5401e107","notice":"暂停记录已变更，请刷新","queueReads":5,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Subtest: Q04 accepted withdrawn worker queue requires a fresh, single-use receipt check
+ok 2 - Q04 accepted withdrawn worker queue requires a fresh, single-use receipt check
+  ---
+  duration_ms: 8.852666
+  type: 'test'
+  ...
+# Q04 {"primary":true,"kind":"unknown","round":1,"requestId":"resume-afcb7d06-3a15-45ed-8e3c-4a21da7322a7","notice":"未找到回执，请核实原会话后确认重试","queueReads":1,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":true,"kind":"unknown","round":2,"requestId":"resume-afcb7d06-3a15-45ed-8e3c-4a21da7322a7","notice":"未找到回执，请核实原会话后确认重试","queueReads":2,"reads":2,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":true,"kind":"unknown","round":3,"requestId":"resume-afcb7d06-3a15-45ed-8e3c-4a21da7322a7","notice":"已核对原请求","queueReads":2,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":true,"kind":"unknown","round":4,"requestId":"resume-afcb7d06-3a15-45ed-8e3c-4a21da7322a7","notice":"暂停记录已变更，请刷新","queueReads":2,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Subtest: Q04 unknown accepted main requires a fresh, single-use receipt check
+ok 3 - Q04 unknown accepted main requires a fresh, single-use receipt check
+  ---
+  duration_ms: 4.16125
+  type: 'test'
+  ...
+# Q04 {"primary":false,"kind":"unknown","round":1,"requestId":"worker-original-message","taskId":"task_c534b6470b7f","notice":"未找到回执，请核实原会话后确认重试","queueReads":1,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":false,"kind":"unknown","round":2,"requestId":"worker-original-message","taskId":"task_c534b6470b7f","notice":"未找到回执，请核实原会话后确认重试","queueReads":2,"reads":2,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":false,"kind":"unknown","round":3,"requestId":"worker-original-message","taskId":"task_c534b6470b7f","notice":"已核对原请求","queueReads":2,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":false,"kind":"unknown","round":4,"requestId":"worker-original-message","taskId":"task_c534b6470b7f","notice":"暂停记录已变更，请刷新","queueReads":2,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Subtest: Q04 unknown withdrawn worker queue requires a fresh, single-use receipt check
+ok 4 - Q04 unknown withdrawn worker queue requires a fresh, single-use receipt check
+  ---
+  duration_ms: 6.33325
+  type: 'test'
+  ...
+# Q04 {"primary":true,"kind":"queued","round":1,"requestId":"resume-90fcfff9-1955-4afd-af87-8301e9a6f3f9","notice":"原请求已排队，请等待执行","queueReads":2,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":true,"kind":"queued","round":2,"requestId":"resume-90fcfff9-1955-4afd-af87-8301e9a6f3f9","notice":"原请求已排队，请等待执行","queueReads":4,"reads":2,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":true,"kind":"queued","round":3,"requestId":"resume-90fcfff9-1955-4afd-af87-8301e9a6f3f9","notice":"已核对原请求","queueReads":5,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":true,"kind":"queued","round":4,"requestId":"resume-90fcfff9-1955-4afd-af87-8301e9a6f3f9","notice":"暂停记录已变更，请刷新","queueReads":5,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Subtest: Q04 queued accepted main requires a fresh, single-use receipt check
+ok 5 - Q04 queued accepted main requires a fresh, single-use receipt check
+  ---
+  duration_ms: 3.699541
+  type: 'test'
+  ...
+# Q04 {"primary":false,"kind":"queued","round":1,"requestId":"worker-original-message","taskId":"task_0764ced74760","notice":"原请求已排队，请等待执行","queueReads":2,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":false,"kind":"queued","round":2,"requestId":"worker-original-message","taskId":"task_0764ced74760","notice":"原请求已排队，请等待执行","queueReads":4,"reads":2,"providers":0,"configured":0,"created":0,"sent":0,"pending":true}
+# Q04 {"primary":false,"kind":"queued","round":3,"requestId":"worker-original-message","taskId":"task_0764ced74760","notice":"已核对原请求","queueReads":5,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":false,"kind":"queued","round":4,"requestId":"worker-original-message","taskId":"task_0764ced74760","notice":"暂停记录已变更，请刷新","queueReads":5,"reads":3,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Subtest: Q04 queued withdrawn worker queue requires a fresh, single-use receipt check
+ok 6 - Q04 queued withdrawn worker queue requires a fresh, single-use receipt check
+  ---
+  duration_ms: 4.302542
+  type: 'test'
+  ...
+# Q04 {"primary":true,"kind":"timeline","round":1,"requestId":"resume-86b9b790-da7b-4d29-a859-dc8862598056","notice":"已核对原请求","queueReads":1,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":true,"kind":"timeline","round":2,"requestId":"resume-86b9b790-da7b-4d29-a859-dc8862598056","notice":"暂停记录已变更，请刷新","queueReads":1,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":true,"kind":"timeline","round":3,"requestId":"resume-86b9b790-da7b-4d29-a859-dc8862598056","notice":"暂停记录已变更，请刷新","queueReads":1,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":true,"kind":"timeline","round":4,"requestId":"resume-86b9b790-da7b-4d29-a859-dc8862598056","notice":"暂停记录已变更，请刷新","queueReads":1,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Subtest: Q04 timeline accepted main requires a fresh, single-use receipt check
+ok 7 - Q04 timeline accepted main requires a fresh, single-use receipt check
+  ---
+  duration_ms: 2.608875
+  type: 'test'
+  ...
+# Q04 {"primary":false,"kind":"timeline","round":1,"requestId":"worker-original-message","taskId":"task_ae8cef5038bb","notice":"已核对原请求","queueReads":1,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":false,"kind":"timeline","round":2,"requestId":"worker-original-message","taskId":"task_ae8cef5038bb","notice":"暂停记录已变更，请刷新","queueReads":1,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":false,"kind":"timeline","round":3,"requestId":"worker-original-message","taskId":"task_ae8cef5038bb","notice":"暂停记录已变更，请刷新","queueReads":1,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Q04 {"primary":false,"kind":"timeline","round":4,"requestId":"worker-original-message","taskId":"task_ae8cef5038bb","notice":"暂停记录已变更，请刷新","queueReads":1,"reads":1,"providers":0,"configured":0,"created":0,"sent":0,"pending":false}
+# Subtest: Q04 timeline withdrawn worker queue requires a fresh, single-use receipt check
+ok 8 - Q04 timeline withdrawn worker queue requires a fresh, single-use receipt check
+  ---
+  duration_ms: 7.267167
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 315.537708
+
+

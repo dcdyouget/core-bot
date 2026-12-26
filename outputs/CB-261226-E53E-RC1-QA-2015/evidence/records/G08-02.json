@@ -1,0 +1,41 @@
+{
+  "rid": "G08-02",
+  "code": "G08",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M",
+  "title": "创建隔离项目及初始授权",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "G07 通过，A 先保留无本地项目状态。",
+  "action": "按样例建立 W、M 测试目录和脚本。核对同名不同 ID、标记、可用模型、默认配置和授权范围。三台检查本机 CLI。",
+  "expected": "W、M 可按 ID 互访指定项目。A 空项目可打开本地对话。没有授权到生产目录，默认状态已留存。",
+  "required": "目标清单、各机角色、模型模式和权限范围",
+  "basis": "准备",
+  "module": "安装和运行环境",
+  "fact": "W、M 同名项目不同 ID，按精确项目开控制。连续输入及独立 CLI 已核实，宿主模型未闭环。",
+  "paths": [
+    "evidence/gate/M-prepinit.json",
+    "evidence/gate/M-scopeinitial.json",
+    "evidence/gate/M-scopeall.json",
+    "evidence/cli/M-native.json",
+    "evidence/gate/M-bootdefault.json",
+    "evidence/gate/M-bootexplicit.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/G08-02.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:31:22.314Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:31:22 +08",
+  "channel": "共存环境核对",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "G07 通过，A 先保留无本地项目状态。 按样例建立 W、M 测试目录和脚本。核对同名不同 ID、标记、可用模型、默认配置和授权范围。三台检查本机 CLI。"
+}

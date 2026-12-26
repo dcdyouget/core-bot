@@ -1,0 +1,65 @@
+[
+  {
+    "severity": "critical",
+    "title": "RC1-01 · P0 · 停止时把无执行结果的任务报告为成功",
+    "file": "outputs/CB-261226-E53E-RC1-QA-2015/tickets/RC1-01.md",
+    "line": 1,
+    "detail": "M 时间线只有 agent_message 指令。运行日志仅 CHECK。结果仍为 completed，W 界面检出 1 条「Worker 已完成本轮执行，请查看详细改动。」。未证明取消事件到达内部处理器的精确顺序。",
+    "fix": "正反方向重复停止前后竞态、无工具结果、真实完成、迟到重复事件。无可信结果时 0 条成功，正常任务同键 1 条终答且产物一致。建议每方向 20 次，次数待确认。",
+    "status": "open"
+  },
+  {
+    "severity": "high",
+    "title": "RC1-02 · P1 · 无项目首次启动选到不完整模型标识",
+    "file": "outputs/CB-261226-E53E-RC1-QA-2015/tickets/RC1-02.md",
+    "line": 1,
+    "detail": "三台都返回 Expected config.provider in \"provider/model\" format，main 为空。完整模型加载后另测连续五次复用同一主会话。",
+    "fix": "空、仅名称、延迟列表、有完整模型及未登录分别验证。三平台不报格式错误，不用错误提供方启动，五次打开和重载只留一个有效主会话。",
+    "status": "open"
+  },
+  {
+    "severity": "high",
+    "title": "RC1-03 · P1 · 未创建 Worker 却提示用户查看原会话",
+    "file": "outputs/CB-261226-E53E-RC1-QA-2015/tickets/RC1-03.md",
+    "line": 1,
+    "detail": "M 明确记录无法核验受限权限，未建 Worker。W 只见「任务未能完成，请查看原会话。」且没有 Worker 链接。对齐受限模式后 WM2 有 Worker，无 MINI 结果。",
+    "fix": "正反方向对受限模式不匹配、能力未知和有效授权分别复测。拒绝零创建且有正确原因，获准只在指定项目跑一次。",
+    "status": "open"
+  },
+  {
+    "severity": "high",
+    "title": "RC1-04 · P1 · 禁写不可证明时已停止，但只读业务仍不可用",
+    "file": "outputs/CB-261226-E53E-RC1-QA-2015/tickets/RC1-04.md",
+    "line": 1,
+    "detail": "三机各返回无法隔离写入且未启动，任务及 Agent 无新增。摘要新 ID 为 blocked，createDelta 为 0。未取得真实工具拒写和普通 Worker 写入对照。",
+    "fix": "真实自动评审、目录、独立工作树、摘要新任务逐个核。可验证时读取成功、工具写入被拒且哨兵不变，普通任务能改指定对照文件。否则零启动零写入，业务仍标不可用。",
+    "status": "open"
+  },
+  {
+    "severity": "high",
+    "title": "RC1-05 · P1 · V3 和 inbox 退出时偶发目录未清空",
+    "file": "outputs/CB-261226-E53E-RC1-QA-2015/tickets/RC1-05.md",
+    "line": 1,
+    "detail": "完整 npm test 通过。V3 首次 82/83，v3-history 清理 ENOTEMPTY。inbox 第 4 项 hookFailed，进程超过 106 秒，测试进程被终止。",
+    "fix": "全量、V3、两个单文件与 P03 反复并行及串行执行，全部自动退出，0 个清理错误、挂起、漏跑或跳过。建议各连续 10 轮，次数待确认。",
+    "status": "open"
+  },
+  {
+    "severity": "medium",
+    "title": "RC1-06 · P2 · Air 断线重连后重载出现订阅释放异常",
+    "file": "outputs/CB-261226-E53E-RC1-QA-2015/tickets/RC1-06.md",
+    "line": 1,
+    "detail": "Air 提示 Plugin API cleanup failed 及 Failed to release API subscriptions，随后能重新 ready。未证实泄漏或重复回复。",
+    "fix": "反复断连和错峰恢复、重载与禁用启用后，订阅计数回到基线，日志无释放异常且单事件只回调一次。",
+    "status": "open"
+  },
+  {
+    "severity": "medium",
+    "title": "RC1-07 · P2 · 持续断路时同键交付重试较频繁",
+    "file": "outputs/CB-261226-E53E-RC1-QA-2015/tickets/RC1-07.md",
+    "line": 1,
+    "detail": "断路两组尝试 19 和 21 次。恢复后两组各可见 1 条，未见重复终答。",
+    "fix": "建议同等模拟断路尝试次数减半，恢复后一个维护周期内可见且只一份，编辑撤回不回退。指标待产品确认。",
+    "status": "open"
+  }
+]

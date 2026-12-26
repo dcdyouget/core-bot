@@ -1,0 +1,55 @@
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=true (185.536083ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=false (152.142625ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=true (157.292125ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=false (87.531125ms)
+✔ V3-11 two callers race one real pending id, stale or elevated bindings fail (56.847042ms)
+✔ V3-10 revoke publish permission while executor finishes (41.227ms)
+✔ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (165.930083ms)
+✔ V3-05/11 shared task edits never authorize a private execution and registrations survive reopen (52.467208ms)
+✔ V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker (179.771208ms)
+✔ V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker (30.938ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file://<isolated>/qa/server/decision-router.ts:164:88)
+    at DecisionRouter.createPermission (file://<isolated>/qa/server/decision-router.ts:238:16)
+    at async TestContext.<anonymous> (file://<isolated>/qa/tests/v3-execution.test.mjs:474:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ V3-11 only deny and stop remain available on mode drift with the same live bindings (60.500458ms)
+✔ V3-10 lost request before acceptance pauses with a read-only recheck (35.253667ms)
+✔ V3-01/10 unavailable shared event directory preserves local registration and settlement (41.084416ms)
+✔ V3-09/11 an independent caller queues on the same directory and can stop only its pending run (76.268792ms)
+✔ V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full (43.486291ms)
+✔ V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial (54.2945ms)
+✔ V3-04 durable device clock, rollback, cut tail, clone and causal merge (60.640708ms)
+✔ V3-05 old messages, links, edits and aliases survive restart without rewriting the source (67.5995ms)
+✔ V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall (335.029791ms)
+✔ V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded (43.153792ms)
+✔ V3-04/05 a migration mapping arriving before the legacy body still closes the gap (23.869125ms)
+[core-bot] chat export unavailable
+[core-bot] chat export unavailable
+[core-bot] chat export unavailable
+✔ V3-04 publication retry reads the newest local revision and restarts without replay (46.491834ms)
+✔ V3-07/08 simultaneous independent requests, duplicate RPC, follow-up bound once and long answer (291.209958ms)
+✔ V3-09 real temporary directories, symlink and concurrent reservations (16.89825ms)
+✔ V3-12 subscription before ACK reconciles the client alias to one canonical bubble (0.464708ms)
+✔ V3-07/09 three live workers overlap, fourth waits, independent data query unaffected (190.510459ms)
+✔ V3-07 selection consumes an ambiguous request once and rechecks the local registration (95.226792ms)
+✔ V3-09 real temporary Git worktrees, plan quota and approval release (135.400875ms)
+✔ V3-11 the mode name alone cannot authorize automated work (1.528292ms)
+✔ V3-11 only a matching built-in catalog can supply a missing 0.22.4 tier (0.9525ms)
+✔ V3-12 native fallback matches the canonical ACK and the early subscription on retries (20.149333ms)
+✔ V3-07/11 explicitly read-only requests cannot start a project writer (56.345ms)
+✔ V3-09 a removed workspace cannot block healthy directories or give up its compute slot (2.272208ms)
+✔ V3-07/11 an earlier waiting follow-up cannot block status and stop (110.887167ms)
+✔ V3-07 a transient worker lock leaves the follow-up queued with its original id (93.029333ms)
+✔ V3-03 paged snapshots, slow host, same names, expiring approvals and offline (3.126208ms)
+✔ V3-02/03 native subscribe changes state immediately and disconnect releases the stream (0.721791ms)
+✔ V3-04 unread anchors follow the logical clock even after recall and physical clock rollback (0.1815ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1645.616458

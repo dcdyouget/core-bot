@@ -1,0 +1,42 @@
+{
+  "rid": "Z04-01",
+  "code": "Z04",
+  "priority": "P0",
+  "kind": "核对",
+  "scope": "W",
+  "title": "清理本轮临时资源并核对回执",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "所有业务用例已留证，待核对事项已登记。",
+  "action": "确认各端在途任务与终答，清理本轮获准的临时测试工程、脚本记录、工作树、测试授权及临时分发。保留隔离证据和原始备份，核实三机版本与范围。",
+  "expected": "没有孤儿任务、错误回放、残留共享或生产影响。需保留的失败现场有明确负责人和清理时间，旧数据未重新混入。",
+  "required": "每机收尾单、残留项与负责人",
+  "basis": "交接",
+  "module": "自动化与 QA 交接",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "20 个任务均有终态与交付时间，16 个会话空闲，审批清零。仅撤销测试授权，已停本批实例和传输，测试目录及项目移除，日常实例未重启。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/closeout/W-auditblank.json",
+    "evidence/closeout/W-shutdown.json",
+    "evidence/closeout/W-audit.json",
+    "evidence/closeout/W-purge.json",
+    "evidence/closeout/W-remove.json"
+  ],
+  "tid": "",
+  "testIds": [],
+  "ts": "2026-12-26T12:58:49.534Z",
+  "ref": "evidence/records/Z04-01.json",
+  "assigned": "自动化与 QA 交接 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:58:49 +08",
+  "channel": "核对",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "所有业务用例已留证，待核对事项已登记。 确认各端在途任务与终答，清理本轮获准的临时测试工程、脚本记录、工作树、测试授权及临时分发。保留隔离证据和原始备份，核实三机版本与范围。"
+}

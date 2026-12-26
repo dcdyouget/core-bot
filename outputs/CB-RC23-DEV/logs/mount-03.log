@@ -1,0 +1,25 @@
+✔ RC2 no host composer, layout observer, hidden fallback, or send switch (1.146333ms)
+✔ RC2 actual RN input web clears synchronously, retains focus and freezes requests (70.002291ms)
+✔ RC2 actual RN input ios clears synchronously, retains focus and freezes requests (31.430542ms)
+✔ RC2 actual RN input android clears synchronously, retains focus and freezes requests (22.127333ms)
+✔ RC2 UI tools are explicit and consumed on exactly one send (26.003083ms)
+✔ RC2 no project write still permits personal memory, review drafts are preserved before submission (20.513834ms)
+✔ RC2 memory lookup stays reachable, private revisions are never displayed (25.341167ms)
+✔ RC2.1 explicit peer-only model applies just to the unsent bubble, same ID even after ACK loss (0.36475ms)
+✔ RC2.1 confirm dictation independently, retain drafts on unsupported platforms or scoped sends (43.508958ms)
+✔ RC2.1 private ACK loss uses only a read by original ID and unknown drafts are recoverable (14.98725ms)
+✔ RC2.1 attachment refusal restores the real composer draft, never invokes ordinary send (26.75975ms)
+✔ RC2.1 remote model action from the rendered bubble keeps frozen destination and original key (26.653916ms)
+✔ UX04 visible quote conflict A to B preserves draft, same target sends once (15.195958ms)
+✔ UX04 visible quote conflict B to A preserves draft, same target sends once (14.502ms)
+✔ UX04 wrapped RPC project refusal, newer draft true (20.116208ms)
+✔ UX04 wrapped RPC project refusal, newer draft false (20.665458ms)
+✔ UX04 unrelated quoted RPC failure stays uncertain and never reflects protocol strings (16.16425ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 653.998958

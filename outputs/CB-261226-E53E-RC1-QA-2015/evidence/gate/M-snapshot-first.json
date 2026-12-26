@@ -1,0 +1,111 @@
+{
+  "d": "M",
+  "id": "srv_OQcrMyraKYne",
+  "at": "2026-12-26T12:31:07.942Z",
+  "snapshot": {
+    "at": "2026-12-26T12:31:07.939Z",
+    "peers": [
+      [
+        "W",
+        "online"
+      ],
+      [
+        "A",
+        "online"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "messages": 1,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 0,
+    "unavailable": [],
+    "settings": false,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 2
+  },
+  "sessions": [],
+  "current": {
+    "provider": "codex/gpt-6.2-sol",
+    "bot": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+    "workspace": "wks_b1f7ed55ba222f0e",
+    "status": "running",
+    "init": null,
+    "working": true,
+    "readOnly": false,
+    "localProjects": [],
+    "available": [],
+    "memory": [
+      {
+        "serverId": "srv_Yr01tZpbUj6d",
+        "lastExchange": "2026-12-26T12:31:07.164Z"
+      },
+      {
+        "serverId": "srv_oj9wenQO_lYT",
+        "lastExchange": "2026-12-26T12:31:07.765Z"
+      }
+    ],
+    "permissions": ""
+  },
+  "messages": [
+    {
+      "id": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T123000.992Z+0000_000001",
+      "messageId": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T123000.992Z+0000_000001",
+      "role": "user",
+      "text": "原样回复 LOCAL-M-CB-RC1-2015",
+      "createdAt": "2026-12-26T12:30:00.992Z",
+      "identity": {
+        "deviceId": "dee64ca9-4fd6-44d3-a608-a2b38c664a48",
+        "timeId": "20261226T123000.992Z+0000",
+        "deviceSeq": 1
+      }
+    }
+  ],
+  "tasks": [],
+  "logCounts": 7,
+  "errors": [
+    "[core-bot] memory peer unavailable, will retry srv_Yr01tZpbUj6d handler_error"
+  ],
+  "files": {
+    "daemon": {
+      "A": 6,
+      "W": 3
+    },
+    "files": {
+      "A": {
+        "poll": 276,
+        "added": 0,
+        "identical": 0,
+        "conflict": 0,
+        "first": 1798287932928,
+        "last": 1798288265571
+      },
+      "W": {
+        "poll": 170,
+        "added": 0,
+        "identical": 0,
+        "conflict": 0,
+        "first": 1798288063668,
+        "last": 1798288265558
+      }
+    },
+    "at": 1798287898069
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "rid": "A02-03",
+  "code": "A02",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A",
+  "title": "真实许可、拒绝原因与多入口",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "触发允许安全拒绝的测试许可，聊天与详情均能看到。",
+  "action": "展开「拒绝并说明」，输入中文、清空并重填。同时从另一入口处理或让其过期，返回后再点。",
+  "expected": "真实决定至多一份，拒绝原因可核对。临时输入不误提交，已答卡片不再可操作，失效申请不会被代批。",
+  "required": "许可 ID、理由、两个入口状态",
+  "basis": "决策",
+  "module": "审批与归档",
+  "fact": "缺可安全触发的真实审批、工具、模型恢复或已交付会话。未执行「真实许可、拒绝原因与多入口」完整步骤。",
+  "paths": [
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/A-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/A02-03.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "触发允许安全拒绝的测试许可，聊天与详情均能看到。 展开「拒绝并说明」，输入中文、清空并重填。同时从另一入口处理或让其过期，返回后再点。"
+}

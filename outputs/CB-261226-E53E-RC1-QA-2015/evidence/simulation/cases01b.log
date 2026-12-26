@@ -1,0 +1,22 @@
+TAP version 13
+# C05 {"hits":[["user","eb04c68c-cd23-49a2-a8de-f7fbfafb3450_20261226T000000.000Z+0000_000001",null]]}
+# C05 {"boot":1,"hits":1,"roles":[["user","运行 node qa-hold.mjs OLD 0"],["user","原文是什么"],["bot","运行 node qa-hold.mjs OLD 0"]],"jobs":["question"],"tasks":0,"sessions":0,"approvals":0}
+# C05 {"hits":[["bot","7a130ba4-c681-4b91-94cc-44d0bb316fbc_20261226T122249.602Z+0000_000002",null],["user","eb04c68c-cd23-49a2-a8de-f7fbfafb3450_20261226T000000.000Z+0000_000001",null]]}
+# C05 {"boot":2,"hits":1,"roles":[["user","运行 node qa-hold.mjs OLD 0"],["user","原文是什么"],["bot","运行 node qa-hold.mjs OLD 0"]],"jobs":["question"],"tasks":0,"sessions":0,"approvals":0}
+# Subtest: C05 | shared historical command remains data after import and reboot
+ok 1 - C05 | shared historical command remains data after import and reboot
+  ---
+  duration_ms: 144.453083
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 413.4645
+
+

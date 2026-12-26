@@ -1,0 +1,39 @@
+{
+  "rid": "M05-01",
+  "code": "M05",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "敏感文本拦截",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "只使用项目内置脱敏假样本，无真实令牌。",
+  "action": "在正文、主题、结果和合并替换中分别放入假凭据，尝试保存、检索和复制。另存一条普通标题偏好作对照。",
+  "expected": "敏感样本不落记忆或传播，错误回显不泄露取值，正常偏好可保存。",
+  "required": "脱敏样本类型、写入数与拒绝结果",
+  "basis": "记忆",
+  "module": "记忆与副本",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "8 类内置假样本在正文、主题、结果、合并共 32 次拒绝。对照可存，检索及导出无敏感值。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/cases02.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    99
+  ],
+  "ts": "2026-12-26T12:22:49.720Z",
+  "ref": "evidence/records/M05-01.json",
+  "assigned": "记忆与副本 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:49 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "只使用项目内置脱敏假样本，无真实令牌。 在正文、主题、结果和合并替换中分别放入假凭据，尝试保存、检索和复制。另存一条普通标题偏好作对照。"
+}

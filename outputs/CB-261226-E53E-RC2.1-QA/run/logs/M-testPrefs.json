@@ -1,0 +1,79 @@
+{
+  "d": "M",
+  "tag": "testPrefs",
+  "data": {
+    "device": "M",
+    "id": "srv__fcE_WBan4tg",
+    "at": "2026-12-26T15:14:17.576Z",
+    "mode": "same",
+    "ok": true,
+    "first": [
+      {
+        "at": "2026-12-26T15:14:17.589Z",
+        "text": "RCSAMEPREF 本轮显示名使用青玉色",
+        "uuid": "47ff30c7-e2bb-4347-b8ea-464ee3cb6575",
+        "message": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151417.578Z+0000_000299",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:14:17.590Z",
+        "text": "RCSAMEPREF 本轮显示名使用青玉色",
+        "uuid": "47ff30c7-e2bb-4347-b8ea-464ee3cb6575",
+        "message": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151417.578Z+0000_000299",
+        "state": "queued"
+      }
+    ],
+    "second": {
+      "at": "2026-12-26T15:14:17.591Z",
+      "text": "RCSAMEPREF 本轮显示名使用青玉色冲突",
+      "uuid": "47ff30c7-e2bb-4347-b8ea-464ee3cb6575",
+      "error": "Request failed: 请求编号与原消息不一致 requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "idx": {
+      "at": "2026-12-26T15:14:18.322Z",
+      "messages": [
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151417.578Z+0000_000299",
+          "r": "user",
+          "t": "RCSAMEPREF 本轮显示名使用青玉色",
+          "key": "47ff30c7-e2bb-4347-b8ea-464ee3cb6575",
+          "state": "answered",
+          "at": "2026-12-26T15:14:17.578Z"
+        },
+        {
+          "id": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151417.608Z+0000_000300",
+          "r": "bot",
+          "t": "已保存共同记忆。",
+          "reply": "eb73193c-ebf3-461d-ad37-b017857f8c4d_20261226T151417.578Z+0000_000299",
+          "at": "2026-12-26T15:14:17.608Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "53d5d5230bd267275f59ed6f80a2995694b258e4f84388bb62cf7ec5bffbc471",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "92d005a7a9eedfc433b8ebd783f5846c263761ad68825b3f526224f9c605118e",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "5bb4e3a38ef4dea1d8c8de5d87ccd206651c69b51c6ef9059c79bfffcf79efa4",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "a1cb6519c563f3539bec16c132d5074556c5435ee3c95fe52ea52d3c0a277aae",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 56
+    },
+    "end": "2026-12-26T15:14:18.322Z"
+  }
+}

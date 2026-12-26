@@ -1,0 +1,86 @@
+EARLY {"phase":"before-register","queued":false,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✖ B03 original message before workspace before-register (74.31825ms)
+EARLY {"phase":"registered-queued","queued":true,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✖ B03 original message before workspace registered-queued (58.649625ms)
+✖ B03 original message before workspace unproven (46.601333ms)
+EARLY {"phase":"different-source","queued":false,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✔ B03 original message before workspace different-source (72.70875ms)
+EARLY {"phase":"different-job","queued":false,"calls":0,"ack":"请确认原会话和项目，未执行操作。","state":"running"}
+✔ B03 original message before workspace different-job (62.971667ms)
+EARLY {"phase":"non-start","queued":true,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✔ B03 original message before workspace non-start (89.9455ms)
+EARLY {"phase":"new-attempt","queued":false,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✔ B03 original message before workspace new-attempt (57.278333ms)
+EARLY {"phase":"switched-project","queued":false,"calls":0,"ack":"请确认原会话和项目，未执行操作。","state":"running"}
+✔ B03 original message before workspace switched-project (58.011792ms)
+EARLY {"phase":"reopened","queued":false,"calls":0,"ack":"原会话或轮次已变化，未确认原轮停止。请核对原任务。","state":"running"}
+✔ B03 original message before workspace reopened (57.076ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 6
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 748.937834
+
+✖ failing tests:
+
+test at tests/rc22-stop.test.mjs:426:3
+✖ B03 original message before workspace before-register (74.31825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc22-stop.test.mjs:496:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:426:3
+✖ B03 original message before workspace registered-queued (58.649625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'worker_1'
+  - ]
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc22-stop.test.mjs:496:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'worker_1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/rc22-stop.test.mjs:426:3
+✖ B03 original message before workspace unproven (46.601333ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /原任务.*重试/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///private$DEV/core-bot/tests/rc22-stop.test.mjs:478:16)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /原任务.*重试/,
+    operator: 'match',
+    diff: 'simple'
+  }

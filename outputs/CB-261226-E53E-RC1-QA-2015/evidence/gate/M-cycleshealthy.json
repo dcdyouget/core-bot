@@ -1,0 +1,235 @@
+{
+  "d": "M",
+  "id": "srv_OQcrMyraKYne",
+  "initial": {
+    "at": "2026-12-26T12:28:39.105Z",
+    "peers": [
+      [
+        "W",
+        "online"
+      ],
+      [
+        "A",
+        "online"
+      ]
+    ],
+    "agents": 0,
+    "workspaces": 0,
+    "botAgentId": null,
+    "error": "初始化 Core Bot 会话失败：Expected config.provider in \"provider/model\" format",
+    "messages": 0,
+    "tasks": 0,
+    "pending": 0,
+    "memories": 0,
+    "digests": 0,
+    "projects": 0,
+    "unavailable": [],
+    "settings": false,
+    "memory": [
+      [
+        "W",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null
+      ]
+    ],
+    "deltas": 0
+  },
+  "op": "reload",
+  "actions": [
+    [
+      "reload",
+      "2026-12-26T12:28:41.605Z",
+      "running"
+    ]
+  ],
+  "c": [
+    {
+      "at": "2026-12-26T12:28:42.860Z",
+      "peers": [
+        [
+          "W",
+          "online"
+        ],
+        [
+          "A",
+          "online"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+      "messages": 0,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 0,
+      "unavailable": [],
+      "settings": false,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 0
+    },
+    {
+      "at": "2026-12-26T12:28:46.515Z",
+      "peers": [
+        [
+          "W",
+          "online"
+        ],
+        [
+          "A",
+          "online"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+      "messages": 0,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 0,
+      "unavailable": [],
+      "settings": false,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 0
+    },
+    {
+      "at": "2026-12-26T12:28:50.169Z",
+      "peers": [
+        [
+          "W",
+          "online"
+        ],
+        [
+          "A",
+          "online"
+        ]
+      ],
+      "agents": 0,
+      "workspaces": 0,
+      "botAgentId": "2ea60121-7263-469c-83b1-7ae58ad9fb5f",
+      "messages": 0,
+      "tasks": 0,
+      "pending": 0,
+      "memories": 0,
+      "digests": 0,
+      "projects": 0,
+      "unavailable": [],
+      "settings": false,
+      "memory": [
+        [
+          "W",
+          null,
+          null,
+          null
+        ],
+        [
+          "A",
+          null,
+          null,
+          null
+        ]
+      ],
+      "deltas": 0
+    }
+  ],
+  "mode": "WMA",
+  "net": {
+    "before": {
+      "daemon": {
+        "A": 5,
+        "W": 2
+      },
+      "files": {
+        "A": {
+          "poll": 155,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798287932928,
+          "last": 1798288117876
+        },
+        "W": {
+          "poll": 47,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798288063668,
+          "last": 1798288117847
+        }
+      },
+      "at": 1798287898069
+    },
+    "after": {
+      "daemon": {
+        "A": 6,
+        "W": 3
+      },
+      "files": {
+        "A": {
+          "poll": 164,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798287932928,
+          "last": 1798288128744
+        },
+        "W": {
+          "poll": 56,
+          "added": 0,
+          "identical": 0,
+          "conflict": 0,
+          "first": 1798288063668,
+          "last": 1798288128657
+        }
+      },
+      "at": 1798287898069
+    },
+    "errors": [
+      {
+        "code": "ETIMEDOUT",
+        "time": 1798287998322
+      },
+      {
+        "code": "ETIMEDOUT",
+        "time": 1798288001353
+      }
+    ]
+  },
+  "status": "running"
+}

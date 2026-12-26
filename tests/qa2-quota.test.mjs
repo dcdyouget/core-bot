@@ -35,7 +35,8 @@ for (const end of ["completed", "failed"]) {
     const manager = Object.assign(Object.create(WorkerManager.prototype), {
       controls: () => true,
       watchers: new Map(),
-      settling: new Set(),
+      settling: new Map(),
+      releases: new Set(),
       hostRegistry: { getClient: async () => paseo },
       dismissPending: async () => {},
       eventStore: {

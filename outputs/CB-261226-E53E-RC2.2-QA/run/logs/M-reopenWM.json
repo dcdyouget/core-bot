@@ -1,0 +1,202 @@
+{
+  "d": "M",
+  "tag": "reopenWM",
+  "data": {
+    "device": "M",
+    "id": "srv_R3JFOLOzPJot",
+    "at": "2026-12-26T15:35:05.147Z",
+    "mode": "reload",
+    "ok": true,
+    "before": {
+      "self": "srv_R3JFOLOzPJot",
+      "at": "2026-12-26T15:35:05.152Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 37,
+      "approvals": 0,
+      "chat": true
+    },
+    "loaded": "running",
+    "after": {
+      "self": "srv_R3JFOLOzPJot",
+      "at": "2026-12-26T15:35:08.038Z",
+      "peers": [
+        [
+          "W",
+          "disabled",
+          false,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "ac428808-3c37-4cec-9cc4-91c8c84e5b83",
+      "provider": "codex/gpt-6.2-sol",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "M",
+          "prj_446e89dcfe99264e",
+          "qa-blue"
+        ],
+        [
+          "M",
+          "prj_c0fccef704873be1",
+          "qa-four"
+        ],
+        [
+          "M",
+          "prj_2330e1887ae90848",
+          "qa-green"
+        ],
+        [
+          "M",
+          "prj_3fb653447e7dee03",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 37,
+      "approvals": 0,
+      "chat": true
+    },
+    "check": {
+      "at": "2026-12-26T15:35:08.046Z",
+      "messages": [
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T153439.606Z+0000_000180",
+          "r": "bot",
+          "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+          "reply": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T153439.337Z+0000_000178",
+          "at": "2026-12-26T15:34:39.606Z"
+        },
+        {
+          "id": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T153439.640Z+0000_000181",
+          "r": "bot",
+          "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+          "reply": "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T153439.351Z+0000_000179",
+          "at": "2026-12-26T15:34:39.640Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153449.378Z+0000_000194",
+          "r": "user",
+          "t": "保存一条个人偏好：纸张颜色选浅绿 QAGAPWMM-5d0600f7",
+          "key": "caa71af9-f46e-4d42-b480-a269a33c4646",
+          "state": "answered",
+          "at": "2026-12-26T15:34:49.378Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153449.414Z+0000_000195",
+          "r": "bot",
+          "t": "已保存共同记忆。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153449.378Z+0000_000194",
+          "at": "2026-12-26T15:34:49.414Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153450.253Z+0000_000196",
+          "r": "user",
+          "t": "QAGAPWMM-短问甲，请只回答小写 a",
+          "key": "f248b3d4-612c-4300-bb9f-51b2928d6a4f",
+          "state": "answered",
+          "at": "2026-12-26T15:34:50.253Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153450.263Z+0000_000197",
+          "r": "user",
+          "t": "QAGAPWMM-短问乙，请只回答小写 b",
+          "key": "e4105d53-6115-40fb-8ae1-ab3da4592014",
+          "state": "answered",
+          "at": "2026-12-26T15:34:50.263Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153450.372Z+0000_000198",
+          "r": "bot",
+          "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153450.253Z+0000_000196",
+          "at": "2026-12-26T15:34:50.372Z"
+        },
+        {
+          "id": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153450.392Z+0000_000199",
+          "r": "bot",
+          "t": "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。",
+          "reply": "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T153450.263Z+0000_000197",
+          "at": "2026-12-26T15:34:50.392Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "3594acd60a35f0ce100fc9416b992ec19e941835363f1e003b9c60722f877cd7",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "b98b0bd066672eb53d2604a50f7b0f87468dccde05804a1ed49395a50429c25b",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "f8661f3bbecf3ad8106612aba750abe1854e2ad6d27a59d274ce76d9ab22d36f",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "9b49976c6c05b48172b818c5741a4fab783e36f1ed26d3f9574e4c791f249115",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 37
+    },
+    "end": "2026-12-26T15:35:08.046Z"
+  }
+}

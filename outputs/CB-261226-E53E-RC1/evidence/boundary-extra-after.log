@@ -1,0 +1,268 @@
+TAP version 13
+# Subtest: V3-02/03 only current sessions and pending attention, compact=true
+ok 1 - V3-02/03 only current sessions and pending attention, compact=true
+  ---
+  duration_ms: 2.549792
+  type: 'test'
+  ...
+# Subtest: V3-02/03 only current sessions and pending attention, compact=false
+ok 2 - V3-02/03 only current sessions and pending attention, compact=false
+  ---
+  duration_ms: 0.732166
+  type: 'test'
+  ...
+# Subtest: opening a worker checks the exact remote child in a shared workspace and shows a back action
+ok 3 - opening a worker checks the exact remote child in a shared workspace and shows a back action
+  ---
+  duration_ms: 1.20775
+  type: 'test'
+  ...
+# Subtest: a host with no projects can open synced work and return to its mounted draft, compact=false
+ok 4 - a host with no projects can open synced work and return to its mounted draft, compact=false
+  ---
+  duration_ms: 0.561041
+  type: 'test'
+  ...
+# Subtest: a host with no projects can open synced work and return to its mounted draft, compact=true
+ok 5 - a host with no projects can open synced work and return to its mounted draft, compact=true
+  ---
+  duration_ms: 0.246083
+  type: 'test'
+  ...
+# Subtest: BUG-03 validates the exact archived child before reading assistant replies
+ok 6 - BUG-03 validates the exact archived child before reading assistant replies
+  ---
+  duration_ms: 3.991584
+  type: 'test'
+  ...
+# Subtest: Escape reaches a focused input in capture phase but leaves modal and composition keys alone
+ok 7 - Escape reaches a focused input in capture phase but leaves modal and composition keys alone
+  ---
+  duration_ms: 1.892
+  type: 'test'
+  ...
+# Subtest: panel is opt-in, remembers width and expansion per host, and resets independently
+ok 8 - panel is opt-in, remembers width and expansion per host, and resets independently
+  ---
+  duration_ms: 0.261875
+  type: 'test'
+  ...
+# Subtest: composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone
+ok 9 - composer reads Paseo's current shortcut for every Enter and leaves IME and newlines alone
+  ---
+  duration_ms: 0.257542
+  type: 'test'
+  ...
+# Subtest: native composer layout follows multiline prompts, queue and CLI switch banners without replacing the editor
+ok 10 - native composer layout follows multiline prompts, queue and CLI switch banners without replacing the editor
+  ---
+  duration_ms: 0.784625
+  type: 'test'
+  ...
+# Subtest: non-web or unsupported hosts keep the complete native chat
+ok 11 - non-web or unsupported hosts keep the complete native chat
+  ---
+  duration_ms: 0.760041
+  type: 'test'
+  ...
+# Subtest: observeComposer reports the embedded composer column width on wide screens and resizes
+ok 12 - observeComposer reports the embedded composer column width on wide screens and resizes
+  ---
+  duration_ms: 0.601417
+  type: 'test'
+  ...
+# Subtest: target changes focus only the embedded native editor and never navigate to an agent
+ok 13 - target changes focus only the embedded native editor and never navigate to an agent
+  ---
+  duration_ms: 0.269041
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project
+ok 14 - CB-02 A05 | task snapshot → message action → archived worker uses verified renamed project
+  ---
+  duration_ms: 114.059792
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses workspace conflict before timeline
+ok 15 - CB-02 A05 | task snapshot refuses workspace conflict before timeline
+  ---
+  duration_ms: 54.97825
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses host conflict before timeline
+ok 16 - CB-02 A05 | task snapshot refuses host conflict before timeline
+  ---
+  duration_ms: 44.007042
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses missing conflict before timeline
+ok 17 - CB-02 A05 | task snapshot refuses missing conflict before timeline
+  ---
+  duration_ms: 40.73875
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | task snapshot refuses same name conflict before timeline
+ok 18 - CB-02 A05 | task snapshot refuses same name conflict before timeline
+  ---
+  duration_ms: 37.070834
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica → message action → archived worker uses verified renamed project
+ok 19 - CB-02 A05 | replica → message action → archived worker uses verified renamed project
+  ---
+  duration_ms: 39.532916
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses workspace conflict before timeline
+ok 20 - CB-02 A05 | replica refuses workspace conflict before timeline
+  ---
+  duration_ms: 42.290709
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses host conflict before timeline
+ok 21 - CB-02 A05 | replica refuses host conflict before timeline
+  ---
+  duration_ms: 31.199792
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses missing conflict before timeline
+ok 22 - CB-02 A05 | replica refuses missing conflict before timeline
+  ---
+  duration_ms: 28.890041
+  type: 'test'
+  ...
+# Subtest: CB-02 A05 | replica refuses same name conflict before timeline
+ok 23 - CB-02 A05 | replica refuses same name conflict before timeline
+  ---
+  duration_ms: 27.433459
+  type: 'test'
+  ...
+# Subtest: CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name
+ok 24 - CB-02 | legacy ID-less link uses target workspace and verified parent, never the display name
+  ---
+  duration_ms: 18.300792
+  type: 'test'
+  ...
+# Subtest: CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck
+ok 25 - CB-02 | stale data cannot survive a snapshot rebind, placeholder, error or pending recheck
+  ---
+  duration_ms: 19.380292
+  type: 'test'
+  ...
+# Subtest: CB-02 | message and authoritative snapshot cannot silently override one another
+ok 26 - CB-02 | message and authoritative snapshot cannot silently override one another
+  ---
+  duration_ms: 20.223125
+  type: 'test'
+  ...
+# Subtest: CB-02 | workspace changes during fetch discard the reply
+ok 27 - CB-02 | workspace changes during fetch discard the reply
+  ---
+  duration_ms: 25.426042
+  type: 'test'
+  ...
+# Subtest: CB-02 | archive agent changes workspace during fetch, no old body survives
+ok 28 - CB-02 | archive agent changes workspace during fetch, no old body survives
+  ---
+  duration_ms: 18.729625
+  type: 'test'
+  ...
+# Subtest: CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID
+ok 29 - CB-02 | Windows directory spelling changes do not invalidate a confirmed project ID
+  ---
+  duration_ms: 20.066209
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+ok 30 - CB-01 H07 | missing keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 103.539417
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+ok 31 - CB-01 H07 | offline keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 48.02225
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+ok 32 - CB-01 H07 | header keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 51.212791
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+ok 33 - CB-01 H07 | cut keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 41.62175
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+ok 34 - CB-01 H07 | broken keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 45.710875
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+ok 35 - CB-01 H07 | empty keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 42.378208
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+ok 36 - CB-01 H07 | renamed keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 40.947208
+  type: 'test'
+  ...
+# Subtest: CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+ok 37 - CB-01 H07 | wrong device keeps original identities, quotes and bytes until trusted restore
+  ---
+  duration_ms: 41.883542
+  type: 'test'
+  ...
+# Subtest: CB-01 | private only, losing committed rows without a replica still stops allocation
+ok 38 - CB-01 | private only, losing committed rows without a replica still stops allocation
+  ---
+  duration_ms: 23.505459
+  type: 'test'
+  ...
+# Subtest: CB-01 | blank and legacy-only migration allocate exactly once without replay
+ok 39 - CB-01 | blank and legacy-only migration allocate exactly once without replay
+  ---
+  duration_ms: 22.246333
+  type: 'test'
+  ...
+# Subtest: CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+ok 40 - CB-01 | a live writer never recreates a missing file and private execution evidence survives restart
+  ---
+  duration_ms: 23.77975
+  type: 'test'
+  ...
+# Subtest: CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+ok 41 - CB-01 | losing the journal cannot remigrate an earlier legacy alias or run native work
+  ---
+  duration_ms: 35.439875
+  type: 'test'
+  ...
+# Subtest: CB-01 | an interrupted replica and missing identity are not an empty first launch
+ok 42 - CB-01 | an interrupted replica and missing identity are not an empty first launch
+  ---
+  duration_ms: 22.813417
+  type: 'test'
+  ...
+# Subtest: CB-01 | a header alone with pre-checkpoint execution history is not a blank device
+ok 43 - CB-01 | a header alone with pre-checkpoint execution history is not a blank device
+  ---
+  duration_ms: 21.607916
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 907.951542

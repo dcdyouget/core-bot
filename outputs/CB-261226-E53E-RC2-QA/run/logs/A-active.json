@@ -1,0 +1,115 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:03:42.993Z",
+  "tag": "active",
+  "op": "run",
+  "data": {
+    "at": "2026-12-26T14:03:43.159Z",
+    "root": "/private/tmp/CB-261226-E53E-RC2-QA-A.JHM3xR",
+    "device": "A",
+    "mode": "activate",
+    "port": 17873,
+    "platform": "darwin",
+    "release": "27.3.0",
+    "osUser": "gongshaojie",
+    "osHome": "/Users/gongshaojie",
+    "node": "v22.23.1",
+    "id": "srv_L7dJQtPS7wQ4",
+    "zip": "01514de9b16413b2ff8761653c1d7f1dffb4704f33b07dbbb7c2848275012112",
+    "build": "CB-261226-E53E-RC2-f1723382de3e",
+    "path": "/private/tmp/CB-261226-E53E-RC2-QA-A.JHM3xR/core-bot",
+    "SHA256SUMS.txt": {
+      "n": 110,
+      "sha": "cc3db20aad1190b413ac67c635ac417ad090861efbaa08095c1dc2109d6913d4"
+    },
+    "runtime.sha256": {
+      "n": 64,
+      "sha": "c42313c4f99c97bfe201643c57870bc72b9a30b9a4a57a737bb4314ff4bfcd7b"
+    },
+    "tests.sha256": {
+      "n": 35,
+      "sha": "202ea9100b568f6831de48380a53a5fe1d428a9a31761946f38bf1145858ad74"
+    },
+    "source.sha256": {
+      "n": 105,
+      "sha": "f1723382de3e2d933cde2bbb683423138c0df063859c516e0cb31516b104664d"
+    },
+    "lock.sha256": {
+      "n": 1,
+      "sha": "04e1a4c0f807fef51346019fd8c57a7d6e042fc8584924ed696695bef352b8a9"
+    },
+    "postLock": "640fffb6bf9561fdbca7a27cf9ba4153c143fd6af1fbd71d5ec6058a5732e221",
+    "runtimeAfter": {
+      "n": 64,
+      "sha": "c42313c4f99c97bfe201643c57870bc72b9a30b9a4a57a737bb4314ff4bfcd7b"
+    },
+    "before": {
+      "core": 1,
+      "private": 0,
+      "peers": 0
+    },
+    "catalog": {
+      "rc": 0,
+      "applied": false
+    },
+    "actual": {
+      "path": "/private/tmp/CB-261226-E53E-RC2-QA-A.JHM3xR/core-bot",
+      "status": "running",
+      "host": "0.22.4",
+      "startedAt": "2026-12-26T13:41:40.496Z",
+      "serverId": "srv_L7dJQtPS7wQ4",
+      "matched": true
+    },
+    "logCount": 2,
+    "logErrors": 0,
+    "snapshot": {
+      "projectMode": "string",
+      "historyReadOnly": "boolean",
+      "selfServerId": "string",
+      "selfHostLabel": "string",
+      "botAgentId": "object",
+      "botWorkspaceId": "object",
+      "botProvider": "object",
+      "botStatus": "object",
+      "archiveCandidates": 0,
+      "botWorking": "boolean",
+      "botInitError": "object",
+      "hosts": 1,
+      "coverage": "object",
+      "projects": 0,
+      "availableProviders": 31,
+      "agentProfiles": 0,
+      "activity": "object",
+      "tasks": 0,
+      "decisions": 0,
+      "memories": 0,
+      "digests": 0,
+      "messageRevision": "string",
+      "messages": 0,
+      "hasEarlierMessages": "boolean",
+      "syncInfo": "object"
+    },
+    "local": "srv_L7dJQtPS7wQ4",
+    "initialModel": null,
+    "available": [
+      "codex/gpt-6.3-astra",
+      "codex/gpt-6.2-sol",
+      "codex/gpt-6.2-astra",
+      "codex/gpt-6.1-terra",
+      "codex/gpt-6.1-sol",
+      "codex/gpt-6-astra",
+      "codex/gpt-6-sol",
+      "codex/gpt-6-luna"
+    ],
+    "rootExists": true,
+    "privateData": true,
+    "fields": [
+      "data",
+      "messages"
+    ],
+    "ok": true,
+    "summary": "running srv_L7dJQtPS7wQ4"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:03:46.426Z"
+}

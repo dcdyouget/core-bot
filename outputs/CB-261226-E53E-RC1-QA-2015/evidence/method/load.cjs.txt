@@ -1,0 +1,14 @@
+return await connect(async(client,id,hosts,rpc)=>{
+const st=await client.getDaemonStatus(),active=await client.fetchAgents(),ws=await client.fetchWorkspaces(),ps=await client.listProjects()
+const prev=(await client.listPlugins()).filter(x=>x.id==='core-bot')
+const before={agents:summarize(active),workspaces:summarize(ws),projects:summarize(ps),hosts:hosts.length,coreBot:prev.length,private:count(bot)}
+if(prev.length===0){assert.equal(hosts.length,0);assert.equal(count(bot),0);await client.installDirectoryPlugin(dst)}
+await sleep(900)
+const plugins=(await client.listPlugins()).filter(x=>x.id==='core-bot'),instance=plugins[0]
+assert.equal(plugins.length,1);assert.equal(f.realpathSync(instance.path),f.realpathSync(dst))
+const {version,startedAt}=st,logs=await client.getPluginLogs('core-bot')
+const r={d,id,version,startedAt,path:instance.path,status:instance.status,enabled:instance.enabled,logs:logs.length,errors:logs.filter(x=>/error|fatal/i.test(x.level)).map(x=>x.message?.slice(0,105)),runtime:verify(p.join(instance.path,'runtime.sha256')),before,at:at()}
+put('runtime.json',r)
+if(instance.status==='running'){const snap=await rpc('bootstrap',{ensureBot:false});r.blank=summarize(snap);r.local=snap.self?.serverId;r.roots={bot:f.existsSync(bot),private:f.existsSync(p.join(bot,'messages',id)),data:f.existsSync(p.join(bot,'data')),dirs:f.existsSync(bot)?f.readdirSync(bot):[],personalSideNewIdentity:f.existsSync(p.join(userHome,'.paseo','core-bot','messages',id))};put('blank.json',snap)}
+put('runtime.json',r);return r
+})

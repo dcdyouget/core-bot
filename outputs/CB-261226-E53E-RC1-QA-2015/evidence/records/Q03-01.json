@@ -1,0 +1,37 @@
+{
+  "rid": "Q03-01",
+  "code": "Q03",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W",
+  "title": "明确拒收后选择模型并继续",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "使用可控的测试模型不可用配置，确认未投递，不制造真实计费故障。",
+  "action": "在主会话和原生 Worker 各触发一次，选择稍后处理、再选可用受限模型并连续点击恢复。复查同一任务和依赖。",
+  "expected": "提示准确。恢复一次，原任务上下文及权限上限保持，跨 Provider 先显示交接信息。依赖不会重复启动。",
+  "required": "模型前后、暂停 ID、实际接收次数",
+  "basis": "BUG-01",
+  "module": "模型恢复",
+  "fact": "未取得可信的模型明确拒收后继续条件。未执行「明确拒收后选择模型并继续」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/W-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-04",
+  "depth": "前置阻塞",
+  "next": "配齐独立审批、受限工具、模型异常或归档样本，复验全部分支。",
+  "ref": "evidence/records/Q03-01.json",
+  "assigned": "宿主集成与场景 QA",
+  "fixPriority": "P1",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d"
+  ],
+  "steps": "使用可控的测试模型不可用配置，确认未投递，不制造真实计费故障。 在主会话和原生 Worker 各触发一次，选择稍后处理、再选可用受限模型并连续点击恢复。复查同一任务和依赖。"
+}

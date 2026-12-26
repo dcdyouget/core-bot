@@ -1,0 +1,65 @@
+{
+  "d": "M",
+  "at": "2026-12-26T12:28:15.633Z",
+  "ageMs": 613,
+  "pid": 87456,
+  "sockets": 16,
+  "errors": [
+    {
+      "code": "ETIMEDOUT",
+      "time": 1798287990570
+    },
+    {
+      "code": "ETIMEDOUT",
+      "time": 1798287998322
+    },
+    {
+      "code": "ETIMEDOUT",
+      "time": 1798288001353
+    }
+  ],
+  "direct": "WMA",
+  "peers": {
+    "daemon": {
+      "A": 5,
+      "W": 2
+    },
+    "files": {
+      "A": {
+        "poll": 135,
+        "added": 0,
+        "identical": 0,
+        "conflict": 0,
+        "first": 1798287932928,
+        "last": 1798288093847
+      },
+      "W": {
+        "poll": 27,
+        "added": 0,
+        "identical": 0,
+        "conflict": 0,
+        "first": 1798288063668,
+        "last": 1798288093828
+      }
+    },
+    "at": 1798287898069
+  },
+  "log": "",
+  "alive": true,
+  "st": {
+    "peers": [
+      [
+        "RC1-W",
+        "online",
+        null
+      ],
+      [
+        "RC1-A",
+        "online",
+        null
+      ]
+    ],
+    "bot": null,
+    "init": "初始化 Core Bot 会话失败：Expected config.provider in \"provider/model\" format"
+  }
+}

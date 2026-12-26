@@ -1,0 +1,152 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:26:13.785Z",
+  "tag": "readForget",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_sxfRHHIE8PLg",
+    "at": "2026-12-26T15:26:03.205Z",
+    "mode": "converge",
+    "ok": true,
+    "state": {
+      "self": "srv_sxfRHHIE8PLg",
+      "at": "2026-12-26T15:26:03.218Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "9deecccb-7600-4f9b-903e-7f1a2265e8b2",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_0077308c3d3df147",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_2d134960f9923051",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_7255285de330d108",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_f815ecad13b86949",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 7,
+      "approvals": 0,
+      "chat": true
+    },
+    "mem": [],
+    "search": [
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152545.832Z+0000_000073",
+        "咖啡点单需要燕麦奶RCPREFA-29a20f4c"
+      ],
+      [
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152545.513Z+0000_000091",
+        "海报署名沿用江南笔名RCPREFM-1b0923ba"
+      ],
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152534.681Z+0000_000075",
+        "旅行车票优先挑靠窗座位RCPREFW-fde736c9"
+      ]
+    ],
+    "messages": [
+      [
+        "9076262e-b337-4ad6-8a51-5e4732c0549b_20261226T152534.681Z+0000_000075",
+        "旅行车票优先挑靠窗座位RCPREFW-fde736c9",
+        null,
+        "2026-12-26T15:25:34.681Z"
+      ],
+      [
+        "7c393c73-d4a2-4b93-9062-f559f3c5a763_20261226T152545.513Z+0000_000091",
+        "海报署名沿用江南笔名RCPREFM-1b0923ba",
+        null,
+        "2026-12-26T15:25:45.513Z"
+      ],
+      [
+        "cb84a9fd-4fa6-4803-916f-269c8d91e912_20261226T152545.832Z+0000_000073",
+        "咖啡点单需要燕麦奶RCPREFA-29a20f4c",
+        null,
+        "2026-12-26T15:25:45.832Z"
+      ]
+    ],
+    "noDups": true,
+    "metrics": {
+      "pid": 68684,
+      "at": 1798298763159,
+      "mode": "0",
+      "sockets": 0,
+      "errors": [],
+      "evidence": {
+        "daemon": {
+          "M": 2,
+          "A-in": 2
+        },
+        "files": {
+          "A": {
+            "poll": 18,
+            "added": 151,
+            "identical": 2542,
+            "conflict": 0,
+            "first": 1798298741596,
+            "last": 1798298762153
+          },
+          "M": {
+            "poll": 18,
+            "added": 192,
+            "identical": 3241,
+            "conflict": 0,
+            "first": 1798298742226,
+            "last": 1798298762656
+          }
+        },
+        "at": 1798298450002
+      }
+    },
+    "published": {
+      "WM": [
+        157,
+        "a0ae7ba32ea4bfbc43dab98c61666897c0ce2dac9302018b83ca1058a76ff081"
+      ],
+      "MW": [
+        192,
+        "d6faae2393c8a3434b37b93ba84d6870e4a6e7571429ce168afae08aa78e3595"
+      ],
+      "WA": [
+        157,
+        "c41328594e178d6fe4a775e6238c4232707b3e76d96b607aff6b25ebc43515d9"
+      ],
+      "AW": [
+        151,
+        "01aa661c8d1950731db0a13dd3f7eb276a28c9a9394faea2c551b25b757f19bb"
+      ]
+    },
+    "end": "2026-12-26T15:26:03.298Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:26:16.635Z"
+}

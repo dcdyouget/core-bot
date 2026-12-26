@@ -1,0 +1,199 @@
+{
+  "d": "W",
+  "id": "srv_F_2LjA89xLVt",
+  "tag": "normal",
+  "at": "2026-12-26T15:58:16.372Z",
+  "script": "normal",
+  "digest": "feff074ffea6bfb4f5abd74beb306f9995d6558d0d4731a70ea82765b06a8f48",
+  "terminal": "CB-live-normal-W",
+  "data": {
+    "d": "W",
+    "id": "srv_F_2LjA89xLVt",
+    "mode": "normal",
+    "at": "2026-12-26T15:58:05.799Z",
+    "ok": true,
+    "mark": "CBL96EBB68CW",
+    "origin": "http://127.0.0.1:6767",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "idMatched": true,
+    "path": "~\\PaseoPlugins\\CB-live-25c40410e4b8\\core-bot",
+    "loaded": true,
+    "runtime": 66,
+    "runtimeManifest": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+    "status": "running",
+    "links": [
+      {
+        "to": "M",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      },
+      {
+        "to": "A",
+        "connection": "unregistered",
+        "controlFrom": 0,
+        "viewFrom": 0
+      }
+    ],
+    "before": {
+      "primary": true,
+      "provider": "codex/gpt-6.3-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 29,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "providerType": "qualified",
+    "requestModel": "codex/gpt-6.3-astra",
+    "state": {
+      "primary": true,
+      "provider": "codex/gpt-6.3-astra",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 29,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "sent": [
+      {
+        "marker": "CBL96EBB68CW-Q1",
+        "at": "2026-12-26T15:58:06.490Z",
+        "clientMessageId": "7fdde853-7802-485c-a807-f2e40cc36edb",
+        "expected": "CBL96EBB68CW-Q1-OK16",
+        "input": "【CB实测】CBL96EBB68CW-Q1 hi，请计算 12+4，仅回复 CBL96EBB68CW-Q1-OK 后紧跟结果，不加空格。",
+        "messageId": "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155816.691Z+0001_000005",
+        "accepted": "2026-12-26T15:58:06.506Z",
+        "initial": "queued"
+      },
+      {
+        "marker": "CBL96EBB68CW-Q2",
+        "at": "2026-12-26T15:58:06.605Z",
+        "clientMessageId": "a0a0670a-77c9-4005-8efe-2103977c31c0",
+        "expected": "CBL96EBB68CW-Q2-OK18",
+        "input": "【CB实测】CBL96EBB68CW-Q2 你好，请计算 13+5，仅回复 CBL96EBB68CW-Q2-OK 后紧跟结果，不加空格。",
+        "messageId": "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155816.691Z+0002_000006",
+        "accepted": "2026-12-26T15:58:06.622Z",
+        "initial": "queued"
+      },
+      {
+        "marker": "CBL96EBB68CW-Q3",
+        "at": "2026-12-26T15:58:06.712Z",
+        "clientMessageId": "36edaff0-6d68-4336-8eaf-c6931e823c90",
+        "expected": "CBL96EBB68CW-Q3-OK20",
+        "input": "【CB实测】CBL96EBB68CW-Q3 糯米好，请计算 14+6，仅回复 CBL96EBB68CW-Q3-OK 后紧跟结果，不加空格。",
+        "messageId": "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155816.691Z+0003_000007",
+        "accepted": "2026-12-26T15:58:06.738Z",
+        "initial": "queued"
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-26T15:58:06.892Z",
+        "states": [
+          [
+            "processing",
+            0
+          ],
+          [
+            "processing",
+            0
+          ],
+          [
+            "processing",
+            0
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-26T15:58:09.670Z",
+        "states": [
+          [
+            "answered",
+            1
+          ],
+          [
+            "answered",
+            1
+          ],
+          [
+            "answered",
+            1
+          ]
+        ]
+      }
+    ],
+    "confirm": {
+      "at": "2026-12-26T15:58:10.462Z",
+      "rows": [
+        {
+          "userCount": 1,
+          "state": "answered",
+          "at": "2026-12-26T15:58:06.494Z",
+          "replyCount": 1,
+          "replies": [
+            {
+              "id": "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155817.852Z+0001_000008",
+              "reply": "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155816.691Z+0001_000005",
+              "at": "2026-12-26T15:58:09.059Z",
+              "status": "isolation_or_tools",
+              "expected": false,
+              "exact": false,
+              "characters": 46,
+              "math": false
+            }
+          ]
+        },
+        {
+          "userCount": 1,
+          "state": "answered",
+          "at": "2026-12-26T15:58:06.608Z",
+          "replyCount": 1,
+          "replies": [
+            {
+              "id": "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155817.852Z+0002_000009",
+              "reply": "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155816.691Z+0002_000006",
+              "at": "2026-12-26T15:58:09.073Z",
+              "status": "isolation_or_tools",
+              "expected": false,
+              "exact": false,
+              "characters": 46,
+              "math": false
+            }
+          ]
+        },
+        {
+          "userCount": 1,
+          "state": "answered",
+          "at": "2026-12-26T15:58:06.720Z",
+          "replyCount": 1,
+          "replies": [
+            {
+              "id": "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155817.852Z+0003_000010",
+              "reply": "9ce457ca-9cdf-4c69-90c9-531b5a4ee7cf_20261226T155816.691Z+0003_000007",
+              "at": "2026-12-26T15:58:09.263Z",
+              "status": "isolation_or_tools",
+              "expected": false,
+              "exact": false,
+              "characters": 46,
+              "math": false
+            }
+          ]
+        }
+      ]
+    },
+    "end": "2026-12-26T15:58:10.464Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:58:24.150Z"
+}

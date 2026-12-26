@@ -1,0 +1,101 @@
+{
+  "version": "Chrome/159.0.8154.113",
+  "servedLocally": 1,
+  "denied": 0,
+  "result": [
+    [
+      [
+        "添加本机问答附件",
+        0,
+        false,
+        0,
+        true
+      ],
+      [
+        "选择模型（gpt-6.2-sol）",
+        0,
+        false,
+        0,
+        true
+      ],
+      [
+        "思考程度",
+        0,
+        false,
+        0,
+        true
+      ],
+      [
+        "项目权限",
+        0,
+        false,
+        0,
+        true
+      ],
+      [
+        "加速",
+        0,
+        false,
+        0,
+        true
+      ],
+      [
+        "上下文窗口详情",
+        0,
+        false,
+        0,
+        true
+      ],
+      [
+        "开始听写",
+        0,
+        false,
+        0,
+        true
+      ],
+      [
+        "发送",
+        0,
+        false,
+        0,
+        true
+      ]
+    ],
+    [
+      {
+        "errors": [],
+        "body": "f script: default-src 'none'\".\n\nQA两条\n00:47 · Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: default-src 'none'\".\n重试\nEvaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: default-src 'none'\".\n\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\ngpt-6.2-sol\nlow\n自动审查\n25%",
+        "buttons": [
+          "重试",
+          "重试",
+          "工具",
+          "添加本机问答附件",
+          "选择模型（gpt-6.2-sol）",
+          "思考程度",
+          "项目权限",
+          "加速",
+          "上下文窗口详情",
+          "开始听写",
+          "发送"
+        ],
+        "draft": "",
+        "uncertain": false,
+        "privateCards": [],
+        "outbox": [
+          {
+            "id": "b714dcfe-2081-47d8-8533-0db4d8ba59fb",
+            "status": "failed"
+          },
+          {
+            "id": "bd013432-fd72-4910-a1f0-279ef28f7344",
+            "status": "failed"
+          }
+        ],
+        "notices": [],
+        "pending": [],
+        "focus": "input"
+      },
+      []
+    ]
+  ]
+}

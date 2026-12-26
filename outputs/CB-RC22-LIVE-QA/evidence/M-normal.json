@@ -1,0 +1,231 @@
+{
+  "d": "M",
+  "id": "srv_rh9P8yFjcQL6",
+  "tag": "normal",
+  "at": "2026-12-26T15:58:16.374Z",
+  "script": "normal",
+  "digest": "feff074ffea6bfb4f5abd74beb306f9995d6558d0d4731a70ea82765b06a8f48",
+  "data": {
+    "d": "M",
+    "id": "srv_rh9P8yFjcQL6",
+    "mode": "normal",
+    "at": "2026-12-26T15:58:16.375Z",
+    "ok": true,
+    "mark": "CBL96EBB68CM",
+    "origin": "http://127.0.0.1:6767",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "idMatched": true,
+    "path": "~/Project/core-bot/outputs/CB-RC22-LIVE-INSTALL/stage/core-bot",
+    "loaded": true,
+    "runtime": 66,
+    "runtimeManifest": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+    "status": "running",
+    "links": [
+      {
+        "to": "W",
+        "connection": "online",
+        "controlFrom": 0,
+        "viewFrom": 0
+      },
+      {
+        "to": "A",
+        "connection": "online",
+        "controlFrom": 0,
+        "viewFrom": 0
+      }
+    ],
+    "before": {
+      "primary": true,
+      "provider": "other-or-not-ready",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 26,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "providerType": "other",
+    "requestModel": "codex/gpt-6.2-sol",
+    "state": {
+      "primary": true,
+      "provider": "other-or-not-ready",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 26,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "sent": [
+      {
+        "marker": "CBL96EBB68CM-Q1",
+        "at": "2026-12-26T15:58:16.488Z",
+        "clientMessageId": "bd51c107-2194-42cb-a413-8e30b5b10f33",
+        "expected": "CBL96EBB68CM-Q1-OK16",
+        "input": "【CB实测】CBL96EBB68CM-Q1 hi，请计算 12+4，仅回复 CBL96EBB68CM-Q1-OK 后紧跟结果，不加空格。",
+        "messageId": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155816.489Z+0000_000153",
+        "accepted": "2026-12-26T15:58:16.503Z",
+        "initial": "queued"
+      },
+      {
+        "marker": "CBL96EBB68CM-Q2",
+        "at": "2026-12-26T15:58:16.589Z",
+        "clientMessageId": "a954f2eb-1308-476e-a017-0cb4d928fb3b",
+        "expected": "CBL96EBB68CM-Q2-OK18",
+        "input": "【CB实测】CBL96EBB68CM-Q2 你好，请计算 13+5，仅回复 CBL96EBB68CM-Q2-OK 后紧跟结果，不加空格。",
+        "messageId": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155816.590Z+0000_000154",
+        "accepted": "2026-12-26T15:58:16.603Z",
+        "initial": "queued"
+      },
+      {
+        "marker": "CBL96EBB68CM-Q3",
+        "at": "2026-12-26T15:58:16.690Z",
+        "clientMessageId": "b5752f1f-8ba9-4ff6-ba4e-fff3886d31c0",
+        "expected": "CBL96EBB68CM-Q3-OK20",
+        "input": "【CB实测】CBL96EBB68CM-Q3 糯米好，请计算 14+6，仅回复 CBL96EBB68CM-Q3-OK 后紧跟结果，不加空格。",
+        "messageId": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155816.691Z+0000_000155",
+        "accepted": "2026-12-26T15:58:16.707Z",
+        "initial": "queued"
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-26T15:58:16.800Z",
+        "states": [
+          [
+            "processing",
+            0
+          ],
+          [
+            "processing",
+            0
+          ],
+          [
+            "processing",
+            0
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-26T15:58:24.516Z",
+        "states": [
+          [
+            "processing",
+            0
+          ],
+          [
+            "answered",
+            1
+          ],
+          [
+            "processing",
+            0
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-26T15:58:27.391Z",
+        "states": [
+          [
+            "answered",
+            1
+          ],
+          [
+            "answered",
+            1
+          ],
+          [
+            "processing",
+            0
+          ]
+        ]
+      },
+      {
+        "at": "2026-12-26T15:58:29.544Z",
+        "states": [
+          [
+            "answered",
+            1
+          ],
+          [
+            "answered",
+            1
+          ],
+          [
+            "answered",
+            1
+          ]
+        ]
+      }
+    ],
+    "confirm": {
+      "at": "2026-12-26T15:58:30.333Z",
+      "rows": [
+        {
+          "userCount": 1,
+          "state": "answered",
+          "at": "2026-12-26T15:58:16.489Z",
+          "replyCount": 1,
+          "replies": [
+            {
+              "id": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155826.729Z+0000_000157",
+              "reply": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155816.489Z+0000_000153",
+              "at": "2026-12-26T15:58:26.729Z",
+              "status": "isolation_or_tools",
+              "expected": false,
+              "exact": false,
+              "characters": 46,
+              "math": false
+            }
+          ]
+        },
+        {
+          "userCount": 1,
+          "state": "answered",
+          "at": "2026-12-26T15:58:16.590Z",
+          "replyCount": 1,
+          "replies": [
+            {
+              "id": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155823.795Z+0000_000156",
+              "reply": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155816.590Z+0000_000154",
+              "at": "2026-12-26T15:58:23.795Z",
+              "status": "isolation_or_tools",
+              "expected": false,
+              "exact": false,
+              "characters": 46,
+              "math": false
+            }
+          ]
+        },
+        {
+          "userCount": 1,
+          "state": "answered",
+          "at": "2026-12-26T15:58:16.691Z",
+          "replyCount": 1,
+          "replies": [
+            {
+              "id": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155829.480Z+0000_000158",
+              "reply": "17b47200-efcc-4bf0-a4f1-f48b214401b0_20261226T155816.691Z+0000_000155",
+              "at": "2026-12-26T15:58:29.480Z",
+              "status": "isolation_or_tools",
+              "expected": false,
+              "exact": false,
+              "characters": 46,
+              "math": false
+            }
+          ]
+        }
+      ]
+    },
+    "end": "2026-12-26T15:58:30.333Z"
+  },
+  "finish": "2026-12-26T15:58:30.333Z"
+}

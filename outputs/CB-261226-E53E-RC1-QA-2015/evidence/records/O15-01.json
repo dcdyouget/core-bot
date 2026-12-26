@@ -1,0 +1,42 @@
+{
+  "rid": "O15-01",
+  "code": "O15",
+  "priority": "P0",
+  "kind": "模拟",
+  "scope": "隔离回放",
+  "title": "快速结束和重连监听释放",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "模拟 Worker 很快结束、队列两轮间空闲及断线。",
+  "action": "跳过首次 running 事件，重连两次，再触发终态和有效追问。检查每轮监听器数量与重复事件。",
+  "expected": "不把两轮间隙当最终完成。快任务可找回，重连不叠加监听。结束释放，合法追问恢复一份跟踪。",
+  "required": "监听计数与每轮结果",
+  "basis": "TC-ORCH-01",
+  "module": "任务编排与回执",
+  "result": "通过",
+  "depth": "实测达标",
+  "fact": "重连两次各一组监听，轮间未误结算。终态归零，追问恢复一组，取消归零，跳过首帧仍可捞回。",
+  "next": "按同一条件在新构建回归。",
+  "paths": [
+    "evidence/simulation/cases04.log",
+    "evidence/replays.tsv",
+    "evidence/automation/tests.tsv"
+  ],
+  "tid": "",
+  "testIds": [
+    25,
+    26,
+    28,
+    29
+  ],
+  "ts": "2026-12-26T12:22:52.098Z",
+  "ref": "evidence/records/O15-01.json",
+  "assigned": "任务编排与回执 QA",
+  "fixPriority": "P0",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:22:52 +08",
+  "channel": "模拟",
+  "affected": [],
+  "ids": [],
+  "steps": "模拟 Worker 很快结束、队列两轮间空闲及断线。 跳过首次 running 事件，重连两次，再触发终态和有效追问。检查每轮监听器数量与重复事件。"
+}

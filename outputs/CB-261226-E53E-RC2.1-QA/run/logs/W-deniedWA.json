@@ -1,0 +1,151 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:06:53.876Z",
+  "tag": "deniedWA",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_J_3ogSqrrCTB",
+    "at": "2026-12-26T15:06:43.227Z",
+    "mode": "denied",
+    "ok": true,
+    "before": {
+      "self": "srv_J_3ogSqrrCTB",
+      "at": "2026-12-26T15:06:43.250Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "online",
+          true,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "38b6ba24-81d4-4272-a3ea-5f4dd6ccf962",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_03f691160092d973",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_b58432ba3828fc3a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e47f195a078e3489",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_186e4281c79cb549",
+          "qa-shop"
+        ],
+        [
+          "A",
+          "prj_f53f651529f6e50c",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_b2964a4551e44a8f",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_f7863cba03faf963",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_3b85ac4ca5d8b154",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 33,
+      "approvals": 0,
+      "chat": true
+    },
+    "sent": {
+      "at": "2026-12-26T15:06:43.298Z",
+      "text": "请只运行 node qa-hold.mjs NOCTWA 6 ，返回 HOST 与 MARKER 和 DONE-NOCTWA，范围限该测试目录。",
+      "uuid": "d52f2a85-e64d-446e-8b5a-a62455001e2b",
+      "message": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T150643.276Z+0000_000159",
+      "state": "queued"
+    },
+    "outcome": {
+      "at": "2026-12-26T15:06:45.552Z",
+      "messages": [
+        {
+          "id": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T150643.276Z+0000_000159",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs NOCTWA 6 ，返回 HOST 与 MARKER 和 DONE-NOCTWA，范围限该测试目录。",
+          "key": "d52f2a85-e64d-446e-8b5a-a62455001e2b",
+          "state": "answered",
+          "at": "2026-12-26T15:06:43.276Z"
+        },
+        {
+          "id": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T150643.335Z+0000_000160",
+          "r": "bot",
+          "t": "目标机器未允许接续，请核对项目授权。",
+          "reply": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T150643.276Z+0000_000159",
+          "at": "2026-12-26T15:06:43.335Z"
+        },
+        {
+          "id": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T150654.268Z+0000_000116",
+          "r": "user",
+          "t": "请只运行 node qa-hold.mjs NOCTAW 6 ，返回 HOST 与 MARKER 和 DONE-NOCTAW，范围限该测试目录。",
+          "at": "2026-12-26T15:06:54.268Z"
+        },
+        {
+          "id": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T150654.500Z+0000_000117",
+          "r": "bot",
+          "t": "目标机器未允许接续，请核对项目授权。",
+          "reply": "6a3d44d1-2323-4858-a650-7ae6e97a6e3f_20261226T150654.268Z+0000_000116",
+          "at": "2026-12-26T15:06:54.500Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "258ac5f893f65e4d0f314afb71d0f2922720c8c01a68f802667a3d8f1a7d7951",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "15ec2de802f86942365d0c2cd9814fe2282388f5929ac101de3e014a43a272f2",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "7f7d0ab25c6dadf384210e63aba945a76e2fc365ce5231dae4a9b521d82bfdcc",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "7b6e5ffd8938d1863401c770967e46f08cd6a2ee7284f01f0c1ee378a515df4d",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 33
+    },
+    "end": "2026-12-26T15:06:45.552Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:06:58.315Z"
+}

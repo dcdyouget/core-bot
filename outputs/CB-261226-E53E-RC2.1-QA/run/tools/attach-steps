@@ -1,0 +1,38 @@
+
+ if(output.focusCount===1&&mode==='attach'){
+ const val=()=>get('document.querySelector('+JSON.stringify(field)+').value');
+ const reset=async text=>{
+ await click(['给 Core Bot 发消息'],'textarea,input');await wait(100)
+ await get('(()=>{const f=document.querySelector('+JSON.stringify(field)+');f.focus();f.select()})()');
+ if(text)await call('Input.insertText',{text});else for(let type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key:'Backspace',code:'Backspace',windowsVirtualKeyCode:8});
+ await wait(220)
+ }
+ const rec=async (step,pic)=>{await wait(280);const text=await get('document.body.innerText.slice(-1400)');let v={step,at:new Date().toISOString(),draft:await val(),notices:text.split('\n').filter(y=>/听写|仅临时|不支持附件|未登录|只查回执|需另|未添加|实际发送|未能确认|超过|执行失败|草稿保留|未能添加|已回答|正在处理|允许再次提交|正在检查/.test(y)).map(z=>z.slice(-92)).slice(-5),labels:await get('Array.from(document.querySelectorAll("[aria-label]")).map(x=>x.getAttribute("aria-label")).filter(s=>/听写|草稿|附件|回执|临时答复|PNG/.test(s)).slice(-8)')};output.actions.push(v);if(pic)output.screens.push(await snap(pic))};
+ const orig='基础草稿21'+device;
+ await reset(orig);await click(['听写确认']);await wait(230);await reset('取消不要发送'+device);await rec('editing','c');
+ await click(['取消听写']);await rec('cancel');
+ await click(['听写确认']);await wait(240);await reset('语音识别初稿'+device);await reset('修改后待确认'+device);await click(['确认写入草稿']);await rec('confirm','d');
+ let folder21=join(root,'qa-tools','inputs21');fs.mkdirSync(folder21,{recursive:true,mode:0o700});assert.equal(fs.realpathSync(folder21),folder21)
+ const files=require(join(root,'qa-tools','samples21.cjs'))(device);let chosen
+ ws.addEventListener('message',event=>{const m=JSON.parse(event.data);if(m.method==='Page.fileChooserOpened')chosen=m.params.backendNodeId})
+ await call('Page.setInterceptFileChooserDialog',{enabled:true})
+ const attach=async (name)=>{
+  const path21=join(folder21,name);if(!fs.existsSync(path21))fs.writeFileSync(path21,files[name],{mode:0o600,flag:'wx'});
+  chosen=null;let clicked=await click(['添加本机问答附件']);for(let i=0;i<26&&!chosen;i++)await wait(55)
+  if(!chosen){output.attachmentFailure={name,clicked};return false}
+  await call('DOM.setFileInputFiles',{files:[path21],backendNodeId:chosen});await wait(550);return true
+ }
+ await reset(orig);output.fileChooser=await attach('limit.txt');await rec('limit','e')
+ if(output.fileChooser){
+ await click(['发送']);await rec('limitSubmit');await click(['取消附件']);await rec('recovered')
+ await attach('test.txt');await rec('removeBefore');await click(['移除附件']);await rec('removed')
+ let i=0;
+ for(let name of ['test.txt','test.png','test.jpeg']){
+  let mark='QAATTACH'+device+'Z'+i;await reset(mark+' 仅读取内容校对码');await attach(name);await rec(name+'-preview','fgh'[i])
+  await click(['发送']);await wait(1800);await rec(name+'-submitted','ijk'[i]);await click(['丢弃此草稿']);await wait(360);await click(['确认丢弃']);await wait(200);i++
+ }
+ await reset('QAOFFATCH'+device+'R 仅回读内容');await attach('test.txt')
+ await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1});await wait(700);await click(['发送']);await wait(6100);await rec('offline','m')
+ await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});await wait(4200);output.receipt=await click(['只查回执']);await wait(2200);await rec('receipt','n')
+ }
+ }

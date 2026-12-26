@@ -1,0 +1,417 @@
+TAP version 13
+# Subtest: visible messages are scoped to the caller, editable in place and durable
+ok 1 - visible messages are scoped to the caller, editable in place and durable
+  ---
+  duration_ms: 138.466292
+  type: 'test'
+  ...
+# Subtest: failed sends restore the composer path without leaving phantom messages
+ok 2 - failed sends restore the composer path without leaving phantom messages
+  ---
+  duration_ms: 1.982625
+  type: 'test'
+  ...
+# Subtest: only a final answer can be delivered as fallback, scoped to the finished turn
+ok 3 - only a final answer can be delivered as fallback, scoped to the finished turn
+  ---
+  duration_ms: 2.269
+  type: 'test'
+  ...
+# Subtest: concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace
+ok 4 - concurrent opens, legacy resets and reloads reuse the same primary and hidden workspace
+  ---
+  duration_ms: 2.95125
+  type: 'test'
+  ...
+# Subtest: a new primary never consumes legacy results without explicit adoption
+ok 5 - a new primary never consumes legacy results without explicit adoption
+  ---
+  duration_ms: 3.500583
+  type: 'test'
+  ...
+# Subtest: explicit targets win over the default and private bot paths are excluded
+ok 6 - explicit targets win over the default and private bot paths are excluded
+  ---
+  duration_ms: 2.387583
+  type: 'test'
+  ...
+# Subtest: working indicator stops in the same update as a reply, before the provider finishes
+ok 7 - working indicator stops in the same update as a reply, before the provider finishes
+  ---
+  duration_ms: 8.77725
+  type: 'test'
+  ...
+# Subtest: waiting state is cleared on cancellation, error and normal completion without a message tool
+ok 8 - waiting state is cleared on cancellation, error and normal completion without a message tool
+  ---
+  duration_ms: 1.797042
+  type: 'test'
+  ...
+# Subtest: the main policy only trusts this plugin's exact Paseo chat and query identities
+ok 9 - the main policy only trusts this plugin's exact Paseo chat and query identities
+  ---
+  duration_ms: 0.522208
+  type: 'test'
+  ...
+# Subtest: a new router cannot register its private directory as a project
+ok 10 - a new router cannot register its private directory as a project
+  ---
+  duration_ms: 2.12025
+  type: 'test'
+  ...
+# Subtest: new workers use full access even when a profile would ask for every command
+not ok 11 - new workers use full access even when a profile would ask for every command
+  ---
+  duration_ms: 0.574917
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:490:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readOnly')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    WorkerManager.dispatchWorker (file://<isolated>/src/server/worker-manager.ts:559:34)
+    dispatch (file://<isolated>/src/tests/core-bot.test.mjs:486:13)
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:498:20)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: automatic remote dispatch resolves full access on the destination before starting work
+not ok 12 - automatic remote dispatch resolves full access on the destination before starting work
+  ---
+  duration_ms: 1.266291
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:508:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readOnly')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    WorkerManager.dispatchWorker (file://<isolated>/src/server/worker-manager.ts:559:34)
+    dispatch (file://<isolated>/src/tests/core-bot.test.mjs:486:13)
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:530:24)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1306:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+    Test.postRun (node:internal/test_runner/test:1447:19)
+    Test.run (node:internal/test_runner/test:1372:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: only equivalent unattended modes qualify and Pi receives no mode ID
+not ok 13 - only equivalent unattended modes qualify and Pi receives no mode ID
+  ---
+  duration_ms: 0.192042
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:536:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readOnly')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    WorkerManager.dispatchWorker (file://<isolated>/src/server/worker-manager.ts:559:34)
+    dispatch (file://<isolated>/src/tests/core-bot.test.mjs:486:13)
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:544:20)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: an unavailable full access mode stops dispatch before creating a worktree
+not ok 14 - an unavailable full access mode stops dispatch before creating a worktree
+  ---
+  duration_ms: 0.258708
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:551:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readOnly')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    WorkerManager.dispatchWorker (file://<isolated>/src/server/worker-manager.ts:559:34)
+    dispatch (file://<isolated>/src/tests/core-bot.test.mjs:486:13)
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:556:26)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: E CONTROL resolves through the registry and reuses a matching root workspace on a later page
+not ok 15 - E CONTROL resolves through the registry and reuses a matching root workspace on a later page
+  ---
+  duration_ms: 0.178334
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:565:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readOnly')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    WorkerManager.dispatchWorker (file://<isolated>/src/server/worker-manager.ts:559:34)
+    dispatch (file://<isolated>/src/tests/core-bot.test.mjs:486:13)
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:588:24)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: missing, ambiguous, removed or contradictory targets never open a workspace or start work
+not ok 16 - missing, ambiguous, removed or contradictory targets never open a workspace or start work
+  ---
+  duration_ms: 0.169792
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:599:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readOnly')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    WorkerManager.dispatchWorker (file://<isolated>/src/server/worker-manager.ts:559:34)
+    dispatch (file://<isolated>/src/tests/core-bot.test.mjs:486:13)
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:612:25)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: a new directory or worktree always has a registered owner and an authoritative path
+not ok 17 - a new directory or worktree always has a registered owner and an authoritative path
+  ---
+  duration_ms: 0.156166
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:621:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readOnly')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    WorkerManager.dispatchWorker (file://<isolated>/src/server/worker-manager.ts:559:34)
+    dispatch (file://<isolated>/src/tests/core-bot.test.mjs:486:13)
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:624:23)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: failed workspace listing or inconsistent ownership does not start a worker
+not ok 18 - failed workspace listing or inconsistent ownership does not start a worker
+  ---
+  duration_ms: 0.154375
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:637:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readOnly')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    WorkerManager.dispatchWorker (file://<isolated>/src/server/worker-manager.ts:559:34)
+    dispatch (file://<isolated>/src/tests/core-bot.test.mjs:486:13)
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:643:23)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: concurrent tasks share workspace creation and a mid-lookup project removal stops creation
+not ok 19 - concurrent tasks share workspace creation and a mid-lookup project removal stops creation
+  ---
+  duration_ms: 0.230417
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:657:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readOnly')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    WorkerManager.dispatchWorker (file://<isolated>/src/server/worker-manager.ts:559:34)
+    dispatch (file://<isolated>/src/tests/core-bot.test.mjs:486:13)
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:660:38)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: the installed permission hook skips cards only after a matching request succeeds
+ok 20 - the installed permission hook skips cards only after a matching request succeeds
+  ---
+  duration_ms: 37.545125
+  type: 'test'
+  ...
+# Subtest: Windows paths match the registered root only and the host's original spelling wins
+not ok 21 - Windows paths match the registered root only and the host's original spelling wins
+  ---
+  duration_ms: 0.312584
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:743:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readOnly')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    WorkerManager.dispatchWorker (file://<isolated>/src/server/worker-manager.ts:559:34)
+    dispatch (file://<isolated>/src/tests/core-bot.test.mjs:486:13)
+    TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:747:23)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved
+ok 22 - manual, moved, relabeled and foreign sessions cannot be read, tracked, messaged, archived or approved
+  ---
+  duration_ms: 1.966958
+  type: 'test'
+  ...
+# Subtest: remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion
+ok 23 - remote worker subscriptions are unique, replay steps, skip queued turn breaks and release on completion
+  ---
+  duration_ms: 3.511167
+  type: 'test'
+  ...
+# Subtest: host reconnect replaces the prior remote watch and only one failure is reported
+ok 24 - host reconnect replaces the prior remote watch and only one failure is reported
+  ---
+  duration_ms: 1.424333
+  type: 'test'
+  ...
+# Subtest: a worker losing its binding closes only its own cards, with no permission response
+ok 25 - a worker losing its binding closes only its own cards, with no permission response
+  ---
+  duration_ms: 0.6205
+  type: 'test'
+  ...
+# Subtest: idle between queued turns cannot trigger a premature result, even through the hook
+ok 26 - idle between queued turns cannot trigger a premature result, even through the hook
+  ---
+  duration_ms: 0.331
+  type: 'test'
+  ...
+# Subtest: a completed fast worker can be recovered without observing the initial running transition
+ok 27 - a completed fast worker can be recovered without observing the initial running transition
+  ---
+  duration_ms: 0.125542
+  type: 'test'
+  ...
+# Subtest: cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host
+ok 28 - cross-host lookup refreshes saved hosts, finds Windows E CONTROL and reports a never-connected host
+  ---
+  duration_ms: 1.534291
+  type: 'test'
+  ...
+# Subtest: duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route
+ok 29 - duplicate project names across hosts need an explicit target and disconnected hosts never use a cached route
+  ---
+  duration_ms: 0.985459
+  type: 'test'
+  ...
+# Subtest: failed project lists are distinct from an empty project registry and can recover
+ok 30 - failed project lists are distinct from an empty project registry and can recover
+  ---
+  duration_ms: 0.904791
+  type: 'test'
+  ...
+# Subtest: losing access to the host directory cannot silently dispatch using stale targets
+ok 31 - losing access to the host directory cannot silently dispatch using stale targets
+  ---
+  duration_ms: 1.261709
+  type: 'test'
+  ...
+# Subtest: a named search cannot reuse a local-only cache after a Windows host connects
+ok 32 - a named search cannot reuse a local-only cache after a Windows host connects
+  ---
+  duration_ms: 0.903209
+  type: 'test'
+  ...
+# Subtest: remote project updates refresh the panel automatically and disconnect releases the subscription
+ok 33 - remote project updates refresh the panel automatically and disconnect releases the subscription
+  ---
+  duration_ms: 0.884833
+  type: 'test'
+  ...
+# Subtest: the primary open hook actually exposes all-host search, preserves tool restrictions and checks native input
+ok 34 - the primary open hook actually exposes all-host search, preserves tool restrictions and checks native input
+  ---
+  duration_ms: 12.693833
+  type: 'test'
+  ...
+# Subtest: a stalled desktop cannot delay startup or refreshing the local project list
+ok 35 - a stalled desktop cannot delay startup or refreshing the local project list
+  ---
+  duration_ms: 1.220584
+  type: 'test'
+  ...
+# Subtest: single-machine mode works without terminal, project creation, or a remote connection
+ok 36 - single-machine mode works without terminal, project creation, or a remote connection
+  ---
+  duration_ms: 1.23725
+  type: 'test'
+  ...
+# Subtest: cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+ok 37 - cold passive bootstrap, sessions and sidebar restore the persisted address without opening it
+  ---
+  duration_ms: 44.902916
+  type: 'test'
+  ...
+# Subtest: native dispatch records its originating request before the worker reports in a different turn
+not ok 38 - native dispatch records its originating request before the worker reports in a different turn
+  ---
+  duration_ms: 3.5255
+  type: 'test'
+  location: '<isolated>/src/tests/core-bot.test.mjs:1362:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'readOnly')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    WorkerManager.dispatchWorker (file://<isolated>/src/server/worker-manager.ts:559:34)
+    Object.execute (file://<isolated>/src/server/bot-tools.ts:247:39)
+    async TestContext.<anonymous> (file://<isolated>/src/tests/core-bot.test.mjs:1382:18)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# Subtest: completed review double click starts one same-worker run and preserves dependency and quote
+ok 39 - completed review double click starts one same-worker run and preserves dependency and quote
+  ---
+  duration_ms: 44.270667
+  type: 'test'
+  ...
+# Subtest: unconfirmed delivery blocks replay
+ok 40 - unconfirmed delivery blocks replay
+  ---
+  duration_ms: 19.169833
+  type: 'test'
+  ...
+# Subtest: a new run wins while the router is checking ownership
+ok 41 - a new run wins while the router is checking ownership
+  ---
+  duration_ms: 19.728667
+  type: 'test'
+  ...
+# Subtest: follow-up settles before send acknowledges the pending review
+ok 42 - follow-up settles before send acknowledges the pending review
+  ---
+  duration_ms: 21.705208
+  type: 'test'
+  ...
+# Subtest: N3 stopped request cannot authorize a subscription turn or a new native batch
+ok 43 - N3 stopped request cannot authorize a subscription turn or a new native batch
+  ---
+  duration_ms: 1495.546958
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+ok 44 - CB-04 U08 | successful card survives missing timeline receipt, retries and reload, scoped to session and turn
+  ---
+  duration_ms: 30.85675
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | completed tool transport cannot stand in for a failed card
+ok 45 - CB-04 U08 | completed tool transport cannot stand in for a failed card
+  ---
+  duration_ms: 8.61675
+  type: 'test'
+  ...
+# Subtest: CB-04 U08 | finish during append cannot steal next turn or create fallback
+ok 46 - CB-04 U08 | finish during append cannot steal next turn or create fallback
+  ---
+  duration_ms: 14.759709
+  type: 'test'
+  ...
+# Subtest: CB-04 | ordinary completion is single even with concurrent re-entry and reload
+ok 47 - CB-04 | ordinary completion is single even with concurrent re-entry and reload
+  ---
+  duration_ms: 13.022041
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 36
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1650.898208

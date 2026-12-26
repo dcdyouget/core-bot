@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: RC2 no host composer, layout observer, hidden fallback, or send switch
+ok 1 - RC2 no host composer, layout observer, hidden fallback, or send switch
+  ---
+  duration_ms: 1.013709
+  type: 'test'
+  ...
+# Subtest: RC2 actual RN input web clears synchronously, retains focus and freezes requests
+ok 2 - RC2 actual RN input web clears synchronously, retains focus and freezes requests
+  ---
+  duration_ms: 47.659333
+  type: 'test'
+  ...
+# Subtest: RC2 actual RN input ios clears synchronously, retains focus and freezes requests
+ok 3 - RC2 actual RN input ios clears synchronously, retains focus and freezes requests
+  ---
+  duration_ms: 16.045542
+  type: 'test'
+  ...
+# Subtest: RC2 actual RN input android clears synchronously, retains focus and freezes requests
+ok 4 - RC2 actual RN input android clears synchronously, retains focus and freezes requests
+  ---
+  duration_ms: 16.27175
+  type: 'test'
+  ...
+# Subtest: RC2 UI tools are explicit and consumed on exactly one send
+ok 5 - RC2 UI tools are explicit and consumed on exactly one send
+  ---
+  duration_ms: 13.8145
+  type: 'test'
+  ...
+# Subtest: RC2 no project write still permits personal memory, review drafts are preserved before submission
+ok 6 - RC2 no project write still permits personal memory, review drafts are preserved before submission
+  ---
+  duration_ms: 11.894709
+  type: 'test'
+  ...
+# Subtest: RC2 memory lookup stays reachable, private revisions are never displayed
+ok 7 - RC2 memory lookup stays reachable, private revisions are never displayed
+  ---
+  duration_ms: 8.91375
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 346.620458

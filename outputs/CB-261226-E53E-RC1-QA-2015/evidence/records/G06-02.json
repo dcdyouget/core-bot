@@ -1,0 +1,41 @@
+{
+  "rid": "G06-02",
+  "code": "G06",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M",
+  "title": "首次打开前与打开后都无旧数据",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "三机同版，暂不恢复任何设备间通道。",
+  "action": "仅看侧栏再开 Bot。查旧测试唯一标记、旧项目前缀、历史结果、待办和草稿。检查宿主后台会话及测试工作区。",
+  "expected": "首次进入前不会意外派发。打开后至多产生本轮初始化数据，无旧消息、旧约定、旧审批、旧任务或项目。",
+  "required": "首次打开前后截图、零残留清单",
+  "basis": "准备",
+  "module": "安装和运行环境",
+  "fact": "干净根首启前后未见旧消息或任务。缺旧测试标记和逐机首开前后完整界面记录。",
+  "paths": [
+    "evidence/gate/M-verify.json",
+    "evidence/gate/M-load.json",
+    "evidence/gate/M-restart.json",
+    "evidence/gate/M-bootdefault.json",
+    "evidence/gate/M-bootexplicit.json",
+    "evidence/gate/M-cyclesfiles.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-01",
+  "depth": "证据不足",
+  "next": "提供三机专用系统账号或快照、旧测试范围及可回退备份，重做全部 G 门槛。",
+  "ref": "evidence/records/G06-02.json",
+  "assigned": "测试环境与主机管理员",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:19:43.696Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:19:43 +08",
+  "channel": "共存环境核对",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "三机同版，暂不恢复任何设备间通道。 仅看侧栏再开 Bot。查旧测试唯一标记、旧项目前缀、历史结果、待办和草稿。检查宿主后台会话及测试工作区。"
+}

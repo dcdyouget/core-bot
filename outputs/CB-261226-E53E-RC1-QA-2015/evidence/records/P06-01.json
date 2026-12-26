@@ -1,0 +1,40 @@
+{
+  "rid": "P06-01",
+  "code": "P06",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W→M",
+  "title": "第四项排队且可精准取消",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "S04 同条件，M 另有 qa-four。",
+  "action": "三项运行中向 qa-four 发 T4。等它显示排队后引用 T4 原请求发「停止」。等前三项结束。另起一轮让 T4 正常排队至启动。",
+  "expected": "最多三个同时执行。排队不计成运行。停止的 T4 从未启动，其他三项不受影响。正常等待的 T4 在名额释放后只启动一次。",
+  "required": "执行端并发曲线、T4 两次生命周期",
+  "basis": "V3-09",
+  "module": "并发调度与目录锁",
+  "fact": "三项占位期间发第四项并取消，无 Worker。再次排队在释放名额后得到一个 Worker，未证实脚本运行。",
+  "paths": [
+    "evidence/api/W-extra-busy.json",
+    "evidence/api/M-extra-busy.json",
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "部分实测",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/P06-01.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:51:55.108Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:51:55 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "S04 同条件，M 另有 qa-four。 三项运行中向 qa-four 发 T4。等它显示排队后引用 T4 原请求发「停止」。等前三项结束。另起一轮让 T4 正常排队至启动。"
+}

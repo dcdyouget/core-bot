@@ -1,0 +1,65 @@
+--- a/server/restricted-chat.ts
++++ b/server/restricted-chat.ts
+@@ -1,8 +1,8 @@
+ import { spawn } from "node:child_process";
+ import { existsSync } from "node:fs";
+-import { mkdtemp, realpath, rm } from "node:fs/promises";
++import { lstat, mkdtemp, realpath, rm } from "node:fs/promises";
+ import { tmpdir } from "node:os";
+-import { join, win32 } from "node:path";
++import { isAbsolute, join, parse, relative, resolve, win32 } from "node:path";
+ import { createInterface } from "node:readline";
+ import { z } from "zod";
+ import type { LocalAttachment } from "../shared/attachments";
+@@ -170,6 +170,17 @@
+   try {
+     const cwd = await realpath(dir);
+     const env = cliEnvironment(process.env);
++    // Operator opt-in for ordinary chat, never an RPC parameter. The CLI owns
++    // authentication in this directory. No copying, searching or falling back.
++    const chatHome = attachment ? undefined : process.env.CORE_BOT_CHAT_CODEX_HOME;
++    if (chatHome !== undefined) {
++      const normal = env.CODEX_HOME || join(env.USERPROFILE || env.HOME || "", ".codex");
++      if (!isAbsolute(chatHome) || (process.platform === "win32" && !/^[a-z]:[\\/]/i.test(chatHome)) ||
++          !relative(normal, chatHome) || resolve(chatHome) === parse(chatHome).root ||
++          !(await lstat(chatHome).catch(() => undefined))?.isDirectory())
++        throw new ChatUnavailable("本机普通问答专用目录不可用，请检查配置。未切换到日常账号。");
++      env.CODEX_HOME = chatHome;
++    }
+     if (signal.aborted) throw new ChatUnavailable(offline);
+     const binary = process.platform === "win32" ? windowsCodex(env.PATH || "", process.arch) : "codex";
+     const cli = spawn(
+@@ -254,7 +265,9 @@
+               const auth = readiness.safeParse(r.result);
+               if (r.error || !auth.success) return finish(undefined, notReady);
+               if (auth.data.requiresOpenaiAuth && auth.data.account === null)
+-                return finish(undefined, "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。");
++                return finish(undefined, chatHome
++                  ? "本机普通问答专用目录尚未登录，请在该目录对应的 Codex CLI 中登录。"
++                  : "本机 Codex 尚未登录，请在本机 CLI 登录后再提问。");
+               clearTimeout(handshake);
+               expected = 2;
+               send("mcpServerStatus/list", {}, 2);
+@@ -270,6 +283,13 @@
+               return finish(undefined, r.method || !threadId ? blocked : offline);
+             if (r.id != null) {
+               if (r.id !== expected++) return finish();
++              // Explain only positive evidence. Malformed replies still fail the schemas below.
++              if (!attachment && (r.id === 2 || r.id === 4) &&
++                  Array.isArray(r.result?.data) && r.result.data.length > 0)
++                return finish(undefined, "本机 Codex 检测到 MCP 配置，无法确认禁用工具。请使用不含 MCP 的独立配置，问题未发送给模型。");
++              if (!attachment && r.id === 3 &&
++                  Array.isArray(r.result?.instructionSources) && r.result.instructionSources.length > 0)
++                return finish(undefined, "本机 Codex 加载了额外指令，请核对 AGENTS.md 等指令配置。问题未发送给模型。");
+               if (r.id === 1) {
+                 send("initialized", {});
+                 expected = 0;
+@@ -285,6 +305,8 @@
+                     sandbox: "read-only",
+                     approvalPolicy: "never",
+                     baseInstructions: instructions,
++                    // An inline config directive need not appear in instructionSources.
++                    ...(!attachment && { developerInstructions: "" }),
+                     allowProviderModelFallback: false,
+                     useSearchMcp: false,
+                     environments: [],

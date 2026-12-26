@@ -1,0 +1,40 @@
+{
+  "rid": "T01-03",
+  "code": "T01",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A",
+  "title": "切换自动、机器和精确项目",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "已注册同名项目，已打开聊天。",
+  "action": "在选择器搜索主机、项目和「本机」，展开折叠并清空。依次选择自动、仅机器、具体项目、切到本机。切换两种输入并重新打开。",
+  "expected": "列表按机器区分重名项目。实际派发与选中的服务器和项目一致。无精确目标的连续写请求不启动。切换输入不沿用过期目标。",
+  "required": "选择结果、元数据及最终目标",
+  "basis": "目标",
+  "module": "项目目标与会话",
+  "fact": "已记录宿主入口与当前目标或返回现场。未核完整切换、折叠、命名和错误目标分支。",
+  "paths": [
+    "evidence/ui/A01-chat.jpg",
+    "evidence/ui/A01-chat.txt",
+    "evidence/ui/A03-jump.jpg",
+    "evidence/ui/A03-jump.txt",
+    "evidence/gate/A-scopeall.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-03",
+  "depth": "证据不足",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/T01-03.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:37:16.076Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:37:16 +08",
+  "channel": "共存实测，Web 与 API 分列",
+  "affected": [],
+  "ids": [
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "已注册同名项目，已打开聊天。 在选择器搜索主机、项目和「本机」，展开折叠并清空。依次选择自动、仅机器、具体项目、切到本机。切换两种输入并重新打开。"
+}

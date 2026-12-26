@@ -1,0 +1,381 @@
+TAP version 13
+# [core-bot] result pending task_53557119d128 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at async deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:5)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+# O14 {"kind":"accepted-timeout","times":[1798285940485],"keys":["corebot-result:mini:task_53557119d128:task_53557119d128"],"beforeRestore":[["corebot-result:mini:task_53557119d128:task_53557119d128","once · preliminary",true]],"native":true,"task":"task_53557119d128","run":"task_53557119d128","wakes":1,"rows":[["corebot-result:mini:task_53557119d128:task_53557119d128","once · preliminary",true]]}
+# O14 {"kind":"accepted-timeout","keys":["corebot-result:mini:task_53557119d128:task_53557119d128"],"afterRestore":[["corebot-result:mini:task_53557119d128:task_53557119d128","once · preliminary",true]],"native":true,"wakes":1}
+# O14 {"native":true,"unchangedId":"corebot-result:mini:task_53557119d128:task_53557119d128","afterRecall":[]}
+# Subtest: O14 | accepted-timeout native=true
+ok 1 - O14 | accepted-timeout native=true
+  ---
+  duration_ms: 17.177208
+  type: 'test'
+  ...
+# [core-bot] result pending task_4f8ad62ff6cc Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at async deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:5)
+#     at async WorkerManager.notifyBotOfWorkerResult (file://<isolated>/unpack/core-bot/server/worker-manager.ts:2501:5)
+#     at async WorkerManager.setCompleted (file://<isolated>/unpack/core-bot/server/worker-manager.ts:2470:5)
+#     at async WorkerManager.settleOnce (file://<isolated>/unpack/core-bot/server/worker-manager.ts:2249:7)
+#     at async Object.completeWorker (file://<isolated>/unpack/core-bot/tests/orchestration-harness.mjs:312:5)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:48:2)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"kind":"accepted-timeout","times":[1798285880483],"keys":["corebot-result:mini:task_4f8ad62ff6cc:task_4f8ad62ff6cc"],"beforeRestore":[["corebot-result:mini:task_4f8ad62ff6cc:task_4f8ad62ff6cc","once · preliminary",true]],"native":false,"task":"task_4f8ad62ff6cc","run":"task_4f8ad62ff6cc","wakes":1,"rows":[["corebot-result:mini:task_4f8ad62ff6cc:task_4f8ad62ff6cc","once · preliminary",true]]}
+# O14 {"kind":"accepted-timeout","keys":["corebot-result:mini:task_4f8ad62ff6cc:task_4f8ad62ff6cc"],"afterRestore":[["corebot-result:mini:task_4f8ad62ff6cc:task_4f8ad62ff6cc","once · preliminary",true]],"native":false,"wakes":1}
+# O14 {"native":false,"unchangedId":"corebot-result:mini:task_4f8ad62ff6cc:task_4f8ad62ff6cc","afterRecall":[]}
+# Subtest: O14 | accepted-timeout native=false
+ok 2 - O14 | accepted-timeout native=false
+  ---
+  duration_ms: 6.28075
+  type: 'test'
+  ...
+# [core-bot] result pending task_81c764205563 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"kind":"one-timeout","times":[1798285940499,1798285970499],"keys":["corebot-result:mini:task_81c764205563:task_81c764205563","corebot-result:mini:task_81c764205563:task_81c764205563"],"beforeRestore":[["corebot-result:mini:task_81c764205563:task_81c764205563","once · preliminary",true]],"native":true,"task":"task_81c764205563","run":"task_81c764205563","wakes":2,"rows":[["corebot-result:mini:task_81c764205563:task_81c764205563","once · preliminary",true]]}
+# O14 {"kind":"one-timeout","keys":["corebot-result:mini:task_81c764205563:task_81c764205563","corebot-result:mini:task_81c764205563:task_81c764205563"],"afterRestore":[["corebot-result:mini:task_81c764205563:task_81c764205563","once · preliminary",true]],"native":true,"wakes":2}
+# O14 {"native":true,"unchangedId":"corebot-result:mini:task_81c764205563:task_81c764205563","afterRecall":[]}
+# Subtest: O14 | one-timeout native=true
+ok 3 - O14 | one-timeout native=true
+  ---
+  duration_ms: 16.203875
+  type: 'test'
+  ...
+# [core-bot] result pending task_f53344947684 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.notifyBotOfWorkerResult (file://<isolated>/unpack/core-bot/server/worker-manager.ts:2501:5)
+#     at async WorkerManager.setCompleted (file://<isolated>/unpack/core-bot/server/worker-manager.ts:2470:5)
+#     at async WorkerManager.settleOnce (file://<isolated>/unpack/core-bot/server/worker-manager.ts:2249:7)
+#     at async Object.completeWorker (file://<isolated>/unpack/core-bot/tests/orchestration-harness.mjs:312:5)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:48:2)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"kind":"one-timeout","times":[1798285880505,1798285910515],"keys":["corebot-result:mini:task_f53344947684:task_f53344947684","corebot-result:mini:task_f53344947684:task_f53344947684"],"beforeRestore":[["corebot-result:mini:task_f53344947684:task_f53344947684","once · preliminary",true]],"native":false,"task":"task_f53344947684","run":"task_f53344947684","wakes":2,"rows":[["corebot-result:mini:task_f53344947684:task_f53344947684","once · preliminary",true]]}
+# O14 {"kind":"one-timeout","keys":["corebot-result:mini:task_f53344947684:task_f53344947684","corebot-result:mini:task_f53344947684:task_f53344947684"],"afterRestore":[["corebot-result:mini:task_f53344947684:task_f53344947684","once · preliminary",true]],"native":false,"wakes":2}
+# O14 {"native":false,"unchangedId":"corebot-result:mini:task_f53344947684:task_f53344947684","afterRecall":[]}
+# Subtest: O14 | one-timeout native=false
+ok 4 - O14 | one-timeout native=false
+  ---
+  duration_ms: 3.660208
+  type: 'test'
+  ...
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_bf1f0f325caf Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"kind":"outage","times":[1798285940520,1798285970520,1798286000520,1798286030520,1798286060520,1798286090520,1798286120520,1798286150520,1798286180520,1798286210520,1798286240520,1798286270520,1798286300520,1798286330520,1798286360520,1798286390520,1798286420520,1798286450520,1798286480520],"keys":["corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf"],"beforeRestore":[],"native":true,"task":"task_bf1f0f325caf","run":"task_bf1f0f325caf","wakes":19,"rows":[]}
+# O14 {"kind":"outage","keys":["corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf"],"afterRestore":[["corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","once · preliminary",true]],"native":true,"wakes":20}
+# O14 {"native":true,"unchangedId":"corebot-result:mini:task_bf1f0f325caf:task_bf1f0f325caf","afterRecall":[]}
+# Subtest: O14 | outage native=true
+ok 5 - O14 | outage native=true
+  ---
+  duration_ms: 6.54275
+  type: 'test'
+  ...
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.notifyBotOfWorkerResult (file://<isolated>/unpack/core-bot/server/worker-manager.ts:2501:5)
+#     at async WorkerManager.setCompleted (file://<isolated>/unpack/core-bot/server/worker-manager.ts:2470:5)
+#     at async WorkerManager.settleOnce (file://<isolated>/unpack/core-bot/server/worker-manager.ts:2249:7)
+#     at async Object.completeWorker (file://<isolated>/unpack/core-bot/tests/orchestration-harness.mjs:312:5)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:48:2)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# [core-bot] result pending task_2dab5d57b615 Error: report timeout
+#     at x.send (file://<isolated>/unpack/core-bot/cadence.mjs:47:294)
+#     at deliverResult (file://<isolated>/unpack/core-bot/server/result-delivery.ts:178:15)
+#     at async WorkerManager.maintain (file://<isolated>/unpack/core-bot/server/worker-manager.ts:3642:84)
+#     at async TestContext.<anonymous> (file://<isolated>/unpack/core-bot/cadence.mjs:50:51)
+#     at async Test.run (node:internal/test_runner/test:1313:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+# O14 {"kind":"outage","times":[1798285880515,1798285910525,1798285940525,1798285970525,1798286000525,1798286030525,1798286060525,1798286090525,1798286120525,1798286150525,1798286180525,1798286210525,1798286240525,1798286270525,1798286300525,1798286330525,1798286360525,1798286390525,1798286420525,1798286450525,1798286480525],"keys":["corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615"],"beforeRestore":[],"native":false,"task":"task_2dab5d57b615","run":"task_2dab5d57b615","wakes":21,"rows":[]}
+# O14 {"kind":"outage","keys":["corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615"],"afterRestore":[["corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","once · preliminary",true]],"native":false,"wakes":22}
+# O14 {"native":false,"unchangedId":"corebot-result:mini:task_2dab5d57b615:task_2dab5d57b615","afterRecall":[]}
+# Subtest: O14 | outage native=false
+ok 6 - O14 | outage native=false
+  ---
+  duration_ms: 4.153125
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 297.758291

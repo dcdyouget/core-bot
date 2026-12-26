@@ -1,0 +1,105 @@
+{
+  "version": "Chrome/159.0.8154.113",
+  "servedLocally": 1,
+  "denied": 0,
+  "result": [
+    [
+      [
+        "添加本机问答附件",
+        1
+      ],
+      [
+        "选择模型（gpt-6.2-sol）",
+        2
+      ],
+      [
+        "思考程度",
+        2
+      ],
+      [
+        "项目权限",
+        2
+      ],
+      [
+        "加速",
+        1
+      ],
+      [
+        "上下文窗口详情",
+        0
+      ],
+      [
+        "开始听写",
+        1
+      ],
+      [
+        "发送",
+        1
+      ]
+    ],
+    [
+      {
+        "errors": [],
+        "body": "QA\n00:47 · 发送中\nQA两条\n00:47 · 发送中\n工具\n普通问答 · 只读\n听写结束后，语音将发往 QA Local 转写\n发送\ngpt-6.2-sol\nlow\n自动审查\n25%",
+        "buttons": [
+          "工具",
+          "添加本机问答附件",
+          "选择模型（gpt-6.2-sol）",
+          "思考程度",
+          "项目权限",
+          "加速",
+          "上下文窗口详情",
+          "开始听写",
+          "发送"
+        ],
+        "draft": "",
+        "uncertain": false,
+        "privateCards": [],
+        "outbox": [
+          {
+            "id": "d359ff03-b0f9-4ccb-a9a8-90c19521e710",
+            "status": "sending"
+          },
+          {
+            "id": "0fa0ed65-3ca2-466b-9a51-1a002b54bbf1",
+            "status": "sending"
+          }
+        ],
+        "notices": [],
+        "pending": [
+          0,
+          1
+        ],
+        "focus": "input"
+      },
+      [
+        {
+          "method": "core-bot.send-message",
+          "seq": 0,
+          "at": 1088.3,
+          "valid": true,
+          "payload": {
+            "agentId": "qa1",
+            "text": "QA",
+            "clientMessageId": "d359ff03-b0f9-4ccb-a9a8-90c19521e710",
+            "provider": "codex/gpt-6.2-sol",
+            "mode": "auto-review"
+          }
+        },
+        {
+          "method": "core-bot.send-message",
+          "seq": 1,
+          "at": 1154.6,
+          "valid": true,
+          "payload": {
+            "agentId": "qa1",
+            "text": "QA两条",
+            "clientMessageId": "0fa0ed65-3ca2-466b-9a51-1a002b54bbf1",
+            "provider": "codex/gpt-6.2-sol",
+            "mode": "auto-review"
+          }
+        }
+      ]
+    ]
+  ]
+}

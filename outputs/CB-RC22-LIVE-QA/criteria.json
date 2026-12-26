@@ -1,0 +1,242 @@
+[
+  {
+    "name": "W · 日常实例与候选",
+    "status": "passed",
+    "note": "serverId、运行目录、66 个文件、构建文件及依赖锁匹配。",
+    "evidence": "gate.json · evidence/W-first.json"
+  },
+  {
+    "name": "W · 账号状态",
+    "status": "passed",
+    "note": "正常登录。独立握手 account/read 存在账号，未请求刷新。",
+    "evidence": "evidence/W-preflight.json · evidence/W-handshake.json"
+  },
+  {
+    "name": "W · 普通消息受理及回挂",
+    "status": "passed",
+    "note": "三条各有唯一请求键及消息 ID，均曾同时处于 processing，最终各有一条对应回执。",
+    "evidence": "evidence/W-normal.json · evidence/W-afterClean.json"
+  },
+  {
+    "name": "W · 普通真实问答",
+    "status": "failed",
+    "note": "显式 codex/gpt-6.3-astra，三条全部是受限校验拒绝，零正确计算答案。独立握手首次 MCP 列表数量为 1。",
+    "evidence": "evidence/W-normal.json · evidence/W-handshake.json · LIVE-01.md"
+  },
+  {
+    "name": "W · 无历史临时附件问答",
+    "status": "failed",
+    "note": "单独提交测试文本，回执 unknown 并提示隔离或工具限制，未获答案。",
+    "evidence": "evidence/W-first.json"
+  },
+  {
+    "name": "W · 官方 Web 自定义输入",
+    "status": "blocked",
+    "note": "本机根地址 HTTP 404。Windows 两次驱动分别超时和未取得调试端点。未截屏，未从界面发送。",
+    "evidence": "evidence/W-preflight.json · evidence/W-web.json · evidence/W-web2.json"
+  },
+  {
+    "name": "W · 官方 Web 长短交错",
+    "status": "untested",
+    "note": "输入框未就绪，未执行。RPC 同时受理不证明模型并发。",
+    "evidence": "evidence/W-web2.json"
+  },
+  {
+    "name": "W · 本机项目",
+    "status": "passed",
+    "note": "一项任务、一个本机 Codex Worker、一次 shell 执行与随机哨兵准确匹配，唯一终答，摘要不变。",
+    "evidence": "evidence/W-worker.json · evidence/W-beforeClean.json"
+  },
+  {
+    "name": "W · 任务监控数据",
+    "status": "passed",
+    "note": "该 Worker 从不可见到运行中出现一次，结束后回落到零。未证实右栏可见性。",
+    "evidence": "evidence/W-worker.json"
+  },
+  {
+    "name": "W→M · 跨机项目",
+    "status": "blocked",
+    "note": "发端未登记目标，执行端也无本批项目 control。没有越权派发。",
+    "evidence": "evidence/W-livePeers.json · evidence/M-create.json"
+  },
+  {
+    "name": "W→A · 跨机项目",
+    "status": "blocked",
+    "note": "发端未登记目标，执行端也无本批项目 control。没有越权派发。",
+    "evidence": "evidence/W-livePeers.json · evidence/A-create.json"
+  },
+  {
+    "name": "W · 回收",
+    "status": "passed",
+    "note": "专用目录和项目移除，测试记忆已清，无本批在途、待批或活动 Worker。",
+    "evidence": "evidence/W-clean.json · evidence/W-afterClean.json · evidence/W-web2.json"
+  },
+  {
+    "name": "M · 日常实例与候选",
+    "status": "passed",
+    "note": "serverId、运行目录、66 个文件、构建文件及依赖锁匹配。",
+    "evidence": "gate.json · evidence/M-first.json"
+  },
+  {
+    "name": "M · 账号状态",
+    "status": "passed",
+    "note": "正常登录。独立握手 account/read 存在账号，未请求刷新。",
+    "evidence": "evidence/M-preflight.json · evidence/M-handshake.json"
+  },
+  {
+    "name": "M · 普通消息受理及回挂",
+    "status": "passed",
+    "note": "三条各有唯一请求键及消息 ID，均曾同时处于 processing，最终各有一条对应回执。",
+    "evidence": "evidence/M-normal.json · evidence/M-afterClean.json"
+  },
+  {
+    "name": "M · 普通真实问答",
+    "status": "failed",
+    "note": "显式 codex/gpt-6.2-sol，三条全部是受限校验拒绝，零正确计算答案。独立握手首次 MCP 列表数量为 9。",
+    "evidence": "evidence/M-normal.json · evidence/M-handshake.json · LIVE-01.md"
+  },
+  {
+    "name": "M · 无历史临时附件问答",
+    "status": "failed",
+    "note": "单独提交测试文本，回执 unknown 并提示隔离或工具限制，未获答案。",
+    "evidence": "evidence/M-explicit.json"
+  },
+  {
+    "name": "M · 官方 Web 自定义输入",
+    "status": "blocked",
+    "note": "本机根地址 HTTP 404。本机官方 Web 资源停在欢迎页，浏览器未接通本机 WebSocket。未截屏，未从界面发送。",
+    "evidence": "evidence/M-preflight.json · evidence/M-web.json · evidence/M-web2.json"
+  },
+  {
+    "name": "M · 官方 Web 长短交错",
+    "status": "untested",
+    "note": "输入框未就绪，未执行。RPC 同时受理不证明模型并发。",
+    "evidence": "evidence/M-web2.json"
+  },
+  {
+    "name": "M · 本机项目",
+    "status": "blocked",
+    "note": "绑定主会话实际提供方不是 Codex，未归档。请求选择 Codex 后仍被安全校验拒绝，零任务。",
+    "evidence": "evidence/M-worker.json · evidence/M-beforeClean.json · evidence/M-afterClean.json · LIVE-02.md"
+  },
+  {
+    "name": "M · 运行监控",
+    "status": "untested",
+    "note": "本机没有启动测试 Worker。",
+    "evidence": "evidence/M-worker.json"
+  },
+  {
+    "name": "M→W · 跨机项目",
+    "status": "blocked",
+    "note": "已在线，可见专用项目。执行端未授予该项目 control。没有越权派发。",
+    "evidence": "evidence/M-livePeers.json · evidence/W-create.json"
+  },
+  {
+    "name": "M→A · 跨机项目",
+    "status": "blocked",
+    "note": "已在线，可见专用项目。执行端未授予该项目 control。没有越权派发。",
+    "evidence": "evidence/M-livePeers.json · evidence/A-create.json"
+  },
+  {
+    "name": "M · 回收",
+    "status": "passed",
+    "note": "专用目录和项目移除，测试记忆已清，无本批在途、待批或活动 Worker。",
+    "evidence": "evidence/M-clean.json · evidence/M-afterClean.json · evidence/M-web2.json"
+  },
+  {
+    "name": "A · 日常实例与候选",
+    "status": "passed",
+    "note": "serverId、运行目录、66 个文件、构建文件及依赖锁匹配。",
+    "evidence": "gate.json · evidence/A-first.json"
+  },
+  {
+    "name": "A · 账号状态",
+    "status": "passed",
+    "note": "正常登录。独立握手 account/read 存在账号，未请求刷新。",
+    "evidence": "evidence/A-preflight.json · evidence/A-handshake.json"
+  },
+  {
+    "name": "A · 普通消息受理及回挂",
+    "status": "passed",
+    "note": "三条各有唯一请求键及消息 ID，均曾同时处于 processing，最终各有一条对应回执。",
+    "evidence": "evidence/A-normal.json · evidence/A-afterClean.json"
+  },
+  {
+    "name": "A · 普通真实问答",
+    "status": "failed",
+    "note": "显式 codex/gpt-6-astra，三条全部是受限校验拒绝，零正确计算答案。独立握手首次 MCP 列表数量为 2。",
+    "evidence": "evidence/A-normal.json · evidence/A-handshake.json · LIVE-01.md"
+  },
+  {
+    "name": "A · 无历史临时附件问答",
+    "status": "failed",
+    "note": "单独提交测试文本，回执 unknown 并提示隔离或工具限制，未获答案。",
+    "evidence": "evidence/A-first.json"
+  },
+  {
+    "name": "A · 官方 Web 自定义输入",
+    "status": "blocked",
+    "note": "本机根地址 HTTP 404。本机官方 Web 资源停在欢迎页，浏览器未接通本机 WebSocket。未截屏，未从界面发送。",
+    "evidence": "evidence/A-preflight.json · evidence/A-web.json · evidence/A-web2.json"
+  },
+  {
+    "name": "A · 官方 Web 长短交错",
+    "status": "untested",
+    "note": "输入框未就绪，未执行。RPC 同时受理不证明模型并发。",
+    "evidence": "evidence/A-web2.json"
+  },
+  {
+    "name": "A · 本机项目",
+    "status": "passed",
+    "note": "一项任务、一个本机 Codex Worker、一次 shell 执行与随机哨兵准确匹配，唯一终答，摘要不变。",
+    "evidence": "evidence/A-worker.json · evidence/A-beforeClean.json"
+  },
+  {
+    "name": "A · 任务监控数据",
+    "status": "passed",
+    "note": "该 Worker 从不可见到运行中出现一次，结束后回落到零。未证实右栏可见性。",
+    "evidence": "evidence/A-worker.json"
+  },
+  {
+    "name": "A→W · 跨机项目",
+    "status": "blocked",
+    "note": "发端未登记目标，执行端也无本批项目 control。没有越权派发。",
+    "evidence": "evidence/A-livePeers.json · evidence/W-create.json"
+  },
+  {
+    "name": "A→M · 跨机项目",
+    "status": "blocked",
+    "note": "发端未登记目标，执行端也无本批项目 control。没有越权派发。",
+    "evidence": "evidence/A-livePeers.json · evidence/M-create.json"
+  },
+  {
+    "name": "A · 回收",
+    "status": "passed",
+    "note": "专用目录和项目移除，测试记忆已清，无本批在途、待批或活动 Worker。",
+    "evidence": "evidence/A-clean.json · evidence/A-afterClean.json · evidence/A-web2.json"
+  },
+  {
+    "name": "共同历史 · 本批标记",
+    "status": "passed",
+    "note": "原有同步关系中三个方向的发端各有新消息。三机核对 13 条测试请求和 13 条对应回复，ID 一致，无额外回执。",
+    "evidence": "evidence/W-afterClean.json · evidence/M-afterClean.json · evidence/A-afterClean.json"
+  },
+  {
+    "name": "共同记忆 · 保存更正遗忘",
+    "status": "passed",
+    "note": "W 保存，M/A 检索同一条目。W 更正，同一 ID 的新版本到达 M/A，遗忘后各端零命中。",
+    "evidence": "evidence/W-mem1.json · evidence/W-memEdit.json · evidence/W-memEnd.json · evidence/M-beforeEdit.json · evidence/M-afterEdit.json · evidence/A-beforeEdit.json · evidence/A-afterEdit.json · evidence/W-finalMemory.json · evidence/M-finalMemory.json · evidence/A-finalMemory.json"
+  },
+  {
+    "name": "共同记忆 · 模型盲答与无中继",
+    "status": "untested",
+    "note": "普通问答被拒。未切换既有同步关系，不能证明模型盲答或独立直连。",
+    "evidence": "evidence/M-history.json"
+  },
+  {
+    "name": "停止专项",
+    "status": "untested",
+    "note": "按用户要求暂缓。",
+    "evidence": "scope.json"
+  }
+]

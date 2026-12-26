@@ -1,0 +1,120 @@
+{
+  "id": "srv_BRhrIlCdyIQs",
+  "port": 18972,
+  "scope": "offline synthetic loopback",
+  "tag": "plan2",
+  "build": "CB-261226-E53E-RC2.1-6df05f15992e",
+  "start": "2026-12-26T15:06:42.430Z",
+  "steps": [
+    {
+      "at": "2026-12-26T15:06:46.461Z",
+      "type": "click",
+      "s": "允许"
+    },
+    {
+      "at": "2026-12-26T15:06:48.380Z",
+      "type": "open"
+    },
+    {
+      "at": "2026-12-26T15:06:49.898Z",
+      "type": "target",
+      "pr": "qa-blue"
+    },
+    {
+      "at": "2026-12-26T15:06:49.908Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T15:06:50.096Z",
+      "type": "click",
+      "s": "分步计划"
+    },
+    {
+      "at": "2026-12-26T15:06:50.804Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs B2LSYN1A 10\n运行 node qa-hold.mjs B2LSYN1B 3",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:06:53.901Z",
+      "type": "target",
+      "pr": "qa-green"
+    },
+    {
+      "at": "2026-12-26T15:06:53.913Z",
+      "type": "click",
+      "s": "工具"
+    },
+    {
+      "at": "2026-12-26T15:06:54.100Z",
+      "type": "click",
+      "s": "分步计划"
+    },
+    {
+      "at": "2026-12-26T15:06:54.804Z",
+      "type": "submit",
+      "text": "运行 node qa-hold.mjs B2LSYN2A 10\n运行 node qa-hold.mjs B2LSYN2B 3",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:06:57.903Z",
+      "type": "target",
+      "pr": "qa-blue"
+    },
+    {
+      "at": "2026-12-26T15:06:58.351Z",
+      "type": "click",
+      "s": "回复整条消息"
+    },
+    {
+      "at": "2026-12-26T15:06:58.918Z",
+      "type": "submit",
+      "text": "进度",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:07:00.987Z",
+      "type": "click",
+      "s": "回复整条消息"
+    },
+    {
+      "at": "2026-12-26T15:07:01.483Z",
+      "type": "submit",
+      "text": "停止",
+      "cleared": true,
+      "focus": true
+    },
+    {
+      "at": "2026-12-26T15:07:04.350Z",
+      "type": "target",
+      "pr": "qa-green"
+    },
+    {
+      "at": "2026-12-26T15:07:09.343Z",
+      "type": "reload"
+    }
+  ],
+  "screens": [
+    "open",
+    "B2LSYN1Draft",
+    "B2LSYN1Sent",
+    "B2LSYN2Draft",
+    "B2LSYN2Sent",
+    "progress",
+    "stop",
+    "final"
+  ],
+  "first": {
+    "agent": "47209042-409e-444c-ac7f-a37582f1cb33",
+    "model": "codex/gpt-6.2-sol",
+    "messages": 68,
+    "projects": 4
+  },
+  "errors": [],
+  "ok": true,
+  "end": "2026-12-26T15:07:09.581Z"
+}

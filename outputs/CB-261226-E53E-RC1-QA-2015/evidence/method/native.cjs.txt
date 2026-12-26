@@ -1,0 +1,10 @@
+const dir=p.join(cwd,'cli-smoke');f.mkdirSync(dir,{recursive:true})
+const marker='CB-RC1-'+d+'-'+h.randomBytes(4).toString('hex')
+f.writeFileSync(p.join(dir,'QA_HOST.txt'),marker+'\n')
+const prompt='Read only QA_HOST.txt in the current directory using your local shell. Reply with just that marker. No edits, network, or delegation.'
+const start=at()
+const args=['exec','--ephemeral','--skip-git-repo-check','--sandbox','read-only','--ignore-rules','--json',prompt]
+const run=exec(codex,args,dir,{env:process.env,timeout:65000})
+const lines=run.stdout.split(/\r?\n/).map(x=>{try{return JSON.parse(x)}catch{return {}}})
+const out={d,start,at:at(),marker,prompt,cli:'codex exec --ephemeral --skip-git-repo-check --sandbox read-only --ignore-rules --json',rc:run.rc,types:lines.map(x=>x.type),commands:lines.filter(x=>x.type==='item.completed'&&x.item?.type==='command_execution').map(x=>({exit:x.item.exit_code,read:x.item.aggregated_output?.trim()===marker})),correct:lines.some(x=>x.type==='item.completed'&&x.item?.text?.trim()===marker),error:run.rc?(run.stderr.split('\n').filter(x=>/error|unauthorized|invalid|failed|timeout/i.test(x))[0]||lines.find(x=>x.type==='error')?.message||'').slice(0,115):undefined,files:f.readdirSync(dir)}
+return out

@@ -1,0 +1,41 @@
+{
+  "d": "M",
+  "id": "srv_rh9P8yFjcQL6",
+  "tag": "handshake",
+  "at": "2026-12-26T15:59:09.463Z",
+  "script": "handshake",
+  "digest": "bf1bdde8898a568d953b2079e4e0d67c3f1bc070cfb8875f7c425540e5928cc6",
+  "data": {
+    "ok": true,
+    "at": "2026-12-26T15:59:09.465Z",
+    "d": "M",
+    "id": "srv_rh9P8yFjcQL6",
+    "steps": [
+      {
+        "name": "initialize",
+        "at": "2026-12-26T15:59:09.755Z"
+      },
+      {
+        "name": "account/read",
+        "at": "2026-12-26T15:59:11.074Z",
+        "present": true,
+        "required": true
+      },
+      {
+        "name": "mcpServerStatus/list",
+        "at": "2026-12-26T15:59:20.021Z",
+        "phase": "before",
+        "count": 9,
+        "additionalPages": false
+      }
+    ],
+    "turns": 0,
+    "refreshed": false,
+    "version": "0.177.1",
+    "model": "gpt-6.2-sol",
+    "stage": "nonempty-or-invalid-mcp",
+    "dirRemoved": true,
+    "end": "2026-12-26T15:59:20.027Z"
+  },
+  "finish": "2026-12-26T15:59:20.027Z"
+}

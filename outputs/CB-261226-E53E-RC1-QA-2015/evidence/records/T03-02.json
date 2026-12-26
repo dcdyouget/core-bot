@@ -1,0 +1,40 @@
+{
+  "rid": "T03-02",
+  "code": "T03",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M",
+  "title": "目标动态增删、同名与脱机",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "同名测试项目，另有空主机和慢主机。",
+  "action": "用 corebot_list_targets 按名称和 ID 搜索。动态注册、移除、重命名项目，断开并恢复一台机器。对已移除的目标尝试发送。",
+  "expected": "列表可自动刷新。空列表、失联、查询失败可区分。旧缓存和歧义名称不能派发，慢机不阻塞健康机器。",
+  "required": "每次查询覆盖范围和派发次数",
+  "basis": "目标",
+  "module": "项目目标与会话",
+  "fact": "对照初始与后建同名项目及第三机脱机时的可选目标。未完成动态删除后的陈旧选择重查。",
+  "paths": [
+    "evidence/gate/M-prepinit.json",
+    "evidence/gate/M-scopeinitial.json",
+    "evidence/gate/M-scopeall.json",
+    "evidence/gate/M-checknetback.json",
+    "evidence/links/M-duoendgroup.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-03",
+  "depth": "部分实测",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/T03-02.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:31:22.314Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:31:22 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "同名测试项目，另有空主机和慢主机。 用 corebot_list_targets 按名称和 ID 搜索。动态注册、移除、重命名项目，断开并恢复一台机器。对已移除的目标尝试发送。"
+}

@@ -1,0 +1,41 @@
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=true (668.1715ms)
+✔ V3-01/10 authenticated execution and one publisher, share=true offline=false (672.38725ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=true (721.976625ms)
+✔ V3-01/10 authenticated execution and one publisher, share=false offline=false (548.337625ms)
+✔ V3-11 two callers race one real pending id, stale or elevated bindings fail (562.542292ms)
+✔ V3-10 revoke publish permission while executor finishes (421.383041ms)
+✔ V3-01/10 end-to-end inbox reconciles dropped start and receipt ACKs, with no new dispatch (1274.843542ms)
+✔ V3-05/11 shared task edits never authorize a private execution and registrations survive reopen (407.602666ms)
+✔ V3-01/06/10 an authorized second device reads progress from a shared source and follows the original worker (1661.708541ms)
+✔ V3-11/13 native orchestration cannot reparent, inject a decision, modify or reuse a V3 worker (442.300958ms)
+[core-bot] failed to append decision timeline card: TypeError: (this.botSession.paseo ?? this.localPaseo).agents.ref(...).timeline.append is not a function
+    at DecisionRouter.publishDecisionCard (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/decision-router.ts:165:88)
+    at DecisionRouter.createPermission (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/decision-router.ts:240:16)
+    at async TestContext.<anonymous> (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/tests/v3-execution.test.mjs:473:16)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+✔ V3-11 only deny and stop remain available on mode drift with the same live bindings (612.895166ms)
+✔ V3-10 lost request before acceptance pauses with a read-only recheck (544.438833ms)
+[core-bot] background merge Error: ENOTDIR: not a directory, scandir '/tmp/opencode/cb-rc2.bhzEA6Jo/tmp/core-bot-orch-7iqIjs/data/events'
+    at async Object.readdir (node:internal/fs/promises:956:18)
+    at async check (file:///private/tmp/opencode/cb-rc2.bhzEA6Jo/src/server/event-store.ts:273:24) {
+  errno: -20,
+  code: 'ENOTDIR',
+  syscall: 'scandir',
+  path: '/tmp/opencode/cb-rc2.bhzEA6Jo/tmp/core-bot-orch-7iqIjs/data/events'
+}
+✔ V3-01/10 unavailable shared event directory preserves local registration and settlement (696.900667ms)
+✔ V3-09/11 an independent caller queues on the same directory and can stop only its pending run (918.206875ms)
+✔ V3-08/10 an unreadable long answer keeps the delivery pending and recovers in full (473.747167ms)
+✔ V3-11 an authorized device without a local job sees live approvals and ignores a stale read after denial (491.963375ms)
+✔ RC1-03 remote mode unknown never opens a worker or directs the user to a missing session (345.050542ms)
+✔ RC2 executor checks cold named policy on start and follow, keeping read and stop (443.186334ms)
+✔ RC2 remote authenticated stop can reach creating before a worker is allocated (408.806333ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12522.381417

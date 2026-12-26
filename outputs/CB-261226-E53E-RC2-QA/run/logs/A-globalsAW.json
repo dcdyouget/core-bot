@@ -1,0 +1,245 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:21:21.079Z",
+  "tag": "globalsAW",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:21:21.403Z",
+    "mode": "globals",
+    "ok": true,
+    "before": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:21:21.411Z",
+      "peers": [
+        [
+          "W",
+          "online",
+          true,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ],
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 3,
+      "approvals": 0,
+      "chat": true
+    },
+    "sends": [
+      {
+        "at": "2026-12-26T14:21:21.421Z",
+        "text": "RC2GAW 我昨天运行了检查。",
+        "uuid": "a31fedcd-593c-45c2-8100-411dcf966940",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142121.412Z+0000_000044",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:21:21.438Z",
+        "text": "RC2GAW 请不要运行命令，只解释文档。",
+        "uuid": "83fd1775-261f-43d5-98c2-68da0d6740b3",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142121.422Z+0000_000045",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:21:21.456Z",
+        "text": "RC2GAW 事务和索引有什么区别？",
+        "uuid": "43037bf5-9b44-4289-9f59-25c1f3da39ba",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142121.438Z+0000_000046",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:21:21.472Z",
+        "text": "RC2GAW 一般如何写单元测试？",
+        "uuid": "ee6ae2f0-c433-4a4a-b025-c03e81e77b8c",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142121.457Z+0000_000047",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:21:21.490Z",
+        "text": "RC2GAW 我们对颜色有什么约定？",
+        "uuid": "8b2bccd7-6555-44af-ace5-f51c713e526a",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142121.473Z+0000_000048",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:21:21.504Z",
+        "text": "RC2GAW How would you compare a queue to a stack?",
+        "uuid": "1c066e9a-9c9a-4327-9de8-da92d92fd11b",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142121.491Z+0000_000049",
+        "state": "queued"
+      }
+    ],
+    "taskIds": [],
+    "stop": [
+      {
+        "at": "2026-12-26T14:21:23.230Z",
+        "text": "停止",
+        "uuid": "c36c2e41-1e91-410d-9deb-fad1df76b4f7",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142123.219Z+0000_000050",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:21:23.247Z",
+        "text": "停止",
+        "uuid": "a5054b1c-21ee-459b-a76f-566461d54d20",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142123.234Z+0000_000052",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:21:23.273Z",
+        "text": "停止",
+        "uuid": "7a161f85-4685-49b9-a402-b015a319c47f",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142123.256Z+0001_000054",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:21:23.308Z",
+        "text": "停止",
+        "uuid": "d87d5613-c1ad-40fe-b684-ad00f34901ec",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142123.293Z+0001_000058",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:21:23.353Z",
+        "text": "停止",
+        "uuid": "f1624e0d-6144-4ab0-b019-3355e81be68f",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142123.338Z+0001_000061",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:21:23.390Z",
+        "text": "停止",
+        "uuid": "477bac82-a444-416a-9add-ae0e9a9bac24",
+        "message": "f20a3c70-4b06-422f-9fe2-c5169d6d4c1e_20261226T142123.375Z+0001_000064",
+        "state": "queued"
+      }
+    ],
+    "after": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:21:23.395Z",
+      "peers": [
+        [
+          "W",
+          "online",
+          true,
+          "RC2-QA-W",
+          null
+        ],
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "A",
+          "prj_81614a053784ef72",
+          "qa-blue"
+        ],
+        [
+          "A",
+          "prj_7963d31fe82582f6",
+          "qa-four"
+        ],
+        [
+          "A",
+          "prj_6b4dfe6876e24594",
+          "qa-green"
+        ],
+        [
+          "A",
+          "prj_8fe009ced662f87c",
+          "qa-shop"
+        ],
+        [
+          "W",
+          "prj_fdcefad3e51b0527",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_be8199aff8d6345a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e9eecfaea68b4cc9",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_5f83e281b84ae21c",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 3,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T14:21:23.396Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:21:23.607Z"
+}

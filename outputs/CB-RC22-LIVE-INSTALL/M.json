@@ -1,0 +1,19 @@
+{
+  "serverId": "srv_rh9P8yFjcQL6",
+  "path": "/Users/gongshaojie/PaseoPlugins/CB-live-25c40410e4b8/core-bot",
+  "status": "running",
+  "enabled": true,
+  "startedAt": "2026-12-26T16:06:23.163Z",
+  "verifiedAt": "2026-12-26T16:06:28.945Z",
+  "testable": true,
+  "fingerprint": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+  "startedAtSource": "reload request UTC, running confirmed at verifiedAt",
+  "backup": "/Users/gongshaojie/.paseo/CB-live-backup-25c40410e4b8",
+  "rollback": {
+    "id": "srv_rh9P8yFjcQL6",
+    "oldPath": "/Users/gongshaojie/Project/core-bot/outputs/CB-RC22-LIVE-INSTALL/stage/core-bot",
+    "rollback": "patchDaemonConfig restore only core-bot path to oldPath then reloadPlugin(\"core-bot\")"
+  },
+  "bootstrapReadOnly": true,
+  "replayObserved": false
+}

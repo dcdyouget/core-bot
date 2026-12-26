@@ -1,0 +1,45 @@
+ux04-red	1	node --experimental-strip-types --test --test-name-pattern UX04 tests/rc2-composer.test.mjs
+b03-red	1	node --experimental-strip-types --test tests/rc22-stop.test.mjs
+b03-before	1	node --experimental-strip-types --test tests/rc22-stop.test.mjs
+b03-dev1	0	node --experimental-strip-types --test tests/rc22-stop.test.mjs
+type1	0	npm run typecheck
+related1	0	node --experimental-strip-types --test tests/rc2-inbox.test.mjs tests/v3-inbox.test.mjs tests/v3-execution.test.mjs tests/rc21-plan.test.mjs tests/orchestration.test.mjs
+ux04-dev1	0	node --experimental-strip-types --test tests/rc2-composer.test.mjs tests/interaction.test.mjs
+type2	0	npm run typecheck
+ux02-red	1	node --experimental-strip-types --test --test-name-pattern UX02 tests/v3-execution.test.mjs
+ux02-dev1	1	node --experimental-strip-types --test tests/v3-execution.test.mjs
+type3	0	npm run typecheck
+ux02-dev2	0	node --experimental-strip-types --test tests/v3-execution.test.mjs
+type4	0	npm run typecheck
+b03-edges-before	1	node --experimental-strip-types --test --test-name-pattern late-idle|late-contradiction|before-cleanup|during-connect-(turn|launch|pause) tests/rc22-stop.test.mjs
+type5	0	npm run typecheck
+b03-dev2	0	node --experimental-strip-types --test tests/rc22-stop.test.mjs tests/v3-inbox.test.mjs tests/rc2-inbox.test.mjs tests/rc21-plan.test.mjs tests/v3-execution.test.mjs
+early-before	1	node --experimental-strip-types --test --test-name-pattern original message before tests/rc22-stop.test.mjs
+type6	0	npm run typecheck
+early-dev1	0	node --experimental-strip-types --test tests/rc22-stop.test.mjs
+last-edges-red	1	node --experimental-strip-types --test --test-name-pattern first-turn|turn-replaced|turn-disagrees|turn-unseen|wait-register|early-claim|creating-write|non-start-creating tests/rc22-stop.test.mjs
+type7	0	npm run typecheck
+last-edges-dev	0	node --experimental-strip-types --test tests/rc22-stop.test.mjs
+disk-dev	0	node --experimental-strip-types --test --test-name-pattern non-start|restart|unknown tests/rc22-stop.test.mjs
+qa-maintenance	0	node --experimental-strip-types --test ../maintenance.mjs
+type8	0	npm run typecheck
+before-final	1	node --experimental-strip-types --test --test-name-pattern B03 |UX02 |UX04  tests/rc22-stop.test.mjs tests/rc2-composer.test.mjs tests/v3-execution.test.mjs
+freeze-type	0	npm run typecheck
+freeze-all	0	npm test
+freeze-core	0	node --experimental-strip-types --test tests/rc22-stop.test.mjs tests/rc21-plan.test.mjs tests/rc2-cli.test.mjs tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-terminal.test.mjs tests/v3-execution.test.mjs tests/v3-inbox.test.mjs tests/surface.test.mjs
+freeze-focus	0	node --experimental-strip-types --test --test-name-pattern B03 |UX02 |UX04  tests/rc22-stop.test.mjs tests/rc2-composer.test.mjs tests/v3-execution.test.mjs
+freeze-v3	0	node --experimental-strip-types --test tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs
+freeze-qa2	0	node --experimental-strip-types --test --test-concurrency=1 tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/orchestration.test.mjs
+freeze-boundaries	0	node --experimental-strip-types --test tests/boundaries.test.mjs tests/memory.test.mjs
+focus-repeat	0	node --experimental-strip-types --test tests/rc22-stop.test.mjs
+freeze-serial	0	node --experimental-strip-types --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=../report.mjs --test-reporter-destination=../evidence/TEST_RESULTS.json tests/boundaries.test.mjs tests/core-bot.test.mjs tests/interaction.test.mjs tests/memory-panel.test.mjs tests/memory.test.mjs tests/orchestration.test.mjs tests/qa2-archived.test.mjs tests/qa2-decisions.test.mjs tests/qa2-delivery.test.mjs tests/qa2-idle.test.mjs tests/qa2-links.test.mjs tests/qa2-pause-write.test.mjs tests/qa2-primary-status.test.mjs tests/qa2-quota.test.mjs tests/qa2-snapshot.test.mjs tests/qa2-source.test.mjs tests/rc2-cli.test.mjs tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-terminal.test.mjs tests/rc21-plan.test.mjs tests/rc22-stop.test.mjs tests/surface.test.mjs tests/v3-archive-entry.test.mjs tests/v3-card-delivery.test.mjs tests/v3-execution.test.mjs tests/v3-history.test.mjs tests/v3-identity-loss.test.mjs tests/v3-inbox.test.mjs tests/v3-observer.test.mjs tests/v3-read-only-boundary.test.mjs
+freeze-diff	0	git diff --check
+freeze-qa-ux02	0	node --experimental-strip-types --test ../maintenance.mjs
+freeze-cli	0	bash $PROJECT/outputs/CB-261226-E53E-RC2.1/run-isolated-cli.sh
+sync	0	python3 -B ../release.py sync
+pack	0	python3 -B ../release.py pack
+zip-type	0	npm run typecheck
+zip-all	0	npm test
+zip-core	0	node --experimental-strip-types --test tests/rc22-stop.test.mjs tests/rc21-plan.test.mjs tests/rc2-cli.test.mjs tests/rc2-composer.test.mjs tests/rc2-inbox.test.mjs tests/rc2-terminal.test.mjs tests/v3-execution.test.mjs tests/v3-inbox.test.mjs tests/surface.test.mjs
+zip-focus	0	node --experimental-strip-types --test --test-name-pattern B03 |UX02 |UX04  tests/rc22-stop.test.mjs tests/rc2-composer.test.mjs tests/v3-execution.test.mjs
+zip-cli	0	bash $PROJECT/outputs/CB-261226-E53E-RC2.1/run-isolated-cli.sh

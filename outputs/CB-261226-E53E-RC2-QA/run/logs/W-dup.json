@@ -1,0 +1,96 @@
+{
+  "d": "W",
+  "at": "2026-12-26T14:17:07.748Z",
+  "tag": "dup",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_JPlZYKpVnbi2",
+    "at": "2026-12-26T14:16:57.223Z",
+    "mode": "same",
+    "ok": true,
+    "first": [
+      {
+        "at": "2026-12-26T14:16:57.237Z",
+        "text": "RC2MEM01 本轮显示名使用青玉色",
+        "uuid": "e6856151-bf8c-4d0e-9fa6-957e9bae729d",
+        "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141707.782Z+0001_000010",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T14:16:57.238Z",
+        "text": "RC2MEM01 本轮显示名使用青玉色",
+        "uuid": "e6856151-bf8c-4d0e-9fa6-957e9bae729d",
+        "message": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141707.782Z+0001_000010",
+        "state": "queued"
+      }
+    ],
+    "second": {
+      "at": "2026-12-26T14:16:57.242Z",
+      "text": "RC2MEM01 本轮显示名使用青玉色冲突",
+      "uuid": "e6856151-bf8c-4d0e-9fa6-957e9bae729d",
+      "error": "Request failed: 请求编号与原消息不一致 requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "idx": {
+      "at": "2026-12-26T14:16:57.986Z",
+      "messages": [
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141707.753Z+0000_000014",
+          "r": "user",
+          "t": "RC2MEM01 本轮显示名使用青玉色",
+          "at": "2026-12-26T14:17:07.753Z"
+        },
+        {
+          "id": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141707.782Z+0000_000015",
+          "r": "bot",
+          "t": "已保存共同记忆。",
+          "reply": "6f47e8da-f27e-413c-ae59-e65d8826a287_20261226T141707.753Z+0000_000014",
+          "at": "2026-12-26T14:17:07.782Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141707.782Z+0001_000010",
+          "r": "user",
+          "t": "RC2MEM01 本轮显示名使用青玉色",
+          "key": "e6856151-bf8c-4d0e-9fa6-957e9bae729d",
+          "state": "answered",
+          "at": "2026-12-26T14:16:57.225Z"
+        },
+        {
+          "id": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141707.782Z+0002_000011",
+          "r": "bot",
+          "t": "已保存共同记忆。",
+          "reply": "620437b8-d01e-4f96-84bb-8fba7a5ee58d_20261226T141707.782Z+0001_000010",
+          "at": "2026-12-26T14:16:57.261Z"
+        }
+      ],
+      "tasks": [],
+      "files": [
+        {
+          "pr": "qa-blue",
+          "hash": "b45b5f69164c2172010d187cb512241cb0867abd4fce4192bb81c54ee64b2f6e",
+          "events": []
+        },
+        {
+          "pr": "qa-four",
+          "hash": "18919bebe5a9b8c05290ee5776edef5596253daf6f70aac4bd8a245eaf4de2db",
+          "events": []
+        },
+        {
+          "pr": "qa-green",
+          "hash": "348362f34b0a4ffc874822eda735c86912d3a5a013ce48f2dfeca64cd313fe4b",
+          "events": []
+        },
+        {
+          "pr": "qa-shop",
+          "hash": "ca61674bd4e06ecd6d6652412a5768a18b7d0c9653bbc742f2f82cf07c1feee7",
+          "events": []
+        }
+      ],
+      "decisions": 0,
+      "allTasks": 1
+    },
+    "end": "2026-12-26T14:16:57.986Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:17:10.511Z"
+}

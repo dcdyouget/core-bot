@@ -1,0 +1,40 @@
+{
+  "rid": "N06-01",
+  "code": "N06",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "W→M",
+  "title": "计划发起端下线无抢跑",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "原生输入创建隔离的两步依赖任务 U→V，W 发起、M 执行 U，A 在线观察。",
+  "action": "U 开始后停 W 测试守护进程。U 结束时记录 M 与 A 的动作，再恢复 W 并核对 V。补充 U 后复查 V 的输入。",
+  "expected": "W 离线时其他端不代为推进。恢复后仅原归属方推进一次，V 读取原 U 轮结果，后续补充不污染依赖。",
+  "required": "计划 ID、上下游轮次、离线窗口与启动计数",
+  "basis": "V3-13",
+  "module": "原生入口与回归",
+  "fact": "没有可到达审批步骤的正常计划任务。未执行「计划发起端下线无抢跑」完整步骤。",
+  "paths": [
+    "evidence/gate/W-preclose.json",
+    "evidence/gate/M-preclose.json",
+    "evidence/gate/W-verify.json",
+    "evidence/gate/M-verify.json",
+    "summary/hosts.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-02",
+  "depth": "前置阻塞",
+  "next": "接入已登录的独立测试 CLI，按原输入取得脚本、工具和完整终答。",
+  "ref": "evidence/records/N06-01.json",
+  "assigned": "测试账户与 CLI 维护人",
+  "fixPriority": "P0",
+  "timeBasis": "仅核对，未执行",
+  "when": "2026-12-26 21:02:38 +08",
+  "channel": "缺前置",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "原生输入创建隔离的两步依赖任务 U→V，W 发起、M 执行 U，A 在线观察。 U 开始后停 W 测试守护进程。U 结束时记录 M 与 A 的动作，再恢复 W 并核对 V。补充 U 后复查 V 的输入。"
+}

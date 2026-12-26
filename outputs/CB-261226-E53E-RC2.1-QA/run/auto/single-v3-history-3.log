@@ -1,0 +1,17 @@
+✔ V3-04 durable device clock, rollback, cut tail, clone and causal merge (43.885292ms)
+✔ V3-05 old messages, links, edits and aliases survive restart without rewriting the source (32.147166ms)
+✔ V3-04/06 three private replicas, encrypted files, gap, corrupt tail and scoped recall (148.996042ms)
+✔ V3-05 legacy tombstones take precedence and untrusted runnable fields are discarded (24.138542ms)
+✔ V3-04/05 a migration mapping arriving before the legacy body still closes the gap (19.880416ms)
+[core-bot] chat export unavailable
+[core-bot] chat export unavailable
+[core-bot] chat export unavailable
+✔ V3-04 publication retry reads the newest local revision and restarts without replay (28.477583ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 438.589667

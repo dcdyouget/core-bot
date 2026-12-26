@@ -1,0 +1,63 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:13:19.345Z",
+  "tag": "register",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:13:19.626Z",
+    "mode": "link",
+    "ok": true,
+    "start": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:13:19.627Z",
+      "peers": [],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [],
+      "messages": 6,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": true
+    },
+    "link": [
+      {
+        "error": "Expected values to be strictly equal:\n\u001b[32m+ actual\u001b[39m \u001b[31m- expected\u001b[39m\n\n\u001b[32m+\u001b[39m 'srv_JPlZYKpVnbi2'\n\u001b[31m- \u001b[39mnull\n"
+      },
+      {
+        "error": "Expected values to be strictly equal:\n\u001b[32m+ actual\u001b[39m \u001b[31m- expected\u001b[39m\n\n\u001b[32m+\u001b[39m 'srv_MQbnvZmnUxNl'\n\u001b[31m- \u001b[39mnull\n"
+      }
+    ],
+    "state": {
+      "self": "srv_L7dJQtPS7wQ4",
+      "at": "2026-12-26T14:13:20.951Z",
+      "peers": [
+        [
+          null,
+          "offline",
+          true
+        ],
+        [
+          null,
+          "offline",
+          true
+        ]
+      ],
+      "agent": "b011bdbd-2dba-42b8-b7b6-262141c94778",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [],
+      "messages": 18,
+      "tasks": 0,
+      "approvals": 0,
+      "chat": true
+    },
+    "end": "2026-12-26T14:13:20.951Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:13:20.928Z"
+}

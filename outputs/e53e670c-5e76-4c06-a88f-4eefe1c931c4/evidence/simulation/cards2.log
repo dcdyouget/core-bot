@@ -1,0 +1,295 @@
+TAP version 13
+# U08 {"variant":"completed","trial":1,"kind":"card","i":1,"cards":["decision:dec_c7dfde91a3a5"],"visible":[],"turnId":"U08","task":"task_0509b875915c","time":"2026-12-26T11:09:03.020Z"}
+# U08 {"variant":"completed","trial":1,"kind":"card","i":2,"cards":["decision:dec_c7dfde91a3a5"],"visible":[],"turnId":"U08","task":"task_0509b875915c","time":"2026-12-26T11:09:03.020Z"}
+# Subtest: U08 | completed 1
+ok 1 - U08 | completed 1
+  ---
+  duration_ms: 19.268041
+  type: 'test'
+  ...
+# U08 {"variant":"completed","trial":2,"kind":"card","i":1,"cards":["decision:dec_560b7e5835e3"],"visible":[],"turnId":"U08","task":"task_5de247685f01","time":"2026-12-26T11:09:03.027Z"}
+# U08 {"variant":"completed","trial":2,"kind":"card","i":2,"cards":["decision:dec_560b7e5835e3"],"visible":[],"turnId":"U08","task":"task_5de247685f01","time":"2026-12-26T11:09:03.027Z"}
+# Subtest: U08 | completed 2
+ok 2 - U08 | completed 2
+  ---
+  duration_ms: 6.445
+  type: 'test'
+  ...
+# U08 {"variant":"completed","trial":3,"kind":"card","i":1,"cards":["decision:dec_e69ec6ed305b"],"visible":[],"turnId":"U08","task":"task_4e5dd80f5bdf","time":"2026-12-26T11:09:03.035Z"}
+# U08 {"variant":"completed","trial":3,"kind":"card","i":2,"cards":["decision:dec_e69ec6ed305b"],"visible":[],"turnId":"U08","task":"task_4e5dd80f5bdf","time":"2026-12-26T11:09:03.035Z"}
+# Subtest: U08 | completed 3
+ok 3 - U08 | completed 3
+  ---
+  duration_ms: 7.320167
+  type: 'test'
+  ...
+# U08 {"variant":"pluginOnly","trial":1,"kind":"card","i":1,"cards":["decision:dec_6d56b613f2f3"],"visible":[],"turnId":"U08","task":"task_4c5e1a4ce02c","time":"2026-12-26T11:09:03.040Z"}
+# U08 {"variant":"pluginOnly","trial":1,"kind":"card","i":2,"cards":["decision:dec_6d56b613f2f3"],"visible":["最终"],"turnId":"U08","task":"task_4c5e1a4ce02c","time":"2026-12-26T11:09:03.040Z"}
+# Subtest: U08 | pluginOnly 1
+not ok 4 - U08 | pluginOnly 1
+  ---
+  duration_ms: 5.395209
+  type: 'test'
+  location: '<isolated>/qa/cards2.mjs:43:95'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards2.mjs:63:108)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"pluginOnly","trial":2,"kind":"card","i":1,"cards":["decision:dec_706aeb6acba6"],"visible":[],"turnId":"U08","task":"task_758748c54aea","time":"2026-12-26T11:09:03.045Z"}
+# U08 {"variant":"pluginOnly","trial":2,"kind":"card","i":2,"cards":["decision:dec_706aeb6acba6"],"visible":["最终"],"turnId":"U08","task":"task_758748c54aea","time":"2026-12-26T11:09:03.046Z"}
+# Subtest: U08 | pluginOnly 2
+not ok 5 - U08 | pluginOnly 2
+  ---
+  duration_ms: 5.518041
+  type: 'test'
+  location: '<isolated>/qa/cards2.mjs:43:95'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards2.mjs:63:108)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"pluginOnly","trial":3,"kind":"card","i":1,"cards":["decision:dec_89cb171450aa"],"visible":[],"turnId":"U08","task":"task_b6ec6ad54026","time":"2026-12-26T11:09:03.051Z"}
+# U08 {"variant":"pluginOnly","trial":3,"kind":"card","i":2,"cards":["decision:dec_89cb171450aa"],"visible":["最终"],"turnId":"U08","task":"task_b6ec6ad54026","time":"2026-12-26T11:09:03.051Z"}
+# Subtest: U08 | pluginOnly 3
+not ok 6 - U08 | pluginOnly 3
+  ---
+  duration_ms: 5.655
+  type: 'test'
+  location: '<isolated>/qa/cards2.mjs:43:95'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards2.mjs:63:108)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"late","trial":1,"kind":"card","i":1,"cards":["decision:dec_684619cca543"],"visible":[],"turnId":"U08","task":"task_71c679212cbe","time":"2026-12-26T11:09:03.056Z"}
+# U08 {"variant":"late","trial":1,"kind":"card","i":2,"cards":["decision:dec_684619cca543"],"visible":["最终"],"turnId":"U08","task":"task_71c679212cbe","time":"2026-12-26T11:09:03.056Z"}
+# Subtest: U08 | late 1
+not ok 7 - U08 | late 1
+  ---
+  duration_ms: 4.62825
+  type: 'test'
+  location: '<isolated>/qa/cards2.mjs:43:95'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards2.mjs:63:108)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"late","trial":2,"kind":"card","i":1,"cards":["decision:dec_fca39db0bea0"],"visible":[],"turnId":"U08","task":"task_56e85e5d852f","time":"2026-12-26T11:09:03.061Z"}
+# U08 {"variant":"late","trial":2,"kind":"card","i":2,"cards":["decision:dec_fca39db0bea0"],"visible":["最终"],"turnId":"U08","task":"task_56e85e5d852f","time":"2026-12-26T11:09:03.062Z"}
+# Subtest: U08 | late 2
+not ok 8 - U08 | late 2
+  ---
+  duration_ms: 5.191167
+  type: 'test'
+  location: '<isolated>/qa/cards2.mjs:43:95'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards2.mjs:63:108)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"late","trial":3,"kind":"card","i":1,"cards":["decision:dec_13450ab000a9"],"visible":[],"turnId":"U08","task":"task_a6a258101a94","time":"2026-12-26T11:09:03.070Z"}
+# U08 {"variant":"late","trial":3,"kind":"card","i":2,"cards":["decision:dec_13450ab000a9"],"visible":["最终"],"turnId":"U08","task":"task_a6a258101a94","time":"2026-12-26T11:09:03.070Z"}
+# Subtest: U08 | late 3
+not ok 9 - U08 | late 3
+  ---
+  duration_ms: 9.463292
+  type: 'test'
+  location: '<isolated>/qa/cards2.mjs:43:95'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards2.mjs:63:108)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"olderPage","trial":1,"kind":"card","i":1,"cards":["decision:dec_9c10b6bf88ae"],"visible":[],"turnId":"U08","task":"task_6349f077a61e","time":"2026-12-26T11:09:03.077Z"}
+# U08 {"variant":"olderPage","trial":1,"kind":"card","i":2,"cards":["decision:dec_9c10b6bf88ae"],"visible":["最终"],"turnId":"U08","task":"task_6349f077a61e","time":"2026-12-26T11:09:03.077Z"}
+# Subtest: U08 | olderPage 1
+not ok 10 - U08 | olderPage 1
+  ---
+  duration_ms: 6.16725
+  type: 'test'
+  location: '<isolated>/qa/cards2.mjs:43:95'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards2.mjs:63:108)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"olderPage","trial":2,"kind":"card","i":1,"cards":["decision:dec_f1a24788224f"],"visible":[],"turnId":"U08","task":"task_843d8330ff1a","time":"2026-12-26T11:09:03.082Z"}
+# U08 {"variant":"olderPage","trial":2,"kind":"card","i":2,"cards":["decision:dec_f1a24788224f"],"visible":["最终"],"turnId":"U08","task":"task_843d8330ff1a","time":"2026-12-26T11:09:03.082Z"}
+# Subtest: U08 | olderPage 2
+not ok 11 - U08 | olderPage 2
+  ---
+  duration_ms: 4.591417
+  type: 'test'
+  location: '<isolated>/qa/cards2.mjs:43:95'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards2.mjs:63:108)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+# U08 {"variant":"olderPage","trial":3,"kind":"card","i":1,"cards":["decision:dec_6a8c10a831cf"],"visible":[],"turnId":"U08","task":"task_0a0dbb07f724","time":"2026-12-26T11:09:03.086Z"}
+# U08 {"variant":"olderPage","trial":3,"kind":"card","i":2,"cards":["decision:dec_6a8c10a831cf"],"visible":["最终"],"turnId":"U08","task":"task_0a0dbb07f724","time":"2026-12-26T11:09:03.087Z"}
+# Subtest: U08 | olderPage 3
+not ok 12 - U08 | olderPage 3
+  ---
+  duration_ms: 4.440916
+  type: 'test'
+  location: '<isolated>/qa/cards2.mjs:43:95'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '最终'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '最终'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<isolated>/qa/cards2.mjs:63:108)
+    async Test.run (node:internal/test_runner/test:1313:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 3
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 329.700292

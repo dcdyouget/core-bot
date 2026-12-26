@@ -1,0 +1,8 @@
+编号	等级	分类	标题	模块	建议负责人	执行记录	复现	文件
+RC1-01	P0	功能缺陷	停止时把无执行结果的任务报告为成功	worker-manager / result-delivery	任务生命周期与交付负责人	P07-01、O13-02	W→M 首轮 1/1，CXR、CYR 均取消，合计 1/3。M→A 和 A→W 各 0/3。	tickets/RC1-01.md
+RC1-02	P1	功能缺陷	无项目首次启动选到不完整模型标识	bot-session / host-registry	主会话与模型目录负责人	L01-01、L01-02、L01-03	三个独立实例均见，两次读取或重试同一错误不重复计数。	tickets/RC1-02.md
+RC1-03	P1	功能缺陷	未创建 Worker 却提示用户查看原会话	worker-manager / message-channel	跨机派发与消息文案负责人	S02-01	首发 1/1。对齐后改变了前置条件，不能据此关闭。	tickets/RC1-03.md
+RC1-04	P1	未达要求	禁写不可证明时已停止，但只读业务仍不可用	worker-manager / worker-ownership / Paseo	宿主权限与安全评审负责人	C04-01、C04-02、C04-03、O04-01、O04-02、O04-03、Q08-01、A09-01	三端各 1 次，摘要副本 1 次。	tickets/RC1-04.md
+RC1-05	P1	功能缺陷	V3 和 inbox 退出时偶发目录未清空	tests / shared-history / message-inbox	自动化与持久化负责人	P03-01、Z02-19、Z02-20、Z03-01	V3 含首跑 3/4 失败，inbox 单文件 2/4 异常。history 单文件复跑 3/3 通过。	tickets/RC1-05.md
+RC1-06	P2	功能缺陷	Air 断线重连后重载出现订阅释放异常	Paseo 插件 API / host-registry	宿主生命周期与插件集成负责人	L02-03、F01-03	一次 F05 恢复观察到一条异常。后续重载未见第二条同类记录。	tickets/RC1-06.md
+RC1-07	P2	重点优化	持续断路时同键交付重试较频繁	result-delivery	结果交付负责人	O14-01	2 个断路分支，另有 4 个超时对照。	tickets/RC1-07.md

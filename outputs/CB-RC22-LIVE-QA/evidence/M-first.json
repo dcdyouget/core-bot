@@ -1,0 +1,59 @@
+{
+  "d": "M",
+  "id": "srv_rh9P8yFjcQL6",
+  "tag": "first",
+  "at": "2026-12-26T15:57:29.401Z",
+  "script": "ask",
+  "digest": "4487618f4638edbb7e58869168ea675d350fcbf1dcf75fed646f5cb2df6d38ed",
+  "data": {
+    "d": "M",
+    "id": "srv_rh9P8yFjcQL6",
+    "mode": "ask",
+    "at": "2026-12-26T15:57:29.402Z",
+    "ok": false,
+    "mark": "CBL96EBB68CM",
+    "origin": "http://127.0.0.1:6767",
+    "build": "CB-261226-E53E-RC2.2-d251c03346c7",
+    "idMatched": true,
+    "path": "~/Project/core-bot/outputs/CB-RC22-LIVE-INSTALL/stage/core-bot",
+    "loaded": true,
+    "runtime": 66,
+    "runtimeManifest": "4546bc1975daa5975f9dca2577982b62c4c162f41ae50e7a5622560905614a93",
+    "status": "running",
+    "links": [
+      {
+        "to": "W",
+        "connection": "online",
+        "controlFrom": 0,
+        "viewFrom": 0
+      },
+      {
+        "to": "A",
+        "connection": "online",
+        "controlFrom": 0,
+        "viewFrom": 0
+      }
+    ],
+    "before": {
+      "primary": true,
+      "provider": "other-or-not-ready",
+      "working": false,
+      "readOnly": false,
+      "paused": false,
+      "hasEarlier": false,
+      "messageCount": 26,
+      "memoryCount": 0,
+      "digestCount": 0,
+      "modelCount": 9,
+      "pending": 0,
+      "initError": false
+    },
+    "error": "provider_not_codex",
+    "loc": [
+      ".cjs:3",
+      ".cjs:27"
+    ],
+    "end": "2026-12-26T15:57:29.562Z"
+  },
+  "finish": "2026-12-26T15:57:29.562Z"
+}

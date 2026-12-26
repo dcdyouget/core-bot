@@ -1,0 +1,68 @@
+[
+  {
+    "route": "W→M",
+    "before": true,
+    "received": true,
+    "edit": true,
+    "forget": true,
+    "rpcOff": true,
+    "matchedFile": true,
+    "deviceId": "mem_b08cb5abe6cfaeb7adced1b6e860d2bba9bfd834ac4f8ba02cb521506b530cd2",
+    "evidence": "run/logs/M-prefread.json run/logs/M-reEdits.json run/logs/M-reForget.json"
+  },
+  {
+    "route": "M→W",
+    "before": true,
+    "received": true,
+    "edit": true,
+    "forget": true,
+    "rpcOff": true,
+    "matchedFile": true,
+    "deviceId": "mem_53d331f63d8d44cd198f8a4077deaf6aca29194e7197a69cfca2f1d1741656bf",
+    "evidence": "run/logs/W-prefread.json run/logs/W-reEdits.json run/logs/W-reForget.json"
+  },
+  {
+    "route": "W→A",
+    "before": true,
+    "received": true,
+    "edit": true,
+    "forget": true,
+    "rpcOff": true,
+    "matchedFile": true,
+    "deviceId": "mem_b08cb5abe6cfaeb7adced1b6e860d2bba9bfd834ac4f8ba02cb521506b530cd2",
+    "evidence": "run/logs/A-prefread.json run/logs/A-reEdits.json run/logs/A-reForget.json"
+  },
+  {
+    "route": "A→W",
+    "before": true,
+    "received": true,
+    "edit": true,
+    "forget": true,
+    "rpcOff": true,
+    "matchedFile": true,
+    "deviceId": "mem_2525c4134230437b8d051c496c31857f3a5f4825ba5e2f7b0dff1866bd66c969",
+    "evidence": "run/logs/W-prefread.json run/logs/W-reEdits.json run/logs/W-reForget.json"
+  },
+  {
+    "route": "M→A",
+    "before": true,
+    "received": true,
+    "edit": true,
+    "forget": true,
+    "rpcOff": true,
+    "matchedFile": true,
+    "deviceId": "mem_53d331f63d8d44cd198f8a4077deaf6aca29194e7197a69cfca2f1d1741656bf",
+    "evidence": "run/logs/A-prefread.json run/logs/A-reEdits.json run/logs/A-reForget.json"
+  },
+  {
+    "route": "A→M",
+    "before": true,
+    "received": true,
+    "edit": true,
+    "forget": true,
+    "rpcOff": true,
+    "matchedFile": true,
+    "deviceId": "mem_2525c4134230437b8d051c496c31857f3a5f4825ba5e2f7b0dff1866bd66c969",
+    "evidence": "run/logs/M-prefread.json run/logs/M-reEdits.json run/logs/M-reForget.json"
+  }
+]

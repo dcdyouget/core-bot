@@ -1,0 +1,42 @@
+{
+  "rid": "R02-03",
+  "code": "R02",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "A→W",
+  "title": "待办与运行数来自真实会话",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "准备同一任务在两机可见、待许可、空闲、已归档、排队和普通运行各一例。",
+  "action": "在执行端制造运行到待许可再恢复、完成的状态变化。对照另一台已打开的右栏，断连再连，查看标题、侧栏和详情。",
+  "expected": "待处理操作在需要我关注，空时收起。空闲、已归档、只排队和过期快照不计运行。跨机重复观察不多算，重连按实时状态纠正。",
+  "required": "逐阶段真实会话 ID 与三处计数",
+  "basis": "V3-03",
+  "module": "监控与跳转",
+  "fact": "可核运行态和空闲态，未形成完整审批待办、跳回和实时计数对照。",
+  "paths": [
+    "evidence/ui/W13-parallel-active.jpg",
+    "evidence/ui/W13-parallel-active.txt",
+    "evidence/api/A-extra-busy.json",
+    "evidence/api/W-extra-busy.json",
+    "evidence/gate/A-preclose.json",
+    "evidence/gate/W-preclose.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-03",
+  "depth": "证据不足",
+  "next": "在对应原生桌面或真手机记录操作、组合输入和实际结果。",
+  "ref": "evidence/records/R02-03.json",
+  "assigned": "客户端 QA 与设备管理员",
+  "fixPriority": "P1",
+  "ts": "2026-12-26T12:52:04.789Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:52:04 +08",
+  "channel": "共存实测，Web 与 API 分列",
+  "affected": [],
+  "ids": [
+    "srv_Yr01tZpbUj6d",
+    "srv_oj9wenQO_lYT"
+  ],
+  "steps": "准备同一任务在两机可见、待许可、空闲、已归档、排队和普通运行各一例。 在执行端制造运行到待许可再恢复、完成的状态变化。对照另一台已打开的右栏，断连再连，查看标题、侧栏和详情。"
+}

@@ -1,0 +1,39 @@
+{
+  "rid": "M01-02",
+  "code": "M01",
+  "priority": "P0",
+  "kind": "真机",
+  "scope": "M",
+  "title": "新增、重复和近似偏好",
+  "build": "CB-261226-E53E-RC1-6dbbf724f92c",
+  "who": "Codex QA",
+  "pre": "选定隔离的全局及项目测试作用域。",
+  "action": "先检索再用 corebot_save_memory 保存偏好，重复送相同文本、近似改写、明确不同事实。检查候选、按 ID 修订和旧版本重试。",
+  "expected": "精确重复不增条。近似提示核对，明确不同才独立保存，修订冲突不污染当前事实。",
+  "required": "记录 ID、修订号、候选和条数",
+  "basis": "记忆",
+  "module": "记忆与副本",
+  "fact": "已发带随机词的偏好请求，聊天可见。未取得保存工具确认，记忆数为 0，不能用文本出现代替偏好命中。",
+  "paths": [
+    "evidence/links/M-files-one.json",
+    "evidence/links/M-files-blind.json",
+    "evidence/links/M-files-again.json",
+    "summary/files.json"
+  ],
+  "result": "阻塞",
+  "tid": "ENV-05",
+  "depth": "部分实测",
+  "next": "在获准的独立测试账户写入可查的随机约定和结果，切机盲答、接续并核对版本。",
+  "ref": "evidence/records/M01-02.json",
+  "assigned": "记忆同步与场景 QA",
+  "fixPriority": "P0",
+  "ts": "2026-12-26T12:37:30.905Z",
+  "timeBasis": "取证或执行时间",
+  "when": "2026-12-26 20:37:30 +08",
+  "channel": "共存实测，宿主 API 或 CLI",
+  "affected": [],
+  "ids": [
+    "srv_OQcrMyraKYne"
+  ],
+  "steps": "选定隔离的全局及项目测试作用域。 先检索再用 corebot_save_memory 保存偏好，重复送相同文本、近似改写、明确不同事实。检查候选、按 ID 修订和旧版本重试。"
+}

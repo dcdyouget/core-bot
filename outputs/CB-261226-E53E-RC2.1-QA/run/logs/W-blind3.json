@@ -1,0 +1,100 @@
+{
+  "d": "W",
+  "at": "2026-12-26T15:12:34.116Z",
+  "tag": "blind3",
+  "op": "run",
+  "data": {
+    "device": "W",
+    "id": "srv_J_3ogSqrrCTB",
+    "at": "2026-12-26T15:12:23.353Z",
+    "mode": "blind",
+    "ok": true,
+    "questions": [
+      {
+        "at": "2026-12-26T15:12:23.367Z",
+        "text": "RCRECALLWM 本批 M 端刚才保存的长期约定末尾随机编号是什么？仅回答完整值。",
+        "uuid": "b6efaf53-ed13-4025-9e21-bdd248cd84e7",
+        "message": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T151223.355Z+0000_000235",
+        "state": "queued"
+      },
+      {
+        "at": "2026-12-26T15:12:23.405Z",
+        "text": "RCRECALLWA 本批 A 端刚才保存的长期约定末尾随机编号是什么？仅回答完整值。",
+        "uuid": "99e9033d-3bb2-4bef-abb5-03edca4628e4",
+        "message": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T151223.369Z+0000_000236",
+        "state": "queued"
+      }
+    ],
+    "state": {
+      "self": "srv_J_3ogSqrrCTB",
+      "at": "2026-12-26T15:12:25.227Z",
+      "peers": [
+        [
+          "M",
+          "disabled",
+          false,
+          "RC2-QA-M",
+          null
+        ],
+        [
+          "A",
+          "disabled",
+          false,
+          "RC2-QA-A",
+          null
+        ]
+      ],
+      "agent": "38b6ba24-81d4-4272-a3ea-5f4dd6ccf962",
+      "provider": "codex/gpt-6.3-astra",
+      "bot": "idle",
+      "init": "",
+      "projects": [
+        [
+          "W",
+          "prj_03f691160092d973",
+          "qa-blue"
+        ],
+        [
+          "W",
+          "prj_b58432ba3828fc3a",
+          "qa-four"
+        ],
+        [
+          "W",
+          "prj_e47f195a078e3489",
+          "qa-green"
+        ],
+        [
+          "W",
+          "prj_186e4281c79cb549",
+          "qa-shop"
+        ]
+      ],
+      "messages": 100,
+      "tasks": 42,
+      "approvals": 0,
+      "chat": true
+    },
+    "queued": [
+      {
+        "id": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T151223.355Z+0000_000235",
+        "r": "user",
+        "t": "RCRECALLWM 本批 M 端刚才保存的长期约定末尾随机编号是什么？仅回答完整值。",
+        "key": "b6efaf53-ed13-4025-9e21-bdd248cd84e7",
+        "state": "answered",
+        "at": "2026-12-26T15:12:23.355Z"
+      },
+      {
+        "id": "c3a63538-f289-4cf7-9a61-0c3096299c39_20261226T151223.369Z+0000_000236",
+        "r": "user",
+        "t": "RCRECALLWA 本批 A 端刚才保存的长期约定末尾随机编号是什么？仅回答完整值。",
+        "key": "99e9033d-3bb2-4bef-abb5-03edca4628e4",
+        "state": "answered",
+        "at": "2026-12-26T15:12:23.369Z"
+      }
+    ],
+    "end": "2026-12-26T15:12:25.237Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T15:12:38.066Z"
+}

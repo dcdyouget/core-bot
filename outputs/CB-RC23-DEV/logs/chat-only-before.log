@@ -1,0 +1,28 @@
+✖ RC23 natural project commands in chat-only mode restore the draft without dispatch or permission changes (96.888375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 261.90675
+
+✖ failing tests:
+
+test at tests/rc23-options.test.mjs:212:1
+✖ RC23 natural project commands in chat-only mode restore the draft without dispatch or permission changes (96.888375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '  执行项目脚本  '
+  
+      at TestContext.<anonymous> (file:///Users/gongshaojie/Project/core-bot/tests/rc23-options.test.mjs:223:12)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '  执行项目脚本  ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

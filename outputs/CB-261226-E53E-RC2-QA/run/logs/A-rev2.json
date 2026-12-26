@@ -1,0 +1,56 @@
+{
+  "d": "A",
+  "at": "2026-12-26T14:26:32.255Z",
+  "tag": "rev2",
+  "op": "run",
+  "data": {
+    "device": "A",
+    "id": "srv_L7dJQtPS7wQ4",
+    "at": "2026-12-26T14:26:32.500Z",
+    "mode": "revise",
+    "ok": true,
+    "before": [
+      [
+        "mem_9acf6f0485bf08d4e63cb04e0bec9cd921131839c70cef189144fea1a0f653a2",
+        "srv_L7dJQtPS7wQ4:cd0791e2-30de-4eac-87de-0a62b913802d",
+        "咖啡点单需要燕麦奶RCPREFA-6217b0e2"
+      ],
+      [
+        "mem_2e2ea1b37f07fb2a25c65a6cee6c2b4d3e3f1de06a80698e2616159d24bde139",
+        "srv_MQbnvZmnUxNl:730856ac-0153-4858-a81e-351690c846bc",
+        "海报署名沿用江南笔名RCPREFM-e9265c26"
+      ],
+      [
+        "mem_9b12af05ca3af4e0af645eabedf99fc2ddf196fb4e6b3612b5fe735759af44f0",
+        "srv_JPlZYKpVnbi2:3bf2cc41-d480-4896-b67c-8a0dd8757c5b",
+        "旅行车票优先挑靠窗座位RCPREFW-f11ae51a"
+      ]
+    ],
+    "beforeN": 100,
+    "change": "ok",
+    "stale": {
+      "error": "Request failed: 记忆已变化，请重新查询后确认 requestType=plugin.rpc.invoke.request code=handler_error"
+    },
+    "after": [
+      [
+        "mem_9acf6f0485bf08d4e63cb04e0bec9cd921131839c70cef189144fea1a0f653a2",
+        "srv_L7dJQtPS7wQ4:af056c9d-c966-449a-83db-53347bb16e28",
+        "合成约定RCPREFA修订ef30ab"
+      ],
+      [
+        "mem_2e2ea1b37f07fb2a25c65a6cee6c2b4d3e3f1de06a80698e2616159d24bde139",
+        "srv_MQbnvZmnUxNl:730856ac-0153-4858-a81e-351690c846bc",
+        "海报署名沿用江南笔名RCPREFM-e9265c26"
+      ],
+      [
+        "mem_9b12af05ca3af4e0af645eabedf99fc2ddf196fb4e6b3612b5fe735759af44f0",
+        "srv_JPlZYKpVnbi2:3bf2cc41-d480-4896-b67c-8a0dd8757c5b",
+        "旅行车票优先挑靠窗座位RCPREFW-f11ae51a"
+      ]
+    ],
+    "afterN": 100,
+    "end": "2026-12-26T14:26:32.515Z"
+  },
+  "closed": true,
+  "finish": "2026-12-26T14:26:32.643Z"
+}

@@ -1,0 +1,756 @@
+{
+  "op": "mutex",
+  "d": "A",
+  "id": "srv_oj9wenQO_lYT",
+  "to": "W",
+  "now": "2026-12-26T12:54:34.057Z",
+  "session": "79cd7ba4-bc25-4328-84a2-72c90e7b444f",
+  "steps": [
+    {
+      "label": "baseline",
+      "at": "2026-12-26T12:54:34.087Z",
+      "pending": 0,
+      "tasks": [],
+      "msgs": [],
+      "files": [
+        [
+          "prj_3963ec19a5b2fd8a",
+          "715cfd740fcd92642388617087daf0aeb075126fad02c4149319c63b0c758255",
+          []
+        ],
+        [
+          "prj_f1e16ea25a97b4bb",
+          "ca202a1b92c92a2d933f254befe90752d52b39975297cbea72a2af5c6d04d6f5",
+          []
+        ],
+        [
+          "prj_3dda68c858788d6c",
+          "8bf3e57b484ed5bd201aa0b532fb9dfcb1200a7bc06662452d4ee986550ffc8b",
+          []
+        ],
+        [
+          "prj_6c38c065149e4ced",
+          "48ce5cb814bb3e55361bdb9e97ec01114256abf2400b61b14a0d62d0bfd833ca",
+          []
+        ]
+      ],
+      "totalTasks": 17,
+      "agents": 14
+    },
+    {
+      "label": "same-dir",
+      "at": "2026-12-26T12:54:40.534Z",
+      "pending": 0,
+      "tasks": [
+        {
+          "task": "task_ab868cae-d0e3-4144-951a-4ea0c74245c8",
+          "origin": "srv_oj9wenQO_lYT",
+          "run": "task_ab868cae-d0e3-4144-951a-4ea0c74245c8",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CYRAMY 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125437.706Z+0000_000138",
+          "status": "queued",
+          "created": "2026-12-26T12:54:37.725Z",
+          "updated": "2026-12-26T12:54:37.725Z",
+          "project": "prj_3963ec19a5b2fd8a"
+        },
+        {
+          "task": "task_894a6c82-a99b-4b3b-9e4d-2fcb28989526",
+          "origin": "srv_oj9wenQO_lYT",
+          "run": "task_894a6c82-a99b-4b3b-9e4d-2fcb28989526",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CYRMMX 5，回复输出的机器标记和编号。",
+          "source": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125433.673Z+0000_000148",
+          "worker": "0d5cc528-0daa-4094-8ff8-1367595be3f0",
+          "status": "running",
+          "created": "2026-12-26T12:54:34.286Z",
+          "updated": "2026-12-26T12:54:34.440Z",
+          "err": "",
+          "project": "prj_3963ec19a5b2fd8a",
+          "turn": "codex-turn-75669a0d-eef4-4134-aa5e-45925340fd54-0"
+        }
+      ],
+      "msgs": [
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125433.673Z+0000_000148",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRMMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125433.673Z+0001_000157",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRWMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125434.091Z+0000_000137",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRAMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125437.288Z+0000_000149",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRMMY 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125437.288Z+0001_000158",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRWMY 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125437.706Z+0000_000138",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRAMY 5，回复输出的机器标记和编号。"
+        ]
+      ],
+      "files": [
+        [
+          "prj_3963ec19a5b2fd8a",
+          "715cfd740fcd92642388617087daf0aeb075126fad02c4149319c63b0c758255",
+          []
+        ],
+        [
+          "prj_f1e16ea25a97b4bb",
+          "ca202a1b92c92a2d933f254befe90752d52b39975297cbea72a2af5c6d04d6f5",
+          []
+        ],
+        [
+          "prj_3dda68c858788d6c",
+          "8bf3e57b484ed5bd201aa0b532fb9dfcb1200a7bc06662452d4ee986550ffc8b",
+          []
+        ],
+        [
+          "prj_6c38c065149e4ced",
+          "48ce5cb814bb3e55361bdb9e97ec01114256abf2400b61b14a0d62d0bfd833ca",
+          []
+        ]
+      ],
+      "totalTasks": 19,
+      "agents": 15
+    },
+    {
+      "label": "end",
+      "at": "2026-12-26T12:54:47.902Z",
+      "pending": 0,
+      "tasks": [
+        {
+          "task": "task_894a6c82-a99b-4b3b-9e4d-2fcb28989526",
+          "origin": "srv_oj9wenQO_lYT",
+          "run": "task_894a6c82-a99b-4b3b-9e4d-2fcb28989526",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CYRMMX 5，回复输出的机器标记和编号。",
+          "source": "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125433.673Z+0000_000148",
+          "worker": "0d5cc528-0daa-4094-8ff8-1367595be3f0",
+          "status": "canceled",
+          "created": "2026-12-26T12:54:34.286Z",
+          "updated": "2026-12-26T12:54:43.170Z",
+          "err": "执行已停止",
+          "project": "prj_3963ec19a5b2fd8a",
+          "turn": "codex-turn-75669a0d-eef4-4134-aa5e-45925340fd54-0"
+        },
+        {
+          "task": "task_ab868cae-d0e3-4144-951a-4ea0c74245c8",
+          "origin": "srv_oj9wenQO_lYT",
+          "run": "task_ab868cae-d0e3-4144-951a-4ea0c74245c8",
+          "text": "仅在当前测试项目运行 node qa-hold.mjs CYRAMY 5，回复输出的机器标记和编号。",
+          "source": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125437.706Z+0000_000138",
+          "status": "canceled",
+          "created": "2026-12-26T12:54:37.725Z",
+          "updated": "2026-12-26T12:54:40.549Z",
+          "err": "用户取消了任务",
+          "project": "prj_3963ec19a5b2fd8a"
+        }
+      ],
+      "msgs": [
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125433.673Z+0000_000148",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRMMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125433.673Z+0001_000157",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRWMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125434.091Z+0000_000137",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRAMX 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "dee64ca9-4fd6-44d3-a608-a2b38c664a48_20261226T125437.288Z+0000_000149",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRMMY 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "068473ff-a034-4ab8-bbe7-3e1b23726076_20261226T125437.288Z+0001_000158",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRWMY 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125437.706Z+0000_000138",
+          null,
+          "user",
+          "仅在当前测试项目运行 node qa-hold.mjs CYRAMY 5，回复输出的机器标记和编号。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125440.538Z+0000_000139",
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125437.706Z+0000_000138",
+          "user",
+          "停止"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125440.555Z+0000_000140",
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125440.538Z+0000_000139",
+          "bot",
+          "已提交停止请求。"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125443.157Z+0000_000141",
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125434.091Z+0000_000137",
+          "user",
+          "停止"
+        ],
+        [
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125445.446Z+0000_000142",
+          "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125443.157Z+0000_000141",
+          "bot",
+          "任务已停止。"
+        ]
+      ],
+      "files": [
+        [
+          "prj_3963ec19a5b2fd8a",
+          "715cfd740fcd92642388617087daf0aeb075126fad02c4149319c63b0c758255",
+          []
+        ],
+        [
+          "prj_f1e16ea25a97b4bb",
+          "ca202a1b92c92a2d933f254befe90752d52b39975297cbea72a2af5c6d04d6f5",
+          []
+        ],
+        [
+          "prj_3dda68c858788d6c",
+          "8bf3e57b484ed5bd201aa0b532fb9dfcb1200a7bc06662452d4ee986550ffc8b",
+          []
+        ],
+        [
+          "prj_6c38c065149e4ced",
+          "48ce5cb814bb3e55361bdb9e97ec01114256abf2400b61b14a0d62d0bfd833ca",
+          []
+        ]
+      ],
+      "totalTasks": 19,
+      "agents": 15
+    }
+  ],
+  "req": [
+    {
+      "text": "仅在当前测试项目运行 node qa-hold.mjs CYRAMX 5，回复输出的机器标记和编号。",
+      "t": "W",
+      "name": "shop",
+      "when": "2026-12-26T12:54:34.091Z",
+      "key": "f7202b1e-e9c0-4b8a-a88c-67f60277be9c",
+      "project": "prj_b1a54bda74b3265d",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125434.091Z+0000_000137",
+      "done": "2026-12-26T12:54:34.105Z"
+    },
+    {
+      "text": "仅在当前测试项目运行 node qa-hold.mjs CYRAMY 5，回复输出的机器标记和编号。",
+      "t": "A",
+      "name": "shop",
+      "when": "2026-12-26T12:54:37.705Z",
+      "key": "08a9c4b7-187b-41f2-970b-911d4bfc3909",
+      "project": "prj_3963ec19a5b2fd8a",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125437.706Z+0000_000138",
+      "done": "2026-12-26T12:54:37.726Z"
+    },
+    {
+      "text": "停止",
+      "t": "A",
+      "name": "shop",
+      "when": "2026-12-26T12:54:40.536Z",
+      "key": "8a55b794-0082-4b34-9e36-e3193462b548",
+      "ref": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125437.706Z+0000_000138",
+      "project": "prj_3963ec19a5b2fd8a",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125440.538Z+0000_000139",
+      "done": "2026-12-26T12:54:40.553Z"
+    },
+    {
+      "text": "停止",
+      "t": "W",
+      "name": "shop",
+      "when": "2026-12-26T12:54:43.155Z",
+      "key": "6e143435-4659-4cc0-b21b-a4560ea2c90c",
+      "ref": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125434.091Z+0000_000137",
+      "project": "prj_b1a54bda74b3265d",
+      "message": "704e7f1c-5ed6-4059-a1e4-f20f7389991f_20261226T125443.157Z+0000_000141",
+      "done": "2026-12-26T12:54:43.180Z"
+    }
+  ],
+  "logs": [
+    [
+      "2026-12-26T12:27:51.938Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:27:52.364Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:28:41.157Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:28:41.204Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:28:41.204Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:28:41.918Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:40:34.833Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:40:34.856Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:40:34.856Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:40:35.589Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:42:06.170Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:42:06.190Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:42:06.190Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:42:06.909Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:43:31.621Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:43:31.672Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:43:31.672Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:43:32.422Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:44:56.347Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:44:56.367Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:44:56.367Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:44:57.089Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:46:28.131Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:46:28.260Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:46:28.260Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:46:29.088Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:47:59.839Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:47:59.892Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:47:59.892Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:48:00.687Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:48:28.542Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:48:28.561Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:48:28.561Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:48:29.264Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:49:02.886Z",
+      "[core-bot] disconnect srv_Yr01tZpbUj6d DaemonConnectionError: Host srv_Yr01tZpbUj6d disconnected"
+    ],
+    [
+      "2026-12-26T12:49:02.886Z",
+      "  [cause]: Error: Host srv_Yr01tZpbUj6d disconnected"
+    ],
+    [
+      "2026-12-26T12:49:26.460Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:49:26.508Z",
+      "Plugin API cleanup failed AggregateError: Failed to release API subscriptions"
+    ],
+    [
+      "2026-12-26T12:49:26.509Z",
+      "    AggregateError: Failed to release API subscriptions"
+    ],
+    [
+      "2026-12-26T12:49:26.519Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:49:26.519Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:49:27.236Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:52:56.162Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:52:56.366Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:52:56.366Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:52:57.119Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:52:58.573Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:52:58.701Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:52:58.701Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:52:59.424Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:00.887Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:00.988Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:02.445Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:03.181Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:16.217Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:16.253Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:16.253Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:16.968Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:16.976Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:16.983Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:16.983Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:17.413Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:17.419Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:17.426Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:17.426Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:17.851Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:17.857Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:17.865Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:17.865Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:18.295Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:18.301Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:18.307Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:18.307Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:18.730Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:18.737Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:18.744Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:18.744Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:19.251Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:19.258Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:19.264Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:19.264Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:19.688Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:19.694Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:19.701Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:19.701Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:20.138Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:20.144Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:20.152Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:20.152Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:20.589Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:20.596Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:20.602Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:20.602Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:21.021Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:21.028Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:21.036Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:21.036Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:21.459Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:21.465Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:21.472Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:21.472Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:21.889Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:21.895Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:21.902Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:21.902Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:22.317Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:22.323Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:22.330Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:22.330Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:22.747Z",
+      "[paseo] Plugin ready"
+    ],
+    [
+      "2026-12-26T12:53:22.753Z",
+      "[paseo] Stopping plugin"
+    ],
+    [
+      "2026-12-26T12:53:22.760Z",
+      "[paseo] Plugin stopped"
+    ],
+    [
+      "2026-12-26T12:53:22.760Z",
+      "[paseo] Loading plugin"
+    ],
+    [
+      "2026-12-26T12:53:23.176Z",
+      "[paseo] Plugin ready"
+    ]
+  ]
+}

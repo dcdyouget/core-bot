@@ -1,0 +1,17 @@
+
+ if(output.focusCount===1&&mode==='netloss'){
+ let topic='QAOFF'+device+'_76 弱网测试',draft='草稿独立'+device+'_76',hit=async s=>click([s])||click([s],'span,div'),ui=async()=>get('document.body.innerText.slice(-390)'),getfield=async()=>get('document.querySelector('+JSON.stringify(field)+')?.value');
+ const record=async n=>{output.actions.push({action:n,at:new Date().toISOString(),draft:await getfield(),tail:await ui()});output.screens.push(await snap(n))};
+ const offline=async offline=>call('Network.emulateNetworkConditions',{offline,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+ await click(['给 Core Bot 发消息'],'textarea,input');await call('Input.insertText',{text:topic});await wait(200);
+ if(await getfield()===topic){
+ await offline(true);await wait(380);output.submit=await hit('发送');await wait(450);
+ if(await getfield()===''){await click(['给 Core Bot 发消息'],'textarea,input');await call('Input.insertText',{text:draft})}
+ await wait(1900);await record('cut');await wait(6900);await record('lost');await offline(false);await wait(5100);await record('back');
+ if((await ui()).includes(topic)&&(await ui()).includes('重试'))output.retry=await hit('重试');
+ await wait(2200);await record('retry');await hit('搜索消息');await wait(450);
+ const qs=await get('Array.from(document.querySelectorAll("input,textarea")).filter(x=>x.getBoundingClientRect().width>1).map(x=>[x.getAttribute("aria-label"),x.placeholder])');output.queryLabels=qs;
+ const xx=qs.flat().find(t=>t&&/搜索消息|搜索内容|搜索聊天/.test(t));
+ if(xx&&await click([xx],'textarea,input')){await call('Input.insertText',{text:topic});await wait(750);await record('search')}
+ }
+ }
