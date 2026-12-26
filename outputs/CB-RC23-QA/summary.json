@@ -1,0 +1,50 @@
+{
+  "batch": "CB-RC23-QA",
+  "scope": "Root working tree · M offline browser · synthetic host · no deployment",
+  "asOf": "2026-12-27T00:57:38+08:00",
+  "sourceFingerprint": "3221597a72184167f922487b329aa339917974af0c4e52d7a9db08cddffec5e2",
+  "sourceFiles": 30,
+  "sourceChangedDuringRun": [],
+  "web": "Paseo 0.22.4",
+  "browser": "Chrome/159.0.8154.113",
+  "cliCatalog": "Codex 0.177.1 · offline model/list",
+  "controlledChecks": {
+    "passed": 33
+  },
+  "featureRows": 8,
+  "additionalFindings": {
+    "P2": 1
+  },
+  "rpc": {
+    "core-bot.send-message": 33,
+    "core-bot.private-question": 9,
+    "core-bot.dictation": 2
+  },
+  "totalRpc": 44,
+  "pending": 0,
+  "realModelCalls": 0,
+  "realWorkerRuns": 0,
+  "officialAppStarted": false,
+  "closed": [
+    "Q12",
+    "Q18",
+    "Q26",
+    "priority capability",
+    "chat-mode refusal"
+  ],
+  "open": [
+    "RC23-QA-03"
+  ],
+  "readyForOfflineHandoff": true,
+  "releaseAssessment": "仅完成浏览器和离线协议范围。尚无部署、真实模型和真机试用结论。",
+  "paths": {
+    "features": "acceptance.json",
+    "extra": "additional.json",
+    "source": "evidence/close-d/hashes.json",
+    "tests": "evidence/close-d/tests.json",
+    "cases": "evidence/close-d/cases.json",
+    "rpc": "evidence/close-d/requests.json",
+    "visuals": "compare/index.json",
+    "report": "REPORT.md"
+  }
+}

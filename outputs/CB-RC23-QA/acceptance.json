@@ -1,0 +1,180 @@
+[
+  {
+    "name": "模型",
+    "status": "passed",
+    "note": "官方 ProviderIcon 实际渲染。非 Codex 主会话可选择本机 Codex。切换、新目录失效、空目录和显式取回均已核对。",
+    "evidence": "evidence/close-d/cases.json · Q01, Q04, Q05, Q12, Q13, Q27, Q32",
+    "caseIds": [
+      "Q01",
+      "Q04",
+      "Q05",
+      "Q12",
+      "Q13",
+      "Q27",
+      "Q32"
+    ],
+    "paths": [
+      "evidence/close-d/cases.json",
+      "evidence/close-d/desktop.png",
+      "evidence/close-d/changed-model.png",
+      "evidence/close-d/retake-fixed.png",
+      "evidence/close-d/requests.json"
+    ],
+    "scope": "official-web-component / intercepted RPC"
+  },
+  {
+    "name": "附件",
+    "status": "passed",
+    "note": "TXT 走真实浏览器选择入口。PNG 和 JPEG 经合成粘贴、预览与转换。私密请求与普通请求分离，断线只查同号回执，确认前不重发。",
+    "evidence": "evidence/close-d/cases.json · Q07, Q08, Q09, Q10, Q11, Q12, Q13, Q27",
+    "caseIds": [
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q27"
+    ],
+    "paths": [
+      "evidence/close-d/cases.json",
+      "evidence/close-d/private-context.png",
+      "evidence/close-d/preview-png.png",
+      "evidence/close-d/preview-jpeg.png",
+      "evidence/close-d/recovered.png",
+      "evidence/close-d/requests.json"
+    ],
+    "scope": "official-web-component / intercepted RPC"
+  },
+  {
+    "name": "思考程度",
+    "status": "passed",
+    "note": "核对默认、high、max、ultra 和切换模型后的参数。档位来自空白离线 CLI 目录。执行端实际采用情况未测。",
+    "evidence": "evidence/close-d/cases.json · Q03, Q04, Q06, Q18, Q33",
+    "caseIds": [
+      "Q03",
+      "Q04",
+      "Q06",
+      "Q18",
+      "Q33"
+    ],
+    "paths": [
+      "evidence/close-d/cases.json",
+      "evidence/close-d/efforts.png",
+      "evidence/close-d/requests.json",
+      "evidence/close-d/projection.json"
+    ],
+    "scope": "official-web-component / intercepted RPC"
+  },
+  {
+    "name": "权限",
+    "status": "passed",
+    "note": "仅问答拒发项目操作。实际 MessageInbox 返回同号未派发，未写入、未启动 Worker，UI 恢复原文。授权不足时普通问题仍能提交。",
+    "evidence": "evidence/close-d/cases.json · Q03, Q20, Q21, Q31, Q32",
+    "caseIds": [
+      "Q03",
+      "Q20",
+      "Q21",
+      "Q31",
+      "Q32"
+    ],
+    "paths": [
+      "evidence/close-d/cases.json",
+      "evidence/close-d/permission-ceiling.png",
+      "evidence/close-d/write-denied.png",
+      "evidence/close-d/requests.json"
+    ],
+    "scope": "official-web-component / intercepted RPC"
+  },
+  {
+    "name": "是否加速",
+    "status": "passed",
+    "note": "官方 Fast 实际回调为 priority。快速、正常、默认映射为 priority、default、未设置。重复、缺项和不可用能力被拒绝。",
+    "evidence": "evidence/close-d/cases.json · Q03, Q04, Q06, Q25, Q27",
+    "caseIds": [
+      "Q03",
+      "Q04",
+      "Q06",
+      "Q25",
+      "Q27"
+    ],
+    "paths": [
+      "evidence/close-d/cases.json",
+      "evidence/close-d/desktop-fast.png",
+      "evidence/close-d/speed-menu.png",
+      "evidence/close-d/projection.json"
+    ],
+    "scope": "official-web-component / intercepted RPC"
+  },
+  {
+    "name": "上下文",
+    "status": "passed",
+    "note": "模拟上次用量与当前模型绑定。换模型、私密附件、项目和过期会话均核对隔离，模型实耗未测。",
+    "evidence": "evidence/close-d/cases.json · Q03, Q04, Q06, Q07, Q08, Q09, Q21",
+    "caseIds": [
+      "Q03",
+      "Q04",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q21"
+    ],
+    "paths": [
+      "evidence/close-d/cases.json",
+      "evidence/close-d/context.png",
+      "evidence/close-d/private-context.png",
+      "evidence/close-d/projection.json"
+    ],
+    "scope": "official-web-component / intercepted RPC"
+  },
+  {
+    "name": "麦克风",
+    "status": "passed",
+    "note": "浏览器禁麦、合成静音经 Web Audio、取消和迟到结果、降级与草稿编辑通过。实体口述与真实转写未测。",
+    "evidence": "evidence/close-d/cases.json · Q22, Q23, Q24, Q29, Q30",
+    "caseIds": [
+      "Q22",
+      "Q23",
+      "Q24",
+      "Q29",
+      "Q30"
+    ],
+    "paths": [
+      "evidence/close-d/cases.json",
+      "evidence/close-d/recording.png",
+      "evidence/close-d/dictation-draft.png",
+      "evidence/close-d/dictation-fallback.png",
+      "evidence/close-d/no-16k.png"
+    ],
+    "scope": "official-web-component / intercepted RPC"
+  },
+  {
+    "name": "发送",
+    "status": "passed",
+    "note": "首条未完成可再发。十条不同 ID 在任一回执前到达，反序返回和重新挂载后每条均有一份合成回复。含键盘、组合输入事件、拒发与断线重试。",
+    "evidence": "evidence/close-d/cases.json · Q02, Q14, Q15, Q16, Q17, Q18, Q19, Q25, Q28, Q31, Q32",
+    "caseIds": [
+      "Q02",
+      "Q14",
+      "Q15",
+      "Q16",
+      "Q17",
+      "Q18",
+      "Q19",
+      "Q25",
+      "Q28",
+      "Q31",
+      "Q32"
+    ],
+    "paths": [
+      "evidence/close-d/cases.json",
+      "evidence/close-d/two-pending.png",
+      "evidence/close-d/two-return.png",
+      "evidence/close-d/ten-after-remount.png",
+      "evidence/close-d/requests.json"
+    ],
+    "scope": "official-web-component / intercepted RPC"
+  }
+]

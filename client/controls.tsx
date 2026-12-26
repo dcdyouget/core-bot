@@ -1,6 +1,6 @@
 import type { PluginTheme } from "@getpaseo/plugin";
 import { Icon } from "@getpaseo/plugin/client/ui";
-import { Pressable, Text } from "react-native";
+import { Platform, Pressable, Text } from "react-native";
 
 export function ActionButton({
   theme,
@@ -9,6 +9,7 @@ export function ActionButton({
   onPress,
   showLabel,
   active,
+  option,
   disabled,
   primary,
 }: {
@@ -18,6 +19,7 @@ export function ActionButton({
   onPress: () => void;
   showLabel?: boolean;
   active?: boolean;
+  option?: boolean;
   disabled?: boolean;
   primary?: boolean;
 }) {
@@ -28,6 +30,7 @@ export function ActionButton({
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled: !!disabled, selected: !!active }}
+      {...(Platform.OS === "web" && option ? { "aria-pressed": !!active } : {})}
       {...({ title: label } as object)}
       disabled={disabled}
       hitSlop={2}

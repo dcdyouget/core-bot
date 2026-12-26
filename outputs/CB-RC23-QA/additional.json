@@ -1,0 +1,26 @@
+[
+  {
+    "name": "辅助技术读取当前选项",
+    "status": "failed",
+    "note": "P2 对照差异。高亮或对勾可见，浏览器无障碍树缺少当前选中状态。",
+    "evidence": "tickets/RC23-QA-03.md"
+  },
+  {
+    "name": "真实模型生成、执行并行、实际工具权限和用量",
+    "status": "untested",
+    "note": "未连接日常实例、真实账号、模型服务或 Worker。只验证到 RPC 请求及离线服务端分支。",
+    "evidence": "evidence/close-d/run.json"
+  },
+  {
+    "name": "真实口述、系统输入法、手机和读屏器",
+    "status": "untested",
+    "note": "使用隔离 Chromium、合成音源、组合输入事件和窄屏视口。",
+    "evidence": "evidence/close-d/cases.json"
+  },
+  {
+    "name": "封包和部署后复验",
+    "status": "untested",
+    "note": "只覆盖根工作树。封包后按文件指纹比对，部署按另行通知执行。",
+    "evidence": "evidence/close-d/hashes.json"
+  }
+]

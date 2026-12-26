@@ -1,0 +1,11 @@
+[
+  {
+    "title": "Web 选中项缺少可读状态",
+    "severity": "medium",
+    "file": "client/controls.tsx",
+    "line": 30,
+    "detail": "当前思考与加速项有对勾。DOM 与浏览器无障碍树未暴露选中值，官方思考菜单暴露了当前选项。见 tickets/RC23-QA-03.md。",
+    "fix": "用宿主支持的语义或动态名称传达当前值，复核实际无障碍树和键盘焦点。",
+    "status": "open"
+  }
+]

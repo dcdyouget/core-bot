@@ -1,7 +1,7 @@
 import type { PluginTheme } from "@getpaseo/plugin";
 import type { ComposerOptions, MonitorSnapshot } from "../shared/contracts";
 import { Icon, ProviderIcon, ScrollView } from "@getpaseo/plugin/client/ui";
-import { View, Text, Pressable } from "react-native";
+import { View, Text, Pressable, Platform } from "react-native";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { focusComposerMenu, watchComposerPage } from "./web";
 import { ActionButton } from "./controls";
@@ -86,6 +86,7 @@ export function ComposerBar(p: Props) {
       label={label}
       icon={active ? "Check" : undefined}
       active={active}
+      option={menu === "thinking" || menu === "fast"}
       disabled={disabled}
       onPress={() => {
         close();
@@ -111,10 +112,19 @@ export function ComposerBar(p: Props) {
         : menu === key && key
           ? c.foreground
           : c.foregroundMuted;
+    const current =
+      key === "thinking" && efforts.length
+        ? effort?.label ?? "模型默认"
+        : key === "fast" && model?.fastModeSupported
+          ? choice.fastMode === undefined ? "模型默认" : choice.fastMode ? "快速" : "正常"
+          : undefined;
+    const description = current ? "当前选择 · " + current : undefined;
     return (
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
+        accessibilityHint={description}
+        {...(Platform.OS === "web" && description ? { "aria-description": description } : {})}
         accessibilityState={{ disabled, expanded: key ? menu === key : undefined }}
         {...({ title: label } as object)}
         disabled={disabled}

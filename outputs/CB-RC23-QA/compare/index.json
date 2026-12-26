@@ -1,0 +1,29 @@
+[
+  {
+    "view": "desktop",
+    "width": 816,
+    "height": 128,
+    "native": "compare/native-desktop.png",
+    "nativeSource": "baselines/paired/wide-default.png",
+    "candidate": "compare/candidate-desktop.png",
+    "candidateSource": "evidence/close-d/desktop.png"
+  },
+  {
+    "view": "narrow",
+    "width": 390,
+    "height": 128,
+    "native": "compare/native-narrow.png",
+    "nativeSource": "baselines/paired/narrow-default.png",
+    "candidate": "compare/candidate-narrow.png",
+    "candidateSource": "evidence/close-d/narrow-bar.png"
+  },
+  {
+    "view": "fast",
+    "width": 816,
+    "height": 128,
+    "native": "compare/native-fast.png",
+    "nativeSource": "baselines/paired/wide-priority.png",
+    "candidate": "compare/candidate-fast.png",
+    "candidateSource": "evidence/close-d/desktop-fast.png"
+  }
+]
