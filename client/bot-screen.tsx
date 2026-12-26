@@ -1,348 +1,266 @@
-import {
-  useRpc,
-  useSubscription,
-  type PluginScreenProps,
-} from "@getpaseo/plugin/client";
-import { AgentChat, Icon, Loading, useToast } from "@getpaseo/plugin/client/ui";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { useRpc, useSubscription, type PluginScreenProps } from "@getpaseo/plugin/client";
+import { Icon, Loading } from "@getpaseo/plugin/client/ui";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { Text, View } from "react-native";
+import { Recovery } from "./recovery";
 import {
   getBootstrapRpc,
   monitorSubscription,
-  refreshStateRpc,
-  resetBotSessionRpc,
   type MonitorSnapshot,
+  type WorkerLink,
 } from "../shared/contracts";
+import { ScopeHeaderItem } from "./scope-composer-item";
+import { WorkerChat } from "./worker-chat";
+import { Conversation } from "./conversation";
 import { MonitorPanel } from "./monitor-panel";
+import { ActionButton } from "./controls";
+import { Divider, panelWidth } from "./divider";
+import { readPanelWidth, panelOpen, rememberPanel, onEscape } from "./web";
+import { cachedSnapshot, rememberSnapshot } from "./state";
 
-export function BotScreen({ theme, layout, navigation }: PluginScreenProps) {
+export function BotScreen(props: PluginScreenProps) {
+  return <HostScreen key={props.host.id} {...props} />;
+}
+
+function HostScreen({ theme, layout, host }: PluginScreenProps) {
+  const c = theme.colors;
+  const sm = theme.fontSize?.sm ?? 12;
+  const base = theme.fontSize?.base ?? 14;
   const bootstrap = useRpc(getBootstrapRpc);
-  const refreshState = useRpc(refreshStateRpc);
-  const resetSession = useRpc(resetBotSessionRpc);
-  const toast = useToast();
   const queryClient = useQueryClient();
-
-  const [liveSnapshot, setLiveSnapshot] = useState<MonitorSnapshot | null>(null);
-  const [compactTab, setCompactTab] = useState<"chat" | "monitor">("chat");
-
-  const bootstrapQuery = useQuery({
-    queryKey: ["core-bot", "bootstrap"],
-    queryFn: () => bootstrap({ ensureBot: true }),
-    staleTime: 10_000,
-  });
-
-  useSubscription(monitorSubscription, {}, (event) => {
-    setLiveSnapshot(event);
-    queryClient.setQueryData(["core-bot", "bootstrap"], event);
-  });
-
-  const snapshot = liveSnapshot ?? bootstrapQuery.data ?? null;
-
-  const refreshMutation = useMutation({
-    mutationFn: () => refreshState({}),
-    onSuccess(next) {
-      setLiveSnapshot(next);
-      queryClient.setQueryData(["core-bot", "bootstrap"], next);
-      toast.show("已刷新主机、项目与同步事件日志", { variant: "info" });
+  const [available, setAvailable] = useState(0);
+  const [preferred, setPreferred] = useState(() => readPanelWidth(host.id));
+  const [collapsed, setCollapsed] = useState(() => !panelOpen(host.id));
+  const [worker, openWorker] = useState<WorkerLink>();
+  const [choosing, setChoosing] = useState(false);
+  const [updating, setUpdating] = useState(false);
+  const [mobilePanel, setMobilePanel] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const compact = layout.compact || (available > 0 && available < 680);
+  const width = panelWidth(preferred, available || 1000);
+  const showPanel = compact ? mobilePanel : !collapsed;
+  const key = ["core-bot", host.id, "bootstrap"];
+  const apply = (next: MonitorSnapshot) => {
+    rememberSnapshot(host.id, next);
+    queryClient.setQueryData(key, next);
+  };
+  const stream = useSubscription(monitorSubscription, {}, apply);
+  const query = useQuery({
+    queryKey: key,
+    queryFn: async () => {
+      const next = await bootstrap({ ensureBot: true });
+      rememberSnapshot(host.id, next);
+      return next;
     },
-    onError(err) {
-      toast.error(err instanceof Error ? err.message : "刷新失败");
+    initialData: () => {
+      const cached = cachedSnapshot(host.id);
+      return cached?.botAgentId ? cached : undefined;
     },
+    initialDataUpdatedAt: 0,
+    staleTime: 10000,
+    refetchInterval: stream.status === "error" || stream.status === "closed" ? 5000 : false,
   });
-
-  const resetMutation = useMutation({
-    mutationFn: () => resetSession({}),
-    onSuccess(next) {
-      setLiveSnapshot(next);
-      queryClient.setQueryData(["core-bot", "bootstrap"], next);
-      toast.show("已新建 Core Bot 会话（保留所有追踪任务与记忆）", { variant: "success" });
-    },
-    onError(err) {
-      toast.error(err instanceof Error ? err.message : "新建会话失败");
-    },
-  });
-
-  const handleRefresh = useCallback(() => {
-    refreshMutation.mutate();
-  }, [refreshMutation]);
-
-  const fontSizeBase = theme.fontSize?.base ?? 14;
-  const fontSizeSm = theme.fontSize?.sm ?? 12;
-
-  if (!snapshot) {
-    if (bootstrapQuery.isError) {
-      return (
-        <View
-          style={{
-            flex: 1,
-            padding: 24,
-            backgroundColor: theme.colors.surface0,
-            justifyContent: "center",
-            alignItems: "center",
-            gap: 12,
-          }}
-        >
-          <Icon name="AlertTriangle" size={28} color={theme.colors.statusDanger} />
-          <Text style={{ color: theme.colors.foreground, fontSize: fontSizeBase, fontWeight: "600" }}>
-            无法初始化 Core Bot
-          </Text>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: fontSizeSm }}>
-            {bootstrapQuery.error instanceof Error
-              ? bootstrapQuery.error.message
-              : "请检查 Paseo Daemon 状态与插件日志"}
-          </Text>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => void bootstrapQuery.refetch()}
-            style={{
-              paddingHorizontal: 14,
-              paddingVertical: 8,
-              borderRadius: 8,
-              backgroundColor: theme.colors.accent,
-            }}
-          >
-            <Text style={{ color: theme.colors.accentForeground, fontSize: fontSizeSm, fontWeight: "600" }}>
-              重试
-            </Text>
-          </Pressable>
-        </View>
-      );
+  const snapshot = query.data;
+  const toggle = () => {
+    if (compact) setMobilePanel(!mobilePanel);
+    else {
+      rememberPanel(host.id, collapsed);
+      setCollapsed(!collapsed);
     }
-    return (
-      <View style={{ flex: 1, backgroundColor: theme.colors.surface0 }}>
-        <Loading />
-      </View>
-    );
-  }
-
-  const pendingDecisionsCount = snapshot.decisions.filter((d) => d.status === "pending").length;
-  const activeTasksCount = snapshot.tasks.filter(
-    (t) => t.status === "running" || t.status === "waiting_decision" || t.status === "queued",
-  ).length;
-
-  const canRenderAgentChat = typeof AgentChat === "function" && Boolean(snapshot.botAgentId);
-
-  const chatPane = (
-    <View style={{ flex: 1, minWidth: 0, backgroundColor: theme.colors.surface0 }}>
-      {/* Top toolbar */}
-      <View
-        style={{
-          paddingHorizontal: 14,
-          paddingVertical: 8,
-          borderBottomWidth: 1,
-          borderBottomColor: theme.colors.border,
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 8,
-        }}
-      >
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flex: 1 }}>
-          <Icon name="Bot" size={16} color={theme.colors.accent} />
-          <Text
-            numberOfLines={1}
-            style={{ color: theme.colors.foreground, fontSize: fontSizeBase, fontWeight: "600" }}
-          >
-            Core Bot · {snapshot.selfHostLabel}
-          </Text>
-          <Text
-            numberOfLines={1}
-            style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}
-          >
-            {snapshot.hosts.length} 主机 · {snapshot.projects.length} 项目
-          </Text>
-        </View>
-
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Pressable
-            accessibilityRole="button"
-            disabled={resetMutation.isPending}
-            onPress={() => resetMutation.mutate()}
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 4,
-              paddingHorizontal: 8,
-              paddingVertical: 4,
-              borderRadius: 6,
-              backgroundColor: theme.colors.surface1,
-              borderWidth: 1,
-              borderColor: theme.colors.border,
-              opacity: resetMutation.isPending ? 0.6 : 1,
-            }}
-          >
-            <Icon name="Plus" size={12} color={theme.colors.foregroundMuted} />
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>新对话</Text>
-          </Pressable>
-        </View>
-      </View>
-
-      {/* Main chat body */}
-      {canRenderAgentChat && snapshot.botAgentId ? (
-        <View style={{ flex: 1, minHeight: 0 }}>
-          <AgentChat agentId={snapshot.botAgentId} />
-        </View>
-      ) : (
-        <View
-          style={{
-            flex: 1,
-            padding: 24,
-            justifyContent: "center",
-            alignItems: "center",
-            gap: 10,
-          }}
-        >
-          <Icon name="Bot" size={28} color={theme.colors.foregroundMuted} />
-          <Text style={{ color: theme.colors.foreground, fontSize: fontSizeBase, fontWeight: "600" }}>
-            {snapshot.botInitError ? "Core Bot 会话尚未就绪" : "正在准备 Core Bot 会话…"}
-          </Text>
-          {snapshot.botInitError ? (
-            <Text
-              style={{
-                color: theme.colors.statusDanger,
-                fontSize: fontSizeSm,
-                textAlign: "center",
-              }}
-            >
-              {snapshot.botInitError}
-            </Text>
-          ) : null}
-          {snapshot.botAgentId && navigation?.openAgent ? (
-            <Pressable
-              accessibilityRole="button"
-              onPress={() =>
-                navigation.openAgent({
-                  agentId: snapshot.botAgentId!,
-                  serverId: snapshot.selfServerId,
-                })
-              }
-              style={{
-                paddingHorizontal: 14,
-                paddingVertical: 8,
-                borderRadius: 8,
-                backgroundColor: theme.colors.accent,
-              }}
-            >
-              <Text style={{ color: theme.colors.accentForeground, fontSize: fontSizeSm, fontWeight: "600" }}>
-                打开 Core Bot 原生会话
-              </Text>
-            </Pressable>
-          ) : (
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => void bootstrapQuery.refetch()}
-              style={{
-                paddingHorizontal: 14,
-                paddingVertical: 8,
-                borderRadius: 8,
-                backgroundColor: theme.colors.accent,
-              }}
-            >
-              <Text style={{ color: theme.colors.accentForeground, fontSize: fontSizeSm, fontWeight: "600" }}>
-                重新初始化
-              </Text>
-            </Pressable>
-          )}
-        </View>
-      )}
-    </View>
-  );
-
-  // Mobile / narrow window layout: segmented tab bar between Chat & Monitor
-  if (layout.compact) {
-    return (
-      <View style={{ flex: 1, backgroundColor: theme.colors.surface0 }}>
-        <View
-          style={{
-            flexDirection: "row",
-            padding: 8,
-            gap: 6,
-            borderBottomWidth: 1,
-            borderBottomColor: theme.colors.border,
-          }}
-        >
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => setCompactTab("chat")}
-            style={{
-              flex: 1,
-              paddingVertical: 7,
-              borderRadius: 7,
-              alignItems: "center",
-              backgroundColor: compactTab === "chat" ? theme.colors.accent : theme.colors.surface1,
-            }}
-          >
-            <Text
-              style={{
-                color:
-                  compactTab === "chat"
-                    ? theme.colors.accentForeground
-                    : theme.colors.foreground,
-                fontSize: fontSizeSm,
-                fontWeight: "600",
-              }}
-            >
-              对话
-            </Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => setCompactTab("monitor")}
-            style={{
-              flex: 1,
-              paddingVertical: 7,
-              borderRadius: 7,
-              alignItems: "center",
-              backgroundColor:
-                compactTab === "monitor" ? theme.colors.accent : theme.colors.surface1,
-            }}
-          >
-            <Text
-              style={{
-                color:
-                  compactTab === "monitor"
-                    ? theme.colors.accentForeground
-                    : theme.colors.foreground,
-                fontSize: fontSizeSm,
-                fontWeight: "600",
-              }}
-            >
-              监控 ({pendingDecisionsCount > 0 ? `${pendingDecisionsCount} 待决策` : activeTasksCount})
-            </Text>
-          </Pressable>
-        </View>
-
-        <View style={{ flex: 1, minHeight: 0 }}>
-          {compactTab === "chat" ? (
-            chatPane
-          ) : (
-            <MonitorPanel
-              snapshot={snapshot}
-              theme={theme}
-              navigation={navigation}
-              onRefresh={handleRefresh}
-              refreshing={refreshMutation.isPending}
-            />
-          )}
-        </View>
-      </View>
-    );
-  }
-
-  // Desktop / wide layout: Left Chat + Right Monitor split view
-  return (
-    <View style={{ flex: 1, flexDirection: "row", backgroundColor: theme.colors.surface0 }}>
-      {chatPane}
-      <View style={{ width: 350, minHeight: 0 }}>
-        <MonitorPanel
-          snapshot={snapshot}
+  };
+  useEffect(() => {
+    if (showPanel && !choosing && !worker && !searching) return onEscape(toggle);
+  }, [showPanel, choosing, worker, searching, compact, collapsed]);
+  useEffect(() => setChoosing(false), [snapshot?.botAgentId]);
+  const error = snapshot?.botInitError || query.error?.message;
+  const recovery = error && (
+    <View
+      style={{
+        gap: 8,
+        paddingHorizontal: 16,
+        paddingVertical: 10,
+        alignItems: "center",
+        backgroundColor: c.surface1,
+        borderRadius: 10,
+        maxWidth: 560,
+      }}
+    >
+      <Text style={{ color: c.foreground, fontSize: base, fontWeight: "500" }}>
+        {snapshot?.botAgentId ? "对话暂时只读" : "暂时无法连接本机 Core Bot"}
+      </Text>
+      <Text style={{ color: c.foregroundMuted, fontSize: sm, textAlign: "center" }}>{error}</Text>
+      <View style={{ flexDirection: "row", gap: 6 }}>
+        <ActionButton
           theme={theme}
-          navigation={navigation}
-          onRefresh={handleRefresh}
-          refreshing={refreshMutation.isPending}
+          label="重试"
+          icon="RefreshCw"
+          showLabel
+          disabled={query.isFetching}
+          onPress={() => void query.refetch()}
         />
       </View>
+    </View>
+  );
+  if (!snapshot?.botAgentId)
+    return (
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: c.surface0,
+          padding: 20,
+          gap: 16,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        {recovery ? (
+          <>
+            <Icon name="Bot" size={32} color={c.foregroundMuted} />
+            {recovery}
+          </>
+        ) : (
+          <Loading />
+        )}
+      </View>
+    );
+  const running = snapshot.tasks.filter((t) => t.status === "running").length;
+  const paused = snapshot.tasks.filter((t) => t.pause);
+  const pending = snapshot.decisions.filter((d) => d.status === "pending").length + paused.length;
+  return (
+    <View
+      key="loaded"
+      testID="core-bot-screen"
+      onLayout={(e) => setAvailable(e.nativeEvent.layout.width)}
+      style={{
+        flex: 1,
+        flexDirection: compact ? "column" : "row",
+        backgroundColor: c.surface0,
+        minHeight: 0,
+      }}
+    >
+      <View
+        style={{
+          display: worker ? "none" : "flex",
+          flex: compact && showPanel ? 0 : 1,
+          minWidth: 0,
+          minHeight: compact && showPanel ? 45 : 0,
+        }}
+      >
+        <View
+          style={{
+            height: 45,
+            paddingHorizontal: compact ? 10 : 16,
+            borderBottomWidth: 1,
+            borderBottomColor: c.border,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 6,
+          }}
+        >
+          <Icon name="MessagesSquare" size={16} color={c.foregroundMuted} />
+          <Text numberOfLines={1} style={{ fontSize: base, fontWeight: "500", color: c.foreground }}>
+            消息
+          </Text>
+          <Text numberOfLines={1} style={{ flex: 1, fontSize: sm, color: c.foregroundMuted }}>
+            {[snapshot.selfHostLabel, error ? "只读" : running ? running + " 个子会话执行中" : ""]
+              .filter(Boolean)
+              .join(" · ")}
+          </Text>
+          {!(compact && showPanel) && (
+            <ScopeHeaderItem
+              key={snapshot.botAgentId}
+              snapshot={snapshot}
+              theme={theme}
+              compact={compact}
+              disabled={!!error}
+              open={choosing}
+              setOpen={setChoosing}
+              updating={updating}
+              setUpdating={setUpdating}
+            />
+          )}
+          <ActionButton
+            theme={theme}
+            icon="Search"
+            label="搜索消息"
+            onPress={() => {
+              setMobilePanel(false);
+              setSearching(true);
+            }}
+          />
+          {pending > 0 && !showPanel && (
+            <Text style={{ fontSize: sm, color: c.statusWarning }}>{pending}</Text>
+          )}
+          <ActionButton
+            theme={theme}
+            icon={compact && showPanel ? "MessageCircle" : "PanelRight"}
+            label={showPanel ? (compact ? "返回对话" : "收起任务栏") : "显示任务栏"}
+            onPress={toggle}
+          />
+        </View>
+        <View style={{ flex: 1, minHeight: 0, display: compact && showPanel ? "none" : "flex" }}>
+          {recovery && <View style={{ alignItems: "center", padding: 8 }}>{recovery}</View>}
+          {snapshot.botPause && <Recovery key={snapshot.botPause.id} theme={theme} snapshot={snapshot} />}
+          {!showPanel && !!paused.length && (
+            <ActionButton
+              theme={theme}
+              label={paused.length + " 个任务已暂停，查看原因"}
+              showLabel
+              onPress={toggle}
+            />
+          )}
+          <Conversation
+            key={snapshot.botAgentId}
+            hidden={!!worker || (compact && showPanel)}
+            disabled={!!error}
+            searching={searching}
+            closeSearch={() => setSearching(false)}
+            updatingTarget={updating}
+            snapshot={snapshot}
+            compact={compact}
+            theme={theme}
+            openWorker={openWorker}
+          />
+        </View>
+      </View>
+      {!worker && !compact && showPanel && (
+        <Divider
+          host={host.id}
+          theme={theme}
+          width={width}
+          available={available || 1000}
+          resize={setPreferred}
+        />
+      )}
+      <View
+        style={{
+          display: !worker && showPanel ? "flex" : "none",
+          minHeight: 0,
+          ...(compact ? { flex: 1 } : { width }),
+        }}
+      >
+        <MonitorPanel snapshot={snapshot} theme={theme} openWorker={openWorker} compact={compact} />
+      </View>
+      {/* Keep the primary draft, scroll position and expanded tasks mounted behind the worker. */}
+      {worker && (
+        <WorkerChat
+          task={worker}
+          snapshot={snapshot}
+          readOnly={
+            worker.originServerId !== snapshot.selfServerId ||
+            !snapshot.tasks.some(
+              (t) =>
+                t.id === worker.id &&
+                t.workerAgentId === worker.workerAgentId &&
+                (t.controllerId || t.botAgentId) === snapshot.botAgentId &&
+                !t.pause,
+            )
+          }
+          theme={theme}
+          close={() => openWorker(undefined)}
+        />
+      )}
     </View>
   );
 }

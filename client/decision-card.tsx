@@ -1,282 +1,199 @@
+import type { PluginTheme } from "@getpaseo/plugin";
 import { useRpc, type PluginTimelineItemProps } from "@getpaseo/plugin/client";
-import { Icon, TextInput, useToast } from "@getpaseo/plugin/client/ui";
-import { useMutation } from "@tanstack/react-query";
-import { useState } from "react";
+import { composerKeyPress } from "./web";
+import { Icon, TextInput } from "@getpaseo/plugin/client/ui";
+import { decisionState, submitChoice } from "./state";
+import { useSyncExternalStore } from "react";
 import { Pressable, Text, View } from "react-native";
-import {
-  resolveDecisionRpc,
-  type DecisionTimelineData,
-} from "../shared/contracts";
-import { useFocusedDecisionId } from "./decision-focus";
+import { resolveDecisionRpc, type DecisionTimelineData, type DecisionRecord } from "../shared/contracts";
+import { ActionButton } from "./controls";
 
-export function DecisionCard({
-  item,
+export function DecisionCard({ item, theme }: PluginTimelineItemProps<DecisionTimelineData>) {
+  return <DecisionMessage data={item.data} theme={theme} />;
+}
+
+export function DecisionMessage({
+  data,
   theme,
-}: PluginTimelineItemProps<DecisionTimelineData>) {
-  const data = item.data;
-  const resolveDecision = useRpc(resolveDecisionRpc);
-  const toast = useToast();
-  const focusedId = useFocusedDecisionId();
-  const [customText, setCustomText] = useState("");
-  const [showCustomInput, setShowCustomInput] = useState(false);
-
-  const isHighlighted = focusedId === data.decisionId;
-  const isPending = data.status === "pending";
-
-  const mutation = useMutation({
-    mutationFn: (vars: { optionId?: string; customText?: string }) =>
-      resolveDecision({
-        decisionId: data.decisionId,
-        optionId: vars.optionId,
-        customText: vars.customText,
-      }),
-    onSuccess(res) {
-      if (!res.ok) {
-        toast.error(res.error || "发送决策失败");
-        return;
-      }
-      setCustomText("");
-      setShowCustomInput(false);
-      toast.show("已将你的决策回传至原会话", { variant: "success" });
-    },
-    onError(err) {
-      toast.error(err instanceof Error ? err.message : "决策提交失败");
-    },
-  });
-
-  const fontSizeBase = theme.fontSize?.base ?? 14;
-  const fontSizeSm = theme.fontSize?.sm ?? 12;
-  const fontSizeCode = theme.fontSize?.code ?? 12;
-
-  const badgeColor = isPending ? theme.colors.statusWarning : theme.colors.statusSuccess;
-  const badgeText =
-    data.status === "pending"
-      ? data.sourceType === "permission"
-        ? "待审批"
-        : "待决策"
-      : "已处理";
-
+}: {
+  data: DecisionTimelineData | DecisionRecord;
+  theme: PluginTheme;
+}) {
+  const resolve = useRpc(resolveDecisionRpc);
+  const id = "decisionId" in data ? data.decisionId : data.id;
+  const state = decisionState(JSON.stringify([data.targetServerId, data.workerAgentId, id]));
+  const { note, editing, busy, result, error } = useSyncExternalStore(state.subscribe, state.get);
+  const pending = data.status === "pending" && !result;
+  const resolution = result?.resolution ?? data.resolution;
+  const permission = data.sourceType === "permission";
+  const c = theme.colors;
+  const sm = theme.fontSize?.sm ?? 12;
+  const send = (optionId?: string) => {
+    const draft = state.get().note.trim();
+    if (!pending || (optionId ? draft : !draft)) return;
+    void submitChoice(state, () =>
+      resolve({ decisionId: id, ...(optionId ? { optionId } : { customText: draft }) }),
+    );
+  };
   return (
     <View
-      testID={`core-bot-decision-${data.decisionId}`}
       style={{
-        marginVertical: 6,
         padding: 12,
-        borderRadius: 10,
-        backgroundColor: theme.colors.surface1,
-        borderWidth: isHighlighted ? 2 : 1,
-        borderColor: isHighlighted
-          ? theme.colors.accent
-          : isPending
-            ? theme.colors.statusWarning
-            : theme.colors.border,
         gap: 8,
+        borderRadius: 10,
+        borderWidth: 1,
+        borderColor: c.border,
+        backgroundColor: c.surface0,
       }}
     >
-      {/* Header row */}
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 8,
-        }}
-      >
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flex: 1 }}>
-          <Icon
-            name={isPending ? "ShieldAlert" : "CheckCircle2"}
-            size={15}
-            color={badgeColor}
-          />
-          <Text
-            style={{
-              color: theme.colors.foreground,
-              fontSize: fontSizeBase,
-              fontWeight: "600",
-              flexShrink: 1,
-            }}
-          >
-            {data.title}
-          </Text>
-        </View>
-        <View
-          style={{
-            paddingHorizontal: 8,
-            paddingVertical: 2,
-            borderRadius: 999,
-            backgroundColor: theme.colors.surface2,
-            borderWidth: 1,
-            borderColor: badgeColor,
-          }}
-        >
-          <Text style={{ color: badgeColor, fontSize: fontSizeSm, fontWeight: "600" }}>
-            {badgeText}
-          </Text>
-        </View>
-      </View>
-
-      {/* Target host/project tag */}
-      <Text style={{ color: theme.colors.foregroundMuted, fontSize: fontSizeSm }}>
-        {data.targetHostLabel} · {data.projectName}
-      </Text>
-
-      {/* Description */}
-      {data.description ? (
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
+        <Icon
+          name={pending ? (permission ? "ShieldAlert" : "CircleHelp") : "CircleCheck"}
+          size={15}
+          color={pending ? c.statusWarning : c.foregroundMuted}
+        />
         <Text
           style={{
-            color: theme.colors.foreground,
-            fontSize: fontSizeBase,
-            lineHeight: fontSizeBase * 1.45,
+            color: c.foreground,
+            fontSize: theme.fontSize?.base ?? 14,
+            fontWeight: "500",
+            flex: 1,
           }}
         >
+          {data.title}
+        </Text>
+      </View>
+      <Text style={{ color: c.foregroundMuted, fontSize: sm }}>
+        {data.targetHostLabel} · {data.projectName}
+      </Text>
+      {data.description && pending ? (
+        <Text selectable style={{ color: c.foreground, fontSize: sm }}>
           {data.description}
         </Text>
       ) : null}
-
-      {/* Detail block */}
-      {data.detailSummary ? (
-        <View
+      {data.detailSummary && pending ? (
+        <Text
+          selectable
           style={{
+            color: c.foregroundMuted,
+            backgroundColor: c.surface1,
             padding: 8,
             borderRadius: 6,
-            backgroundColor: theme.colors.surface0,
-            borderWidth: 1,
-            borderColor: theme.colors.border,
+            fontSize: theme.fontSize?.code ?? 12,
           }}
         >
-          <Text
-            style={{
-              color: theme.colors.foregroundMuted,
-              fontSize: fontSizeCode,
-            }}
-          >
-            {data.detailSummary}
-          </Text>
-        </View>
+          {data.detailSummary}
+        </Text>
       ) : null}
-
-      {/* Interactive options or resolved state */}
-      {isPending ? (
-        <View style={{ gap: 8, marginTop: 2 }}>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-            {data.options.map((opt) => {
-              const isPrimary = opt.variant === "primary";
-              const isDanger = opt.variant === "danger";
-              const bg = isPrimary
-                ? theme.colors.accent
-                : isDanger
-                  ? theme.colors.statusDanger
-                  : theme.colors.surface2;
-              const fg =
-                isPrimary || isDanger
-                  ? theme.colors.accentForeground
-                  : theme.colors.foreground;
-              return (
-                <Pressable
-                  key={opt.id}
-                  accessibilityRole="button"
-                  disabled={mutation.isPending}
-                  onPress={() => mutation.mutate({ optionId: opt.id })}
-                  style={{
-                    paddingHorizontal: 12,
-                    paddingVertical: 7,
-                    borderRadius: 7,
-                    backgroundColor: bg,
-                    borderWidth: isPrimary || isDanger ? 0 : 1,
-                    borderColor: theme.colors.border,
-                    opacity: mutation.isPending ? 0.6 : 1,
-                  }}
-                >
-                  <Text style={{ color: fg, fontSize: fontSizeSm, fontWeight: "600" }}>
-                    {opt.label}
-                  </Text>
-                </Pressable>
-              );
-            })}
-
-            {data.allowCustomReply ? (
+      {pending ? (
+        <>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+            {data.options.map((opt) => (
               <Pressable
+                key={opt.id}
                 accessibilityRole="button"
-                disabled={mutation.isPending}
-                onPress={() => setShowCustomInput((v) => !v)}
+                onPress={() => send(opt.id)}
+                disabled={busy || !!note.trim()}
                 style={{
                   paddingHorizontal: 10,
                   paddingVertical: 7,
-                  borderRadius: 7,
-                  backgroundColor: theme.colors.surface2,
-                  borderWidth: 1,
-                  borderColor: theme.colors.border,
-                }}
-              >
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: fontSizeSm }}>
-                  {showCustomInput ? "收起输入" : "自定义回复"}
-                </Text>
-              </Pressable>
-            ) : null}
-          </View>
-
-          {showCustomInput ? (
-            <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
-              <TextInput
-                value={customText}
-                onChangeText={setCustomText}
-                placeholder="输入要回传给原会话的指令或说明…"
-                placeholderTextColor={theme.colors.foregroundMuted}
-                style={{
-                  flex: 1,
-                  paddingHorizontal: 10,
-                  paddingVertical: 7,
-                  borderRadius: 7,
-                  backgroundColor: theme.colors.surface0,
-                  borderWidth: 1,
-                  borderColor: theme.colors.border,
-                  color: theme.colors.foreground,
-                  fontSize: fontSizeSm,
-                }}
-              />
-              <Pressable
-                accessibilityRole="button"
-                disabled={mutation.isPending || !customText.trim()}
-                onPress={() => mutation.mutate({ customText: customText.trim() })}
-                style={{
-                  paddingHorizontal: 12,
-                  paddingVertical: 7,
-                  borderRadius: 7,
-                  backgroundColor: theme.colors.accent,
-                  opacity: mutation.isPending || !customText.trim() ? 0.5 : 1,
+                  borderRadius: 6,
+                  backgroundColor: opt.variant === "primary" ? c.accent : c.surface2,
+                  opacity: busy || !!note.trim() ? 0.5 : 1,
                 }}
               >
                 <Text
                   style={{
-                    color: theme.colors.accentForeground,
-                    fontSize: fontSizeSm,
-                    fontWeight: "600",
+                    fontSize: sm,
+                    color:
+                      opt.variant === "primary"
+                        ? c.accentForeground
+                        : opt.variant === "danger"
+                          ? c.statusDanger
+                          : c.foreground,
                   }}
                 >
-                  发送
+                  {opt.label}
                 </Text>
               </Pressable>
+            ))}
+            {data.allowCustomReply && (
+              <ActionButton
+                theme={theme}
+                showLabel
+                label={editing ? "收起" : permission ? "拒绝并说明" : "其他回复"}
+                disabled={busy}
+                onPress={() => state.set({ editing: !editing })}
+              />
+            )}
+          </View>
+          {busy ? (
+            <Text style={{ color: c.foregroundMuted, fontSize: sm }}>正在提交…</Text>
+          ) : note.trim() ? (
+            <View style={{ gap: 4, alignItems: "flex-start" }}>
+              <Text style={{ color: c.foregroundMuted, fontSize: sm }}>
+                已保留自定义回复，清空后可选择快捷选项。
+              </Text>
+              <ActionButton
+                theme={theme}
+                label="清空回复"
+                showLabel
+                onPress={() => state.set({ note: "" })}
+              />
             </View>
           ) : null}
-        </View>
+          {editing && (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+              <TextInput
+                value={note}
+                multiline
+                submitBehavior="newline"
+                onKeyPress={
+                  permission
+                    ? undefined
+                    : composerKeyPress(() => {
+                        if (note.trim() && !busy) send();
+                      })
+                }
+                editable={!busy}
+                onChangeText={(note) => state.set({ note })}
+                placeholder={permission ? "填写拒绝原因" : "输入回复"}
+                placeholderTextColor={c.foregroundMuted}
+                style={{
+                  outlineWidth: 0,
+                  flex: 1,
+                  padding: 8,
+                  maxHeight: 118,
+                  borderRadius: 6,
+                  backgroundColor: c.surface1,
+                  color: c.foreground,
+                  fontSize: sm,
+                }}
+              />
+              <ActionButton
+                theme={theme}
+                label={permission ? "拒绝" : "发送"}
+                showLabel
+                disabled={!note.trim() || busy}
+                onPress={() => send()}
+              />
+            </View>
+          )}
+        </>
       ) : (
-        <View
-          style={{
-            padding: 8,
-            borderRadius: 6,
-            backgroundColor: theme.colors.surface2,
-            gap: 2,
-          }}
-        >
-          <Text style={{ color: theme.colors.statusSuccess, fontSize: fontSizeSm, fontWeight: "600" }}>
-            已选择：{data.resolution?.optionLabel || "已处理"}
-          </Text>
-          {data.resolution?.customText ? (
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: fontSizeSm }}>
-              补充说明：{data.resolution.customText}
-            </Text>
-          ) : null}
-        </View>
+        <Text style={{ fontSize: sm, color: c.foregroundMuted }}>
+          {resolution?.optionLabel || "已处理"} {resolution?.customText}
+        </Text>
+      )}
+      {error && (
+        <Text selectable style={{ fontSize: sm, color: c.statusDanger }}>
+          {error}
+        </Text>
+      )}
+      {!pending && note.trim() && (
+        <Text selectable style={{ fontSize: sm, color: c.foregroundMuted }}>
+          未发送的草稿 · {note}
+        </Text>
       )}
     </View>
   );

@@ -1,785 +1,348 @@
 import type { PluginTheme } from "@getpaseo/plugin";
-import {
-  useRpc,
-  type PluginHostNavigationActions,
-} from "@getpaseo/plugin/client";
-import { Icon, ScrollView, TextInput, useToast } from "@getpaseo/plugin/client/ui";
-import { useMutation } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { Icon, ScrollView } from "@getpaseo/plugin/client/ui";
+import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import {
-  resolveDecisionRpc,
-  workerFollowupRpc,
-  type DecisionRecord,
-  type MonitorSnapshot,
-  type TaskRecord,
-} from "../shared/contracts";
-import { focusDecisionCard } from "./decision-focus";
+import type { MonitorSnapshot, TaskRecord, WorkerLink } from "../shared/contracts";
+import { DecisionMessage } from "./decision-card";
+import { ActionButton } from "./controls";
+import { MemoryPanel } from "./memory-panel";
 
-type MonitorTab = "overview" | "decisions" | "tasks" | "sync";
+import { Recovery } from "./recovery";
+import { groupWorkers } from "./state";
 
 interface MonitorPanelProps {
+  compact: boolean;
   snapshot: MonitorSnapshot;
   theme: PluginTheme;
-  navigation?: PluginHostNavigationActions;
-  onRefresh(): void;
-  refreshing: boolean;
-  onAfterFocusDecision?(): void;
+  openWorker: (task: WorkerLink) => void;
 }
 
-function getTaskStatusMeta(status: TaskRecord["status"], theme: PluginTheme) {
-  switch (status) {
-    case "running":
-      return { label: "执行中", color: theme.colors.accent, icon: "Loader2" };
-    case "waiting_decision":
-      return { label: "待决策", color: theme.colors.statusWarning, icon: "ShieldAlert" };
-    case "completed":
-      return { label: "已完成", color: theme.colors.statusSuccess, icon: "CheckCircle2" };
-    case "failed":
-      return { label: "失败", color: theme.colors.statusDanger, icon: "AlertCircle" };
-    case "canceled":
-      return { label: "已取消", color: theme.colors.foregroundMuted, icon: "XCircle" };
-    default:
-      return { label: "排队中", color: theme.colors.foregroundMuted, icon: "Clock" };
-  }
+const statuses = {
+  paused_model: ["等待换模", "statusWarning", "CircleAlert"],
+  blocked: ["待核实", "statusWarning", "CircleAlert"],
+  running: ["执行中", "accent", "CircleDot"],
+  waiting_decision: ["待决策", "statusWarning", "ShieldAlert"],
+  completed: ["已完成", "statusSuccess", "CircleCheck"],
+  failed: ["失败", "statusDanger", "CircleAlert"],
+  canceled: ["已取消", "foregroundMuted", "CircleX"],
+  queued: ["排队中", "foregroundMuted", "Clock"],
+} as const;
+
+function isActive(task: TaskRecord) {
+  return ["running", "waiting_decision", "queued", "paused_model", "blocked"].includes(task.status);
 }
 
-export function MonitorPanel({
+const roleLabels: Record<string, string> = {
+  handoff: "Handoff",
+  committee_member: "Committee",
+  advisor: "Advisor",
+};
+
+function TaskRow({
   snapshot,
+  task,
   theme,
-  navigation,
-  onRefresh,
-  refreshing,
-  onAfterFocusDecision,
-}: MonitorPanelProps) {
-  const [tab, setTab] = useState<MonitorTab>("overview");
-  const [expandedDecisionId, setExpandedDecisionId] = useState<string | null>(null);
-  const [decisionNote, setDecisionNote] = useState("");
-  const [expandedTaskId, setExpandedTaskId] = useState<string | null>(null);
-  const [followupText, setFollowupText] = useState("");
-
-  const resolveDecision = useRpc(resolveDecisionRpc);
-  const workerFollowup = useRpc(workerFollowupRpc);
-  const toast = useToast();
-
-  const resolveMutation = useMutation({
-    mutationFn: (vars: { decisionId: string; optionId?: string; customText?: string }) =>
-      resolveDecision(vars),
-    onSuccess(res) {
-      if (!res.ok) {
-        toast.error(res.error || "审批失败");
-        return;
-      }
-      setDecisionNote("");
-      setExpandedDecisionId(null);
-      toast.show("决策已回传原会话", { variant: "success" });
-    },
-    onError(err) {
-      toast.error(err instanceof Error ? err.message : "操作失败");
-    },
-  });
-
-  const followupMutation = useMutation({
-    mutationFn: (vars: {
-      taskId: string;
-      action: "send" | "cancel" | "archive";
-      message?: string;
-    }) => workerFollowup(vars),
-    onSuccess(res, vars) {
-      if (!res.ok) {
-        toast.error(res.error || "指令发送失败");
-        return;
-      }
-      setFollowupText("");
-      toast.show(
-        vars.action === "send" ? "已向子会话发送追问" : "已停止该子会话",
-        { variant: "success" },
-      );
-    },
-    onError(err) {
-      toast.error(err instanceof Error ? err.message : "操作失败");
-    },
-  });
-
-  const pendingDecisions = useMemo(
-    () => snapshot.decisions.filter((d) => d.status === "pending"),
-    [snapshot.decisions],
-  );
-  const resolvedDecisions = useMemo(
-    () => snapshot.decisions.filter((d) => d.status !== "pending"),
-    [snapshot.decisions],
-  );
-  const activeTasks = useMemo(
-    () =>
-      snapshot.tasks.filter(
-        (t) => t.status === "running" || t.status === "waiting_decision" || t.status === "queued",
-      ),
-    [snapshot.tasks],
-  );
-
-  const fontSizeBase = theme.fontSize?.base ?? 14;
-  const fontSizeSm = theme.fontSize?.sm ?? 12;
-
-  const openWorkerSession = (serverId: string, workerAgentId?: string) => {
-    if (!workerAgentId || !navigation?.openAgent) return;
-    navigation.openAgent({
-      agentId: workerAgentId,
-      serverId,
-      focusHost: true,
-    });
-  };
-
-  const handleSelectPendingDecision = (decision: DecisionRecord) => {
-    focusDecisionCard(decision.id);
-    setExpandedDecisionId((prev) => (prev === decision.id ? null : decision.id));
-    onAfterFocusDecision?.();
-  };
-
-  const renderDecisionRow = (decision: DecisionRecord, isPending: boolean) => {
-    const isExpanded = expandedDecisionId === decision.id;
-    return (
-      <View
-        key={decision.id}
-        style={{
-          padding: 10,
-          borderRadius: 8,
-          backgroundColor: theme.colors.surface1,
-          borderWidth: 1,
-          borderColor: isPending ? theme.colors.statusWarning : theme.colors.border,
-          gap: 6,
-        }}
+  openWorker,
+}: Pick<MonitorPanelProps, "theme" | "openWorker" | "snapshot"> & { task: TaskRecord }) {
+  const [expanded, setExpanded] = useState(false);
+  const [label, tone, icon] = statuses[task.status];
+  const c = theme.colors;
+  const base = theme.fontSize?.base ?? 14;
+  const sm = theme.fontSize?.sm ?? 12;
+  const done = task.steps.filter((s) => s.status === "completed").length;
+  const agentId = task.workerStatus === "unverified" ? undefined : task.workerAgentId;
+  const roleLabel =
+    task.orchestrationKind && task.orchestrationKind !== "standard"
+      ? roleLabels[task.orchestrationKind]
+      : undefined;
+  const waitingDeps = task.status === "queued" && !agentId ? (task.dependsOn?.length ?? 0) : 0;
+  const metaParts = [
+    roleLabel,
+    task.provider,
+    task.workerArchivedAt ? "已归档" : undefined,
+    task.lifetime === "temporary" ? "临时" : task.lifetime === "persistent" ? "常驻" : undefined,
+    task.runId ? "第 " + ((task.results?.length ?? 0) + (isActive(task) ? 1 : 0)) + " 轮" : undefined,
+    task.quotaQueryError && `额度未知 · ${task.quotaQueryError}`,
+    task.notificationError && `通知异常 · ${task.notificationError}`,
+    task.nativeSubscribed ? "原生订阅" : undefined,
+    task.results?.some((r) => !r.deliveredAt && r.status !== "canceled") ? "待汇报" : undefined,
+  ].filter(Boolean);
+  return (
+    <View style={{ gap: 4 }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded }}
+        onPress={() => setExpanded(!expanded)}
+        style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({
+          backgroundColor: expanded || pressed || hovered ? c.surface2 : undefined,
+          paddingHorizontal: 8,
+          paddingVertical: 9,
+          flexDirection: "row",
+          gap: 9,
+          borderRadius: 7,
+        })}
       >
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => {
-            if (isPending) {
-              handleSelectPendingDecision(decision);
-            } else {
-              focusDecisionCard(decision.id);
-              setExpandedDecisionId((prev) => (prev === decision.id ? null : decision.id));
-            }
+        <View style={{ paddingTop: 2 }}>
+          <Icon name={icon} color={c[tone]} size={15} />
+        </View>
+        <View style={{ flex: 1, gap: 5 }}>
+          <Text
+            numberOfLines={expanded ? undefined : 2}
+            style={{ color: c.foreground, fontSize: base, lineHeight: base * 1.4 }}
+          >
+            {task.title}
+          </Text>
+          <Text style={{ color: c.foregroundMuted, fontSize: sm }}>
+            {label}
+            {waitingDeps > 0
+              ? "  ·  等待 " + waitingDeps + " 个前置任务"
+              : task.steps.length > 0 && isActive(task)
+                ? "  ·  " + done + "/" + task.steps.length + " 步"
+                : ""}
+            {roleLabel ? "  ·  " + roleLabel : ""}
+          </Text>
+        </View>
+        <Icon name={expanded ? "ChevronDown" : "ChevronRight"} size={14} color={c.foregroundMuted} />
+      </Pressable>
+      {expanded && (
+        <View
+          testID="core-bot-worker-details"
+          style={{
+            marginLeft: 15,
+            borderLeftWidth: 1,
+            borderLeftColor: c.border,
+            paddingLeft: 16,
+            paddingRight: 8,
+            paddingVertical: 6,
+            gap: 10,
           }}
-          style={{ gap: 4 }}
         >
-          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flex: 1 }}>
+          {(task.pause ||
+            task.legacyRecovery ||
+            (task.controllerId || task.botAgentId) !== snapshot.botAgentId) && (
+            <Recovery theme={theme} task={task} snapshot={snapshot} />
+          )}
+          {snapshot.archiveCandidates?.includes(task.id) && (
+            <Text style={{ color: c.foregroundMuted }}>符合临时会话归档条件</Text>
+          )}
+          {task.steps.map((step) => (
+            <View key={step.id} style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
               <Icon
-                name={isPending ? "ShieldAlert" : "CheckCircle2"}
-                size={14}
-                color={isPending ? theme.colors.statusWarning : theme.colors.statusSuccess}
+                name={
+                  step.status === "completed"
+                    ? "Check"
+                    : step.status === "in_progress"
+                      ? "CircleDot"
+                      : step.status === "failed"
+                        ? "X"
+                        : "Circle"
+                }
+                size={13}
+                color={
+                  step.status === "failed"
+                    ? c.statusDanger
+                    : step.status === "in_progress"
+                      ? c.accent
+                      : c.foregroundMuted
+                }
               />
-              <Text
-                numberOfLines={2}
-                style={{
-                  color: theme.colors.foreground,
-                  fontSize: fontSizeSm,
-                  fontWeight: "600",
-                  flex: 1,
-                }}
-              >
-                {decision.title}
+              <Text style={{ color: c.foreground, fontSize: sm, flex: 1 }}>
+                {step.title}
+                {step.status === "skipped" ? " · 未使用" : step.status === "unverified" ? " · 待核实" : ""}
+                {step.detail ? " · " + step.detail : ""}
               </Text>
             </View>
-            <Text
-              style={{
-                color: isPending ? theme.colors.statusWarning : theme.colors.statusSuccess,
-                fontSize: 11,
-                fontWeight: "600",
-              }}
-            >
-              {isPending ? "去处理" : "已审批"}
-            </Text>
-          </View>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
-            {decision.targetHostLabel} · {decision.projectName}
-          </Text>
-          {!isPending && decision.resolution ? (
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
-              结果：{decision.resolution.optionLabel || "已处理"}
-              {decision.resolution.customText ? `（${decision.resolution.customText}）` : ""}
+          ))}
+          {task.lastError && task.status !== "completed" ? (
+            <Text selectable style={{ marginLeft: 21, color: c.statusDanger, fontSize: sm }}>
+              {task.lastError}
             </Text>
           ) : null}
-        </Pressable>
-
-        {isExpanded ? (
-          <View style={{ gap: 8, paddingTop: 4, borderTopWidth: 1, borderTopColor: theme.colors.border }}>
-            {decision.description ? (
-              <Text style={{ color: theme.colors.foreground, fontSize: fontSizeSm }}>
-                {decision.description}
-              </Text>
-            ) : null}
-            {decision.detailSummary ? (
-              <View
-                style={{
-                  padding: 6,
-                  borderRadius: 6,
-                  backgroundColor: theme.colors.surface0,
-                  borderWidth: 1,
-                  borderColor: theme.colors.border,
-                }}
-              >
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
-                  {decision.detailSummary}
-                </Text>
-              </View>
-            ) : null}
-
-            {isPending ? (
-              <View style={{ gap: 6 }}>
-                <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
-                  {decision.options.map((opt) => {
-                    const isPrimary = opt.variant === "primary";
-                    const isDanger = opt.variant === "danger";
-                    return (
-                      <Pressable
-                        key={opt.id}
-                        accessibilityRole="button"
-                        disabled={resolveMutation.isPending}
-                        onPress={() =>
-                          resolveMutation.mutate({
-                            decisionId: decision.id,
-                            optionId: opt.id,
-                          })
-                        }
-                        style={{
-                          paddingHorizontal: 10,
-                          paddingVertical: 6,
-                          borderRadius: 6,
-                          backgroundColor: isPrimary
-                            ? theme.colors.accent
-                            : isDanger
-                              ? theme.colors.statusDanger
-                              : theme.colors.surface2,
-                          borderWidth: isPrimary || isDanger ? 0 : 1,
-                          borderColor: theme.colors.border,
-                        }}
-                      >
-                        <Text
-                          style={{
-                            color:
-                              isPrimary || isDanger
-                                ? theme.colors.accentForeground
-                                : theme.colors.foreground,
-                            fontSize: 11,
-                            fontWeight: "600",
-                          }}
-                        >
-                          {opt.label}
-                        </Text>
-                      </Pressable>
-                    );
-                  })}
-                </View>
-
-                {decision.allowCustomReply ? (
-                  <View style={{ flexDirection: "row", gap: 6, alignItems: "center" }}>
-                    <TextInput
-                      value={decisionNote}
-                      onChangeText={setDecisionNote}
-                      placeholder="自定义回复并发送给原会话…"
-                      placeholderTextColor={theme.colors.foregroundMuted}
-                      style={{
-                        flex: 1,
-                        paddingHorizontal: 8,
-                        paddingVertical: 6,
-                        borderRadius: 6,
-                        backgroundColor: theme.colors.surface0,
-                        borderWidth: 1,
-                        borderColor: theme.colors.border,
-                        color: theme.colors.foreground,
-                        fontSize: 11,
-                      }}
-                    />
-                    <Pressable
-                      accessibilityRole="button"
-                      disabled={resolveMutation.isPending || !decisionNote.trim()}
-                      onPress={() =>
-                        resolveMutation.mutate({
-                          decisionId: decision.id,
-                          customText: decisionNote.trim(),
-                        })
-                      }
-                      style={{
-                        paddingHorizontal: 10,
-                        paddingVertical: 6,
-                        borderRadius: 6,
-                        backgroundColor: theme.colors.accent,
-                        opacity: !decisionNote.trim() ? 0.5 : 1,
-                      }}
-                    >
-                      <Text style={{ color: theme.colors.accentForeground, fontSize: 11, fontWeight: "600" }}>
-                        回复
-                      </Text>
-                    </Pressable>
-                  </View>
-                ) : null}
-              </View>
-            ) : null}
-
-            <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => focusDecisionCard(decision.id)}
-              >
-                <Text style={{ color: theme.colors.accent, fontSize: 11 }}>
-                  高亮对话卡片
-                </Text>
-              </Pressable>
-              {navigation?.openAgent ? (
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => openWorkerSession(decision.targetServerId, decision.workerAgentId)}
-                >
-                  <Text style={{ color: theme.colors.accent, fontSize: 11 }}>
-                    跳转原会话 →
-                  </Text>
-                </Pressable>
-              ) : null}
-            </View>
-          </View>
-        ) : null}
-      </View>
-    );
-  };
-
-  const renderTaskRow = (task: TaskRecord) => {
-    const meta = getTaskStatusMeta(task.status, theme);
-    const doneCount = task.steps.filter((s) => s.status === "completed").length;
-    const isExpanded = expandedTaskId === task.id;
-
-    return (
-      <View
-        key={task.id}
-        style={{
-          padding: 10,
-          borderRadius: 8,
-          backgroundColor: theme.colors.surface1,
-          borderWidth: 1,
-          borderColor:
-            task.status === "waiting_decision" ? theme.colors.statusWarning : theme.colors.border,
-          gap: 6,
-        }}
-      >
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => setExpandedTaskId((prev) => (prev === task.id ? null : task.id))}
-          style={{ gap: 4 }}
-        >
-          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+          {task.summary ? (
             <Text
-              numberOfLines={2}
-              style={{
-                color: theme.colors.foreground,
-                fontSize: fontSizeSm,
-                fontWeight: "600",
-                flex: 1,
-              }}
+              selectable
+              style={{ marginLeft: 21, color: c.foreground, fontSize: sm, lineHeight: sm * 1.55 }}
             >
-              {task.title}
-            </Text>
-            <Text style={{ color: meta.color, fontSize: 11, fontWeight: "600" }}>
-              {meta.label}
-            </Text>
-          </View>
-
-          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
-              {task.targetHostLabel} · {task.projectName} ({task.workspaceMode === "worktree" ? "worktree" : "目录"})
-            </Text>
-            {task.steps.length > 0 ? (
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
-                {doneCount}/{task.steps.length} 步骤
-              </Text>
-            ) : null}
-          </View>
-        </Pressable>
-
-        {/* Steps checklist */}
-        {task.steps.length > 0 ? (
-          <View style={{ gap: 3, marginTop: 2 }}>
-            {task.steps.slice(0, isExpanded ? task.steps.length : 4).map((step) => {
-              const iconName =
-                step.status === "completed"
-                  ? "CheckCircle2"
-                  : step.status === "in_progress"
-                    ? "PlayCircle"
-                    : step.status === "failed"
-                      ? "AlertCircle"
-                      : "Circle";
-              const iconColor =
-                step.status === "completed"
-                  ? theme.colors.statusSuccess
-                  : step.status === "in_progress"
-                    ? theme.colors.accent
-                    : step.status === "failed"
-                      ? theme.colors.statusDanger
-                      : theme.colors.foregroundMuted;
-              return (
-                <View key={step.id} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                  <Icon name={iconName} size={12} color={iconColor} />
-                  <Text
-                    numberOfLines={1}
-                    style={{
-                      color:
-                        step.status === "completed"
-                          ? theme.colors.foregroundMuted
-                          : theme.colors.foreground,
-                      fontSize: 11,
-                      flex: 1,
-                    }}
-                  >
-                    {step.title}
-                  </Text>
-                </View>
-              );
-            })}
-          </View>
-        ) : null}
-
-        {task.lastError ? (
-          <Text style={{ color: theme.colors.statusDanger, fontSize: 11 }}>
-            错误：{task.lastError}
-          </Text>
-        ) : null}
-
-        {isExpanded && task.summary ? (
-          <View
-            style={{
-              padding: 6,
-              borderRadius: 6,
-              backgroundColor: theme.colors.surface0,
-              borderWidth: 1,
-              borderColor: theme.colors.border,
-            }}
-          >
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
               {task.summary}
             </Text>
-          </View>
-        ) : null}
-
-        {/* Actions row */}
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 2 }}>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => setExpandedTaskId((prev) => (prev === task.id ? null : task.id))}
-          >
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
-              {isExpanded ? "收起" : "详情/追问"}
-            </Text>
-          </Pressable>
-          {task.workerAgentId && navigation?.openAgent ? (
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => openWorkerSession(task.targetServerId, task.workerAgentId)}
-              style={{ flexDirection: "row", alignItems: "center", gap: 4 }}
-            >
-              <Text style={{ color: theme.colors.accent, fontSize: 11, fontWeight: "600" }}>
-                跳转子会话 →
-              </Text>
-            </Pressable>
           ) : null}
-        </View>
-
-        {isExpanded && task.workerAgentId ? (
-          <View style={{ gap: 6, paddingTop: 6, borderTopWidth: 1, borderTopColor: theme.colors.border }}>
-            <View style={{ flexDirection: "row", gap: 6, alignItems: "center" }}>
-              <TextInput
-                value={followupText}
-                onChangeText={setFollowupText}
-                placeholder="直接向此 Worker 发送补充指令…"
-                placeholderTextColor={theme.colors.foregroundMuted}
-                style={{
-                  flex: 1,
-                  paddingHorizontal: 8,
-                  paddingVertical: 5,
-                  borderRadius: 6,
-                  backgroundColor: theme.colors.surface0,
-                  borderWidth: 1,
-                  borderColor: theme.colors.border,
-                  color: theme.colors.foreground,
-                  fontSize: 11,
-                }}
-              />
-              <Pressable
-                accessibilityRole="button"
-                disabled={followupMutation.isPending || !followupText.trim()}
-                onPress={() =>
-                  followupMutation.mutate({
-                    taskId: task.id,
-                    action: "send",
-                    message: followupText.trim(),
-                  })
-                }
-                style={{
-                  paddingHorizontal: 9,
-                  paddingVertical: 6,
-                  borderRadius: 6,
-                  backgroundColor: theme.colors.accent,
-                  opacity: !followupText.trim() ? 0.5 : 1,
-                }}
-              >
-                <Text style={{ color: theme.colors.accentForeground, fontSize: 11, fontWeight: "600" }}>
-                  发送
-                </Text>
-              </Pressable>
-            </View>
-            {task.status === "running" || task.status === "waiting_decision" ? (
-              <Pressable
-                accessibilityRole="button"
-                disabled={followupMutation.isPending}
-                onPress={() => followupMutation.mutate({ taskId: task.id, action: "cancel" })}
-              >
-                <Text style={{ color: theme.colors.statusDanger, fontSize: 11 }}>
-                  停止并归档此子会话
-                </Text>
-              </Pressable>
-            ) : null}
-          </View>
-        ) : null}
-      </View>
-    );
-  };
-
-  const tabs: Array<{ id: MonitorTab; label: string }> = [
-    { id: "overview", label: "总览" },
-    { id: "decisions", label: `决策 (${pendingDecisions.length})` },
-    { id: "tasks", label: `任务 (${activeTasks.length})` },
-    { id: "sync", label: "同步" },
-  ];
-
-  return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: theme.colors.surface0,
-        borderLeftWidth: 1,
-        borderLeftColor: theme.colors.border,
-      }}
-    >
-      {/* Monitor header */}
-      <View
-        style={{
-          paddingHorizontal: 12,
-          paddingVertical: 10,
-          borderBottomWidth: 1,
-          borderBottomColor: theme.colors.border,
-          gap: 8,
-        }}
-      >
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-            <Icon name="Activity" size={15} color={theme.colors.accent} />
-            <Text style={{ color: theme.colors.foreground, fontSize: fontSizeBase, fontWeight: "600" }}>
-              监控面板
+          {metaParts.length > 0 ? (
+            <Text style={{ marginLeft: 21, color: c.foregroundMuted, fontSize: sm }}>
+              {metaParts.join(" · ")}
             </Text>
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            disabled={refreshing}
-            onPress={onRefresh}
+          ) : null}
+          {task.dependsOn && task.dependsOn.length > 0 ? (
+            <Text style={{ marginLeft: 21, color: c.foregroundMuted, fontSize: sm }}>
+              前置依赖：{task.dependsOn.join(", ")}
+            </Text>
+          ) : null}
+          <Text style={{ marginLeft: 21, color: c.foregroundMuted, fontSize: sm }}>
+            {task.workspaceMode === "worktree" ? "Worktree" : "目录"} · {task.projectPath}
+          </Text>
+          {agentId && (
+            <View style={{ alignItems: "flex-start" }}>
+              <ActionButton
+                theme={theme}
+                icon="ArrowUpRight"
+                label="打开会话"
+                showLabel
+                onPress={() => openWorker(task)}
+              />
+            </View>
+          )}
+        </View>
+      )}
+    </View>
+  );
+}
+
+export function MonitorPanel({ snapshot, theme, openWorker, compact }: MonitorPanelProps) {
+  const [historyLimit, setHistoryLimit] = useState(0);
+  const [processedLimit, setProcessedLimit] = useState(0);
+  const availableHosts = snapshot.hosts.filter(
+    (host) =>
+      host.isLocal ||
+      (host.status === "online" && !snapshot.coverage?.unavailable.some((h) => h.serverId === host.serverId)),
+  );
+  const pending = snapshot.decisions.filter((d) => d.status === "pending");
+  const processed = snapshot.decisions.filter((d) => d.status !== "pending");
+  const active = snapshot.tasks.filter(isActive);
+  const history = snapshot.tasks.filter((t) => !isActive(t));
+  const c = theme.colors;
+  const sm = theme.fontSize?.sm ?? 12;
+  const base = theme.fontSize?.base ?? 14;
+  const muted = { color: c.foregroundMuted, fontSize: sm, lineHeight: sm * 1.55 };
+  const section = {
+    paddingHorizontal: 10,
+    paddingVertical: 12,
+    gap: 6,
+    borderBottomColor: c.border,
+    borderBottomWidth: 1,
+  };
+  const heading = (icon: string, label: string, count: number, warning = false) => (
+    <View style={{ paddingLeft: 6, flexDirection: "row", alignItems: "center", gap: 8, minHeight: 26 }}>
+      <Icon name={icon} size={16} color={warning ? c.statusWarning : c.foregroundMuted} />
+      <Text style={{ color: c.foreground, fontWeight: "500", fontSize: base }}>{label}</Text>
+      {count > 0 && (
+        <Text style={{ ...muted, color: warning ? c.statusWarning : c.foregroundMuted }}>{count}</Text>
+      )}
+    </View>
+  );
+  const toggle = (label: string, expanded: boolean, onPress: () => void) => (
+    <View style={{ alignItems: "flex-start" }}>
+      <ActionButton
+        theme={theme}
+        label={label}
+        showLabel
+        icon={expanded ? "ChevronDown" : "ChevronRight"}
+        onPress={onPress}
+      />
+    </View>
+  );
+  const groups = (tasks: TaskRecord[]) =>
+    groupWorkers(tasks).map(([key, rows]) => {
+      const first = rows[0];
+      const host = snapshot.hosts.find((h) => h.serverId === first.targetServerId);
+      return (
+        <View key={key} style={{ gap: 2 }}>
+          <View
             style={{
+              paddingHorizontal: 7,
+              paddingTop: 6,
               flexDirection: "row",
+              gap: 6,
               alignItems: "center",
-              gap: 4,
-              paddingHorizontal: 8,
-              paddingVertical: 4,
-              borderRadius: 6,
-              backgroundColor: theme.colors.surface1,
-              borderWidth: 1,
-              borderColor: theme.colors.border,
-              opacity: refreshing ? 0.6 : 1,
             }}
           >
-            <Icon name="RefreshCw" size={12} color={theme.colors.foregroundMuted} />
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>刷新</Text>
-          </Pressable>
+            <Icon name="Folder" size={14} color={c.foregroundMuted} />
+            <Text
+              numberOfLines={1}
+              style={{ ...muted, color: c.foreground, flexShrink: 1, fontWeight: "500" }}
+            >
+              {first.projectName}
+            </Text>
+            <Text numberOfLines={1} style={{ ...muted, flexShrink: 1 }}>
+              {host?.label || first.targetHostLabel}
+            </Text>
+            {(!host || host.status !== "online") && (
+              <Text style={{ ...muted, color: c.statusWarning }}>离线</Text>
+            )}
+          </View>
+          {rows.map((task) => (
+            <TaskRow snapshot={snapshot} key={task.id} task={task} theme={theme} openWorker={openWorker} />
+          ))}
         </View>
-
-        {/* Sub-tabs */}
-        <View style={{ flexDirection: "row", gap: 4 }}>
-          {tabs.map((item) => {
-            const active = tab === item.id;
+      );
+    });
+  const empty = (text: string) => (
+    <Text style={{ ...muted, paddingHorizontal: 6, paddingBottom: 4 }}>{text}</Text>
+  );
+  return (
+    <View testID="core-bot-monitor" style={{ flex: 1, minHeight: 0, backgroundColor: c.surface1 }}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 24 }}>
+        <View style={section}>
+          {heading("ShieldCheck", "待决策", pending.length, !!pending.length)}
+          {!pending.length && empty("暂无待处理事项")}
+          {pending.map((d) => (
+            <DecisionMessage key={d.id} data={d} theme={theme} />
+          ))}
+          {processed.length > 0 &&
+            toggle("已处理 · " + processed.length, !!processedLimit, () =>
+              setProcessedLimit(processedLimit ? 0 : 5),
+            )}
+          {processed.slice(0, processedLimit).map((d) => (
+            <DecisionMessage key={d.id} data={d} theme={theme} />
+          ))}
+          {processedLimit > 0 &&
+            processedLimit < processed.length &&
+            toggle("查看更多决策", false, () => setProcessedLimit(processedLimit + 5))}
+        </View>
+        <View style={section}>
+          {heading("ListChecks", "项目子会话", active.length)}
+          {!active.length &&
+            empty(history.length ? "暂无进行中的任务" : "派发任务后，子会话会按项目显示在这里。")}
+          {groups(active)}
+          {history.length > 0 &&
+            toggle("历史任务 · " + history.length, !!historyLimit, () =>
+              setHistoryLimit(historyLimit ? 0 : 10),
+            )}
+          {historyLimit > 0 && <View>{groups(history.slice(0, historyLimit))}</View>}
+          {historyLimit > 0 &&
+            historyLimit < history.length &&
+            toggle("查看更多任务", false, () => setHistoryLimit(historyLimit + 10))}
+        </View>
+        <View style={section}>
+          <MemoryPanel snapshot={snapshot} theme={theme} compact={compact} />
+        </View>
+        <View style={{ ...section, borderBottomWidth: 0 }}>
+          {heading("Monitor", "可用项目", 0)}
+          {availableHosts.map((host) => {
+            const problem = snapshot.coverage?.unavailable.find((h) => h.serverId === host.serverId);
             return (
-              <Pressable
-                key={item.id}
-                accessibilityRole="button"
-                onPress={() => setTab(item.id)}
+              <View
+                key={host.serverId}
                 style={{
-                  flex: 1,
-                  paddingVertical: 5,
-                  borderRadius: 6,
+                  paddingHorizontal: 6,
+                  paddingVertical: 3,
+                  flexDirection: "row",
                   alignItems: "center",
-                  backgroundColor: active ? theme.colors.surface2 : "transparent",
-                  borderWidth: active ? 1 : 0,
-                  borderColor: theme.colors.border,
+                  gap: 6,
                 }}
               >
-                <Text
-                  style={{
-                    color: active ? theme.colors.foreground : theme.colors.foregroundMuted,
-                    fontSize: 11,
-                    fontWeight: active ? "600" : "400",
-                  }}
-                >
-                  {item.label}
+                <Text style={{ color: c.foreground, flex: 1, fontSize: sm }} numberOfLines={1}>
+                  {host.label}
+                  {host.isLocal ? "（本机）" : host.platform === "windows" ? " · Windows" : ""}
                 </Text>
-              </Pressable>
+                {!problem && host.status === "online" && (
+                  <Text style={muted}>
+                    {snapshot.projects.filter((p) => p.serverId === host.serverId).length} 个项目
+                  </Text>
+                )}
+                {problem && <Text style={muted}>{problem.reason}</Text>}
+              </View>
             );
           })}
         </View>
-      </View>
-
-      {/* Body */}
-      <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={{ padding: 12, gap: 14 }}
-      >
-        {/* Decisions section */}
-        {tab === "overview" || tab === "decisions" ? (
-          <View style={{ gap: 8 }}>
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11, fontWeight: "600" }}>
-              待你决策 / 审批 ({pendingDecisions.length})
-            </Text>
-            {pendingDecisions.length === 0 ? (
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: fontSizeSm }}>
-                暂无待处理决策，所有任务运行顺畅。
-              </Text>
-            ) : (
-              pendingDecisions.map((d) => renderDecisionRow(d, true))
-            )}
-
-            {tab === "decisions" || resolvedDecisions.length > 0 ? (
-              <View style={{ gap: 6, marginTop: 4 }}>
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11, fontWeight: "600" }}>
-                  已审批 / 已处理 ({resolvedDecisions.length})
-                </Text>
-                {resolvedDecisions.length === 0 ? (
-                  <Text style={{ color: theme.colors.foregroundMuted, fontSize: fontSizeSm }}>
-                    暂无历史审批记录。
-                  </Text>
-                ) : (
-                  resolvedDecisions
-                    .slice(0, tab === "decisions" ? 20 : 3)
-                    .map((d) => renderDecisionRow(d, false))
-                )}
-              </View>
-            ) : null}
-          </View>
-        ) : null}
-
-        {/* Tasks section */}
-        {tab === "overview" || tab === "tasks" ? (
-          <View style={{ gap: 8 }}>
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11, fontWeight: "600" }}>
-              追踪中的任务 ({snapshot.tasks.length})
-            </Text>
-            {snapshot.tasks.length === 0 ? (
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: fontSizeSm }}>
-                还没有派发子任务。在左侧直接和 Core Bot 说你想处理的项目或问题即可开始。
-              </Text>
-            ) : (
-              snapshot.tasks
-                .slice(0, tab === "tasks" ? 30 : 8)
-                .map((task) => renderTaskRow(task))
-            )}
-          </View>
-        ) : null}
-
-        {/* Sync & multi-host section */}
-        {tab === "sync" ? (
-          <View style={{ gap: 12 }}>
-            <View
-              style={{
-                padding: 10,
-                borderRadius: 8,
-                backgroundColor: theme.colors.surface1,
-                borderWidth: 1,
-                borderColor: theme.colors.border,
-                gap: 6,
-              }}
-            >
-              <Text style={{ color: theme.colors.foreground, fontSize: fontSizeSm, fontWeight: "600" }}>
-                多机无冲突事件日志同步
-              </Text>
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
-                当前主机：{snapshot.selfHostLabel} ({snapshot.selfServerId})
-              </Text>
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
-                事件目录：{snapshot.syncInfo.dataDir}
-              </Text>
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
-                已合并分片：{snapshot.syncInfo.eventFiles.length} 个文件 · 共{" "}
-                {snapshot.syncInfo.totalEvents} 条事件
-              </Text>
-              {snapshot.syncInfo.eventFiles.map((file) => (
-                <Text key={file} style={{ color: theme.colors.foreground, fontSize: 11 }}>
-                  • {file}
-                </Text>
-              ))}
-            </View>
-
-            <View style={{ gap: 6 }}>
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11, fontWeight: "600" }}>
-                已发现主机 ({snapshot.hosts.length}) · 项目 ({snapshot.projects.length})
-              </Text>
-              {snapshot.hosts.map((h) => (
-                <View
-                  key={h.serverId}
-                  style={{
-                    padding: 8,
-                    borderRadius: 6,
-                    backgroundColor: theme.colors.surface1,
-                    borderWidth: 1,
-                    borderColor: theme.colors.border,
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <Text style={{ color: theme.colors.foreground, fontSize: 11 }}>
-                    {h.label} {h.isLocal ? "(本机)" : ""}
-                  </Text>
-                  <Text
-                    style={{
-                      color:
-                        h.status === "online"
-                          ? theme.colors.statusSuccess
-                          : theme.colors.foregroundMuted,
-                      fontSize: 11,
-                    }}
-                  >
-                    {h.status}
-                  </Text>
-                </View>
-              ))}
-            </View>
-
-            {snapshot.memories.length > 0 ? (
-              <View style={{ gap: 6 }}>
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11, fontWeight: "600" }}>
-                  共享记忆 ({snapshot.memories.length})
-                </Text>
-                {snapshot.memories.slice(0, 10).map((mem) => (
-                  <View
-                    key={mem.id}
-                    style={{
-                      padding: 8,
-                      borderRadius: 6,
-                      backgroundColor: theme.colors.surface1,
-                      borderWidth: 1,
-                      borderColor: theme.colors.border,
-                    }}
-                  >
-                    <Text style={{ color: theme.colors.foreground, fontSize: 11 }}>
-                      [{mem.scope === "project" && mem.projectName ? mem.projectName : "全局"}]{" "}
-                      {mem.content}
-                    </Text>
-                  </View>
-                ))}
-              </View>
-            ) : null}
-          </View>
-        ) : null}
       </ScrollView>
     </View>
   );

@@ -1,4 +1,6 @@
+import { terminal, runOf, sourceOf } from "./execution";
 import fs from "node:fs";
+import { MemoryJournal } from "./memory-journal";
 import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -9,11 +11,11 @@ import type {
   MemoryEntry,
   SyncInfo,
   TaskRecord,
-  TaskStatus,
   TaskStep,
 } from "../shared/contracts";
 
 export type CoreBotEventKind =
+  | "plan.created"
   | "task.created"
   | "task.updated"
   | "task.step_upsert"
@@ -64,12 +66,15 @@ function isLaterOrEqual(a: string, b: string): boolean {
 }
 
 export class CoreBotEventStore {
+  memory: MemoryJournal;
   private dataDir: string;
   private botWorkspacePath: string;
   private serverId: string;
   private localSeq = 0;
   private watcher: fs.FSWatcher | null = null;
   private watchDebounce: ReturnType<typeof setTimeout> | null = null;
+  private watchPoll?: ReturnType<typeof setInterval>;
+  private watchRetry?: ReturnType<typeof setTimeout>;
   private listeners = new Set<() => void>();
   private writeQueue: Promise<void> = Promise.resolve();
   private projection: StoreProjection = {
@@ -86,6 +91,7 @@ export class CoreBotEventStore {
     this.dataDir = options.dataDir;
     this.botWorkspacePath = options.botWorkspacePath;
     this.serverId = options.serverId;
+    this.memory = new MemoryJournal(this.getEventsDir(), this.serverId, () => this.emitChange());
   }
 
   getDataDir(): string {
@@ -107,21 +113,24 @@ export class CoreBotEventStore {
   }
 
   getProjection(): StoreProjection {
-    return this.projection;
+    // The journal can be shared across machines. Only the dispatching host
+    // controls a task, even when the worker runs on a different host.
+    return {
+      ...this.projection,
+      ...this.memory.visible(),
+      tasks: this.projection.tasks.filter((t) => t.originServerId === this.serverId),
+      decisions: this.projection.decisions.filter((d) => d.originServerId === this.serverId),
+    };
   }
 
   getTask(taskId: string): TaskRecord | undefined {
-    return this.projection.tasks.find((task) => task.id === taskId);
-  }
-
-  getTaskByWorker(serverId: string, workerAgentId: string): TaskRecord | undefined {
-    return this.projection.tasks.find(
-      (task) => task.targetServerId === serverId && task.workerAgentId === workerAgentId,
-    );
+    return this.projection.tasks.find((task) => task.originServerId === this.serverId && task.id === taskId);
   }
 
   getDecision(decisionId: string): DecisionRecord | undefined {
-    return this.projection.decisions.find((decision) => decision.id === decisionId);
+    return this.projection.decisions.find(
+      (decision) => decision.originServerId === this.serverId && decision.id === decisionId,
+    );
   }
 
   findPendingPermissionDecision(
@@ -131,6 +140,7 @@ export class CoreBotEventStore {
   ): DecisionRecord | undefined {
     return this.projection.decisions.find(
       (d) =>
+        d.originServerId === this.serverId &&
         d.sourceType === "permission" &&
         d.targetServerId === serverId &&
         d.workerAgentId === workerAgentId &&
@@ -170,15 +180,17 @@ export class CoreBotEventStore {
   async init(): Promise<void> {
     await fsp.mkdir(this.getEventsDir(), { recursive: true });
     await fsp.mkdir(this.getCacheDir(), { recursive: true });
-    await this.mergeAll();
     this.startWatching();
+    try {
+      await this.mergeAll();
+    } catch (err) {
+      this.stopWatching();
+      throw err;
+    }
   }
 
-  async reconfigure(options: {
-    dataDir: string;
-    botWorkspacePath: string;
-    serverId: string;
-  }): Promise<void> {
+  async reconfigure(options: { dataDir: string; botWorkspacePath: string; serverId: string }): Promise<void> {
+    const switched = this.dataDir !== options.dataDir || this.serverId !== options.serverId;
     const changed =
       this.dataDir !== options.dataDir ||
       this.botWorkspacePath !== options.botWorkspacePath ||
@@ -188,6 +200,8 @@ export class CoreBotEventStore {
     this.serverId = options.serverId;
     if (!changed) return;
     this.stopWatching();
+    if (switched)
+      this.memory = new MemoryJournal(this.getEventsDir(), this.serverId, () => this.emitChange());
     await this.init();
     this.emitChange();
   }
@@ -198,6 +212,9 @@ export class CoreBotEventStore {
   }
 
   private stopWatching(): void {
+    clearInterval(this.watchPoll);
+    clearTimeout(this.watchRetry);
+    this.watchPoll = this.watchRetry = undefined;
     if (this.watchDebounce) {
       clearTimeout(this.watchDebounce);
       this.watchDebounce = null;
@@ -214,25 +231,84 @@ export class CoreBotEventStore {
 
   private startWatching(): void {
     this.stopWatching();
+    // FSEvents may coalesce an atomic rename into just the temporary name,
+    // or miss it entirely. Poll metadata only, including inode for replacement.
+    const dir = this.getEventsDir();
+    let signature = "";
+    let checking = false;
+    const check = async () => {
+      if (checking || this.watchPoll !== poll) return;
+      checking = true;
+      try {
+        const names = (await fsp.readdir(dir)).filter((n) => n.endsWith(".jsonl")).sort();
+        const stamps = [];
+        for (const name of names) {
+          const { ino, size, mtimeMs } = await fsp.stat(path.join(dir, name));
+          stamps.push([name, ino, size, mtimeMs]);
+        }
+        const next = JSON.stringify(stamps);
+        if (this.watchPoll !== poll || signature === next) return;
+        await this.mergeAll();
+        if (this.watchPoll !== poll) return;
+        signature = next;
+        this.emitChange();
+      } catch (err) {
+        if ((err as NodeJS.ErrnoException).code !== "ENOENT")
+          console.warn("[core-bot] background merge", err);
+      } finally {
+        checking = false;
+      }
+    };
+    const poll = setInterval(check, 1000);
+    this.watchPoll = poll;
+    poll.unref();
+    const retry = (err: unknown) => {
+      console.warn("[core-bot] retrying event directory watch", err);
+      this.watcher?.close();
+      this.watcher = null;
+      this.watchRetry = setTimeout(() => this.startWatching(), 30000);
+      this.watchRetry.unref();
+    };
     try {
-      this.watcher = fs.watch(this.getEventsDir(), (_eventType, filename) => {
-        if (!filename || !filename.endsWith(".jsonl")) return;
-        if (this.watchDebounce) clearTimeout(this.watchDebounce);
+      const watcher = fs.watch(this.getEventsDir(), (_eventType, filename) => {
+        // Some filesystems omit the file name for a whole directory change.
+        if (this.watcher !== watcher || this.watchDebounce) return;
+        if (filename && !/\.jsonl(?:\.[\w-]+\.tmp)?$/.test(filename)) return;
         this.watchDebounce = setTimeout(() => {
-          void this.mergeAll().then(() => this.emitChange());
-        }, 250);
+          this.watchDebounce = null;
+          void check();
+        }, 200);
+      });
+      this.watcher = watcher;
+      watcher.on("error", (err) => {
+        if (this.watcher === watcher) retry(err);
       });
     } catch (err) {
-      console.error("[core-bot] failed to watch events dir:", err);
+      retry(err);
     }
   }
 
-  async appendEvent(kind: CoreBotEventKind, payload: Record<string, unknown>): Promise<CoreBotEvent> {
-    let createdEvent!: CoreBotEvent;
-    this.writeQueue = this.writeQueue.then(async () => {
+  async createPlan(tasks: TaskRecord[]) {
+    await this.appendEvent("plan.created", { tasks });
+  }
+
+  async appendEvent(
+    kind: CoreBotEventKind,
+    payload: Record<string, unknown>,
+    prepare?: () => boolean,
+    refreshBeforeWrite = false,
+  ): Promise<CoreBotEvent | undefined> {
+    let createdEvent: CoreBotEvent | undefined;
+    const write = this.writeQueue.then(async () => {
       await fsp.mkdir(this.getEventsDir(), { recursive: true });
+      // A recovery patch may have waited behind another writer or a watcher merge.
+      // Finish all reads before checking its precondition and submitting the append.
+      if (refreshBeforeWrite) await this.mergeAll();
+      if (prepare && !prepare()) return;
+      if (kind === "decision.resolved" && this.getDecision(String(payload.decisionId))?.status !== "pending")
+        return;
       this.localSeq += 1;
-      const ts = new Date().toISOString();
+      const ts = new Date(Date.now()).toISOString();
       const event: CoreBotEvent = {
         id: `${this.serverId}:${String(this.localSeq).padStart(8, "0")}`,
         originServerId: this.serverId,
@@ -246,7 +322,8 @@ export class CoreBotEventStore {
       await this.mergeAll();
       this.emitChange();
     });
-    await this.writeQueue;
+    this.writeQueue = write.catch(() => {});
+    await write;
     return createdEvent;
   }
 
@@ -257,23 +334,74 @@ export class CoreBotEventStore {
 
   async updateTask(
     taskId: string,
-    patch: Partial<{
-      title: string;
-      status: TaskStatus;
-      workspaceId: string;
-      workerAgentId: string;
-      workerStatus: string;
-      summary: string;
-      lastError: string;
-      steps: TaskStep[];
-    }>,
+    patch: Partial<TaskRecord>,
+    expected?: Pick<TaskRecord, "runId" | "attempt" | "status">,
+    canWrite?: (current: TaskRecord) => boolean,
   ): Promise<TaskRecord | undefined> {
-    await this.appendEvent("task.updated", {
-      taskId,
-      patch,
-      updatedAt: new Date().toISOString(),
+    const next = { ...patch };
+    const event = await this.appendEvent(
+      "task.updated",
+      {
+        taskId,
+        patch: next,
+        ordered: true,
+      },
+      () => {
+        const current = this.getTask(taskId);
+        if (
+          !current ||
+          (canWrite && !canWrite(current)) ||
+          (expected &&
+            (current.runId !== expected.runId ||
+              current.attempt !== expected.attempt ||
+              current.status !== expected.status))
+        )
+          return false;
+        if (
+          current.status === "queued" &&
+          !next.status &&
+          next.workerStatus === "creating" &&
+          current.workerStatus === "creating"
+        )
+          return false;
+        if (next.status && next.status !== current.status && !next.runId) {
+          if (terminal(current.status)) return false;
+          if (current.pause && !expected && !terminal(next.status)) return false;
+        }
+        if (next.status && terminal(next.status) && !terminal(current.status)) {
+          const runId = runOf(current);
+          next.results = [
+            ...(current.results ?? []),
+            {
+              runId,
+              status: next.status,
+              at: new Date().toISOString(),
+              provider: current.provider,
+              sourceMessageId: sourceOf(current),
+              turnId: next.turnId || current.turnId,
+              summary: next.summary,
+              lastError: next.lastError,
+            },
+          ];
+          next.pause = null;
+        }
+        return true;
+      },
+      !!canWrite,
+    );
+    return event && this.getTask(taskId);
+  }
+
+  async receipt(taskId: string, runId: string, field: "deliveredAt" | "wakeSentAt") {
+    const patch: Partial<TaskRecord> = {};
+    await this.appendEvent("task.updated", { taskId, patch, ordered: true }, () => {
+      const results = this.getTask(taskId)?.results;
+      if (!results?.some((r) => r.runId === runId && !r[field])) return false;
+      patch.results = results.map((r) =>
+        r.runId === runId ? { ...r, [field]: new Date(Date.now()).toISOString() } : r,
+      );
+      return true;
     });
-    return this.getTask(taskId);
   }
 
   async upsertTaskStep(taskId: string, step: TaskStep): Promise<TaskRecord | undefined> {
@@ -301,23 +429,34 @@ export class CoreBotEventStore {
   }
 
   async addMemory(entry: MemoryEntry): Promise<MemoryEntry> {
-    await this.appendEvent("memory.added", { entry });
+    await this.memory.save({ ...entry, scope: entry.scope ?? "global" }, entry.id);
     return entry;
   }
 
   async addDigest(digest: ConversationDigest): Promise<ConversationDigest> {
-    await this.appendEvent("digest.added", { digest });
+    await this.memory.save(
+      { content: digest.summary, kind: "result", hostLabel: digest.hostLabel, scope: "global" },
+      digest.id,
+    );
     return digest;
   }
 
-  async mergeAll(): Promise<StoreProjection> {
+  private mergeQueue: Promise<unknown> = Promise.resolve();
+  mergeAll(): Promise<StoreProjection> {
+    const read = this.mergeQueue.then(() => this.readEvents());
+    this.mergeQueue = read.catch(() => {});
+    return read;
+  }
+  private async readEvents(): Promise<StoreProjection> {
+    const journal = this.memory;
     const eventsDir = this.getEventsDir();
     let fileNames: string[] = [];
     try {
       const entries = await fsp.readdir(eventsDir);
-      fileNames = entries.filter((name) => name.endsWith(".jsonl")).sort();
+      fileNames = entries.filter((name) => name.endsWith(".jsonl") && !name.endsWith(".memory.jsonl")).sort();
     } catch {
-      fileNames = [];
+      // Preserve the last good snapshot if a shared mount is unavailable.
+      return this.projection;
     }
 
     const dedup = new Map<string, CoreBotEvent>();
@@ -349,6 +488,7 @@ export class CoreBotEventStore {
             continue;
           }
           const event = parsed as CoreBotEvent;
+          if (event.originServerId === this.serverId && fullPath !== this.getOwnEventFilePath()) continue;
           if (!dedup.has(event.id)) {
             dedup.set(event.id, event);
           }
@@ -365,7 +505,6 @@ export class CoreBotEventStore {
 
     // Deterministic total ordering across all hosts
     const sorted = Array.from(dedup.values()).sort((a, b) => {
-      if (a.ts !== b.ts) return a.ts < b.ts ? -1 : 1;
       if (a.originServerId !== b.originServerId) {
         return a.originServerId < b.originServerId ? -1 : 1;
       }
@@ -381,6 +520,8 @@ export class CoreBotEventStore {
       this.applyEvent(event, tasks, decisions, memories, digests);
     }
 
+    await journal.refresh([...memories.values()], [...digests.values()]);
+    if (journal !== this.memory) return this.projection;
     const projection: StoreProjection = {
       tasks: Array.from(tasks.values()).sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1)),
       decisions: Array.from(decisions.values()).sort((a, b) => {
@@ -388,12 +529,7 @@ export class CoreBotEventStore {
         if (a.status !== "pending" && b.status === "pending") return 1;
         return a.updatedAt < b.updatedAt ? 1 : -1;
       }),
-      memories: Array.from(memories.values())
-        .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
-        .slice(0, 100),
-      digests: Array.from(digests.values())
-        .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
-        .slice(0, 30),
+      ...journal.visible(),
       eventFiles: fileNames,
       totalEvents: sorted.length,
       lastMergedAt: new Date().toISOString(),
@@ -405,7 +541,7 @@ export class CoreBotEventStore {
     void fsp
       .writeFile(
         path.join(this.getCacheDir(), "projection.json"),
-        JSON.stringify(projection, null, 2),
+        JSON.stringify({ ...projection, memories: [], digests: [] }, null, 2),
         "utf8",
       )
       .catch(() => {});
@@ -422,12 +558,31 @@ export class CoreBotEventStore {
   ): void {
     const p = event.payload;
     switch (event.kind) {
+      case "plan.created":
+        if (Array.isArray(p.tasks))
+          for (const task of p.tasks) {
+            this.applyEvent(
+              { ...event, kind: "task.created", payload: { task } },
+              tasks,
+              decisions,
+              memories,
+              digests,
+            );
+          }
+        return;
       case "task.created": {
         const task = p.task as TaskRecord | undefined;
         if (!task?.id) return;
         const existing = tasks.get(task.id);
-        if (!existing) {
-          tasks.set(task.id, { ...task, steps: [...(task.steps ?? [])] });
+        if (
+          !existing ||
+          (event.originServerId === this.serverId && existing.originServerId !== this.serverId)
+        ) {
+          tasks.set(task.id, {
+            ...task,
+            originServerId: event.originServerId,
+            steps: [...(task.steps ?? [])],
+          });
         }
         return;
       }
@@ -437,21 +592,56 @@ export class CoreBotEventStore {
         const updatedAt = (p.updatedAt as string | undefined) ?? event.ts;
         if (!taskId || !patch) return;
         const existing = tasks.get(taskId);
-        if (!existing) return;
+        if (existing?.originServerId !== event.originServerId) return;
         const next: TaskRecord = { ...existing };
-        if (isLaterOrEqual(updatedAt, existing.updatedAt)) {
+        if (p.ordered || isLaterOrEqual(updatedAt, existing.updatedAt)) {
+          for (const key of [
+            "runId",
+            "runSourceMessageId",
+            "attempt",
+            "requestId",
+            "turnId",
+            "results",
+            "ignoredTurns",
+            "pause",
+            "lifetime",
+            "archiveIdleSince",
+            "workerArchivedAt",
+            "autoArchived",
+            "quotaQueryError",
+            "notificationError",
+            "subscriptionSeq",
+            "controllerId",
+            "launchKey",
+            "workspaceMode",
+            "pendingDispatch",
+            "promptKey",
+          ] as const) {
+            if (patch[key] !== undefined) Object.assign(next, { [key]: patch[key] });
+          }
           if (patch.title !== undefined) next.title = patch.title;
           if (patch.status !== undefined) next.status = patch.status;
           if (patch.workerStatus !== undefined) next.workerStatus = patch.workerStatus;
-          if (patch.summary !== undefined) next.summary = patch.summary;
+          if (patch.provider !== undefined) next.provider = patch.provider;
+          if (patch.profileId !== undefined) next.profileId = patch.profileId;
+          if (patch.modelSelectionReason !== undefined)
+            next.modelSelectionReason = patch.modelSelectionReason;
+          if (patch.notificationMode !== undefined) next.notificationMode = patch.notificationMode;
+          if (patch.nativeSubscribed !== undefined) next.nativeSubscribed = patch.nativeSubscribed;
+          if (patch.summary !== undefined && (!terminal(existing.status) || patch.runId))
+            next.summary = patch.summary;
           if (patch.lastError !== undefined) next.lastError = patch.lastError;
           next.updatedAt = updatedAt;
         }
         // Sticky identifiers should not be lost during concurrent merges
         if (patch.workspaceId && !next.workspaceId) next.workspaceId = patch.workspaceId;
         if (patch.workerAgentId && !next.workerAgentId) next.workerAgentId = patch.workerAgentId;
+        if (patch.provider && !next.provider) next.provider = patch.provider;
         if (patch.steps && Array.isArray(patch.steps)) {
-          next.steps = this.mergeSteps(next.steps, patch.steps);
+          next.steps =
+            patch.runId || patch.steps.some((s) => s.source === "todo")
+              ? patch.steps
+              : this.mergeSteps(next.steps, patch.steps);
         }
         tasks.set(taskId, next);
         return;
@@ -461,7 +651,7 @@ export class CoreBotEventStore {
         const step = p.step as TaskStep | undefined;
         if (!taskId || !step?.id) return;
         const existing = tasks.get(taskId);
-        if (!existing) return;
+        if (existing?.originServerId !== event.originServerId) return;
         const steps = this.mergeSteps(existing.steps, [step]);
         tasks.set(taskId, {
           ...existing,
@@ -474,7 +664,11 @@ export class CoreBotEventStore {
         const decision = p.decision as DecisionRecord | undefined;
         if (!decision?.id) return;
         if (!decisions.has(decision.id)) {
-          decisions.set(decision.id, { ...decision, options: [...(decision.options ?? [])] });
+          decisions.set(decision.id, {
+            ...decision,
+            originServerId: event.originServerId,
+            options: [...(decision.options ?? [])],
+          });
         }
         return;
       }
@@ -485,9 +679,9 @@ export class CoreBotEventStore {
         const updatedAt = (p.updatedAt as string | undefined) ?? event.ts;
         if (!decisionId || !status) return;
         const existing = decisions.get(decisionId);
-        if (!existing) return;
-        // Terminal resolution always wins over pending; latest resolution wins if concurrent
-        if (existing.status === "pending" || isLaterOrEqual(updatedAt, existing.updatedAt)) {
+        if (existing?.originServerId !== event.originServerId) return;
+        // The first terminal event from the owner wins, including when journals merge.
+        if (existing.status === "pending") {
           decisions.set(decisionId, {
             ...existing,
             status,

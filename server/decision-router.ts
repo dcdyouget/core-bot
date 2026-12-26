@@ -1,11 +1,7 @@
+import { resolveWorkerMode, verifiedWorker } from "./worker-ownership";
 import crypto from "node:crypto";
 import type { PluginNotifications } from "@getpaseo/plugin/server";
-import type {
-  AgentPermissionRequest,
-  AgentPermissionResponse,
-  JsonValue,
-  PaseoApi,
-} from "./paseo-types";
+import type { AgentPermissionRequest, AgentPermissionResponse, JsonValue, PaseoApi } from "./paseo-types";
 import {
   CORE_BOT_DECISION_TIMELINE_KIND,
   CORE_BOT_DECISION_TIMELINE_VERSION,
@@ -96,6 +92,24 @@ function toTimelineData(decision: DecisionRecord): DecisionTimelineData {
   };
 }
 
+type DecisionResult = { ok: boolean; decision?: DecisionRecord; error?: string };
+type DecisionInput = { decisionId: string; optionId?: string; customText?: string };
+
+function matchesResolution(decision: DecisionRecord, input: DecisionInput) {
+  const result = decision.resolution;
+  if (decision.status !== "resolved" || !result || (result.customText || undefined) !== input.customText)
+    return false;
+  if (result.optionId === input.optionId) return true;
+  // Paseo may echo the deny action ID in permission.after even for a
+  // free-form refusal sent without a selectedActionId.
+  return (
+    decision.sourceType === "permission" &&
+    !input.optionId &&
+    !!input.customText &&
+    decision.options.some((o) => o.id === result.optionId && o.behavior === "deny")
+  );
+}
+
 export class DecisionRouter {
   private readonly localPaseo: PaseoApi;
   private readonly hostRegistry: HostRegistry;
@@ -104,7 +118,15 @@ export class DecisionRouter {
   private readonly notifications: PluginNotifications;
   private readonly getSettings: () => CoreBotSettingsValues;
 
+  private readonly followupWorker?: (input: {
+    taskId: string;
+    action: "send";
+    message: string;
+    decision: DecisionRecord;
+  }) => Promise<{ ok: boolean; error?: string }>;
+
   constructor(options: {
+    followupWorker?: DecisionRouter["followupWorker"];
     localPaseo: PaseoApi;
     hostRegistry: HostRegistry;
     eventStore: CoreBotEventStore;
@@ -112,6 +134,7 @@ export class DecisionRouter {
     notifications: PluginNotifications;
     getSettings: () => CoreBotSettingsValues;
   }) {
+    this.followupWorker = options.followupWorker;
     this.localPaseo = options.localPaseo;
     this.hostRegistry = options.hostRegistry;
     this.eventStore = options.eventStore;
@@ -121,12 +144,13 @@ export class DecisionRouter {
   }
 
   async publishDecisionCard(decision: DecisionRecord): Promise<void> {
-    const botAgentId = this.botSession.getState().agentId;
+    const botAgentId =
+      this.botSession.getState().agentId ?? (!decision.taskId ? decision.botAgentId : undefined);
     if (!botAgentId) return;
 
     const payload = toTimelineData(decision);
     try {
-      await this.localPaseo.agents.ref(botAgentId).timeline.append({
+      await (this.botSession.paseo ?? this.localPaseo).agents.ref(botAgentId).timeline.append({
         type: "plugin",
         id: `decision:${decision.id}`,
         kind: CORE_BOT_DECISION_TIMELINE_KIND,
@@ -138,8 +162,20 @@ export class DecisionRouter {
     }
   }
 
-  async createFromPermissionRequest(input: {
+  private pending = new Map<string, Promise<DecisionRecord>>();
+
+  async createFromPermissionRequest(input: Parameters<DecisionRouter["createPermission"]>[0]) {
+    const key = JSON.stringify([input.targetServerId, input.workerAgentId, input.request.id]);
+    const pending = this.pending.get(key);
+    if (pending) return pending;
+    const creation = this.createPermission(input).finally(() => this.pending.delete(key));
+    this.pending.set(key, creation);
+    return creation;
+  }
+
+  private async createPermission(input: {
     taskId?: string;
+    botAgentId?: string;
     targetServerId: string;
     targetHostLabel: string;
     projectName: string;
@@ -160,6 +196,9 @@ export class DecisionRouter {
     const decision: DecisionRecord = {
       id: `dec_${crypto.randomBytes(6).toString("hex")}`,
       taskId: input.taskId,
+      runId: input.taskId ? this.eventStore.getTask(input.taskId)?.runId : undefined,
+      attempt: input.taskId ? this.eventStore.getTask(input.taskId)?.attempt : undefined,
+      botAgentId: this.botSession.getState().agentId ?? input.botAgentId ?? undefined,
       sourceType: "permission",
       targetServerId: input.targetServerId,
       targetHostLabel: input.targetHostLabel,
@@ -201,6 +240,7 @@ export class DecisionRouter {
 
   async createQuestionDecision(input: {
     taskId?: string;
+    botAgentId?: string;
     targetServerId: string;
     targetHostLabel: string;
     projectName: string;
@@ -225,6 +265,9 @@ export class DecisionRouter {
     const decision: DecisionRecord = {
       id: `dec_${crypto.randomBytes(6).toString("hex")}`,
       taskId: input.taskId,
+      runId: input.taskId ? this.eventStore.getTask(input.taskId)?.runId : undefined,
+      attempt: input.taskId ? this.eventStore.getTask(input.taskId)?.attempt : undefined,
+      botAgentId: this.botSession.getState().agentId ?? input.botAgentId ?? undefined,
       sourceType: input.sourceType ?? "question",
       targetServerId: input.targetServerId,
       targetHostLabel: input.targetHostLabel,
@@ -242,8 +285,14 @@ export class DecisionRouter {
     };
 
     const stored = await this.eventStore.createDecision(decision);
-    if (input.taskId) {
-      await this.eventStore.updateTask(input.taskId, { status: "waiting_decision" });
+    const task = input.taskId && this.eventStore.getTask(input.taskId);
+    if (
+      task &&
+      task.status === "running" &&
+      task.runId === decision.runId &&
+      task.attempt === decision.attempt
+    ) {
+      await this.eventStore.updateTask(task.id, { status: "waiting_decision" }, task);
     }
     await this.publishDecisionCard(stored);
 
@@ -280,10 +329,8 @@ export class DecisionRouter {
 
     const updated = await this.eventStore.resolveDecision(existing.id, "resolved", {
       optionId: chosenOption?.id ?? input.resolution.selectedActionId,
-      optionLabel:
-        chosenOption?.label ?? (input.resolution.behavior === "allow" ? "已允许" : "已拒绝"),
-      customText:
-        input.resolution.behavior === "deny" ? input.resolution.message : undefined,
+      optionLabel: chosenOption?.label ?? (input.resolution.behavior === "allow" ? "已允许" : "已拒绝"),
+      customText: input.resolution.behavior === "deny" ? input.resolution.message : undefined,
       resolvedByServerId: this.hostRegistry.getSelf().serverId,
       resolvedAt: new Date().toISOString(),
     });
@@ -293,77 +340,157 @@ export class DecisionRouter {
     }
   }
 
-  async resolveDecision(input: {
-    decisionId: string;
-    optionId?: string;
-    customText?: string;
-  }): Promise<{ ok: boolean; decision?: DecisionRecord; error?: string }> {
+  // Acquire before the first await, including the host lookup. Keep a receipt
+  // if delivery succeeded but persisting the result has to be retried.
+  private readonly resolving = new Map<string, { choice: string; promise: Promise<DecisionResult> }>();
+  private readonly delivered = new Map<string, string>();
+
+  async resolveDecision(input: DecisionInput): Promise<DecisionResult> {
+    const { decisionId, optionId } = input;
+    const customText = input.customText?.trim() || undefined;
+    const choice = JSON.stringify([optionId, customText]);
+    const existing = this.resolving.get(decisionId);
+    if (existing) {
+      if (existing.choice === choice) return existing.promise;
+      return { ok: false, error: "该问题正在提交另一项选择，请等待处理结果。" };
+    }
+    const promise = this.submitDecision({ decisionId, optionId, customText }, choice).finally(() =>
+      this.resolving.delete(decisionId),
+    );
+    this.resolving.set(decisionId, { choice, promise });
+    return promise;
+  }
+
+  private async submitDecision(input: DecisionInput, choice: string): Promise<DecisionResult> {
     const decision = this.eventStore.getDecision(input.decisionId);
     if (!decision) {
       return { ok: false, error: `未找到决策项 ${input.decisionId}` };
     }
     if (decision.status !== "pending") {
-      return { ok: true, decision };
+      const r = decision.resolution;
+      return matchesResolution(decision, input)
+        ? { ok: true, decision }
+        : {
+            ok: false,
+            decision,
+            error:
+              "该问题已处理，无法改选。当前结果为「" + (r?.optionLabel || r?.customText || "已关闭") + "」。",
+          };
     }
 
     const chosenOption = input.optionId
       ? decision.options.find((opt) => opt.id === input.optionId)
       : undefined;
     const customText = input.customText?.trim();
+    if (input.optionId && !chosenOption) return { ok: false, error: "该选项已不可用。" };
+    if (customText && (chosenOption || !decision.allowCustomReply))
+      return { ok: false, error: "请选择快捷选项或单独提交自定义内容。" };
     if (!chosenOption && !customText) {
       return { ok: false, error: "请选择一个选项或输入回复内容。" };
     }
 
-    try {
-      const targetApi = await this.hostRegistry.getClient(decision.targetServerId);
-      const workerRef = targetApi.agents.ref(decision.workerAgentId);
+    const receipt = this.delivered.get(decision.id);
+    if (receipt && receipt !== choice)
+      return { ok: false, error: "该选择已送达，不能改选。请重试保存原选择。" };
+    if (!receipt)
+      try {
+        const self = this.hostRegistry.getSelf().serverId;
+        const task = decision.taskId ? this.eventStore.getTask(decision.taskId) : undefined;
+        if (decision.originServerId !== self) throw new Error("该决策不属于本机");
+        const completed = task?.status === "completed";
+        if (
+          completed &&
+          (!this.followupWorker ||
+            !decision.workerAgentId ||
+            task.workerArchivedAt ||
+            decision.botAgentId !== this.botSession.getState().agentId ||
+            decision.runId !== task.runId ||
+            decision.attempt !== task.attempt ||
+            (decision.sourceType !== "question" && decision.sourceType !== "review"))
+        )
+          throw new Error("该任务无法继续答复");
+        if (decision.taskId) {
+          if (
+            !task ||
+            (!completed && !["running", "waiting_decision"].includes(task.status)) ||
+            (task.controllerId || task.botAgentId) !== this.botSession.getState().agentId ||
+            (decision.runId && (decision.runId !== task.runId || decision.attempt !== task.attempt)) ||
+            task.workerStatus === "unverified" ||
+            task.originServerId !== self ||
+            decision.targetServerId !== task.targetServerId ||
+            task.workerAgentId !== decision.workerAgentId
+          )
+            throw new Error("决策与子会话不匹配");
+        } else {
+          if (
+            decision.sourceType !== "permission" ||
+            decision.targetServerId !== self ||
+            decision.workerAgentId !== this.botSession.getState().agentId
+          )
+            throw new Error("该请求不属于当前主会话");
+          await this.botSession.assertSendable(decision.workerAgentId);
+        }
+        let workerRef;
+        if (task) {
+          const api = await this.hostRegistry.getClient(task.targetServerId);
+          const verified = await verifiedWorker(api, task, self);
+          const mainId = this.botSession.getState().agentId;
+          if (!mainId) throw new Error("主会话已变更");
+          const main = (await (this.botSession.paseo ?? this.localPaseo).agents.ref(mainId).refresh())?.agent;
+          if (!main || main.id !== mainId || main.archivedAt) throw new Error("主会话已变更");
+          const mode = await resolveWorkerMode(api, verified.agent.provider, task.projectPath, main);
+          if (mode && mode !== verified.agent.currentModeId)
+            throw new Error("权限模式已变更，请核实子会话权限");
+          workerRef = verified.ref;
+        } else workerRef = (this.botSession.paseo ?? this.localPaseo).agents.ref(decision.workerAgentId);
+        if (decision.sourceType === "permission" && !decision.permissionRequestId)
+          throw new Error("缺少审批请求标识");
 
-      if (decision.sourceType === "permission" && decision.permissionRequestId) {
-        const behavior = chosenOption?.behavior ?? (customText ? "deny" : "allow");
-        const response: AgentPermissionResponse =
-          behavior === "allow"
-            ? {
-                behavior: "allow",
-                ...(chosenOption?.id ? { selectedActionId: chosenOption.id } : {}),
-              }
-            : {
-                behavior: "deny",
-                ...(chosenOption?.id ? { selectedActionId: chosenOption.id } : {}),
-                ...(customText ? { message: customText } : {}),
-              };
+        if (decision.sourceType === "permission" && decision.permissionRequestId) {
+          const live = (await workerRef.refresh())?.agent;
+          if (!live?.pendingPermissions?.some((p) => p.id === decision.permissionRequestId))
+            throw new Error("审批请求已失效");
+          const behavior = chosenOption?.behavior ?? (customText ? "deny" : "allow");
+          const response: AgentPermissionResponse =
+            behavior === "allow"
+              ? {
+                  behavior: "allow",
+                  ...(chosenOption?.id ? { selectedActionId: chosenOption.id } : {}),
+                }
+              : {
+                  behavior: "deny",
+                  ...(chosenOption?.id ? { selectedActionId: chosenOption.id } : {}),
+                  ...(customText ? { message: customText } : {}),
+                };
 
-        try {
-          await workerRef.respondToPermission({
-            requestId: decision.permissionRequestId,
-            response,
-          });
-        } catch (err) {
-          // If permission was already answered in the native worker tab, still settle our card
-          const msg = err instanceof Error ? err.message : String(err);
-          if (!/not found|already|expired|resolved/i.test(msg)) {
-            throw err;
+          await workerRef.respondToPermission({ requestId: decision.permissionRequestId, response });
+        } else {
+          const lines: string[] = [`[Core Bot 用户决策回复] 针对「${decision.title}」：`];
+          if (chosenOption) {
+            lines.push(`已选择方案：${chosenOption.payload || chosenOption.label}`);
           }
+          if (customText) {
+            lines.push(`补充说明：${customText}`);
+          }
+          if (completed && this.followupWorker && task) {
+            const result = await this.followupWorker({
+              taskId: task.id,
+              action: "send",
+              message: lines.join("\n"),
+              decision,
+            });
+            if (!result.ok) throw new Error(result.error || "追问失败");
+          } else
+            await workerRef.send(lines.join("\n"), {
+              activeTurnBehavior: "queue",
+              messageId: "core-bot-decision-" + decision.id,
+            });
         }
-
-        if (behavior === "allow" && customText) {
-          await workerRef
-            .send(`用户补充说明：${customText}`, { activeTurnBehavior: "queue" })
-            .catch(() => {});
-        }
-      } else {
-        const lines: string[] = [`[Core Bot 用户决策回复] 针对「${decision.title}」：`];
-        if (chosenOption) {
-          lines.push(`已选择方案：${chosenOption.payload || chosenOption.label}`);
-        }
-        if (customText) {
-          lines.push(`补充说明：${customText}`);
-        }
-        await workerRef.send(lines.join("\n"), { activeTurnBehavior: "queue" });
+        this.delivered.set(decision.id, choice);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        return { ok: false, error: `回传到目标主机失败：${msg}` };
       }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      return { ok: false, error: `回传到目标主机失败：${msg}` };
-    }
 
     const updated = await this.eventStore.resolveDecision(decision.id, "resolved", {
       optionId: chosenOption?.id,
@@ -373,12 +500,14 @@ export class DecisionRouter {
       resolvedAt: new Date().toISOString(),
     });
 
-    if (updated) {
-      await this.publishDecisionCard(updated);
-      await this.restoreTaskRunningIfUnblocked(updated.taskId);
+    if (!updated) return { ok: false, error: "回传已送达，请重试保存结果。" };
+    this.delivered.delete(decision.id);
+    if (!matchesResolution(updated, input)) {
+      return { ok: false, decision: updated, error: "该问题已在其他入口处理。" };
     }
-
-    return { ok: true, decision: updated ?? decision };
+    await this.publishDecisionCard(updated);
+    await this.restoreTaskRunningIfUnblocked(updated.taskId);
+    return { ok: true, decision: updated };
   }
 
   private async restoreTaskRunningIfUnblocked(taskId?: string): Promise<void> {
@@ -389,7 +518,7 @@ export class DecisionRouter {
       .getProjection()
       .decisions.some((d) => d.taskId === taskId && d.status === "pending");
     if (!stillPending) {
-      await this.eventStore.updateTask(taskId, { status: "running" });
+      await this.eventStore.updateTask(taskId, { status: "running", workerStatus: "running" });
     }
   }
 }

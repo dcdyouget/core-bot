@@ -1,112 +1,108 @@
-import { useComposer, useRpc } from "@getpaseo/plugin/client";
-import { Combobox, type ComboboxItem } from "@getpaseo/plugin/client/ui";
-import { useCallback, useMemo } from "react";
-import {
-  CORE_BOT_ROLE_KEY,
-  CORE_BOT_SCOPE_KEY,
-  listTargetsRpc,
-  type TargetScope,
-} from "../shared/contracts";
+import type { PluginTheme } from "@getpaseo/plugin";
+import { useComposers } from "@getpaseo/plugin/client";
+import { Icon, useToast } from "@getpaseo/plugin/client/ui";
+import { Pressable, Text, View } from "react-native";
+import { CORE_BOT_SCOPE_KEY, type MonitorSnapshot } from "../shared/contracts";
+import { ActionButton } from "./controls";
+import { currentTarget, targetMetadata } from "./target-scope";
+import { isValidTarget, type Target } from "./state";
+import { TargetPicker } from "./target-picker";
 
-interface ScopeOption extends ComboboxItem {
-  scope: TargetScope | null;
-}
-
-export function ScopeComposerItem() {
-  const composer = useComposer();
-  const listTargets = useRpc(listTargetsRpc);
-
-  const isCoreBot = composer.agent.metadata[CORE_BOT_ROLE_KEY] === "main";
-  const currentScope = (composer.agent.metadata[CORE_BOT_SCOPE_KEY] ?? null) as TargetScope | null;
-
-  const currentValue = useMemo<ComboboxItem | null>(() => {
-    if (!currentScope) return null;
-    if (currentScope.projectName && currentScope.hostLabel) {
-      return {
-        id: `project:${currentScope.serverId ?? ""}:${currentScope.projectId ?? currentScope.projectName}`,
-        label: `${currentScope.hostLabel} / ${currentScope.projectName}`,
-      };
+// This button lives only in Core Bot's screen header. Read the existing agent
+// metadata without contributing any controls to Paseo's native composer.
+export function ScopeHeaderItem({
+  snapshot,
+  theme,
+  compact,
+  open,
+  setOpen,
+  updating,
+  setUpdating,
+  disabled,
+}: {
+  snapshot: MonitorSnapshot;
+  theme: PluginTheme;
+  compact: boolean;
+  open: boolean;
+  setOpen: (v: boolean) => void;
+  updating: boolean;
+  setUpdating: (v: boolean) => void;
+  disabled: boolean;
+}) {
+  const [composer] = useComposers({ agentId: snapshot.botAgentId! });
+  const toast = useToast();
+  const target = currentTarget(composer?.agent.metadata[CORE_BOT_SCOPE_KEY]);
+  const valid = isValidTarget(snapshot, target);
+  const blocked = !composer || disabled || updating;
+  const color = valid ? theme.colors.foregroundMuted : theme.colors.statusWarning;
+  const label = valid ? target.label : "目标不可用";
+  const select = async (next: Target) => {
+    if (!composer || blocked) return;
+    setUpdating(true);
+    try {
+      await composer.setMetadata({ [CORE_BOT_SCOPE_KEY]: targetMetadata(snapshot, next) });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "未能保存目标");
+    } finally {
+      setUpdating(false);
     }
-    if (currentScope.hostLabel) {
-      return {
-        id: `host:${currentScope.serverId ?? currentScope.hostLabel}`,
-        label: `主机：${currentScope.hostLabel}`,
-      };
-    }
-    return null;
-  }, [currentScope]);
-
-  const search = useCallback(
-    async ({ query }: { query: string }): Promise<readonly ScopeOption[]> => {
-      const data = await listTargets({});
-      const q = query.trim().toLowerCase();
-
-      const items: ScopeOption[] = [
-        {
-          id: "auto",
-          label: "自动识别（自然语言）",
-          description: "不限定范围，由 Core Bot 根据对话自动路由目标主机和项目",
-          scope: null,
-        },
-      ];
-
-      for (const host of data.hosts) {
-        const label = `主机：${host.label}${host.isLocal ? " (本机)" : ""}`;
-        if (!q || label.toLowerCase().includes(q) || host.serverId.toLowerCase().includes(q)) {
-          items.push({
-            id: `host:${host.serverId}`,
-            label,
-            description: `限定在主机 ${host.label}（${host.status}）`,
-            scope: {
-              serverId: host.serverId,
-              hostLabel: host.label,
-            },
-          });
-        }
-      }
-
-      for (const proj of data.projects) {
-        const label = `${proj.hostLabel} / ${proj.projectName}`;
-        if (
-          !q ||
-          label.toLowerCase().includes(q) ||
-          proj.rootPath.toLowerCase().includes(q)
-        ) {
-          items.push({
-            id: `project:${proj.serverId}:${proj.projectId}`,
-            label,
-            description: proj.rootPath,
-            scope: {
-              serverId: proj.serverId,
-              hostLabel: proj.hostLabel,
-              projectId: proj.projectId,
-              projectName: proj.projectName,
-              projectPath: proj.rootPath,
-            },
-          });
-        }
-      }
-
-      return items;
-    },
-    [listTargets],
-  );
-
-  if (!isCoreBot) {
-    return null;
-  }
-
+  };
   return (
-    <Combobox<ScopeOption>
-      title="目标主机/项目"
-      icon="FolderGit2"
-      value={currentValue}
-      search={search}
-      onSelect={async ({ item }) => {
-        await composer.setMetadata({
-          [CORE_BOT_SCOPE_KEY]: item.scope,
-        });
-      }}
-    />
+    <View style={{ flexDirection: "row", minWidth: 0, flexShrink: 1, alignItems: "center", gap: 4 }}>
+      <Pressable
+        testID="core-bot-header-target"
+        accessibilityRole="button"
+        accessibilityLabel={"选择目标主机或项目，当前" + target.label + (valid ? "" : "，不可用")}
+        accessibilityState={{ disabled: blocked, expanded: open }}
+        disabled={blocked}
+        hitSlop={3}
+        onPress={() => setOpen(true)}
+        style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({
+          flexDirection: "row",
+          flexShrink: 1,
+          minWidth: 0,
+          maxWidth: compact ? 158 : 300,
+          height: 30,
+          paddingHorizontal: 6,
+          gap: 5,
+          alignItems: "center",
+          borderRadius: 6,
+          backgroundColor: pressed || hovered ? theme.colors.surface2 : undefined,
+          opacity: blocked ? 0.55 : pressed ? 0.75 : 1,
+        })}
+      >
+        <Icon
+          name={target.projectId ? "Folder" : target.serverId ? "Monitor" : "Compass"}
+          size={15}
+          color={color}
+        />
+        <Text
+          numberOfLines={1}
+          ellipsizeMode="middle"
+          style={{ color, flexShrink: 1, fontSize: theme.fontSize?.sm ?? 12 }}
+        >
+          {label}
+        </Text>
+        <Icon name="ChevronDown" size={13} color={color} />
+      </Pressable>
+      {!valid && target.serverId && target.serverId !== snapshot.selfServerId && (
+        <ActionButton
+          theme={theme}
+          label="切到本机"
+          showLabel
+          disabled={blocked}
+          onPress={() => void select({ label: snapshot.selfHostLabel, serverId: snapshot.selfServerId })}
+        />
+      )}
+      {open && (
+        <TargetPicker
+          theme={theme}
+          snapshot={snapshot}
+          current={target}
+          close={() => setOpen(false)}
+          select={select}
+        />
+      )}
+    </View>
   );
 }

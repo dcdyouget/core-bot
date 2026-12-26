@@ -12,12 +12,11 @@ import {
 } from "@getpaseo/plugin/client/ui";
 import { Text, View } from "react-native";
 import { BUILTIN_WORKER_PRESETS } from "../shared/presets";
-import { coreBotSettings, type CoreBotSettingsValues } from "../shared/settings";
+import { coreBotSettings, DEFAULT_CORE_BOT_SETTINGS, type CoreBotSettingsValues } from "../shared/settings";
 
 export function CoreBotSettingsScreen({ theme, layout }: PluginSurfaceProps) {
   const settings = useSettings(coreBotSettings);
   const toast = useToast();
-
   if (settings.status === "loading") {
     return (
       <View style={{ flex: 1, backgroundColor: theme.colors.surface0 }}>
@@ -38,7 +37,6 @@ export function CoreBotSettingsScreen({ theme, layout }: PluginSurfaceProps) {
 
   const values = settings.values;
   const revision = settings.revision;
-
   const updateField = async <K extends keyof CoreBotSettingsValues>(
     key: K,
     value: CoreBotSettingsValues[K],
@@ -57,8 +55,25 @@ export function CoreBotSettingsScreen({ theme, layout }: PluginSurfaceProps) {
       <SettingsSection title="工作区与调度策略">
         <SettingsCard>
           <SettingsSelect
+            label="临时会话归档"
+            hint="仅处理本机新建且已成功交付的临时会话。无法确认空闲时跳过，保留工作区和代码。"
+            value={values.archivePolicy}
+            options={[
+              { label: "仅预览候选", value: "preview" },
+              { label: "关闭", value: "off" },
+              { label: "自动归档", value: "auto" },
+            ]}
+            onValueChange={(next) => void updateField("archivePolicy", next)}
+          />
+          <SettingsSelect
+            label="连续空闲时间"
+            value={String(values.archiveHours)}
+            options={[24, 48, 72, 168, 720].map((n) => ({ label: n + " 小时", value: String(n) }))}
+            onValueChange={(next) => void updateField("archiveHours", Number(next))}
+          />
+          <SettingsSelect
             label="默认工作区模式"
-            hint="默认直接在目标项目目录创建/复用会话，也可切换为新建 Git Worktree。"
+            hint="仅在已注册项目中派发任务，默认复用项目根目录的工作区。"
             value={values.workspaceMode}
             options={[
               { label: "直接在项目目录操作（推荐）", value: "directory" },
@@ -83,7 +98,7 @@ export function CoreBotSettingsScreen({ theme, layout }: PluginSurfaceProps) {
         <SettingsCard>
           <SettingsInput
             label="Core Bot 主会话 Provider"
-            hint="例如 codex/gpt-5.4 或 antigravity/gemini-4-neon，留空自动选用第一个可用模型。"
+            hint="仅在首次创建主会话时使用，留空自动选择。之后在消息输入框中切换 CLI 和模型。"
             initialValue={values.defaultBotProvider}
             placeholder="自动选择"
             onChangeText={(text) => void updateField("defaultBotProvider", text)}
@@ -94,25 +109,6 @@ export function CoreBotSettingsScreen({ theme, layout }: PluginSurfaceProps) {
             initialValue={values.defaultWorkerProvider}
             placeholder="自动选择"
             onChangeText={(text) => void updateField("defaultWorkerProvider", text)}
-          />
-        </SettingsCard>
-      </SettingsSection>
-
-      <SettingsSection title="多主机同步与专用目录">
-        <SettingsCard>
-          <SettingsInput
-            label="事件日志同步目录 (dataDir)"
-            hint="每台主机按 serverId 独立追加写入 JSONL 事件文件。指向 Git/Syncthing/iCloud/OneDrive 目录即可跨机无冲突合并。留空默认 ~/.paseo/core-bot/data"
-            initialValue={values.dataDir}
-            placeholder="~/.paseo/core-bot/data"
-            onChangeText={(text) => void updateField("dataDir", text)}
-          />
-          <SettingsInput
-            label="Core Bot 专用工作目录 (botWorkspacePath)"
-            hint="本机 Core Bot 主会话运行目录，与具体业务代码仓库解耦。留空默认 ~/.paseo/core-bot/workspace"
-            initialValue={values.botWorkspacePath}
-            placeholder="~/.paseo/core-bot/workspace"
-            onChangeText={(text) => void updateField("botWorkspacePath", text)}
           />
         </SettingsCard>
       </SettingsSection>
@@ -138,12 +134,21 @@ export function CoreBotSettingsScreen({ theme, layout }: PluginSurfaceProps) {
         <SettingsCard>
           <SettingsAction
             label="恢复默认设置"
-            hint="将 Core Bot 所有配置重置为初始默认值（不会删除历史事件日志）。"
+            hint="恢复此页的配置，保留数据目录和已有记录。"
             actionLabel="恢复默认"
             onPress={() => {
-              void settings.reset().then((ok) => {
-                if (ok) toast.show("已恢复默认设置", { variant: "info" });
-              });
+              void settings
+                .save(
+                  {
+                    ...DEFAULT_CORE_BOT_SETTINGS,
+                    dataDir: values.dataDir,
+                    botWorkspacePath: values.botWorkspacePath,
+                  },
+                  revision,
+                )
+                .then((ok) => {
+                  if (ok) toast.show("已恢复默认设置", { variant: "info" });
+                });
             }}
           />
         </SettingsCard>

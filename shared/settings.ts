@@ -4,7 +4,9 @@ import { z } from "zod";
 export const CoreBotSettingsSchema = z.object({
   /** 共享事件日志与记忆同步目录；留空时默认使用 ~/.paseo/core-bot/data */
   dataDir: z.string().default(""),
-  /** 本机 Core Bot 主 Session 专属工作目录；留空时默认使用 ~/.paseo/core-bot/workspace */
+  archivePolicy: z.enum(["off", "preview", "auto"]).default("preview"),
+  archiveHours: z.number().int().min(24).max(8760).default(24),
+  /** 兼容旧版主会话路径。新会话自动使用本机独立的后台工作区。 */
   botWorkspacePath: z.string().default(""),
   /** Core Bot 主对话默认 provider/model（例如 codex/gpt-5.4 或 antigravity/gemini-4-neon）；留空自动选择 */
   defaultBotProvider: z.string().default(""),
